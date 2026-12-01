@@ -86,8 +86,6 @@ export default function NewArrivalsPage() {
   return (
     <HomePageContainer
       label={[{ label: t("home.newArrivals.title") }]}
-      heading={t("home.newArrivals.title")}
-      description={t("home.newArrivals.description")}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-6">

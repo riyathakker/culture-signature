@@ -1,6 +1,6 @@
 
 
-export function extractLatLng(url?: string | null): { lat: string; lng: string } | null {
+function extractLatLng(url?: string | null): { lat: string; lng: string } | null {
   if (!url) return null;
   const m = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
   if (!m) return null;

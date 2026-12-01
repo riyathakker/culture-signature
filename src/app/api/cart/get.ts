@@ -13,10 +13,20 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     include: {
       cart: {
         include: {
-          product: true
-        }
-      }
-    }
+          product: {
+            select: {
+              id: true,
+              name: true,
+              price: true,
+              discount: true,
+              stock: true,
+              images: true,
+              colors: true,
+            },
+          },
+        },
+      },
+    },
   });
 
   const items = user?.cart.map(item => {

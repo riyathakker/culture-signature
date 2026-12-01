@@ -1,15 +1,16 @@
 "use client";
 
 import { SessionProvider } from "next-auth/react";
+import type { Session } from "next-auth";
 import { Toaster } from "sonner";
 import { TranslationProvider } from "@/context/TranslationContext";
 import { Suspense } from "react";
 import { MotionConfig } from "framer-motion";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, session }: { children: React.ReactNode; session: Session | null }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
-    <SessionProvider>
+    <SessionProvider session={session}>
       <TranslationProvider>
         {/* reducedMotion="user" makes every framer-motion animation respect the
             viewer's OS "reduce motion" setting automatically. */}

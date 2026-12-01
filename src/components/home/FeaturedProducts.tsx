@@ -17,15 +17,15 @@ const DISPLAY_LIMIT = 8;
 
 export function FeaturedProducts() {
   const {
-    fetchFeaturedProducts,
+    fetchHomeSections,
     featuredProducts,
     isLoading,
   } = useProductStore();
   const { t } = useTranslation();
 
   useEffect(() => {
-    fetchFeaturedProducts();
-  }, [fetchFeaturedProducts]);
+    fetchHomeSections();
+  }, [fetchHomeSections]);
 
   if (!isLoading && (!featuredProducts || featuredProducts.length === 0)) {
     return null;

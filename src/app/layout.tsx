@@ -23,6 +23,7 @@ import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
 import { BackToTop } from "@/components/common/BackToTop";
 import { PWAInstallPrompt } from "@/components/pwa/PWAInstallPrompt";
 import NextTopLoader from "nextjs-toploader";
+import { auth } from "@/auth";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -60,11 +61,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth();
+
   return (
     <html
       lang="en"
@@ -72,7 +75,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-hidden" suppressHydrationWarning>
-        <Providers>
+        <Providers session={session}>
           <NextTopLoader color="#95473D" height={2} showSpinner={false} />
           <ConditionalShell>
             <LayoutWrapper>

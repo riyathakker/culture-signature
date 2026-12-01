@@ -3,9 +3,7 @@ import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { verifyOtpHash, OTP_MAX_ATTEMPTS } from "@/lib/otp";
-
-const MIN_PASSWORD_LENGTH = 8;
-const MAX_PASSWORD_LENGTH = 15;
+import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from "@/lib/passwordStrength";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);

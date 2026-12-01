@@ -19,7 +19,7 @@ const DISPLAY_LIMIT = 8;
 
 export function NewArrivals() {
   const {
-    fetchNewArrivals,
+    fetchHomeSections,
     newArrivals,
     isLoading,
   } = useProductStore();
@@ -28,8 +28,8 @@ export function NewArrivals() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetchNewArrivals();
-  }, [fetchNewArrivals]);
+    fetchHomeSections();
+  }, [fetchHomeSections]);
 
   if (!isLoading && (!newArrivals || newArrivals.length === 0)) {
     return null;

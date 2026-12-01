@@ -14,6 +14,8 @@ export interface ShopFilters {
 
 const SHOP_PAGE_SIZE = 12;
 
+let homeSectionsPromise: Promise<void> | null = null;
+
 // Fetches one page of shop products from the paginated API.
 async function fetchShopPage(filters: ShopFilters, page: number) {
   const params = new URLSearchParams();
@@ -64,6 +66,7 @@ interface ProductState {
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
   fetchNewArrivals: (force?: boolean) => Promise<void>;
   fetchFeaturedProducts: (force?: boolean) => Promise<void>;
+  fetchHomeSections: () => Promise<void>;
   loadShopProducts: (filters: ShopFilters) => Promise<void>;  // page 1 (filters changed)
   loadMoreShopProducts: () => Promise<void>;                  // next page (scroll)
 
@@ -216,6 +219,42 @@ export const useProductStore = create<ProductState>((set, get) => ({
     } finally {
       set({ isLoading: false });
     }
+  },
+
+  fetchHomeSections: async () => {
+    const state = get();
+
+    const cacheValid =
+      state.newArrivals.length > 0 &&
+      state.lastFetchedNewArrivals &&
+      Date.now() - state.lastFetchedNewArrivals < 300000 &&
+      state.lastFetchedFeatured &&
+      Date.now() - state.lastFetchedFeatured < 300000;
+    if (cacheValid) return;
+
+    if (homeSectionsPromise) return homeSectionsPromise;
+
+    set({ isLoading: true });
+
+    homeSectionsPromise = (async () => {
+      try {
+        const data = await ProductService.getHomeSections();
+        const now = Date.now();
+        set({
+          newArrivals: data.newArrivals,
+          featuredProducts: data.featured,
+          lastFetchedNewArrivals: now,
+          lastFetchedFeatured: now,
+        });
+      } catch (error) {
+        console.error("Failed to fetch home sections", error);
+      } finally {
+        set({ isLoading: false });
+        homeSectionsPromise = null;
+      }
+    })();
+
+    return homeSectionsPromise;
   },
 
   // Load the first page for the current filters (called when filters change).

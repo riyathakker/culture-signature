@@ -2,7 +2,7 @@ import { randomBytes } from "crypto";
 import prisma from "@/lib/prisma";
 
 export const WAITLIST_DISCOUNT_PERCENT = 10;
-export const COUPON_VALID_DAYS = 30;
+const COUPON_VALID_DAYS = 30;
 
 // Unambiguous alphabet (no O/0, I/1) for a readable, uppercase code.
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

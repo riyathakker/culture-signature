@@ -73,9 +73,6 @@ export function Footer() {
                   >
                     <Icon className="w-5 h-5" />
                   </a>
-                  // <Link href={social.href} key={index}>
-                  //   <IconButton icon={Icon} aria-label={social.label} />
-                  // </Link>
                 );
               })}
             </div>

@@ -18,9 +18,12 @@ interface OrderState {
   // Customer orders (own orders, SSE-backed)
   myOrders: Order[];
   myOrdersLoading: boolean;
+  lastFetchedMyOrders: number | null;
   fetchMyOrders: () => Promise<void>;
   applyOrderUpdate: (updated: Order[]) => void;
 }
+
+let myOrdersPromise: Promise<void> | null = null;
 
 export const useOrderStore = create<OrderState>((set, get) => ({
   orders: [],
@@ -77,17 +80,36 @@ export const useOrderStore = create<OrderState>((set, get) => ({
   // Customer
   myOrders: [],
   myOrdersLoading: false,
+  lastFetchedMyOrders: null,
 
   fetchMyOrders: async () => {
-    set({ myOrdersLoading: true });
-    try {
-      const res = await fetch("/api/orders");
-      if (!res.ok) throw new Error("Failed");
-      const orders = await res.json();
-      set({ myOrders: orders, myOrdersLoading: false });
-    } catch {
-      set({ myOrdersLoading: false });
+    const state = get();
+    if (
+      state.myOrders.length > 0 &&
+      state.lastFetchedMyOrders &&
+      Date.now() - state.lastFetchedMyOrders < 300000
+    ) {
+      return;
     }
+
+    if (myOrdersPromise) return myOrdersPromise;
+
+    set({ myOrdersLoading: true });
+
+    myOrdersPromise = (async () => {
+      try {
+        const res = await fetch("/api/orders");
+        if (!res.ok) throw new Error("Failed");
+        const orders = await res.json();
+        set({ myOrders: orders, myOrdersLoading: false, lastFetchedMyOrders: Date.now() });
+      } catch {
+        set({ myOrdersLoading: false });
+      } finally {
+        myOrdersPromise = null;
+      }
+    })();
+
+    return myOrdersPromise;
   },
 
   applyOrderUpdate: (updated) => {
