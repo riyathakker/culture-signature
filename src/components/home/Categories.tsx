@@ -88,7 +88,7 @@ export function Categories() {
 
   return (
     <div className="py-8 bg-background border-y border-border/40">
-      <SectionTitle title={t("home.categories.title")} align="center" middleLine />
+      <SectionTitle title={t("home.categories.title")} align="center" middleLine percentage={50}/>
       <CategoryCards categories={visibleCategories} />
     </div>
   )

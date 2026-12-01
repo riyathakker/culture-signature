@@ -214,8 +214,12 @@ export function ProductForm({ productId }: ProductFormProps) {
                   className="h-12 border-border/50"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  maxLength={25}
                   required
                 />
+                <p className="text-[9px] text-muted-foreground uppercase tracking-widest text-right">
+                  {formData.title.length}/25
+                </p>
               </div>
               <div className="space-y-2">
                 <Label className="text-spaced-bold">Description</Label>
@@ -224,7 +228,11 @@ export function ProductForm({ productId }: ProductFormProps) {
                   className="min-h-[200px] border-border/50 resize-none"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  maxLength={150}
                 />
+                <p className="text-[9px] text-muted-foreground uppercase tracking-widest text-right">
+                  {formData.description.length}/150
+                </p>
               </div>
             </div>
           </div>

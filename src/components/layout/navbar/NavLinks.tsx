@@ -26,8 +26,6 @@ export function NavLinks() {
     <nav className="w-full">
       <ul className="flex items-center justify-center space-x-10">
         {navigationLinks.map((item) => {
-          // Home matches exactly; every other link is active on its own path
-          // and any sub-path (e.g. /categories/earrings → "Shop by Categories").
           let isActive =
             item.href === "/"
               ? pathname === "/"

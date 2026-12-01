@@ -22,7 +22,6 @@ export default function HomePage() {
 
       <CelebSpotting />
       <TrustStrip />
-      <Testimonials />
 
       <ExhibitionsSection />
       <FAQ />
