@@ -4,16 +4,16 @@ interface SectionTitleProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
   subtitle?: string;
   align?: "left" | "center" | "right";
-  size?: "default" | "large";
   middleLine?: boolean;
+  percentage?: number
 }
 
 export function SectionTitle({
   title,
   subtitle,
   align = "center",
-  size = "default",
   middleLine = false,
+  percentage = 70,
   className,
   ...props
 }: SectionTitleProps) {
@@ -34,31 +34,22 @@ export function SectionTitle({
         <span className="text-luxury text-xs! italic">{subtitle}</span>
       )}
       {middleLine ? (
-        <div className="flex items-center gap-4 w-[60%] px-6 sm:px-10">
-          <div className="flex-1 h-px bg-primary/30" />
+        <div
+          className="flex items-center gap-4 px-6 sm:px-10"
+          style={{ minWidth: `${percentage}%`, maxWidth: "100%" }}
+        >
+          <div className="flex-1 min-w-4 h-px bg-primary/30" />
           <h2
-            className={cn(
-              "font-heading tracking-tight text-foreground whitespace-nowrap",
-              {
-                "text-2xl md:text-4xl lg:text-5xl": size === "large",
-                "text-lg md:text-2xl lg:text-3xl": size === "default",
-              }
-            )}
+            className="font-heading tracking-tight text-foreground whitespace-nowrap text-lg md:text-xl lg:text-2xl"
           >
             {title}
           </h2>
-          <div className="flex-1 h-px bg-primary/30" />
+          <div className="flex-1 min-w-4 h-px bg-primary/30" />
         </div>
       ) : (
         <>
           <h2
-            className={cn(
-              "font-heading tracking-tight text-foreground",
-              {
-                "text-2xl md:text-4xl lg:text-5xl": size === "large",
-                "text-lg md:text-2xl lg:text-3xl": size === "default",
-              }
-            )}
+            className="font-heading tracking-tight text-foreground whitespace-nowrap text-lg md:text-xl lg:text-2xl"
           >
             {title}
           </h2>

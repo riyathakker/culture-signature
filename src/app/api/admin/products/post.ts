@@ -17,6 +17,13 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
+    if (name.length > 25) {
+      return NextResponse.json({ error: "Product name must be 25 characters or fewer" }, { status: 400 });
+    }
+    if (description && description.length > 150) {
+      return NextResponse.json({ error: "Description must be 150 characters or fewer" }, { status: 400 });
+    }
+
     const product = await prisma.product.create({
       data: {
         name,

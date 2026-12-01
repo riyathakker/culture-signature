@@ -801,7 +801,7 @@ export const en = {
       ctaSecondary: "Our Story"
     },
     categories: {
-      title: "Shop By Categories",
+      title: "Shop By Category",
       subtitle: "Curated Heritage",
       pieces: "Items"
     },
@@ -815,7 +815,7 @@ export const en = {
       subtitle: "Freshly Crafted",
       description: "The latest items added to our collection.",
       empty: "New items coming soon.",
-      viewMore: "View More"
+      viewMore: "Explore More"
     },
     exhibitions: {
       title: "Exhibitions & Shoots",
