@@ -52,8 +52,8 @@ export function ProductForm({ productId }: ProductFormProps) {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    price: "",
-    discount: "0",
+    finalPrice: "",
+    discountPercent: "0",
     stock: "1",
     categoryId: "",
     images: [] as string[],
@@ -61,6 +61,16 @@ export function ProductForm({ productId }: ProductFormProps) {
     isLimitedDrop: false,
     colors: [] as ColorVariant[],
   });
+
+  const MAX_DISCOUNT_PERCENT = 70;
+
+  // Actual (pre-discount) price, derived from final price + discount %.
+  const actualPrice = (() => {
+    const finalPriceNum = parseFloat(formData.finalPrice) || 0;
+    const discountPercentNum = Math.min(Math.max(parseFloat(formData.discountPercent) || 0, 0), MAX_DISCOUNT_PERCENT);
+    if (discountPercentNum <= 0) return finalPriceNum;
+    return finalPriceNum / (1 - discountPercentNum / 100);
+  })();
 
   // Persist form to localStorage
   useEffect(() => {
@@ -104,11 +114,18 @@ export function ProductForm({ productId }: ProductFormProps) {
         setIsFetching(true);
         const prod = await fetchProductById(productId!);
 
+        const basePrice = prod.price || 0;
+        const discountAmount = prod.discount || 0;
+        const finalPrice = basePrice - discountAmount;
+        const discountPercent = basePrice > 0 && discountAmount > 0
+          ? (discountAmount / basePrice) * 100
+          : 0;
+
         setFormData({
           title: prod.name || "",
           description: prod.description || "",
-          price: prod.price?.toString() || "",
-          discount: prod.discount?.toString() || "0",
+          finalPrice: finalPrice.toString(),
+          discountPercent: discountPercent ? discountPercent.toFixed(2) : "0",
           stock: prod.stock?.toString() || "1",
           categoryId: prod.categoryId || "",
           images: prod.images || [],
@@ -135,7 +152,16 @@ export function ProductForm({ productId }: ProductFormProps) {
         formData.images.length > 0
           ? formData.images
           : colors[0]?.images ?? [];
-      const payload = { ...formData, images, colors };
+      const finalPriceNum = parseFloat(formData.finalPrice) || 0;
+      const discountAmount = actualPrice - finalPriceNum;
+      const { finalPrice, discountPercent, ...rest } = formData;
+      const payload = {
+        ...rest,
+        price: actualPrice.toFixed(2),
+        discount: discountAmount.toFixed(2),
+        images,
+        colors,
+      };
       if (isEdit) {
         await updateProductById(productId!, payload);
       } else {
@@ -412,27 +438,43 @@ export function ProductForm({ productId }: ProductFormProps) {
               </Select>
 
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Price (₹)</Label>
+                <Label className="text-spaced-bold">Final Price (₹)</Label>
                 <Input
                   type="number"
                   placeholder="0.00"
                   className="h-12 border-border/50"
-                  value={formData.price}
-                  onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                  value={formData.finalPrice}
+                  onChange={(e) => setFormData({ ...formData, finalPrice: e.target.value })}
                   required
                 />
+                <p className="text-[9px] text-muted-foreground uppercase tracking-widest">What the customer pays</p>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Discount (₹)</Label>
+                <Label className="text-spaced-bold">Discount (%)</Label>
                 <Input
                   type="number"
-                  placeholder="0.00"
+                  placeholder="0"
+                  min={0}
+                  max={MAX_DISCOUNT_PERCENT}
                   className="h-12 border-border/50"
-                  value={formData.discount}
-                  onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
+                  value={formData.discountPercent}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    const num = parseFloat(raw);
+                    const clamped = raw === "" ? "" : isNaN(num) ? raw : Math.min(Math.max(num, 0), MAX_DISCOUNT_PERCENT).toString();
+                    setFormData({ ...formData, discountPercent: clamped });
+                  }}
                 />
+                <p className="text-[9px] text-muted-foreground uppercase tracking-widest">Max {MAX_DISCOUNT_PERCENT}%</p>
               </div>
+
+              {formData.finalPrice && (
+                <div className="space-y-1 p-3 border border-border/50 rounded-sm bg-secondary/5">
+                  <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Actual Price (before discount)</Label>
+                  <p className="text-sm font-semibold">₹{Math.round(actualPrice).toLocaleString()}</p>
+                </div>
+              )}
 
               <div className="space-y-2">
                 <Label className="text-spaced-bold">
