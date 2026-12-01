@@ -21,6 +21,7 @@ import { usePagination } from "@/hooks/usePagination";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { optimizeImage } from "@/lib/imageUrl";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -223,7 +224,7 @@ export default function AdminReviews() {
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-sm overflow-hidden bg-secondary/30 shrink-0">
                   {r.product?.images?.[0] && (
-                    <img src={r.product.images[0]} alt={r.product.name} className="w-full h-full object-cover" />
+                    <img src={optimizeImage(r.product.images[0], 80)} alt={r.product.name} loading="lazy" className="w-full h-full object-cover" />
                   )}
                 </div>
                 <div className="min-w-0">

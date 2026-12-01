@@ -16,6 +16,7 @@ import {
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import type { Product, Category } from "@/types";
+import { optimizeImage } from "@/lib/imageUrl";
 
 interface SearchDialogProps {
   open: boolean;
@@ -109,7 +110,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                     <CommandItem key={p.id} value={`product-${p.id}`} onSelect={() => go(`/product/${p.id}`)}>
                       <div className="w-8 h-8 shrink-0 rounded overflow-hidden bg-secondary/30 relative">
                         {p.images?.[0] && (
-                          <Image src={p.images[0]} alt={p.name} fill sizes="32px" className="object-cover" />
+                          <Image src={optimizeImage(p.images[0], 64)} alt={p.name} fill sizes="32px" className="object-cover" />
                         )}
                       </div>
                       <span className="truncate">{p.name}</span>

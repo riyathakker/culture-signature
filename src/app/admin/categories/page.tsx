@@ -29,6 +29,7 @@ import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useTranslation } from "@/context/TranslationContext";
 import { usePagination } from "@/hooks/usePagination";
 import { Category } from "@/types";
+import { optimizeImage } from "@/lib/imageUrl";
 
 export default function CategoriesPage() {
   const { categories, totalCategories, isLoading, fetchCategories, deleteCategoryById, updateCategoryById } = useCategoryStore();
@@ -105,8 +106,9 @@ export default function CategoriesPage() {
         <div className="flex items-center gap-3 py-2">
           {cat.image ?
             <img
-              src={cat.image}
+              src={optimizeImage(cat.image, 96)}
               alt={cat.name}
+              loading="lazy"
               className="w-12 h-16 object-cover rounded"
             /> :
             <div className="w-12 h-16 rounded bg-secondary/50 flex items-center justify-center font-bold text-primary">
@@ -202,8 +204,9 @@ export default function CategoriesPage() {
             <div className="bg-background border border-border/50 rounded-sm p-4 flex items-center gap-3">
               {cat.image ? (
                 <img
-                  src={cat.image}
+                  src={optimizeImage(cat.image, 96)}
                   alt={cat.name}
+                  loading="lazy"
                   className="w-12 h-14 object-cover rounded-sm flex-shrink-0"
                 />
               ) : (

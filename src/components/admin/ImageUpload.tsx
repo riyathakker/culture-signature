@@ -5,6 +5,7 @@ import { Upload, X, Loader2, Crop } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
 import { ImageCropModal } from "@/components/admin/ImageCropModal";
+import { optimizeImage } from "@/lib/imageUrl";
 
 interface ImageUploadProps {
   value: string[];
@@ -134,7 +135,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
           key={idx}
           className={`relative border border-border/30 rounded-lg overflow-hidden group ${tileSize}`}
         >
-          <img src={url} alt={`Image ${idx}`} className="w-full h-full object-cover" />
+          <img src={optimizeImage(url, 300)} alt={`Image ${idx}`} loading="lazy" className="w-full h-full object-cover" />
           <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
               type="button"
