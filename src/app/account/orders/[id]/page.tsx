@@ -13,6 +13,7 @@ import { ROUTES } from "@/constants/routes";
 import { ReviewModal } from "@/components/account/ReviewModal";
 import { OrderTracker } from "@/components/account/OrderTracker";
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
 
 function StarRow({ rating }: { rating: number }) {
   return (
@@ -144,7 +145,7 @@ export default function OrderDetailPage() {
             <div key={item.id} className="flex items-start gap-4 p-4 bg-background border border-border/40 rounded-sm">
               <div className="w-16 h-20 rounded-sm overflow-hidden bg-secondary/30 shrink-0">
                 {item.product?.images?.[0] && (
-                  <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
+                  <img src={optimizeImage(item.product.images[0], 128)} alt={item.product.name} loading="lazy" className="w-full h-full object-cover" />
                 )}
               </div>
               <div className="flex-1 min-w-0 space-y-1">

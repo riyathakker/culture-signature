@@ -16,6 +16,7 @@ import { convertINRToDiscountPercentage } from "@/utils/helper";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ColorVariant, Product } from "@/types";
+import { optimizeImage } from "@/lib/imageUrl";
 
 interface ProductCardProps {
   product: Product;
@@ -174,7 +175,13 @@ export function ProductCard({ product, variant = "default", hideActions = false 
             <Link href={productHref} className="absolute inset-0 block">
               <div className="absolute inset-0 transition-all duration-700 ease-in-out md:group-hover:scale-110">
                 {displayImage ? (
-                  <Image src={displayImage} alt={product.name} fill className="object-cover" />
+                  <Image
+                    src={optimizeImage(displayImage, 600)}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover"
+                  />
                 ) : (
                   <div className="w-full h-full bg-muted animate-pulse" />
                 )}

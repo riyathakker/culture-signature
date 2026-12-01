@@ -6,6 +6,7 @@ import { useCartStore, CartItem as CartItemType } from "@/store/cartStore";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
 
 interface CartItemProps {
   item: CartItemType;
@@ -29,11 +30,11 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
         <div className="absolute inset-0 bg-luxury-gradient opacity-10" />
         {item.image ? (
           <Image
-            src={item.image}
+            src={optimizeImage(item.image, 256)}
             alt={item.name}
             fill
             className="object-cover transition-transform duration-700 hover:scale-105"
-            sizes="(max-width: 768px) 80vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="128px"
           />
         ) : (
           <div className="w-full h-full bg-muted flex items-center justify-center">

@@ -16,6 +16,7 @@ import { redirect, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
+import { optimizeImage } from "@/lib/imageUrl";
 
 const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
 
@@ -255,7 +256,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           {items.map((item) => (
             <div key={cartLineKey(item.id, item.color)} className="flex gap-4 items-center">
               <div className="w-12 h-16 bg-muted rounded-sm relative flex-shrink-0 overflow-hidden">
-                <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                <img src={optimizeImage(item.image, 96)} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-luxury-gradient opacity-10" />
               </div>
               <div className="flex-1 min-w-0">

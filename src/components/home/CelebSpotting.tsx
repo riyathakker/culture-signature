@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useTranslation } from "@/context/TranslationContext";
-import { usePWA } from "@/hooks/usePWA";
 
 const DEFAULT_IMAGES = [
   "/celebs/celeb-1.jpg",
@@ -17,38 +16,9 @@ const DEFAULT_IMAGES = [
   "/celebs/celeb-8.jpg",
 ];
 
-// ── Desktop: CSS marquee (unchanged) ─────────────────────────────────────────
+// Manual drag + JS auto-scroll — used on every screen size, not just PWA.
 
-function DesktopMarquee({ images, onSelect }: { images: string[]; onSelect: (s: string) => void }) {
-  const { t } = useTranslation();
-  const marqueeImgs = [...images, ...images];
-  return (
-    <div className="relative mt-10 w-full flex overflow-x-hidden">
-      <div className="flex animate-marquee whitespace-nowrap gap-4 px-2 w-max">
-        {marqueeImgs.map((src, idx) => (
-          <div
-            key={idx}
-            onClick={() => onSelect(src)}
-            className="relative w-64 h-[320px] flex-shrink-0 rounded-sm overflow-hidden group cursor-pointer"
-          >
-            <Image
-              src={src}
-              alt={t("home.celebSpotting.imageAlt")}
-              fill
-              sizes="256px"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── PWA: manual drag + JS auto-scroll ────────────────────────────────────────
-
-function PWAScroller({ images, onSelect }: { images: string[]; onSelect: (s: string) => void }) {
+function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string) => void }) {
   const { t } = useTranslation();
   const trackImages = [...images, ...images, ...images]; // triple for seamless loop
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -129,13 +99,13 @@ function PWAScroller({ images, onSelect }: { images: string[]; onSelect: (s: str
         <div
           key={idx}
           onClick={() => !isDragging.current && onSelect(src)}
-          className="pwa-celeb-card relative w-40 h-[240px] flex-shrink-0 rounded-lg overflow-hidden"
+          className="pwa-celeb-card relative w-40 h-[240px] sm:w-56 sm:h-[280px] md:w-64 md:h-[320px] flex-shrink-0 rounded-lg overflow-hidden"
         >
           <Image
             src={src}
             alt={t("home.celebSpotting.imageAlt")}
             fill
-            sizes="160px"
+            sizes="(max-width: 640px) 160px, (max-width: 768px) 224px, 256px"
             className="object-cover"
             draggable={false}
           />
@@ -149,7 +119,6 @@ function PWAScroller({ images, onSelect }: { images: string[]; onSelect: (s: str
 
 export function CelebSpotting() {
   const { t } = useTranslation();
-  const isPWA = usePWA();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const images = DEFAULT_IMAGES;
 
@@ -162,11 +131,7 @@ export function CelebSpotting() {
           align="center"
         />
 
-        {isPWA ? (
-          <PWAScroller images={images} onSelect={setSelectedImage} />
-        ) : (
-          <DesktopMarquee images={images} onSelect={setSelectedImage} />
-        )}
+        <Scroller images={images} onSelect={setSelectedImage} />
       </section>
 
       {selectedImage && (

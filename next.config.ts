@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
       },
     ],
+    formats: ["image/avif", "image/webp"],
+    // Cloudinary upload URLs are content-addressed (a new upload gets a new
+    // public_id), so cached responses never go stale — cache for a year.
+    minimumCacheTTL: 31536000,
   },
   async headers() {
     return [

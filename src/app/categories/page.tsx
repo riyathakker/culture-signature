@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
 
 export default function CollectionsPage() {
   const { categories, isLoading, fetchCategories } = useCategoryStore();
@@ -38,8 +39,9 @@ export default function CollectionsPage() {
               <div className="aspect-[4/5] bg-secondary/30 relative overflow-hidden mb-4">
                 {category.image ? (
                   <img
-                    src={category.image}
+                    src={optimizeImage(category.image, 640)}
                     alt={category.name}
+                    loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
                   />
                 ) : (

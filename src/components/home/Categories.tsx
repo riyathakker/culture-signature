@@ -7,14 +7,25 @@ import { useCategoryStore } from "@/store/categoryStore";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useTranslation } from "@/context/TranslationContext";
 import { CategoriesSkeleton } from "@/components/home/HomeSkeletons";
+import { optimizeImage } from "@/lib/imageUrl";
+import { cn } from "@/lib/utils";
+import type { Category } from "@/types";
 
-function CategoryCards() {
-  const { categories } = useCategoryStore();
+// Few enough categories to fit on screen without scrolling — stretch to fill the width.
+const FEW_CATEGORIES_THRESHOLD = 5;
+
+function CategoryCards({ categories }: { categories: Category[] }) {
   const { t } = useTranslation();
+  const isFew = categories.length <= FEW_CATEGORIES_THRESHOLD;
 
   return (
     <div className="max-w-[100vw] overflow-hidden">
-      <div className="flex overflow-x-auto gap-4 pb-4 no-scrollbar px-4 sm:px-6 lg:px-8 scroll-smooth">
+      <div
+        className={cn(
+          "flex gap-4 pb-4 px-4 sm:px-6 lg:px-8",
+          isFew ? "flex-wrap justify-center" : "overflow-x-auto no-scrollbar scroll-smooth"
+        )}
+      >
         {categories.map((cat, i) => (
           <motion.div
             key={cat.id}
@@ -22,16 +33,20 @@ function CategoryCards() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: (i % 5) * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="flex-shrink-0"
+            className={isFew ? "flex-1 min-w-[140px]" : "flex-shrink-0"}
           >
           <Link
             href={`/categories/${cat.id}`}
-            className="group flex flex-col items-center py-12 bg-secondary/60 hover:bg-primary transition-all duration-700 relative overflow-hidden w-[42vw] max-w-[200px] min-w-[140px] md:w-[200px]"
+            className={cn(
+              "group flex flex-col items-center py-12 bg-secondary/60 hover:bg-primary transition-all duration-700 relative overflow-hidden",
+              isFew ? "w-full" : "w-[42vw] max-w-[200px] min-w-[140px] md:w-[200px]"
+            )}
           >
             {cat.image && (
               <img
-                src={cat.image}
+                src={optimizeImage(cat.image, 400)}
                 alt={cat.name}
+                loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700"
               />
             )}
@@ -61,18 +76,20 @@ export function Categories() {
     fetchCategories();
   }, []);
 
-  if (isLoading && (!categories || categories.length === 0)) {
+  const visibleCategories = categories.filter((cat) => (cat._count?.products ?? 0) > 0);
+
+  if (isLoading && visibleCategories.length === 0) {
     return <CategoriesSkeleton />;
   }
 
-  if (!isLoading && (!categories || categories.length === 0)) {
+  if (!isLoading && visibleCategories.length === 0) {
     return null;
   }
 
   return (
     <div className="py-8 bg-background border-y border-border/40">
-      <SectionTitle title={t("home.categories.title")} subtitle={t("home.categories.subtitle")} align="center" />
-      <CategoryCards />
+      <SectionTitle title={t("home.categories.title")} align="center" middleLine />
+      <CategoryCards categories={visibleCategories} />
     </div>
   )
 }

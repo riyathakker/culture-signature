@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import Link from "next/link";
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
 
 function statusClass(status: string) {
   if (status === "DELIVERED") return "border-green-500 text-green-500";
@@ -79,7 +80,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
                 {order.items.slice(0, 4).map((item: any) => (
                   <div key={item.id} className="relative w-10 h-10 rounded-full ring-2 ring-background overflow-hidden bg-secondary/40 shrink-0">
                     {item.product?.images?.[0] && (
-                      <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
+                      <img src={optimizeImage(item.product.images[0], 80)} alt={item.product.name} loading="lazy" className="w-full h-full object-cover" />
                     )}
                   </div>
                 ))}

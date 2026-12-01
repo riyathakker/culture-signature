@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRecentlyViewedStore } from "@/store/recentlyViewedStore";
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
 
 interface Props {
   excludeId?: string;
@@ -35,9 +36,10 @@ export function RecentlyViewed({ excludeId }: Props) {
               <div className="w-28 h-36 rounded-lg overflow-hidden bg-secondary/30 relative mb-2">
                 {p.images?.[0] ? (
                   <Image
-                    src={p.images[0]}
+                    src={optimizeImage(p.images[0], 224)}
                     alt={p.name}
                     fill
+                    sizes="112px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (

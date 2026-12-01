@@ -16,12 +16,12 @@ export default function HomePage() {
     <div className="bg-background min-h-screen pwa-page-home">
       <PWAHomeHeader />
       <HeroSection />
-      <TrustStrip />
       <Categories />
       <NewArrivals />
       <FeaturedProducts />
-      
+
       <CelebSpotting />
+      <TrustStrip />
       <Testimonials />
 
       <ExhibitionsSection />
