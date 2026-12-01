@@ -350,7 +350,7 @@ export const en = {
       doubleClick: "Double click to edit",
       columns: {
         product: "Product",
-        price: "Price",
+        price: "Final Price",
         discount: "Discount",
         stock: "Stock",
         featured: "Featured",

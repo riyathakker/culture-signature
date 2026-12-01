@@ -190,7 +190,7 @@ export function ProductCard({ product, variant = "default", hideActions = false 
             isOutOfStock ? "opacity-50" : "opacity-100"
           )}>
             <div className="flex justify-between items-center">
-              <h3 className="font-heading text-lg md:group-hover:text-primary transition-colors">
+              <h3 className="font-heading text-sm md:text-lg md:group-hover:text-primary transition-colors">
                 {product.name}
               </h3>
               {product.rating && (

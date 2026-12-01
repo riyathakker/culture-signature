@@ -24,7 +24,6 @@ import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { useState, useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
-import { format } from "date-fns";
 import { Input } from "@/components/ui/input";
 
 import { Switch } from "@/components/ui/switch";
@@ -190,8 +189,30 @@ export default function AdminProducts() {
 
   const handleInlineUpdate = async (id: string, field: string, value: any) => {
     try {
-      const updatedValue = field === 'price' || field === 'stock' ? parseFloat(value) : value;
-      await updateProductById(id, { [field]: updatedValue });
+      let payload: Record<string, any>;
+
+      if (field === "finalPrice" || field === "discountPercent") {
+        const product = products.find((p) => p.id === id);
+        const currentPrice = product?.price || 0;
+        const currentDiscount = product?.discount || 0;
+
+        if (field === "finalPrice") {
+          const newFinal = parseFloat(value) || 0;
+          const discountPercent = currentPrice > 0 ? (currentDiscount / currentPrice) * 100 : 0;
+          const newPrice = discountPercent > 0 ? newFinal / (1 - discountPercent / 100) : newFinal;
+          payload = { price: newPrice, discount: newPrice - newFinal };
+        } else {
+          const newPercent = Math.min(Math.max(parseFloat(value) || 0, 0), 70);
+          const currentFinal = currentPrice - currentDiscount;
+          const newPrice = newPercent > 0 ? currentFinal / (1 - newPercent / 100) : currentFinal;
+          payload = { price: newPrice, discount: newPrice - currentFinal };
+        }
+      } else {
+        const updatedValue = field === 'stock' ? parseFloat(value) : value;
+        payload = { [field]: updatedValue };
+      }
+
+      await updateProductById(id, payload);
       toast.success(t("admin.products.messages.updateSuccess", { field: field.charAt(0).toUpperCase() + field.slice(1) }));
     } catch (error) {
       toast.error(t("admin.products.messages.updateError"));
@@ -262,24 +283,26 @@ export default function AdminProducts() {
       render: (product) => (
         <EditableCell
           productId={product.id}
-          field="price"
-          initialValue={product.price}
+          field="finalPrice"
+          initialValue={product.price - (product.discount || 0)}
           onSave={handleInlineUpdate}
           className="text-right font-medium"
+          renderValue={(val) => `₹${Number(val).toLocaleString()}`}
         />
       ),
     },
     {
-      header: `${t("admin.products.columns.discount")} (₹)`,
+      header: `${t("admin.products.columns.discount")} (%)`,
       headerClassName: "text-right",
       className: "text-right",
       render: (product) => (
         <EditableCell
           productId={product.id}
-          field="discount"
-          initialValue={product.discount}
+          field="discountPercent"
+          initialValue={product.price > 0 ? ((product.discount || 0) / product.price) * 100 : 0}
           onSave={handleInlineUpdate}
           className="text-right font-medium"
+          renderValue={(val) => `${Math.round(val)}%`}
         />
       ),
     },
@@ -341,11 +364,6 @@ export default function AdminProducts() {
           </Badge>
         );
       },
-    },
-    {
-      header: t("admin.products.columns.created"),
-      className: "text-muted-foreground text-xs",
-      render: (product) => format(new Date(product.createdAt), "MMM dd, yyyy"),
     },
     {
       header: "",
@@ -428,6 +446,8 @@ export default function AdminProducts() {
           const stockLabel = outOfStock ? t("admin.products.status.outOfStock")
             : lowStock ? t("admin.products.status.lowStock")
               : t("admin.products.status.inStock");
+          const finalPrice = product.price - (product.discount || 0);
+          const discountPercent = product.price > 0 ? ((product.discount || 0) / product.price) * 100 : 0;
           return (
             <div className="bg-background border border-border/50 rounded-sm p-3 flex gap-3">
               {product.images?.[0] ? (
@@ -468,8 +488,8 @@ export default function AdminProducts() {
                   </DropdownMenu>
                 </div>
                 <div className="flex items-center divide-x divide-border/50 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-0.5 pr-3">₹<MobileEditField value={product.price} onSave={(v) => handleInlineUpdate(product.id, "price", v)} /></span>
-                  <span className="flex items-center gap-0.5 px-3">−₹<MobileEditField value={product.discount} onSave={(v) => handleInlineUpdate(product.id, "discount", v)} /></span>
+                  <span className="flex items-center gap-0.5 pr-3">₹<MobileEditField value={finalPrice} onSave={(v) => handleInlineUpdate(product.id, "finalPrice", v)} /></span>
+                  <span className="flex items-center gap-0.5 px-3"><MobileEditField value={Math.round(discountPercent)} onSave={(v) => handleInlineUpdate(product.id, "discountPercent", v)} />%</span>
                   <span className="flex items-center gap-0.5 pl-3">Stock <MobileEditField value={product.stock} onSave={(v) => handleInlineUpdate(product.id, "stock", v)} /></span>
                 </div>
                 <div className="flex items-center justify-end">
