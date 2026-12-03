@@ -55,12 +55,12 @@ export function FeaturedProducts() {
           {isLoading ? (
             <ProductRowSkeleton width={220} count={6} />
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pwa-grid-to-scroll">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pwa-grid-to-scroll">
               {featuredProducts
                 .slice(0, DISPLAY_LIMIT)
                 .map((product, i) => (
                   <RevealItem key={product.id} index={i}>
-                    <ProductCard product={product} hideActions />
+                    <ProductCard product={product} hideActions onDark />
                   </RevealItem>
                 ))}
             </div>

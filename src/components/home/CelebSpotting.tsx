@@ -85,7 +85,7 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
   return (
     <div
       ref={scrollRef}
-      className="flex overflow-x-auto gap-3 px-4 pb-3 no-scrollbar cursor-grab select-none"
+      className="flex overflow-x-auto gap-4 px-4 pb-3 no-scrollbar cursor-grab select-none"
       style={{ WebkitOverflowScrolling: "touch", scrollBehavior: "auto" }}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}

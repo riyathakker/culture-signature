@@ -24,7 +24,7 @@ export function FAQ() {
       <Container>
         <div className="section-card bg-background">
           <div className="grid md:grid-cols-[1fr_1.6fr] gap-8 md:gap-12 items-start">
-            <div className="space-y-4 md:sticky md:top-24">
+            <div className="space-y-2 flex flex-col items-center text-center md:items-start md:text-left md:sticky md:top-24">
               <span className="text-luxury text-xs!">{t("home.faq.subtitle")}</span>
               <h2 className="font-heading tracking-tight text-foreground text-2xl md:text-3xl">
                 {t("home.faq.title")}
