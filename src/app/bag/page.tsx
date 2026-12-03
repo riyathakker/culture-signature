@@ -48,8 +48,6 @@ export default function BagPage() {
   return (
     <HomePageContainer
       label={[{ label: t("cart.page.title") }]}
-      heading={t("cart.page.title")}
-      description={t("cart.page.description")}
     >
       {isLoading && items.length === 0 ? (
         <CartSkeleton />

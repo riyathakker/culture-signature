@@ -21,8 +21,6 @@ export default function FAQPage() {
   return (
     <HomePageContainer
       label={[{ label: t("home.faq.breadcrumb") }]}
-      heading={t("home.faq.pageHeading")}
-      description={t("home.faq.pageDescription")}
     >
       <Accordion className="mx-auto w-full max-w-5xl gap-3 py-6 md:py-10">
         {Array.isArray(faqs) && faqs.map((faq, index) => (

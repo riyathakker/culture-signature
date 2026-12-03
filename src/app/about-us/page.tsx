@@ -26,8 +26,6 @@ export default function AboutPage() {
   return (
     <HomePageContainer 
       label={[{ label: t("about.breadcrumb") }]} 
-      heading={t("about.heading")} 
-      description={t("about.description")}
     >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24 mb-10 md:mb-16">
 

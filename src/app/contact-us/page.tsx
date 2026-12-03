@@ -107,8 +107,6 @@ export default function ContactPage() {
   return (
     <HomePageContainer
       label={[{ label: t("contact.breadcrumb") }]}
-      heading={t("contact.heading")}
-      description={t("contact.description")}
     >
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 xl:gap-24">
