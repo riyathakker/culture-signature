@@ -941,6 +941,7 @@ export const en = {
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
       quickView: "Quick View",
+      view: "View",
       removedFromWishlist: "removed from wishlist",
       defaultCollection: "Collection",
       viewCollection: "View Collection",
