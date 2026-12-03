@@ -89,8 +89,6 @@ export default function ShopPage() {
   return (
     <HomePageContainer
       label={[{ label: t("shop.subtitle") }]}
-      heading={searchQuery.trim() ? t("shop.resultsFor", { query: searchQuery }) : t("shop.title")}
-      description={searchQuery.trim() ? t("shop.itemsFound", { count: shopTotal }) : t("shop.description")}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-4 lg:pb-6  ">

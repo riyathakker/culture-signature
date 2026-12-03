@@ -19,11 +19,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --color-section-tint: var(--section-tint);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -72,11 +68,7 @@
   --border: #E2E2E2;
   --input: #E2E2E2;
   --ring: #95473D;
-  --chart-1: #95473D;
-  --chart-2: #1A1A1A;
-  --chart-3: #737373;
-  --chart-4: #E5E1DA;
-  --chart-5: #F3F1ED;
+  --section-tint: #F2E8DE;
   --radius: 0.5rem;
   --sidebar: #FAF9F6;
   --sidebar-foreground: #1A1A1A;
@@ -240,6 +232,14 @@
 
   .label-luxury {
     @apply text-[10px] uppercase tracking-[0.3em] font-bold text-primary mb-2 block;
+  }
+
+  .section-tint {
+    @apply py-8 bg-section-tint;
+  }
+
+  .section-card {
+    @apply rounded-3xl p-6;
   }
 
   .grid-gallery {

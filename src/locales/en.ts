@@ -811,7 +811,8 @@ export const en = {
     featured: {
       title: "Iconic Items",
       subtitle: "Handcrafted Legacy",
-      viewCollection: "View Collection"
+      viewCollection: "View Collection",
+      shopAll: "Shop All"
     },
     newArrivals: {
       title: "New Arrivals",
