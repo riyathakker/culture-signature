@@ -22,9 +22,11 @@ interface ProductCardProps {
   product: Product;
   variant?: "default" | "wishlist";
   hideActions?: boolean;
+  /** Card sits on a dark (e.g. primary-colored) background — swap text colors that would otherwise vanish. */
+  onDark?: boolean;
 }
 
-export function ProductCard({ product, variant = "default", hideActions = false }: ProductCardProps) {
+export function ProductCard({ product, variant = "default", hideActions = false, onDark = false }: ProductCardProps) {
   const pathname = usePathname();
   const from = pathname.startsWith("/collections")
     ? "collections"
@@ -196,14 +198,19 @@ export function ProductCard({ product, variant = "default", hideActions = false 
             "py-2 transition-opacity duration-500",
             isOutOfStock ? "opacity-50" : "opacity-100"
           )}>
-            <div className="flex justify-between items-center">
-              <h3 className="font-heading text-sm md:text-lg md:group-hover:text-primary transition-colors">
+            <div className="flex justify-between items-center gap-2">
+              <h3
+                className={cn(
+                  "font-heading text-sm md:text-lg truncate min-w-0 flex-1 transition-colors",
+                  onDark ? "md:group-hover:text-primary-foreground/70" : "md:group-hover:text-primary"
+                )}
+              >
                 {product.name}
               </h3>
               {product.rating && (
-                <div className="flex items-center text-primary/80">
+                <div className="flex items-center text-primary/80 shrink-0">
                   <Star className="w-3 h-3 fill-current" />
-                  <span className="text-[10px] ml-1 font-sans font-medium text-muted-foreground">{product.rating}</span>
+                  <span className={cn("text-[10px] ml-1 font-sans font-medium", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>{product.rating}</span>
                 </div>
               )}
             </div>
@@ -214,7 +221,7 @@ export function ProductCard({ product, variant = "default", hideActions = false 
                   ₹{(effBasePrice - (product.discount || 0)).toLocaleString()}
                 </span>
                 {(product.discount || 0) > 0 && (
-                  <span className="text-xs text-muted-foreground line-through opacity-50">
+                  <span className={cn("text-xs line-through opacity-50", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>
                     ₹{effBasePrice.toLocaleString()}
                   </span>
                 )}

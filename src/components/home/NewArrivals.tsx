@@ -85,7 +85,6 @@ export function NewArrivals() {
             subtitle="Just In"
             title={t("home.newArrivals.title")}
             align="left"
-            className="mb-0"
             showUnderline={false}
           />
 
@@ -124,7 +123,7 @@ export function NewArrivals() {
         ) : (
           <div
             ref={scrollRef}
-            className="flex-1 min-w-0 flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory px-1"
+            className="flex-1 min-w-0 flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory px-1"
           >
             {loopedProducts.map((product, i) => {
               const finalPrice = product.price - (product.discount || 0);
