@@ -26,6 +26,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const prevStatus = useRef(status);
 
   useEffect(() => {
+    if (isAdminPanel) return;
+
     setIsAuthenticated(status === "authenticated");
     setWishlistAuthenticated(status === "authenticated");
     if (status === "authenticated") {
@@ -47,6 +49,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     }
     prevStatus.current = status;
   }, [
+    isAdminPanel,
     status,
     fetchWishlist,
     fetchCart,

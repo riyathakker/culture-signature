@@ -11,20 +11,23 @@ export function BackToTop() {
   const pathname = usePathname();
   const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
+  const [isOverFooter, setIsOverFooter] = useState(false);
 
   const isAdminPage = pathname?.startsWith("/admin");
 
   useEffect(() => {
     const toggleVisibility = () => {
       // Show button when page is scrolled down more than 400px
-      if (window.pageYOffset > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.pageYOffset > 400);
+
+      // The footer is the same dark maroon as the button — once it's in
+      // view, switch the button to a light tint so it stays visible.
+      const footer = document.querySelector("footer");
+      setIsOverFooter(footer ? footer.getBoundingClientRect().top < window.innerHeight : false);
     };
 
     window.addEventListener("scroll", toggleVisibility);
+    toggleVisibility();
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -61,8 +64,9 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           onClick={scrollToTop}
           className={cn(
-            "fixed right-6 z-50 p-4 rounded-full bg-primary text-primary-foreground shadow-2xl transition-transform hover:scale-110 active:scale-95 group overflow-hidden",
-            "bottom-8 pwa-back-to-top"
+            "fixed right-6 z-50 p-4 rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 group overflow-hidden",
+            "bottom-8 pwa-back-to-top",
+            isOverFooter ? "bg-section-tint text-primary" : "bg-primary text-primary-foreground"
           )}
           aria-label={t("common.backToTop")}
         >

@@ -16,11 +16,15 @@ export function TrustStrip() {
   ];
 
   return (
-    <section className="pwa-hide py-8 border-y border-border/40 bg-background">
+    <section className="pwa-hide section-tint py-0">
       <Container>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 md:divide-x md:divide-border/40">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {items.map(({ icon: Icon, title, desc }, i) => (
-            <RevealItem key={title} index={i} className="flex items-center gap-3 md:px-6 md:first:pl-0">
+            <RevealItem
+              key={title}
+              index={i}
+              className="flex items-center gap-3 rounded-xl border border-border/50 bg-card px-4 py-4 shadow-sm"
+            >
               <Icon className="w-6 h-6 text-primary shrink-0" strokeWidth={1.25} />
               <div className="text-left min-w-0">
                 <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-foreground">

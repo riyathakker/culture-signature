@@ -85,7 +85,7 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
   return (
     <div
       ref={scrollRef}
-      className="flex overflow-x-auto gap-3 px-4 pb-3 mt-8 no-scrollbar cursor-grab select-none"
+      className="flex overflow-x-auto gap-3 px-4 pb-3 no-scrollbar cursor-grab select-none"
       style={{ WebkitOverflowScrolling: "touch", scrollBehavior: "auto" }}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -99,7 +99,7 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
         <div
           key={idx}
           onClick={() => !isDragging.current && onSelect(src)}
-          className="pwa-celeb-card relative w-40 h-[240px] sm:w-56 sm:h-[280px] md:w-64 md:h-[320px] flex-shrink-0 rounded-lg overflow-hidden"
+          className="pwa-celeb-card relative w-40 h-[240px] sm:w-56 sm:h-[280px] md:w-64 md:h-[320px] flex-shrink-0 rounded-2xl overflow-hidden"
         >
           <Image
             src={src}
@@ -124,7 +124,7 @@ export function CelebSpotting() {
 
   return (
     <>
-      <section className="py-8 pwa-section overflow-hidden bg-background border-t border-border/50">
+      <section className="section-tint pwa-section overflow-hidden">
         <SectionTitle
           title={t("home.celebSpotting.title")}
           subtitle={t("home.celebSpotting.subtitle")}

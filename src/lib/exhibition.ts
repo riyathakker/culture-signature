@@ -6,12 +6,6 @@ const startOfDay = (d: string | Date) => {
   return x.getTime();
 };
 
-export function mapsUrl(location: string): string {
-  const trimmed = location.trim();
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
-}
-
 export function parsePlace(location?: string | null): { name?: string; city?: string } {
   const raw = (location ?? "").trim();
   if (!raw) return {};

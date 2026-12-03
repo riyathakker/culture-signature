@@ -156,8 +156,15 @@ export default function AdminProducts() {
   const { products, totalProducts, isLoading, fetchProducts, updateProductById, deleteProductById } = useProductStore();
   const { categories, fetchCategories } = useCategoryStore();
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [activeStatus, setActiveStatus] = useState("");
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
+
+  // Debounce the search term so typing doesn't fire a request per keystroke.
+  useEffect(() => {
+    const timeout = setTimeout(() => setDebouncedQuery(searchQuery), 300);
+    return () => clearTimeout(timeout);
+  }, [searchQuery]);
 
   const {
     currentPage,
@@ -170,7 +177,7 @@ export default function AdminProducts() {
     data: products,
     totalItems: totalProducts,
     isServerSide: true,
-    dependencies: [searchQuery, selectedCategoryId, activeStatus],
+    dependencies: [debouncedQuery, selectedCategoryId, activeStatus],
   });
 
   useEffect(() => {
@@ -181,11 +188,11 @@ export default function AdminProducts() {
     fetchProducts(true, {
       page: currentPage,
       limit: pageSize,
-      query: searchQuery,
+      query: debouncedQuery,
       categoryId: selectedCategoryId,
       status: activeStatus,
     });
-  }, [currentPage, pageSize, searchQuery, selectedCategoryId, activeStatus, fetchProducts]);
+  }, [currentPage, pageSize, debouncedQuery, selectedCategoryId, activeStatus, fetchProducts]);
 
   const handleInlineUpdate = async (id: string, field: string, value: any) => {
     try {

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Product } from "@/types";
 import { WishlistService } from "@/services/wishlist";
 
-export type WishlistItem = Product;
+type WishlistItem = Product;
 
 type WishlistStore = {
   items: WishlistItem[];

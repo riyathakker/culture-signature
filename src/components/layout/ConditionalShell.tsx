@@ -35,7 +35,7 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
       {children}
       {!isAdmin && (
         <>
-          <div className="pwa-hide">
+          <div className="pwa-hide bg-section-tint">
             <Footer />
           </div>
           <div className="pwa-hide">

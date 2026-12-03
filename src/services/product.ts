@@ -35,6 +35,13 @@ export class ProductService {
     });
   }
 
+  static async getHomeSections(): Promise<{ newArrivals: Product[]; featured: Product[] }> {
+    return api<{ newArrivals: Product[]; featured: Product[] }>({
+      method: "GET",
+      endpoint: "/products?sections=new,featured",
+    });
+  }
+
   static async create(data: any): Promise<Product> {
     return api<Product>({
       method: "POST",

@@ -19,11 +19,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --color-section-tint: var(--section-tint);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -72,11 +68,7 @@
   --border: #E2E2E2;
   --input: #E2E2E2;
   --ring: #95473D;
-  --chart-1: #95473D;
-  --chart-2: #1A1A1A;
-  --chart-3: #737373;
-  --chart-4: #E5E1DA;
-  --chart-5: #F3F1ED;
+  --section-tint: #F2E8DE;
   --radius: 0.5rem;
   --sidebar: #FAF9F6;
   --sidebar-foreground: #1A1A1A;
@@ -129,6 +121,24 @@
   html {
     @apply font-sans overflow-x-hidden;
     -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--secondary);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 999px;
+    border: 2px solid var(--secondary);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary);
+    opacity: 0.8;
   }
   a, button, [role="button"] {
     touch-action: manipulation;
@@ -216,10 +226,6 @@
     @apply py-7 px-10 uppercase tracking-[0.2em] text-xs h-auto bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-[0.98] shadow-lg shadow-primary/10 rounded-lg inline-flex items-center justify-center font-bold cursor-pointer;
   }
 
-  .btn-luxury-outline {
-    @apply px-8 py-3 border border-primary text-primary uppercase tracking-[0.2em] text-sm transition-all duration-300 hover:bg-primary hover:text-white active:scale-[0.98];
-  }
-
   .input-luxury {
     @apply h-12 bg-secondary/30 border-transparent focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all rounded-lg px-6 text-sm placeholder:text-muted-foreground/50;
   }
@@ -228,16 +234,16 @@
     @apply text-[10px] uppercase tracking-[0.3em] font-bold text-primary mb-2 block;
   }
 
-  .serif-italic {
-    @apply font-serif italic text-muted-foreground leading-relaxed;
+  .section-tint {
+    @apply py-8 bg-section-tint;
   }
 
-  .section-title {
-    @apply text-4xl font-heading text-primary leading-tight mb-4;
+  .section-card {
+    @apply rounded-3xl p-6;
   }
 
   .grid-gallery {
-    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8;
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4;
   }
 
   .grid-split {

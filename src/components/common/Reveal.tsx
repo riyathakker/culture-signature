@@ -7,44 +7,6 @@ import { cn } from "@/lib/utils";
 // so every reveal in the app feels like it belongs to the same system.
 const LUXURY_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
-interface RevealProps extends HTMLMotionProps<"div"> {
-  /** Vertical offset (px) the element rises from. Keep small for a subtle feel. */
-  y?: number;
-  /** Delay in seconds before the reveal starts. */
-  delay?: number;
-  /** Animation duration in seconds. */
-  duration?: number;
-  /** Replay every time it scrolls into view instead of only once. */
-  replay?: boolean;
-}
-
-/**
- * Subtle fade-up reveal for a single element (section headings, banners, blocks).
- * Animates once as it scrolls into view.
- */
-export function Reveal({
-  y = 16,
-  delay = 0,
-  duration = 0.55,
-  replay = false,
-  className,
-  children,
-  ...props
-}: RevealProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: !replay, margin: "-60px" }}
-      transition={{ duration, delay, ease: LUXURY_EASE }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 interface RevealItemProps extends HTMLMotionProps<"div"> {
   /** Position in the grid/list — drives the staggered delay. */
   index?: number;

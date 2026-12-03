@@ -6,6 +6,7 @@ interface SectionTitleProps extends React.HTMLAttributes<HTMLDivElement> {
   align?: "left" | "center" | "right";
   middleLine?: boolean;
   percentage?: number
+  showUnderline?: boolean;
 }
 
 export function SectionTitle({
@@ -14,13 +15,14 @@ export function SectionTitle({
   align = "center",
   middleLine = false,
   percentage = 70,
+  showUnderline = true,
   className,
   ...props
 }: SectionTitleProps) {
   return (
     <div
       className={cn(
-        "flex flex-col space-y-2 mb-6",
+        "flex flex-col space-y-1 mb-4",
         {
           "items-start text-left": align === "left",
           "items-center text-center": align === "center",
@@ -31,7 +33,7 @@ export function SectionTitle({
       {...props}
     >
       {subtitle && (
-        <span className="text-luxury text-xs! italic">{subtitle}</span>
+        <span className="text-luxury text-xs!">{subtitle}</span>
       )}
       {middleLine ? (
         <div
@@ -53,7 +55,9 @@ export function SectionTitle({
           >
             {title}
           </h2>
-          <div className="w-12 h-0.5 bg-primary opacity-40 mt-[4px]" />
+          {showUnderline && (
+            <div className="w-12 h-0.5 bg-primary opacity-40 mt-[4px]" />
+          )}
         </>
       )}
     </div>

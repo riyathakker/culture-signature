@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
@@ -122,12 +123,11 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.45 }}
             className="mt-2 flex flex-wrap items-center justify-center gap-6 px-6"
           >
-            <Link
-              href={ROUTES.COLLECTIONS}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-xs font-bold tracking-[0.2em] text-primary-foreground uppercase shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 active:scale-[0.98]"
-            >
-              {t("home.hero.cta")}
-              <ArrowRight className="h-3.5 w-3.5" />
+            <Link href={ROUTES.COLLECTIONS}>
+              <Button className="h-auto gap-2 px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase shadow-lg shadow-primary/20">
+                {t("home.hero.cta")}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
             </Link>
             <Link
               href={ROUTES.ABOUT_US}

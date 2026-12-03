@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
@@ -86,8 +87,6 @@ export default function NewArrivalsPage() {
   return (
     <HomePageContainer
       label={[{ label: t("home.newArrivals.title") }]}
-      heading={t("home.newArrivals.title")}
-      description={t("home.newArrivals.description")}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-6">
@@ -122,14 +121,14 @@ export default function NewArrivalsPage() {
           <div className="py-32 text-center space-y-6">
             <p className="muted-italic text-lg">{t("home.newArrivals.empty")}</p>
             {hasActiveFilters && (
-              <button onClick={clearFilters} className="btn-luxury-outline cursor-pointer">
+              <Button onClick={clearFilters} variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
                 {t("shop.clearFilters")}
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <>
-            <div className="grid-gallery">
+            <div className="grid-gallery mb-0">
               {shopProducts.map((product, i) => (
                 <RevealItem key={product.id} index={i}>
                   <ProductCard product={product} />
@@ -138,7 +137,7 @@ export default function NewArrivalsPage() {
             </div>
 
             {shopHasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-10">
+              <div ref={sentinelRef} className={`flex justify-center ${shopLoadingMore ? "py-10" : "py-0"}`}>
                 {shopLoadingMore && (
                   <span className="h-6 w-6 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
                 )}

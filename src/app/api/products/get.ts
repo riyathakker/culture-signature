@@ -8,6 +8,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   const categoryIds = categoryParam ? categoryParam.split(",").filter(Boolean) : [];
   const isNew = searchParams.get("isNew") === "true";
   const isFeatured = searchParams.get("isFeatured") === "true";
+  const sections = searchParams.get("sections");
   const search = searchParams.get("search")?.trim() || "";
   const limit = searchParams.get("limit") ? parseInt(searchParams.get("limit")!) : undefined;
 
@@ -20,8 +21,8 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   const where: Prisma.ProductWhereInput = {
     isDeleted: false,
     ...(categoryIds.length > 0 ? { categoryId: { in: categoryIds } } : {}),
-    ...(isFeatured && { isFeatured: true }),
-    ...(isNew && { isFeatured: false }),
+    ...(isFeatured && { isFeatured: true, stock: { gt: 0 } }),
+    ...(isNew && { isFeatured: false, stock: { gt: 0 } }),
     ...(search && {
       OR: [
         { name: { contains: search, mode: "insensitive" } },
@@ -32,6 +33,35 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   };
 
   try {
+    if (sections) {
+      const wanted = sections.split(",").filter(Boolean);
+      const baseWhere: Prisma.ProductWhereInput = {
+        isDeleted: false,
+        ...(categoryIds.length > 0 ? { categoryId: { in: categoryIds } } : {}),
+      };
+
+      const [newArrivals, featured] = await Promise.all([
+        wanted.includes("new")
+          ? prisma.product.findMany({
+              where: { ...baseWhere, isFeatured: false, stock: { gt: 0 } },
+              include: { category: true },
+              orderBy: { createdAt: "desc" },
+              take: limit ?? 12,
+            })
+          : Promise.resolve([]),
+        wanted.includes("featured")
+          ? prisma.product.findMany({
+              where: { ...baseWhere, isFeatured: true, stock: { gt: 0 } },
+              include: { category: true },
+              orderBy: { createdAt: "desc" },
+              take: limit,
+            })
+          : Promise.resolve([]),
+      ]);
+
+      return NextResponse.json({ newArrivals, featured });
+    }
+
     if (!isPaginated) {
       const products = await prisma.product.findMany({
         where,

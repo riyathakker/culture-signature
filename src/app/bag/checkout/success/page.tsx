@@ -60,9 +60,6 @@ function SuccessContent() {
 
 export default function SuccessPage() {
   const { t } = useTranslation();
-  // No page heading/description here — SuccessContent has its own title + copy,
-  // so the container only supplies the breadcrumb (avoids a duplicate heading
-  // and the large empty gap it created).
   return (
     <HomePageContainer
       label={[{ label: t("cart.summary.proceedToCheckout"), href: "/bag/checkout" }, { label: t("cart.checkout.success.breadcrumb") }]}

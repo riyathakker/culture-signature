@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
+// Homepage limited-drops + exhibitions don't vary per visitor; cache the
+// response for a minute instead of hitting Postgres on every page load.
+export const revalidate = 60;
+
 export async function GET() {
   try {
     const startOfToday = new Date();
@@ -8,7 +12,7 @@ export async function GET() {
 
     const [limitedDrops, exhibitions] = await Promise.all([
       prisma.product.findMany({
-        where: { isDeleted: false, isLimitedDrop: true },
+        where: { isDeleted: false, isLimitedDrop: true, stock: { gt: 0 } },
         orderBy: { createdAt: "desc" },
         take: 6,
         include: { category: true },

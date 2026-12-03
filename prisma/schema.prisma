@@ -74,6 +74,9 @@ model Product {
   category      Category       @relation(fields: [categoryId], references: [id])
   reviews       Review[]
   wishlist      WishlistItem[]
+
+  @@index([categoryId])
+  @@index([isLimitedDrop, isDeleted, createdAt])
 }
 
 model Category {
@@ -212,6 +215,9 @@ model Exhibition {
   isDeleted   Boolean          @default(false)
   endTime     String?
   startTime   String?
+
+  @@index([endDate])
+  @@index([date])
 }
 
 enum Role {

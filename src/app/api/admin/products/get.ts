@@ -32,7 +32,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     };
 
     const include = {
-      category: true,
+      category: { select: { id: true, name: true } },
     };
 
     const orderBy = {
@@ -64,6 +64,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       where,
       include,
       orderBy,
+      take: 200,
     });
 
     return NextResponse.json(products);

@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
@@ -88,8 +89,6 @@ export default function ShopPage() {
   return (
     <HomePageContainer
       label={[{ label: t("shop.subtitle") }]}
-      heading={searchQuery.trim() ? t("shop.resultsFor", { query: searchQuery }) : t("shop.title")}
-      description={searchQuery.trim() ? t("shop.itemsFound", { count: shopTotal }) : t("shop.description")}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-4 lg:pb-6  ">
@@ -123,9 +122,9 @@ export default function ShopPage() {
         ) : shopProducts.length === 0 ? (
           <div className="py-32 text-center space-y-6">
             <p className="muted-italic text-lg">{t("shop.noMatches")}</p>
-            <button onClick={clearFilters} className="btn-luxury-outline cursor-pointer">
+            <Button onClick={clearFilters} variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
               {t("shop.clearFilters")}
-            </button>
+            </Button>
           </div>
         ) : (
           <>
@@ -139,7 +138,7 @@ export default function ShopPage() {
 
             {/* Infinite-scroll sentinel + loading indicator */}
             {shopHasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-10">
+              <div ref={sentinelRef} className={`flex justify-center ${shopLoadingMore ? "py-10" : "py-2"}`}>
                 {shopLoadingMore && (
                   <span className="h-6 w-6 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
                 )}

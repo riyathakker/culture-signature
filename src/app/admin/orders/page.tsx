@@ -36,8 +36,15 @@ import { usePagination } from "@/hooks/usePagination";
 export default function AdminOrders() {
   const { orders, totalOrders, isLoading, fetchOrders, updateOrderStatus } = useOrderStore();
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [activeStatus, setActiveStatus] = useState("");
   const [expandedOrders, setExpandedOrders] = useState<Set<string>>(new Set());
+
+  // Debounce the search term so typing doesn't fire a request per keystroke.
+  useEffect(() => {
+    const timeout = setTimeout(() => setDebouncedQuery(searchQuery), 300);
+    return () => clearTimeout(timeout);
+  }, [searchQuery]);
 
   const toggleOrderExpansion = (orderId: string) => {
     const newExpanded = new Set(expandedOrders);
@@ -60,17 +67,17 @@ export default function AdminOrders() {
     data: orders,
     totalItems: totalOrders,
     isServerSide: true,
-    dependencies: [searchQuery, activeStatus],
+    dependencies: [debouncedQuery, activeStatus],
   });
 
   useEffect(() => {
     fetchOrders(true, {
       page: currentPage,
       limit: pageSize,
-      query: searchQuery,
+      query: debouncedQuery,
       status: activeStatus,
     });
-  }, [currentPage, pageSize, searchQuery, activeStatus, fetchOrders]);
+  }, [currentPage, pageSize, debouncedQuery, activeStatus, fetchOrders]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-IN", {

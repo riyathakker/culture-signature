@@ -13,13 +13,25 @@ export default async function handler(req: NextRequest & { userEmail?: string })
       wishlist: {
         include: {
           product: {
-            include: {
-              category: true
-            }
-          }
-        }
-      }
-    }
+            select: {
+              id: true,
+              name: true,
+              price: true,
+              discount: true,
+              stock: true,
+              images: true,
+              categoryId: true,
+              isFeatured: true,
+              isDeleted: true,
+              createdAt: true,
+              updatedAt: true,
+              description: true,
+              category: { select: { id: true, name: true } },
+            },
+          },
+        },
+      },
+    },
   });
 
   const items = user?.wishlist.map(item => ({

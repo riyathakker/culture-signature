@@ -15,6 +15,7 @@ export function MobileFloatingCart() {
   const { items } = useCartStore();
   const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
   const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
+  const [isOverFooter, setIsOverFooter] = useState(false);
 
   const isAdminPage = pathname?.startsWith("/admin");
   const isBagPage = pathname === ROUTES.SHOPPING_BAG || pathname?.startsWith("/bag/checkout");
@@ -22,8 +23,14 @@ export function MobileFloatingCart() {
   useEffect(() => {
     const handleScroll = () => {
       setIsBackToTopVisible(window.pageYOffset > 400);
+
+      // The footer is the same dark maroon as this button — once it's in
+      // view, switch to a light tint so it stays visible.
+      const footer = document.querySelector("footer");
+      setIsOverFooter(footer ? footer.getBoundingClientRect().top < window.innerHeight : false);
     };
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -44,7 +51,7 @@ export function MobileFloatingCart() {
       >
         <Link href={ROUTES.SHOPPING_BAG}>
           <button
-            className="p-4 rounded-full bg-primary text-primary-foreground shadow-2xl transition-transform hover:scale-110 active:scale-95 group relative"
+            className={`p-4 rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 group relative ${isOverFooter ? "bg-section-tint text-primary" : "bg-primary text-primary-foreground"}`}
             aria-label={t("cart.goToBag")}
           >
             <div className="absolute inset-0 rounded-full overflow-hidden bg-luxury-gradient opacity-20 group-hover:opacity-40 transition-opacity" />

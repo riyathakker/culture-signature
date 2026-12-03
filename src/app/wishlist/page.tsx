@@ -20,7 +20,7 @@ export default function WishlistPage() {
   }, [session?.user]);
 
   return (
-    <HomePageContainer label={[{ label: t("wishlist.breadcrumb") }]} heading={t("wishlist.heading")} description={t("wishlist.description")}>
+    <HomePageContainer label={[{ label: t("wishlist.breadcrumb") }]}>
       {items.length === 0 ? (
         <EmptyState
           icon={Heart}

@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
-import { SectionTitle } from "@/components/common/SectionTitle";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
 import { ProductRowSkeleton } from "@/components/home/HomeSkeletons";
@@ -17,33 +17,45 @@ const DISPLAY_LIMIT = 8;
 
 export function FeaturedProducts() {
   const {
-    fetchFeaturedProducts,
+    fetchHomeSections,
     featuredProducts,
     isLoading,
   } = useProductStore();
   const { t } = useTranslation();
 
   useEffect(() => {
-    fetchFeaturedProducts();
-  }, [fetchFeaturedProducts]);
+    fetchHomeSections();
+  }, [fetchHomeSections]);
 
   if (!isLoading && (!featuredProducts || featuredProducts.length === 0)) {
     return null;
   }
 
   return (
-    <section className="py-8 pwa-section border-t border-border/50 bg-accent/30">
+    <section className="py-8 pwa-section bg-white">
       <Container>
-        <SectionTitle
-          title={t("home.featured.title")}
-          subtitle={t("home.featured.subtitle")}
-        />
+        <div className="section-card bg-primary text-primary-foreground">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div className="space-y-1">
+              <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/70 italic">
+                {t("home.featured.subtitle")}
+              </span>
+              <h2 className="font-heading tracking-tight text-primary-foreground text-2xl md:text-3xl">
+                {t("home.featured.title")}
+              </h2>
+            </div>
 
-        {isLoading ? (
-          <ProductRowSkeleton width={220} count={6} />
-        ) : (
-          <>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 md:max-w-6xl md:mx-auto pwa-grid-to-scroll">
+            <Link href={ROUTES.COLLECTIONS}>
+              <Button className="h-auto rounded-full bg-primary-foreground px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary hover:bg-primary-foreground/90">
+                {t("home.featured.shopAll")}
+              </Button>
+            </Link>
+          </div>
+
+          {isLoading ? (
+            <ProductRowSkeleton width={220} count={6} />
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pwa-grid-to-scroll">
               {featuredProducts
                 .slice(0, DISPLAY_LIMIT)
                 .map((product, i) => (
@@ -52,16 +64,8 @@ export function FeaturedProducts() {
                   </RevealItem>
                 ))}
             </div>
-            <div className="flex justify-center mt-6">
-              <Link
-                href={ROUTES.COLLECTIONS}
-                className="btn-luxury-outline"
-              >
-                {t("home.featured.viewCollection")}
-              </Link>
-            </div>
-          </>
-        )}
+          )}
+        </div>
       </Container>
     </section>
   );

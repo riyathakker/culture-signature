@@ -19,23 +19,6 @@ export interface User {
   isDeleted?: boolean;
 }
 
-export interface Address {
-  id: string;
-  userId: string;
-  firstName: string | null;
-  lastName: string | null;
-  street: string;
-  city: string;
-  state: string;
-  zipCode: string;
-  country: string;
-  phone: string | null;
-  isDefault: boolean;
-  createdAt?: string | Date;
-  updatedAt?: string | Date;
-  isDeleted?: boolean;
-}
-
 export interface Category {
   id: string;
   name: string;
@@ -99,16 +82,7 @@ export interface CartItem {
   product?: Product;
 }
 
-export interface WishlistItem {
-  id: string;
-  userId: string;
-  productId: string;
-  createdAt?: string | Date;
-  product?: Product;
-  user?: User;
-}
-
-export interface OrderItem {
+interface OrderItem {
   id: string;
   orderId: string;
   productId: string;
@@ -140,18 +114,6 @@ export interface Order {
   isDeleted: boolean;
   user?: User | null;
   items?: OrderItem[];
-}
-
-export interface Review {
-  id: string;
-  rating: number;
-  comment: string | null;
-  userId: string;
-  productId: string;
-  createdAt: string | Date;
-  isDeleted: boolean;
-  product?: Product;
-  user?: User;
 }
 
 export interface Discount {

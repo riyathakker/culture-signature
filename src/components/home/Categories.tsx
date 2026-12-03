@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useCategoryStore } from "@/store/categoryStore";
+import { Container } from "@/components/layout/Container";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useTranslation } from "@/context/TranslationContext";
 import { CategoriesSkeleton } from "@/components/home/HomeSkeletons";
@@ -22,7 +23,7 @@ function CategoryCards({ categories }: { categories: Category[] }) {
     <div className="max-w-[100vw] overflow-hidden">
       <div
         className={cn(
-          "flex gap-4 pb-4 px-4 sm:px-6 lg:px-8",
+          "flex gap-4",
           isFew ? "flex-wrap justify-center" : "overflow-x-auto no-scrollbar scroll-smooth"
         )}
       >
@@ -35,32 +36,32 @@ function CategoryCards({ categories }: { categories: Category[] }) {
             transition={{ duration: 0.5, delay: (i % 5) * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
             className={isFew ? "flex-1 min-w-[140px]" : "flex-shrink-0"}
           >
-          <Link
-            href={`/categories/${cat.id}`}
-            className={cn(
-              "group flex flex-col items-center py-12 bg-secondary/60 hover:bg-primary transition-all duration-700 relative overflow-hidden",
-              isFew ? "w-full" : "w-[42vw] max-w-[200px] min-w-[140px] md:w-[200px]"
-            )}
-          >
-            {cat.image && (
-              <img
-                src={optimizeImage(cat.image, 400)}
-                alt={cat.name}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700"
-              />
-            )}
-            <div className="absolute inset-0 bg-luxury-gradient opacity-0 group-hover:opacity-20 transition-opacity" />
-            <div className="w-10 h-10 mb-2 relative z-10 flex items-center justify-center">
-              <span className="text-xl font-heading uppercase group-hover:text-white transition-colors">
-                {cat.name ? cat.name[0] : "?"}
-              </span>
-            </div>
-            <h3 className="font-heading text-xl group-hover:text-primary-foreground transition-all duration-500 relative z-10 text-center">{cat.name}</h3>
-            <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground group-hover:text-primary-foreground/70 transition-colors mt-2 relative z-10">
-              {cat._count?.products || 0} {t("home.categories.pieces")}
-            </p>
-          </Link>
+            <Link
+              href={`/categories/${cat.id}`}
+              className={cn(
+                "group flex flex-col items-center py-12 bg-secondary/60 hover:bg-primary transition-all duration-700 relative overflow-hidden",
+                isFew ? "w-full" : "w-[42vw] max-w-[200px] min-w-[140px] md:w-[200px]"
+              )}
+            >
+              {cat.image && (
+                <img
+                  src={optimizeImage(cat.image, 400)}
+                  alt={cat.name}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700"
+                />
+              )}
+              <div className="absolute inset-0 bg-luxury-gradient opacity-0 group-hover:opacity-20 transition-opacity" />
+              <div className="w-10 h-10 mb-2 relative z-10 flex items-center justify-center">
+                <span className="text-xl font-heading uppercase group-hover:text-white transition-colors">
+                  {cat.name ? cat.name[0] : "?"}
+                </span>
+              </div>
+              <h3 className="font-heading text-xl group-hover:text-primary-foreground transition-all duration-500 relative z-10 text-center">{cat.name}</h3>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground group-hover:text-primary-foreground/70 transition-colors mt-2 relative z-10">
+                {cat._count?.products || 0} {t("home.categories.pieces")}
+              </p>
+            </Link>
           </motion.div>
         ))}
       </div>
@@ -87,9 +88,13 @@ export function Categories() {
   }
 
   return (
-    <div className="py-8 bg-background border-y border-border/40">
-      <SectionTitle title={t("home.categories.title")} align="center" middleLine percentage={50}/>
-      <CategoryCards categories={visibleCategories} />
-    </div>
+    <section className="section-tint pwa-section">
+      <Container>
+        <div className="px-8">
+          <SectionTitle title={t("home.categories.title")} align="left" showUnderline={false} className="mb-2"/>
+          <CategoryCards categories={visibleCategories} />
+        </div>
+      </Container>
+    </section>
   )
 }
