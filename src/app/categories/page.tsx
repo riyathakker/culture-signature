@@ -19,8 +19,6 @@ export default function CollectionsPage() {
   return (
     <HomePageContainer
       label={[{ label: t("collections.subtitle") }]}
-      heading={t("collections.title")}
-      description={t("collections.description")}
     >
       {isLoading ? (
         <CommonLoader />
@@ -36,7 +34,7 @@ export default function CollectionsPage() {
               href={`/categories/${category.id}`}
               className="group block"
             >
-              <div className="aspect-[4/5] bg-secondary/30 relative overflow-hidden mb-4">
+              <div className="aspect-[4/5] bg-secondary/30 relative overflow-hidden mb-4 rounded-lg">
                 {category.image ? (
                   <img
                     src={optimizeImage(category.image, 640)}
@@ -61,7 +59,7 @@ export default function CollectionsPage() {
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between items-start flex-col md:flex-row md:items-end">
-                  <h3 className="text-2xl lg:text-3xl font-heading group-hover:text-primary transition-colors">{category.name}</h3>
+                  <h3 className="font-heading text-sm md:text-lg group-hover:text-primary transition-colors">{category.name}</h3>
                   <span className="text-spaced-bold font-bold text-muted-foreground mb-1">{category._count?.products || 0} {t("home.categories.pieces")}</span>
                 </div>
               </div>

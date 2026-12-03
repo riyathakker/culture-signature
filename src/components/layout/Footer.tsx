@@ -37,7 +37,7 @@ export function Footer() {
 
   if (isAdminPage) return null;
   return (
-    <footer className="bg-primary text-primary-foreground pt-10 md:pt-14 rounded-t-[2.5rem] overflow-hidden">
+    <footer className="bg-primary text-primary-foreground pt-10 rounded-t-[2.5rem] overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr] gap-8 mb-10">
           {/* Brand Column */}

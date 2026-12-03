@@ -15,7 +15,9 @@ export default function HomePage() {
       <PWAHomeHeader />
       <HeroSection />
       <Categories />
-      <NewArrivals />
+      <div className="bg-section-tint">
+        <NewArrivals />
+      </div>
       <FeaturedProducts />
 
       <CelebSpotting />

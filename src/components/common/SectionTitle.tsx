@@ -22,7 +22,7 @@ export function SectionTitle({
   return (
     <div
       className={cn(
-        "flex flex-col space-y-1 mb-6",
+        "flex flex-col space-y-1 mb-4",
         {
           "items-start text-left": align === "left",
           "items-center text-center": align === "center",

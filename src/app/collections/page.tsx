@@ -138,7 +138,7 @@ export default function ShopPage() {
 
             {/* Infinite-scroll sentinel + loading indicator */}
             {shopHasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-10">
+              <div ref={sentinelRef} className={`flex justify-center ${shopLoadingMore ? "py-10" : "py-2"}`}>
                 {shopLoadingMore && (
                   <span className="h-6 w-6 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
                 )}
