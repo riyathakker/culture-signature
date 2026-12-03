@@ -17,10 +17,10 @@ export function Container({
       className={cn(
         "mx-auto w-full px-6 sm:px-8 lg:px-10",
         {
-          "max-w-7xl": size === "default",
+          // "max-w-7xl": size === "default",
           "max-w-5xl": size === "small",
           "max-w-[1440px]": size === "large",
-          "max-w-none": size === "full",
+          "max-w-none": size === "default",
         },
         className
       )}

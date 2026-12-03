@@ -148,7 +148,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/70" />
           <div className="absolute inset-0 flex flex-col justify-between p-6 pb-0">
             <div className="flex items-center justify-between">
-              <Link href="/" className="text-white/80 hover:text-white transition-colors">
+              <Link href="/" className="flex items-center justify-center w-8 h-8 -m-1.5 text-white/80 hover:text-white transition-colors">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
               <Image src="/Logo_new.png" alt="Culture Signature" width={80} height={80} className="brightness-0 invert" />
@@ -161,7 +161,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
         <div className="hidden md:flex items-center justify-between px-10 pt-10">
           <Link
             href="/"
-            className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-bold"
+            className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-bold py-2.5 -my-2.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             {t("auth.common.back")}
@@ -179,11 +179,11 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                 {view === "signup" && t("auth.signup.eyebrow")}
                 {view === "forgot-password" && t("auth.forgotPassword.eyebrow")}
               </p>
-              <h2 className="font-heading text-3xl text-foreground leading-tight">
+              <h1 className="font-heading text-3xl text-foreground leading-tight">
                 {view === "login" && t("auth.login.title")}
                 {view === "signup" && t("auth.signup.title")}
                 {view === "forgot-password" && t("auth.forgotPassword.title")}
-              </h2>
+              </h1>
               <p className="text-sm text-muted-foreground font-serif italic">
                 {view === "login" && t("auth.login.description")}
                 {view === "signup" && t("auth.signup.description")}
@@ -240,7 +240,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                       <button
                         type="button"
                         onClick={() => setView("forgot-password")}
-                        className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors"
+                        className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors py-2.5 -my-2.5"
                       >
                         {t("auth.login.forgotPassword")}
                       </button>
@@ -251,7 +251,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                     <Input
                       id="password"
                       type={showPassword ? "text" : "password"}
-                      placeholder="••••••••"
+                      placeholder={t("auth.common.passwordPlaceholder")}
                       required
                       maxLength={view === "signup" ? 15 : undefined}
                       value={password}
@@ -261,7 +261,8 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-primary transition-colors"
+                      aria-label={showPassword ? t("auth.common.hidePassword") : t("auth.common.showPassword")}
+                      className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 text-muted-foreground/60 hover:text-primary transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -328,8 +329,9 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                 <p className="text-sm text-muted-foreground font-serif italic">
                   {t("auth.login.newToBrand")}{"     "}
                   <button
+                    type="button"
                     onClick={() => setView("signup")}
-                    className="not-italic font-sans font-bold text-primary hover:underline underline-offset-4"
+                    className="not-italic font-sans font-bold text-primary hover:underline underline-offset-4 py-2.5 -my-2.5"
                   >
                     {t("auth.login.createAccount")}
                   </button>
@@ -337,8 +339,9 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
               ) : (
                 <p className="text-sm text-muted-foreground font-serif italic">
                   <button
+                    type="button"
                     onClick={() => setView("login")}
-                    className="not-italic font-sans font-bold text-primary hover:underline underline-offset-4"
+                    className="not-italic font-sans font-bold text-primary hover:underline underline-offset-4 py-2.5 -my-2.5"
                   >
                     {t("auth.forgotPassword.backToLogin")}
                   </button>

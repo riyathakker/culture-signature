@@ -23,23 +23,36 @@ export default function ContactPage() {
   const { t } = useTranslation();
 
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (field: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  ) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+
+    const nextErrors: Partial<Record<keyof typeof form, string>> = {};
+    if (!form.name.trim()) nextErrors.name = t("contact.form.errors.name");
+    if (!form.email.trim()) nextErrors.email = t("contact.form.errors.email");
+    if (!form.message.trim()) nextErrors.message = t("contact.form.errors.message");
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
       toast.error(t("contact.form.validation"));
       return;
     }
+
     setSubmitting(true);
     try {
       await ContactService.submitInquiry(form);
       toast.success(t("contact.form.success"));
       setForm({ name: "", email: "", subject: "", message: "" });
+      setErrors({});
     } catch {
       toast.error(t("contact.form.error"));
     } finally {
@@ -175,39 +188,56 @@ export default function ContactPage() {
             <div className="grid-split">
 
               <div className="space-y-2">
-                <label className="text-[11px] uppercase tracking-[0.2em] font-semibold">
+                <label htmlFor="contact-name" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
                   {t("contact.form.fullName")}
                 </label>
 
                 <Input
+                  id="contact-name"
                   value={form.name}
                   onChange={handleChange("name")}
                   placeholder={t("contact.form.placeholders.fullName")}
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
                   className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
                 />
+                {errors.name && (
+                  <p id="contact-name-error" className="text-xs text-destructive">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] uppercase tracking-[0.2em] font-semibold">
+                <label htmlFor="contact-email" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
                   {t("contact.form.email")}
                 </label>
 
                 <Input
+                  id="contact-email"
                   type="email"
                   value={form.email}
                   onChange={handleChange("email")}
                   placeholder={t("contact.form.placeholders.email")}
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "contact-email-error" : undefined}
                   className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
                 />
+                {errors.email && (
+                  <p id="contact-email-error" className="text-xs text-destructive">
+                    {errors.email}
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-[0.2em] font-semibold">
+              <label htmlFor="contact-subject" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
                 {t("contact.form.subject")}
               </label>
 
               <Input
+                id="contact-subject"
                 value={form.subject}
                 onChange={handleChange("subject")}
                 placeholder={t("contact.form.placeholders.subject")}
@@ -216,16 +246,24 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-[0.2em] font-semibold">
+              <label htmlFor="contact-message" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
                 {t("contact.form.message")}
               </label>
 
               <Textarea
+                id="contact-message"
                 value={form.message}
                 onChange={handleChange("message")}
                 placeholder={t("contact.form.placeholders.message")}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "contact-message-error" : undefined}
                 className="min-h-[160px] resize-none bg-background border-primary/10 focus-visible:ring-primary/20"
               />
+              {errors.message && (
+                <p id="contact-message-error" className="text-xs text-destructive">
+                  {errors.message}
+                </p>
+              )}
             </div>
 
             <Button

@@ -8,6 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
@@ -51,8 +52,10 @@ export default function FAQPage() {
       <div className="mx-auto w-full max-w-5xl rounded-xl border border-border/60 bg-secondary/20 px-6 py-8 text-center mb-10">
         <h2 className="font-heading text-xl md:text-2xl mb-2">{t("home.faq.ctaTitle")}</h2>
         <p className="muted-italic mb-6">{t("home.faq.ctaDescription")}</p>
-        <Link href={ROUTES.CONTACT_US} className="btn-luxury-outline">
-          {t("home.faq.ctaButton")}
+        <Link href={ROUTES.CONTACT_US}>
+          <Button variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
+            {t("home.faq.ctaButton")}
+          </Button>
         </Link>
       </div>
     </HomePageContainer>

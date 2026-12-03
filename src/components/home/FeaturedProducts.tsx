@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { ProductCard } from "@/components/common/ProductCard";
@@ -43,7 +44,7 @@ export function FeaturedProducts() {
           <ProductRowSkeleton width={220} count={6} />
         ) : (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 md:max-w-6xl md:mx-auto pwa-grid-to-scroll">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pwa-grid-to-scroll">
               {featuredProducts
                 .slice(0, DISPLAY_LIMIT)
                 .map((product, i) => (
@@ -53,11 +54,10 @@ export function FeaturedProducts() {
                 ))}
             </div>
             <div className="flex justify-center mt-6">
-              <Link
-                href={ROUTES.COLLECTIONS}
-                className="btn-luxury-outline"
-              >
-                {t("home.featured.viewCollection")}
+              <Link href={ROUTES.COLLECTIONS}>
+                <Button variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
+                  {t("home.featured.viewCollection")}
+                </Button>
               </Link>
             </div>
           </>

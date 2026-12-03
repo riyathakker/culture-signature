@@ -487,6 +487,9 @@ export const en = {
       email: "Email",
       emailPlaceholder: "name@example.com",
       password: "Password",
+      passwordPlaceholder: "Enter your password",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
       processing: "Processing...",
       back: "Back",
       or: "or",
@@ -815,7 +818,7 @@ export const en = {
       subtitle: "Freshly Crafted",
       description: "The latest items added to our collection.",
       empty: "New items coming soon.",
-      viewMore: "Explore More"
+      viewMore: "View All"
     },
     exhibitions: {
       title: "Exhibitions & Shoots",
@@ -1161,7 +1164,12 @@ export const en = {
       sending: "Sending...",
       success: "Thank you — your inquiry has been received.",
       error: "Something went wrong. Please try again.",
-      validation: "Please fill in your name, email and message."
+      validation: "Please fill in your name, email and message.",
+      errors: {
+        name: "Please enter your name.",
+        email: "Please enter your email.",
+        message: "Please enter a message."
+      }
     }
   },
   legal: {

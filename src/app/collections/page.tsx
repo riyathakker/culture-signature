@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
@@ -123,9 +124,9 @@ export default function ShopPage() {
         ) : shopProducts.length === 0 ? (
           <div className="py-32 text-center space-y-6">
             <p className="muted-italic text-lg">{t("shop.noMatches")}</p>
-            <button onClick={clearFilters} className="btn-luxury-outline cursor-pointer">
+            <Button onClick={clearFilters} variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
               {t("shop.clearFilters")}
-            </button>
+            </Button>
           </div>
         ) : (
           <>

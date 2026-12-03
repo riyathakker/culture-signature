@@ -54,7 +54,7 @@ export default function CollectionsPage() {
                 }
                 <div className="absolute inset-0 bg-luxury-gradient opacity-10 group-hover:opacity-20 transition-opacity" />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-95 group-hover:scale-100">
-                  <div className="bg-background/90 backdrop-blur-md px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-bold">
+                  <div className="bg-background/90 backdrop-blur-md px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-bold rounded-lg">
                     {t("shop.product.viewCollection")}
                   </div>
                 </div>
