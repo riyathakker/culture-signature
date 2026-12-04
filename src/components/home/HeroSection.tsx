@@ -55,7 +55,12 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden pwa-hide bg-accent">
+    <section className="relative pwa-hide bg-accent">
+      {/* Melts the hero's background into the section below instead of a hard cut. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-20 sm:h-28 bg-gradient-to-b from-transparent to-section-tint"
+      />
       <div className="relative flex h-[calc(100vh-100px)] items-center justify-center md:h-[calc(100vh-115px)]">
         {images.map((src, i) => {
           const slot = SLOTS[i];

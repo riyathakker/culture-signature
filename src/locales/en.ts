@@ -806,6 +806,8 @@ export const en = {
     categories: {
       title: "Shop By Category",
       subtitle: "Curated Heritage",
+      heading: "Explore Our Collections",
+      shopAll: "Shop All",
       pieces: "Items"
     },
     featured: {

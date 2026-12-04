@@ -67,7 +67,7 @@ export function MobileMenu() {
           </SheetHeader>
 
           <ScrollArea className="flex-1">
-            <div className="p-6 space-y-6 pb-8">
+            <div className="p-6 space-y-6 pb-6 md:pb-8">
               <nav>
                 {navigationLinks.map((item) => (
                   <Link

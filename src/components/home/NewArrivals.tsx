@@ -78,7 +78,7 @@ export function NewArrivals() {
   };
 
   return (
-    <section className="py-8 pwa-section bg-background rounded-t-[2.5rem] overflow-hidden">
+    <section className="py-6 md:py-8 pwa-section bg-background rounded-t-[2.5rem] overflow-hidden">
       <Container>
         <div className="flex items-center justify-between gap-4 mb-2">
           <SectionTitle

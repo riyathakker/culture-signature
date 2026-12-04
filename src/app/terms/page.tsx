@@ -9,7 +9,7 @@ export default function TermsPage() {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-background min-h-screen pb-8">
+    <div className="bg-background min-h-screen pb-6 md:pb-8">
       <Container className="pt-4 pb-4 mb-4">
         <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: t("legal.terms.breadcrumb") }]} />
         <TitleAndDescription heading={t("legal.terms.title")} description={t("legal.terms.subtitle")} />

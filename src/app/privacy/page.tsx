@@ -62,7 +62,7 @@ export default function PrivacyPage() {
   const sections = t("legal.privacy.sections") as unknown as PrivacySection[];
 
   return (
-    <div className="bg-background min-h-screen pb-8">
+    <div className="bg-background min-h-screen pb-6 md:pb-8">
       <Container className="pt-4 pb-4 mb-4">
         <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: t("legal.privacy.breadcrumb") }]} />
         <TitleAndDescription heading={t("legal.privacy.title")} description={t("legal.privacy.subtitle")} />

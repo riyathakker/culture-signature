@@ -221,7 +221,7 @@ function ExhibitionsStrip({ exhibitions }: { exhibitions: Exhibition[] }) {
   if (!exhibitions.length) return null;
 
   return (
-    <section className="relative py-8  bg-background/10 border-y border-border/40 overflow-hidden">
+    <section className="relative py-6 md:py-8  bg-background/10 border-y border-border/40 overflow-hidden">
       <Container className="relative">
           <SectionTitle title={t("home.exhibitions.title")} subtitle={t("home.exhibitions.subtitle")} />
         <div className="flex items-start gap-5 overflow-x-auto pb-3 no-scrollbar">

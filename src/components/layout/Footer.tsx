@@ -39,7 +39,7 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground pt-10 rounded-t-[2.5rem] overflow-hidden">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr] gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr] gap-8 mb-8 md:mb-10">
           {/* Brand Column */}
           <div className="gap-2 flex flex-col items-center text-center md:items-start md:text-left">
             <div className="w-12 h-12 rounded-full bg-primary-foreground/10 flex items-center justify-center p-2.5">
