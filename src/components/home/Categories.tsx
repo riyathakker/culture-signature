@@ -90,7 +90,7 @@ export function Categories() {
   return (
     <section className="section-tint pwa-section">
       <Container>
-        <div>
+        <div className='section-card bg-white'>
           <SectionTitle title={t("home.categories.title")} align="left" showUnderline={false}/>
           <CategoryCards categories={visibleCategories} />
         </div>

@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Container } from "@/components/layout/Container";
-import { ProductRowSkeleton } from "@/components/home/HomeSkeletons";
 
 import { useProductStore } from "@/store/productStore";
 import { useCartStore, CartItem } from "@/store/cartStore";
@@ -17,20 +19,58 @@ import { convertINRToDiscountPercentage } from "@/utils/helper";
 import type { Product } from "@/types";
 import { toast } from "sonner";
 
-const DISPLAY_LIMIT = 9;
+const DISPLAY_LIMIT = 25;
+// 2 satellites per side, per page.
+const PAGE_SIZE = 4;
 
-// How many satellite cards are visible at each breakpoint, per side —
-// progressively reveals more as the viewport (and available width) grows.
-const SATELLITE_VISIBILITY = ["", "hidden xl:block", "hidden 2xl:block", "hidden 2xl:block"];
+const DOUBLE_CLICK_WINDOW_MS = 280;
 
-function MiniProductCard({ product, className }: { product: Product; className?: string }) {
+// Cards slide in from the direction of travel and the previous page's cards
+// slide out the opposite way — same stagger on enter and exit so nothing pops.
+const cardVariants = {
+  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -24 : 24 }),
+};
+
+function MiniProductCard({
+  product,
+  className,
+  onPromote,
+}: {
+  product: Product;
+  className?: string;
+  onPromote: (product: Product) => void;
+}) {
   const { t } = useTranslation();
+  const router = useRouter();
+  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const finalPrice = product.price - (product.discount || 0);
   const discountPercentage = convertINRToDiscountPercentage(product.price, product.discount);
 
+  useEffect(() => {
+    return () => {
+      if (clickTimer.current) clearTimeout(clickTimer.current);
+    };
+  }, []);
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (clickTimer.current) {
+      clearTimeout(clickTimer.current);
+      clickTimer.current = null;
+      router.push(`/product/${product.id}`);
+      return;
+    }
+    clickTimer.current = setTimeout(() => {
+      clickTimer.current = null;
+      onPromote(product);
+    }, DOUBLE_CLICK_WINDOW_MS);
+  };
+
   return (
-    <div className={`w-[92px] sm:w-[140px] shrink-0 rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl ${className ?? ""}`}>
-      <Link href={`/product/${product.id}`} className="block">
+    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl ${className ?? ""}`}>
+      <a href={`/product/${product.id}`} onClick={handleClick} className="block cursor-pointer">
         <div className="relative aspect-square rounded-lg overflow-hidden bg-secondary/30 mb-2">
           {product.images?.[0] ? (
             <Image
@@ -46,7 +86,7 @@ function MiniProductCard({ product, className }: { product: Product; className?:
         </div>
         <p className="text-sm md:text-base font-bold">₹{finalPrice.toLocaleString()}</p>
         <p className="text-xs text-muted-foreground truncate mb-2">{product.name}</p>
-      </Link>
+      </a>
       <div className="flex items-center justify-between gap-2">
         {discountPercentage ? <span className="text-[10px] font-bold uppercase tracking-wide text-primary whitespace-nowrap">
           {`${discountPercentage}% ${t("shop.product.off")}`}
@@ -54,7 +94,7 @@ function MiniProductCard({ product, className }: { product: Product; className?:
 
         <Link
           href={`/product/${product.id}`}
-          className="ml-auto inline-flex items-center justify-center rounded-full bg-foreground text-background text-[10px] font-bold px-3 py-1.5 whitespace-nowrap"
+          className="ml-auto inline-flex items-center justify-center rounded-full bg-foreground text-background text-[10px] font-bold px-2 sm:px-3 py-1.5 whitespace-nowrap"
         >
           {t("shop.product.view")}
         </Link>
@@ -63,6 +103,29 @@ function MiniProductCard({ product, className }: { product: Product; className?:
   );
 }
 
+/** Matches MiniProductCard's dimensions so loading doesn't shift the layout. */
+function MiniProductCardSkeleton({ className }: { className?: string }) {
+  return (
+    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background p-2 sm:p-2.5 shadow-xl ${className ?? ""}`}>
+      <Skeleton className="aspect-square rounded-lg mb-2" />
+      <Skeleton className="h-4 w-3/4 mb-1.5" />
+      <Skeleton className="h-3 w-full mb-2" />
+      <div className="flex items-center justify-between gap-2">
+        <Skeleton className="h-3 w-8" />
+        <Skeleton className="h-6 w-10 rounded-full ml-auto" />
+      </div>
+    </div>
+  );
+}
+
+/** Matches the hero arch's position/size so loading doesn't shift the layout. */
+function HeroArchSkeleton() {
+  return (
+    <div className="absolute left-1/2 top-5 bottom-0 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] z-0">
+      <Skeleton className="absolute inset-x-0 top-3 bottom-0 rounded-t-full bg-primary-foreground/10" />
+    </div>
+  );
+}
 
 export function FeaturedProducts() {
   const {
@@ -72,6 +135,9 @@ export function FeaturedProducts() {
   } = useProductStore();
   const { addItem } = useCartStore();
   const { t } = useTranslation();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
+  const [direction, setDirection] = useState(0);
 
   useEffect(() => {
     fetchHomeSections();
@@ -82,10 +148,21 @@ export function FeaturedProducts() {
   }
 
   const products = featuredProducts.slice(0, DISPLAY_LIMIT);
-  const [hero, ...satellites] = products;
-  const satelliteLeft: typeof satellites = [];
-  const satelliteRight: typeof satellites = [];
-  satellites.forEach((product, i) => (i % 2 === 0 ? satelliteLeft : satelliteRight).push(product));
+  const hero = products.find((p) => p.id === selectedId) ?? products[0];
+  const satellites = products.filter((p) => p.id !== hero?.id);
+
+  const totalPages = Math.max(1, Math.ceil(satellites.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages - 1);
+  const pageItems = satellites.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const satelliteLeft = pageItems.slice(0, 2);
+  const satelliteRight = pageItems.slice(2, 4);
+
+  const goToPage = (nextPage: number, dir: number) => {
+    setDirection(dir);
+    setPage(((nextPage % totalPages) + totalPages) % totalPages);
+  };
+  const goPrev = () => goToPage(safePage - 1, -1);
+  const goNext = () => goToPage(safePage + 1, 1);
 
   const heroFinalPrice = hero ? hero.price - (hero.discount || 0) : 0;
 
@@ -112,30 +189,33 @@ export function FeaturedProducts() {
     <section className="py-8 pwa-section bg-background">
       <Container>
         <div className="section-card bg-primary text-primary-foreground relative overflow-hidden">
-          {/* Spans the full height of the card (behind the header and the card row below). */}
-          {!isLoading && hero && (
-            <div className="absolute left-1/2 top-5 bottom-0 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] pointer-events-none z-0">
-              <div className="absolute inset-x-0 top-3 bottom-0 rounded-t-full border border-primary-foreground/20 bg-primary" />
-              <Link
-                href={`/product/${hero.id}`}
-                className="absolute inset-x-[5%] top-5 bottom-0 rounded-t-full overflow-hidden block bg-secondary/30 pointer-events-auto"
-              >
-                {hero.images?.[0] ? (
-                  <Image
-                    src={optimizeImage(hero.images[0], 760)}
-                    alt={hero.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 340px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-muted" />
-                )}
-              </Link>
-            </div>
+          {isLoading ? (
+            <HeroArchSkeleton />
+          ) : (
+            hero && (
+              <div className="absolute left-1/2 top-5 bottom-15 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] pointer-events-none z-0">
+                <div className="absolute inset-x-0 top-3 bottom-0 rounded-t-full border border-primary-foreground/20 bg-primary" />
+                <Link
+                  href={`/product/${hero.id}`}
+                  className="absolute inset-x-[5%] top-5 bottom-0 rounded-t-full overflow-hidden block bg-secondary/30 pointer-events-auto"
+                >
+                  {hero.images?.[0] ? (
+                    <Image
+                      src={optimizeImage(hero.images[0], 760)}
+                      alt={hero.name}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 340px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-muted" />
+                  )}
+                </Link>
+              </div>
+            )
           )}
 
-          <div className="relative z-10 flex items-start justify-between gap-4 mb-6">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
             <div className="space-y-1">
               <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/70 italic">
                 {t("home.featured.subtitle")}
@@ -145,56 +225,135 @@ export function FeaturedProducts() {
               </h2>
             </div>
 
-            {!isLoading && hero && (
-              <div className="text-right space-y-2 shrink-0">
-                <Link href={`/product/${hero.id}`} className="block">
-                  <p className="text-xs text-primary-foreground/70 truncate max-w-[180px]">{hero.name}</p>
-                  <p className="font-bold text-lg">
-                    ₹{heroFinalPrice.toLocaleString()}
-                    {(hero.discount || 0) > 0 && (
-                      <span className="text-xs text-primary-foreground/60 line-through ml-2">
-                        ₹{hero.price.toLocaleString()}
-                      </span>
-                    )}
-                  </p>
-                </Link>
-                <Button
-                  onClick={handleAddHeroToCart}
-                  className="h-auto rounded-full bg-primary-foreground px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-primary hover:bg-primary-foreground/90 gap-2"
-                >
-                  {t("shop.product.addToCart")}
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                </Button>
+            {isLoading ? (
+              <div className="text-left sm:text-right space-y-2 shrink-0">
+                <Skeleton className="h-3 w-32 sm:ml-auto bg-primary-foreground/10" />
+                <Skeleton className="h-6 w-24 sm:ml-auto bg-primary-foreground/10" />
+                <Skeleton className="h-9 w-32 rounded-full sm:ml-auto bg-primary-foreground/10" />
               </div>
+            ) : (
+              hero && (
+                <div className="text-left sm:text-right space-y-2 shrink-0">
+                  <Link href={`/product/${hero.id}`} className="block">
+                    <p className="text-xs text-primary-foreground/70 truncate max-w-[180px]">{hero.name}</p>
+                    <p className="font-bold text-lg">
+                      ₹{heroFinalPrice.toLocaleString()}
+                      {(hero.discount || 0) > 0 && (
+                        <span className="text-xs text-primary-foreground/60 line-through ml-2">
+                          ₹{hero.price.toLocaleString()}
+                        </span>
+                      )}
+                    </p>
+                  </Link>
+                  <Button
+                    onClick={handleAddHeroToCart}
+                    className="h-auto rounded-full bg-primary-foreground px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-primary hover:bg-primary-foreground/90 gap-2"
+                  >
+                    {t("shop.product.addToCart")}
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              )
             )}
           </div>
 
           {isLoading ? (
-            <ProductRowSkeleton width={220} count={6} />
+            <div className="relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
+              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
+                <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
+                  <MiniProductCardSkeleton />
+                  <MiniProductCardSkeleton className="hidden xl:block" />
+                </div>
+
+                <div className="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px]" />
+
+                <div className="flex items-end justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
+                  <MiniProductCardSkeleton />
+                  <MiniProductCardSkeleton className="hidden xl:block" />
+                </div>
+              </div>
+            </div>
           ) : (
-            <div className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-4 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
-              <div className="flex items-end justify-end sm:justify-start gap-2 sm:gap-3 overflow-hidden">
-                {satelliteLeft.map((product, i) => (
-                  <MiniProductCard
-                    key={product.id}
-                    product={product}
-                    className={SATELLITE_VISIBILITY[i] ?? "hidden 2xl:block"}
-                  />
-                ))}
-              </div>
+            <div className="relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
+              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
+                <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
+                  <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+                    {satelliteLeft.map((product, i) => (
+                      <motion.div
+                        key={product.id}
+                        className="shrink-0"
+                        custom={direction}
+                        variants={cardVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        transition={{ duration: 0.3, delay: i * 0.06, ease: "easeInOut" }}
+                      >
+                        <MiniProductCard product={product} onPromote={(p) => setSelectedId(p.id)} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
 
-              {/* Spacer matching the hero's width so the side cards never sit under it. */}
-              <div className="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px]" />
+                {/* Spacer matching the hero's width so the side cards never sit under it. */}
+                <div className="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px]" />
 
-              <div className="flex items-end justify-start sm:justify-end gap-2 sm:gap-3 overflow-hidden">
-                {satelliteRight.map((product, i) => (
-                  <MiniProductCard
-                    key={product.id}
-                    product={product}
-                    className={SATELLITE_VISIBILITY[i] ?? "hidden 2xl:block"}
-                  />
-                ))}
+                <div className="flex items-end justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
+                  <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+                    {satelliteRight.map((product, i) => (
+                      <motion.div
+                        key={product.id}
+                        className="shrink-0"
+                        custom={direction}
+                        variants={cardVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        transition={{ duration: 0.3, delay: i * 0.06, ease: "easeInOut" }}
+                      >
+                        <MiniProductCard product={product} onPromote={(p) => setSelectedId(p.id)} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+
+                {totalPages > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label={t("common.previous")}
+                      className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-background/90 text-foreground shadow-md hover:bg-background transition-colors"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label={t("common.next")}
+                      className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-background/90 text-foreground shadow-md hover:bg-background transition-colors"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
               </div>
+            </div>
+          )}
+
+          {!isLoading && totalPages > 1 && (
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goToPage(i, i > safePage ? 1 : -1)}
+                  aria-label={`Go to page ${i + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    i === safePage ? "w-5 bg-primary-foreground" : "w-2 bg-primary-foreground/30"
+                  }`}
+                />
+              ))}
             </div>
           )}
         </div>
