@@ -119,7 +119,7 @@ export default function AdminOverview() {
           <h3 className="text-[10px] uppercase tracking-[0.3em] font-bold">Inventory Alerts</h3>
           <div className="space-y-4">
             {data.lowStockProducts.length === 0 ? (
-              <div className="text-center py-8 border border-dashed border-border/50 rounded-sm">
+              <div className="text-center py-6 md:py-8 border border-dashed border-border/50 rounded-sm">
                 <p className="text-spaced-bold text-muted-foreground">Inventory Secured</p>
               </div>
             ) : (

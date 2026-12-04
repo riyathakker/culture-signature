@@ -235,7 +235,7 @@
   }
 
   .section-tint {
-    @apply py-8 bg-section-tint;
+    @apply py-6 md:py-8 bg-section-tint;
   }
 
   .section-card {
