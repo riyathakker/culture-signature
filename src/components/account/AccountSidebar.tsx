@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import {
   User,
   ShoppingBag,
-  Heart,
   LogOut,
   ChevronRight,
   Home
@@ -21,7 +20,6 @@ import { useTranslation } from "@/context/TranslationContext";
 const navItems = [
   { id: "overview", labelKey: "account.sidebar.overview", href: "/account", icon: User },
   { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: ShoppingBag },
-  { id: "wishlist", labelKey: "account.sidebar.wishlist", href: "/account/wishlist", icon: Heart },
 ];
 
 const homeNavItem = { id: "home", labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home };
@@ -34,7 +32,7 @@ export function AccountSidebar() {
   const [isSignOutDialogOpen, setIsSignOutDialogOpen] = useState(false);
 
   // Admins only get the merged Account page (profile + danger zone) — orders
-  // and wishlist are shopper-only concepts.
+  // are a shopper-only concept.
   const filteredNavItems = isAdmin
     ? [...navItems.filter((item) => item.id === "overview"), homeNavItem]
     : navItems;

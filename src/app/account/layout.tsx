@@ -8,8 +8,6 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
       <AccountMobileHeader />
       <HomePageContainer
         label={[{ label: "My Account" }]}
-        heading="My Account"
-        description="Manage your account, orders and preferences."
         breadcrumbClassName="[@media(display-mode:standalone)]:hidden"
         headerClassName="hidden lg:block [@media(display-mode:standalone)]:hidden [@media(display-mode:standalone)]:py-0 pt-10"
       >
