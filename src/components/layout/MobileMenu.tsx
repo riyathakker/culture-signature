@@ -218,7 +218,7 @@ export function MobileMenu() {
             {isAdmin ? (
               <div className="space-y-2">
                 <Link
-                  href="/admin"
+                  href={ROUTES.ADMIN.PRODUCTS}
                   onClick={closeAndNavigate}
                   className="flex items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90"
                 >
