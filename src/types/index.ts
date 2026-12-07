@@ -60,9 +60,8 @@ export interface ColorVariant {
   hex: string;
   hex2?: string | null;
   images: string[];
-  /** Optional per-color price. Falls back to the product's base price when unset. */
   price?: number | null;
-  /** Optional per-color stock. Falls back to the product's base stock when unset. */
+  discountPercent?: number | null;
   stock?: number | null;
 }
 

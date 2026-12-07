@@ -90,7 +90,7 @@ export function Categories() {
                 className="items-center text-center md:items-start md:text-left"
               />
               <Link href={ROUTES.CATEGORIES} className="hidden md:inline-block">
-                <Button variant="luxuryOutline" className="rounded-cta px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
+                <Button variant="luxuryOutline" className=" px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
                   {t("home.categories.shopAll")}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
@@ -100,7 +100,7 @@ export function Categories() {
             <CategoryList categories={visibleCategories} />
 
             <Link href={ROUTES.CATEGORIES} className="mt-3 md:hidden md:mt-0">
-              <Button variant="luxuryOutline" className="rounded-cta px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
+              <Button variant="luxuryOutline" className="px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
                 {t("home.categories.shopAll")}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>

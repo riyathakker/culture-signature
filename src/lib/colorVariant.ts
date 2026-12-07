@@ -31,10 +31,12 @@ export type ResolvedVariant = {
   hasVariants: boolean;
 };
 
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
 /**
  * Resolves the price/stock/image for a product given a selected color.
- * Price and stock always come from the base product; only the image and hex
- * are color-specific.
+ * A color may override the final price and/or the discount %; each falls back
+ * to the product's own value independently. Stock comes from the base product.
  */
 export function resolveVariant(
   product: PricingProduct,
@@ -43,13 +45,31 @@ export function resolveVariant(
   const colors = Array.isArray(product.colors)
     ? (product.colors as ColorVariant[])
     : [];
-  const discount = product.discount || 0;
   const variant = color ? colors.find((c) => c.name === color) : undefined;
   const image = variant?.images?.[0] || product.images?.[0] || "";
 
+  const globalDiscount = product.discount || 0;
+  const priceOverride = Number(variant?.price);
+  const pctOverride = Number(variant?.discountPercent);
+  const hasPrice = variant?.price != null && Number.isFinite(priceOverride) && priceOverride > 0;
+  const hasPct = variant?.discountPercent != null && Number.isFinite(pctOverride) && pctOverride >= 0 && pctOverride < 100;
+
+  let net = product.price - globalDiscount;
+  let basePrice = product.price;
+  if (hasPrice || hasPct) {
+    const globalPct = product.price > 0 ? (globalDiscount / product.price) * 100 : 0;
+    const pct = hasPct ? pctOverride : globalPct;
+    if (hasPrice) {
+      net = priceOverride;
+      basePrice = round2(priceOverride / (1 - pct / 100));
+    } else {
+      net = round2(product.price * (1 - pct / 100));
+    }
+  }
+
   return {
-    price: product.price - discount,
-    basePrice: product.price,
+    price: net,
+    basePrice,
     stock: product.stock,
     image,
     colorHex: variant?.hex ?? "",

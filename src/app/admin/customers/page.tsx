@@ -49,7 +49,7 @@ export default function AdminCustomers() {
       header: "Connoisseur",
       render: (customer) => (
         <div className="flex items-center gap-4 py-2">
-          <div className="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold text-xs">
+          <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold text-xs">
             {customer.name?.charAt(0).toUpperCase()}
           </div>
           <div className="flex flex-col text-left">
@@ -113,7 +113,7 @@ export default function AdminCustomers() {
         rowKey={(c) => c.id}
         mobileCard={(customer) => (
           <div className="bg-background border border-border/50 rounded-sm p-4 flex items-center gap-4">
-            <div className="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
               {customer.name?.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">

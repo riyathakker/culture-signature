@@ -401,11 +401,41 @@ export function ProductForm({ productId }: ProductFormProps) {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Final price (₹)</Label>
+                      <Input
+                        type="number"
+                        min={0}
+                        placeholder={`Product: ₹${Math.round(parseFloat(formData.finalPrice) || 0).toLocaleString()}`}
+                        value={color.price ?? ""}
+                        onChange={(e) => {
+                          const v = parseFloat(e.target.value);
+                          updateColor({ price: e.target.value === "" || isNaN(v) ? null : Math.max(v, 0) });
+                        }}
+                        className="h-10 border-border/50"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Discount (%)</Label>
+                      <Input
+                        type="number"
+                        min={0}
+                        max={MAX_DISCOUNT_PERCENT}
+                        placeholder={`Product: ${parseFloat(formData.discountPercent) || 0}%`}
+                        value={color.discountPercent ?? ""}
+                        onChange={(e) => {
+                          const v = parseFloat(e.target.value);
+                          updateColor({
+                            discountPercent: e.target.value === "" || isNaN(v) ? null : Math.min(Math.max(v, 0), MAX_DISCOUNT_PERCENT),
+                          });
+                        }}
+                        className="h-10 border-border/50"
+                      />
+                    </div>
+                  </div>
                   <div className="space-y-2">
                     <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Images for this color</Label>
-                    {color.images.length === 0 && (
-                      <NoImage className="h-24 rounded-lg border border-dashed border-border/50" />
-                    )}
                     <ImageUpload
                       value={color.images}
                       onChange={(urls) => updateColor({ images: urls })}
@@ -455,7 +485,6 @@ export function ProductForm({ productId }: ProductFormProps) {
                   onChange={(e) => setFormData({ ...formData, finalPrice: e.target.value })}
                   required
                 />
-                <p className="text-[9px] text-muted-foreground uppercase tracking-widest">What the customer pays</p>
               </div>
 
               <div className="space-y-2">

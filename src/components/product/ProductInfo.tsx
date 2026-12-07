@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Heart, Share2, Truck, ShieldCheck, Bell, BellRing } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { cn } from "@/lib/utils";
-import { swatchStyle } from "@/lib/colorVariant";
+import { swatchStyle, resolveVariant } from "@/lib/colorVariant";
 import { Button } from "@/components/ui/button";
 import { useCartStore, CartItem } from "@/store/cartStore";
 import { useSession } from "next-auth/react";
@@ -48,12 +48,13 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const isAdmin = session?.user && (session.user as any).role === "ADMIN";
   const { addItem, items, updateQuantity, removeItem } = useCartStore();
 
-  // Price/stock come from the base product; only the image is color-specific.
+  // Price (and image) can be color-specific; stock comes from the base product.
   const activeColorName = activeColor?.name || "";
-  const effBasePrice = product.price;
-  const effStock = product.stock;
-  const effImage = activeColor?.images?.[0] || product.images[0];
-  const effNetPrice = effBasePrice - (product.discount || 0);
+  const variant = resolveVariant(product, activeColorName);
+  const effBasePrice = variant.basePrice;
+  const effStock = variant.stock;
+  const effImage = variant.image;
+  const effNetPrice = variant.price;
 
   const cartItem = items.find(
     (i) => i.id === product.id && (i.color || "") === activeColorName
@@ -93,7 +94,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
     router.push(ROUTES.SHOPPING_BAG);
   };
   const isOutOfStock = effStock === 0;
-  const discountPercentage = convertINRToDiscountPercentage(product.price, product.discount);
+  const discountPercentage = convertINRToDiscountPercentage(effBasePrice, effBasePrice - effNetPrice);
   return (
     <div className="space-y-4 flex-1">
       {/* Header */}
@@ -128,7 +129,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
 
       <div className="flex items-center gap-3">
         <span className="text-2xl font-medium">₹{effNetPrice.toLocaleString()}</span>
-        {product.discount > 0 && (
+        {effBasePrice > effNetPrice && (
           <span className="text-base text-muted-foreground line-through opacity-50">₹{effBasePrice.toLocaleString()}</span>
         )}
         {discountPercentage && !isOutOfStock && (
