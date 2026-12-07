@@ -159,79 +159,80 @@ export function MobileMenu() {
             </button>
           </div>
 
-            <div className="px-6 py-2 overflow-y-auto flex-1 min-h-0">
-              <nav>
-                {navigationLinks.map((item) => {
-                  if (item.name === "Categories") {
-                    return (
-                      <div key={item.name} className="border-b border-border/20 last:border-0">
-                        <button
-                          type="button"
-                          onClick={() => setCategoriesOpen((v) => !v)}
-                          className="flex w-full items-center justify-between py-4 group"
-                        >
-                          <span className="text-lg font-serif group-hover:text-primary transition-colors">
-                            {getTranslatedName(item.name)}
-                          </span>
-                          {categoriesOpen ? (
-                            <Minus className="w-4 h-4 text-muted-foreground" />
-                          ) : (
-                            <Plus className="w-4 h-4 text-muted-foreground" />
-                          )}
-                        </button>
-                        {categoriesOpen && (
-                          <CategoryQuickGrid onNavigate={closeAndNavigate} />
-                        )}
-                      </div>
-                    );
-                  }
-
-                  const isActive = pathname === item.href;
-                  const showArrow = item.name === "New Arrivals" || item.name === "Collections";
-
+          <div className="px-6 py-2 overflow-y-auto flex-1 min-h-0">
+            <nav>
+              {navigationLinks.map((item) => {
+                if (item.name === "Categories") {
                   return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={closeAndNavigate}
-                      className="flex items-center justify-between group py-4 border-b border-border/20 last:border-0"
-                    >
-                      <span
-                        className={cn(
-                          "flex items-center gap-2 text-lg font-serif transition-colors",
-                          isActive ? "text-primary" : "text-foreground group-hover:text-primary"
-                        )}
+                    <div key={item.name} className="border-b border-border/20 last:border-0">
+                      <button
+                        type="button"
+                        onClick={() => setCategoriesOpen((v) => !v)}
+                        className="flex w-full items-center justify-between py-4 group"
                       >
-                        {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                        {getTranslatedName(item.name)}
-                      </span>
-                      {showArrow && (
-                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <span className="text-lg font-serif group-hover:text-primary transition-colors">
+                          {getTranslatedName(item.name)}
+                        </span>
+                        {categoriesOpen ? (
+                          <Minus className="w-4 h-4 text-muted-foreground" />
+                        ) : (
+                          <Plus className="w-4 h-4 text-muted-foreground" />
+                        )}
+                      </button>
+                      {categoriesOpen && (
+                        <CategoryQuickGrid onNavigate={closeAndNavigate} />
                       )}
-                    </Link>
+                    </div>
                   );
-                })}
-              </nav>
-            </div>
+                }
+
+                const isActive = pathname === item.href;
+                const showArrow = item.name === "New Arrivals" || item.name === "Collections";
+
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={closeAndNavigate}
+                    className="flex items-center justify-between group py-4 border-b border-border/20 last:border-0"
+                  >
+                    <span
+                      className={cn(
+                        "flex items-center gap-2 text-lg font-serif transition-colors",
+                        isActive ? "text-primary" : "text-foreground group-hover:text-primary"
+                      )}
+                    >
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                      {getTranslatedName(item.name)}
+                    </span>
+                    {showArrow && (
+                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
 
           <div className="px-6 py-4 border-t space-y-4">
             {isAdmin ? (
               <div className="space-y-2">
                 <Link
-                  href="/admin"
+                  href={ROUTES.ADMIN.PRODUCTS}
                   onClick={closeAndNavigate}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-secondary py-3 text-sm font-semibold uppercase tracking-widest text-primary transition-colors hover:bg-primary/90"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   {t("nav.account.adminPanel")}
                 </Link>
                 <Button
                   onClick={() => setIsSignOutDialogOpen(true)}
-                  className="flex w-full items-center justify-center gap-2 text-xs uppercase tracking-widest text-destructive transition-colors hover:text-destructive/80"
+                  className="flex w-full items-center justify-center gap-2 text-xs uppercase tracking-widest transition-colors hover:text-foreground"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   {t("nav.account.signOut")}
                 </Button>
+
               </div>
             ) : isLoggedIn ? (
               <div className="space-y-4">
@@ -276,17 +277,17 @@ export function MobileMenu() {
                     className="flex flex-col items-center gap-1.5 rounded-xl bg-secondary/30 py-3 text-xs text-foreground transition-colors hover:bg-secondary/50"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    {itemCount > 0 ? `Bag (${itemCount})` : "Bag"}
+                    {itemCount > 0 ? `Cart (${itemCount})` : "Cart"}
                   </Link>
                 </div>
 
-                <button
+                <Button
                   onClick={() => setIsSignOutDialogOpen(true)}
-                  className="flex w-full items-center justify-center gap-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                  className="flex w-full items-center justify-center gap-2 text-xs uppercase tracking-widest transition-colors hover:text-foreground"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   {t("nav.account.signOut")}
-                </button>
+                </Button>
               </div>
             ) : (
               <>
@@ -297,7 +298,7 @@ export function MobileMenu() {
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border/60 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary/30"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span>{t("cart.page.title")}</span>
+                    <span>Cart</span>
                     {itemCount > 0 && (
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                         {itemCount}
@@ -320,7 +321,7 @@ export function MobileMenu() {
                   }}
                   className="w-full bg-primary text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90"
                 >
-                  {t("nav.account.signInOrCreate")}
+                  {t("nav.account.signIn")}
                 </Button>
               </>
             )}

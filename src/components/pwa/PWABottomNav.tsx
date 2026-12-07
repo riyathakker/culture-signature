@@ -34,14 +34,14 @@ const accountTabs = [
 
 const adminTabs = [
   { label: "Home", href: ROUTES.HOME, icon: Home, isBack: true },
-  { label: "Overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
   { label: "Products", href: ROUTES.ADMIN.PRODUCTS, icon: Package },
+  { label: "Discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
   { label: "Orders", href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
   { label: "Categories", href: ROUTES.ADMIN.CATEGORIES, icon: FolderOpen },
-  { label: "Discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
+  { label: "Content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
   { label: "Customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
   { label: "Reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
-  { label: "Content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
+  { label: "Overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
 ]
 
 interface NavTabProps {
@@ -132,9 +132,9 @@ export function PWABottomNav() {
               ? pathname === href
               : pathname === href || pathname.startsWith(href + "/");
 
-          // Account tab on main nav: admins → admin dashboard, logged-in
+          // Account tab on main nav: admins → admin products, logged-in
           // shoppers → the merged account hub (profile, orders).
-          const resolvedHref = authRequired && isAdmin ? ROUTES.ADMIN.DASHBOARD : href;
+          const resolvedHref = authRequired && isAdmin ? ROUTES.ADMIN.PRODUCTS : href;
 
           // Only divert to /login once we KNOW the user is signed out.
           // While the session is still "loading" (e.g. PWA cold-start) let the

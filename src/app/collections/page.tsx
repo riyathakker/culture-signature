@@ -8,12 +8,13 @@ import { ShopControls } from "@/components/shop/ShopControls";
 import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
 import { useState, useEffect } from "react";
 import { useProductStore } from "@/store/productStore";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
 import { useTranslation } from "@/context/TranslationContext";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { useSearchParams } from "next/navigation";
 
 const DEFAULT_PRICE_MAX = 100000;
+const PAGE_SIZE = 16;
 
 export default function ShopPage() {
   const { t } = useTranslation();
@@ -58,12 +59,9 @@ export default function ShopPage() {
   // key keeps this from firing on every render.
   const filtersKey = JSON.stringify(filters);
   useEffect(() => {
-    loadShopProducts(JSON.parse(filtersKey));
+    loadShopProducts(JSON.parse(filtersKey), PAGE_SIZE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtersKey]);
-
-  // Infinite scroll: load the next page when the sentinel nears the viewport.
-  const sentinelRef = useInfiniteScroll(shopHasMore, shopProducts.length, loadMoreShopProducts);
 
   const sharedFilterProps = {
     showCategories: true,
@@ -136,14 +134,14 @@ export default function ShopPage() {
               ))}
             </div>
 
-            {/* Infinite-scroll sentinel + loading indicator */}
-            {shopHasMore && (
-              <div ref={sentinelRef} className={`flex justify-center ${shopLoadingMore ? "py-10" : "py-2"}`}>
-                {shopLoadingMore && (
-                  <span className="h-6 w-6 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
-                )}
-              </div>
-            )}
+            <ShopLoadMore
+              shown={shopProducts.length}
+              total={shopTotal}
+              pageSize={PAGE_SIZE}
+              hasMore={shopHasMore}
+              loading={shopLoadingMore}
+              onLoadMore={loadMoreShopProducts}
+            />
           </>
         )}
       </div>

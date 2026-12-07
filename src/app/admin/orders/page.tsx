@@ -27,7 +27,6 @@ import { cn } from "@/lib/utils";
 import { useOrderStore } from "@/store/orderStore";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
@@ -231,10 +230,6 @@ export default function AdminOrders() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <AdminPageHeader
-        title="Orders"
-        description="Track and manage orders."
-      />
 
       <AdminFilterBar
         searchPlaceholder="Search order ID or customer..."

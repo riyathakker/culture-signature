@@ -83,7 +83,7 @@ export function BulkProductRow({
           value={row.title}
           onChange={(e) => onUpdate({ title: e.target.value })}
           disabled={disabled || row.status === "success"}
-          maxLength={25}
+          maxLength={50}
           className="flex-1 min-w-0 h-9 border-0 bg-transparent p-0 text-sm font-semibold placeholder:text-muted-foreground/50 focus-visible:ring-0"
         />
 
@@ -170,10 +170,10 @@ export function BulkProductRow({
               <Textarea placeholder={t("admin.products.bulk.labels.description")} value={row.description}
                 onChange={(e) => onUpdate({ description: e.target.value })}
                 disabled={disabled || row.status === "success"}
-                maxLength={150}
+                maxLength={255}
                 className="min-h-[72px] resize-none border-border/50 text-sm" />
               <p className="text-[9px] text-muted-foreground uppercase tracking-widest text-right mt-1">
-                {row.description.length}/150
+                {row.description.length}/255
               </p>
             </div>
 

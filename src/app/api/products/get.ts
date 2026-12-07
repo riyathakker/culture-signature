@@ -2,12 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 
+// Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
+const NEW_ARRIVALS_LIMIT = 12;
+
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   const { searchParams } = new URL(req.url);
   const categoryParam = searchParams.get("categoryId");
   const categoryIds = categoryParam ? categoryParam.split(",").filter(Boolean) : [];
-  const isNew = searchParams.get("isNew") === "true";
-  const isFeatured = searchParams.get("isFeatured") === "true";
   const sections = searchParams.get("sections");
   const search = searchParams.get("search")?.trim() || "";
   const limit = searchParams.get("limit") ? parseInt(searchParams.get("limit")!) : undefined;
@@ -21,8 +22,6 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   const where: Prisma.ProductWhereInput = {
     isDeleted: false,
     ...(categoryIds.length > 0 ? { categoryId: { in: categoryIds } } : {}),
-    ...(isFeatured && { isFeatured: true, stock: { gt: 0 } }),
-    ...(isNew && { isFeatured: false, stock: { gt: 0 } }),
     ...(search && {
       OR: [
         { name: { contains: search, mode: "insensitive" } },
@@ -46,7 +45,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
               where: { ...baseWhere, isFeatured: false, stock: { gt: 0 } },
               include: { category: true },
               orderBy: { createdAt: "desc" },
-              take: limit ?? 12,
+              take: NEW_ARRIVALS_LIMIT,
             })
           : Promise.resolve([]),
         wanted.includes("featured")
@@ -66,10 +65,8 @@ export default async function handler(req: NextRequest & { userEmail?: string })
       const products = await prisma.product.findMany({
         where,
         include: { category: true },
-        // New Arrivals = the newest products (results are already newest-first),
-        // so the section is always populated rather than gated to a fixed window.
         orderBy: { createdAt: "desc" },
-        take: limit ?? (isNew ? 12 : undefined),
+        take: limit,
       });
       return NextResponse.json(products);
     }

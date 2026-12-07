@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -180,19 +179,13 @@ export default function ContentPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <AdminPageHeader
-        title={t("admin.content.title")}
-        description={t("admin.content.description")}
-        action={
-          <Button
-            onClick={() => setDialog({ open: true, item: null })}
-            className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20"
-          >
-            <Plus className="w-4 h-4 mr-2" /> {t("admin.content.addButton")}
-          </Button>
-        }
-      />
 
+      <Button
+        onClick={() => setDialog({ open: true, item: null })}
+        className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20"
+      >
+        <Plus className="w-4 h-4 mr-2" /> {t("admin.content.addButton")}
+      </Button>
       {isLoading ? (
         <div className="flex justify-center py-20">
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
@@ -207,73 +200,73 @@ export default function ContentPage() {
           {exhibitions.map((ex) => {
             const derivedStatus = getExhibitionStatus(ex.date, ex.endDate);
             return (
-            <div
-              key={ex.id}
-              onClick={() => setDialog({ open: true, item: ex })}
-              className="flex items-start gap-3 bg-background border border-border/50 p-3 group hover:border-border transition-colors cursor-pointer"
-            >
-              {/* Thumbnail */}
-              <div className="w-12 h-12 flex-shrink-0 bg-secondary/30 overflow-hidden">
-                {ex.images[0]
-                  ? <ImageLightbox
+              <div
+                key={ex.id}
+                onClick={() => setDialog({ open: true, item: ex })}
+                className="flex items-start gap-3 bg-background border border-border/50 p-3 group hover:border-border transition-colors cursor-pointer"
+              >
+                {/* Thumbnail */}
+                <div className="w-12 h-12 flex-shrink-0 bg-secondary/30 overflow-hidden">
+                  {ex.images[0]
+                    ? <ImageLightbox
                       src={ex.images[0]}
                       alt={ex.title}
                       images={ex.images}
                       className="w-full h-full"
                       imgClassName="w-full h-full object-cover"
                     />
-                  : <div className="w-full h-full flex items-center justify-center"><Camera className="w-4 h-4 text-muted-foreground/20" /></div>
-                }
-              </div>
-
-              {/* Info */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-sm tracking-tight truncate">{ex.title}</span>
-                  <Badge variant="outline" className={cn(
-                    "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2 flex-shrink-0",
-                    derivedStatus === "UPCOMING" ? "border-blue-400/40 text-blue-600 bg-blue-50" :
-                    derivedStatus === "ONGOING"  ? "border-primary/30 text-primary bg-primary/5" :
-                                               "border-muted-foreground/30 text-muted-foreground bg-muted/5"
-                  )}>
-                    {derivedStatus}
-                  </Badge>
+                    : <div className="w-full h-full flex items-center justify-center"><Camera className="w-4 h-4 text-muted-foreground/20" /></div>
+                  }
                 </div>
 
-                <div className="flex items-center gap-3 mt-0.5 flex-wrap">
-                  {ex.location && (
-                    <a
-                      href={exhibitionMapsUrl(ex.location)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={e => e.stopPropagation()}
-                      className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-wider hover:underline"
-                    >
-                      <MapPin className="w-3 h-3" />
-                      {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || "View on map"}
-                    </a>
-                  )}
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                    {format(new Date(ex.date), "dd MMM yyyy")}
-                    {ex.endDate && ` — ${format(new Date(ex.endDate), "dd MMM yyyy")}`}
-                  </span>
-                  {(ex.startTime || ex.endTime) && (
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {ex.startTime}{ex.endTime && ` — ${ex.endTime}`}
+                {/* Info */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-bold text-sm tracking-tight truncate">{ex.title}</span>
+                    <Badge variant="outline" className={cn(
+                      "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2 flex-shrink-0",
+                      derivedStatus === "UPCOMING" ? "border-blue-400/40 text-blue-600 bg-blue-50" :
+                        derivedStatus === "ONGOING" ? "border-primary/30 text-primary bg-primary/5" :
+                          "border-muted-foreground/30 text-muted-foreground bg-muted/5"
+                    )}>
+                      {derivedStatus}
+                    </Badge>
+                  </div>
+
+                  <div className="flex items-center gap-3 mt-0.5 flex-wrap">
+                    {ex.location && (
+                      <a
+                        href={exhibitionMapsUrl(ex.location)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-wider hover:underline"
+                      >
+                        <MapPin className="w-3 h-3" />
+                        {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || "View on map"}
+                      </a>
+                    )}
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                      {format(new Date(ex.date), "dd MMM yyyy")}
+                      {ex.endDate && ` — ${format(new Date(ex.endDate), "dd MMM yyyy")}`}
                     </span>
-                  )}
+                    {(ex.startTime || ex.endTime) && (
+                      <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {ex.startTime}{ex.endTime && ` — ${ex.endTime}`}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-destructive"
+                    onClick={(e) => { e.stopPropagation(); setDeleteTarget({ id: ex.id, title: ex.title }); }}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
                 </div>
               </div>
-
-              {/* Actions */}
-              <div className="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-destructive"
-                  onClick={(e) => { e.stopPropagation(); setDeleteTarget({ id: ex.id, title: ex.title }); }}>
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
-              </div>
-            </div>
             );
           })}
         </div>

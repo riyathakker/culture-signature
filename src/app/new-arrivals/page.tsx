@@ -9,11 +9,12 @@ import { ShopControls } from "@/components/shop/ShopControls";
 import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
 import { useEffect, useState } from "react";
 import { useProductStore } from "@/store/productStore";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { useTranslation } from "@/context/TranslationContext";
 
 const DEFAULT_PRICE_MAX = 100000;
+const PAGE_SIZE = 16;
 
 export default function NewArrivalsPage() {
   const { t } = useTranslation();
@@ -53,12 +54,9 @@ export default function NewArrivalsPage() {
   // Reload page 1 whenever the filters change (and on first mount).
   const filtersKey = JSON.stringify(filters);
   useEffect(() => {
-    loadShopProducts(JSON.parse(filtersKey));
+    loadShopProducts(JSON.parse(filtersKey), PAGE_SIZE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtersKey]);
-
-  // Infinite scroll: load the next page when the sentinel nears the viewport.
-  const sentinelRef = useInfiniteScroll(shopHasMore, shopProducts.length, loadMoreShopProducts);
 
   const sharedFilterProps = {
     showCategories: true,
@@ -136,13 +134,14 @@ export default function NewArrivalsPage() {
               ))}
             </div>
 
-            {shopHasMore && (
-              <div ref={sentinelRef} className={`flex justify-center ${shopLoadingMore ? "py-10" : "py-0"}`}>
-                {shopLoadingMore && (
-                  <span className="h-6 w-6 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
-                )}
-              </div>
-            )}
+            <ShopLoadMore
+              shown={shopProducts.length}
+              total={shopTotal}
+              pageSize={PAGE_SIZE}
+              hasMore={shopHasMore}
+              loading={shopLoadingMore}
+              onLoadMore={loadMoreShopProducts}
+            />
           </>
         )}
       </div>

@@ -17,7 +17,7 @@ import { SectionTitle } from "../common/SectionTitle";
 function CategoryList({ categories }: { categories: Category[] }) {
   return (
     <div className="w-full flex-1 min-w-0 overflow-x-auto no-scrollbar">
-      <div className="flex divide-x divide-border/40 justify-between">
+      <div className="flex w-max mx-auto md:mx-0 divide-x divide-border/40">
         {categories.map((cat, i) => (
           <motion.div
             key={cat.id}

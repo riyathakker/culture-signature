@@ -1,18 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Star, Trash2, MoreVertical, MessageSquare } from "lucide-react";
+import { Star, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
@@ -182,10 +175,6 @@ export default function AdminReviews() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <AdminPageHeader
-        title="Customer Reviews"
-        description="Monitor and moderate reviews left by your customers."
-      />
 
       <div className="grid grid-cols-3 gap-4">
         {[

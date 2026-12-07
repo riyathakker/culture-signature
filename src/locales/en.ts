@@ -175,11 +175,8 @@ export const en = {
       discounts: "Discounts",
       categories: "Categories",
       content: "Content",
-      home: "Home",
     },
     discounts: {
-      title: "Discount & Offers",
-      description: "Curate exclusive experiences for your clientele.",
       newOffer: "New Offer",
       searchPlaceholder: "Search coupon codes...",
       filters: {
@@ -224,10 +221,7 @@ export const en = {
       }
     },
     categories: {
-      title: "Categories Clusters",
-      description: "Organize your catalog into curated collections.",
       newCategory: "New Category",
-      searchPlaceholder: "Search categories...",
       table: {
         collection: "Collection",
         products: "Products",
@@ -289,8 +283,6 @@ export const en = {
       error: "Something went wrong",
     },
     content: {
-      title: "Exhibitions & Shoots",
-      description: "Manage pop-ups, photo shoots, and events.",
       addButton: "Add Exhibition",
       empty: "No exhibitions yet — add your first event",
       messages: {
@@ -310,18 +302,12 @@ export const en = {
           endDate: "End Date",
           startTime: "Start Time",
           endTime: "End Time",
-          status: "Status",
           images: "Images",
         },
         placeholders: {
           title: "e.g., Summer Lookbook Shoot — Jaipur",
           description: "Tell people about this event...",
           location: "Paste a Google Maps link",
-        },
-        status: {
-          upcoming: "Upcoming",
-          ongoing: "Ongoing",
-          past: "Past",
         },
         buttons: {
           save: "Save Changes",
@@ -341,8 +327,6 @@ export const en = {
       },
     },
     products: {
-      title: "Artisanal Catalog",
-      description: "Curate and manage your collection of timeless masterpieces.",
       newProduct: "New Product",
       bulkUpload: "Bulk Upload",
       searchPlaceholder: "Search masterpieces...",
@@ -355,7 +339,6 @@ export const en = {
         stock: "Stock",
         featured: "Featured",
         status: "Status",
-        created: "Created",
       },
       status: {
         inStock: "In Stock",
@@ -467,7 +450,6 @@ export const en = {
       fullNamePlaceholder: "Enter your name",
       eyebrow: "New member",
       editorial: "Begin your journey\ninto timeless elegance.",
-      hasAccount: "Already have an account?",
       sendCode: "Send verification code",
       codeSent: "Verification code sent to your email.",
       codeLabel: "Verification code",
@@ -492,18 +474,15 @@ export const en = {
       hidePassword: "Hide password",
       processing: "Processing...",
       back: "Back",
-      or: "or",
       brandTagline: "Culture Signature by Jalpa Thakkar",
     }
   },
   account: {
     layout: {
       heading: "My Account",
-      description: "Manage your account, orders and preferences.",
     },
     orders: {
       heading: "Order History",
-      subtitle: "Your order history.",
       emptyDescription: "No orders yet. Start shopping!",
       orderDetails: "Order Details",
       orderDetailsSubtitle: "Your order details.",
@@ -555,7 +534,6 @@ export const en = {
     },
     addresses: {
       heading: "Saved Addresses",
-      subtitle: "Manage your delivery and billing addresses.",
       emptyDescription: "Add and manage your delivery addresses.",
       emptyTitle: "No saved addresses",
       addNew: "Add New",
@@ -599,8 +577,6 @@ export const en = {
       },
     },
     settings: {
-      heading: "Account Settings",
-      subtitle: "Manage your preferences and account security.",
       deleteWarning: "This will permanently delete your account and order history.",
       personalInfo: "Personal Information",
       fullName: "Full Name",
@@ -622,20 +598,12 @@ export const en = {
     },
     common: {
       error: "Something went wrong",
-      viewAll: "View All",
       discoverCollection: "Discover Collection",
       saveChanges: "Save Changes",
       edit: "Edit",
     },
     sidebar: {
       overview: "My Account",
-    },
-    overview: {
-      order: "Order",
-      placed: "Placed",
-      ordersInCollectionOne: "You have {count} order in your collection.",
-      ordersInCollectionMany: "You have {count} orders in your collection.",
-      startShopping: "Start shopping to place your first order.",
     },
     mobileHeader: {
       admin: "Admin",
@@ -664,7 +632,6 @@ export const en = {
       label: "Account",
       menuLabel: "Account menu",
       signIn: "Sign In",
-      signInOrCreate: "Sign In / Create Account",
     },
     wishlist: "Wishlist",
     bag: "Shopping bag",
@@ -673,12 +640,9 @@ export const en = {
       newArrivals: "New Arrivals",
       collections: "Collections",
       categories: "Categories",
-      aboutUs: "About Us",
-      contactUs: "Contact Us",
     },
     searchTeaser: "Search earrings, neck pieces...",
     viewAllCategories: "View All Categories",
-    freeShippingNote: "Free shipping on orders over ₹2,000",
   },
   cart: {
     goToBag: "Go to shopping bag",
@@ -688,12 +652,9 @@ export const en = {
     },
     page: {
       title: "Shopping Bag",
-      description: "Review your items before checkout.",
-      checkoutDescription: "Complete your order details below.",
       emptyTitle: "Your bag is empty",
       emptyDescription: "Discover our latest collections and find the piece that speaks to your legacy.",
       browseCollection: "Browse Collection",
-      selection: "Product Selection ({count})",
       continueShopping: "Continue Shopping",
       moveToWishlist: "Move all to Wishlist",
       movedToWishlist: "All items moved to wishlist",
@@ -720,10 +681,6 @@ export const en = {
       apply: "Apply",
       proceedToCheckout: "Proceed to Checkout",
       finalizeAcquisition: "Place Order",
-      adminPreview: {
-        title: "Admin Preview Mode",
-        description: "Transactional features are disabled for administrative accounts."
-      },
       footerNote: "Free shipping above ₹{threshold}. Delivery in 4–8 working days. Securely processed via Razorpay.",
       footerNoteCheckout: "Delivery in 4–8 working days. By placing your order, you agree to our Terms & Conditions.",
       badges: {
@@ -744,32 +701,23 @@ export const en = {
         orderError: "Something went wrong while finalizing your order.",
         paymentOrderError: "Failed to create payment order",
         paymentFailed: "Payment failed or was cancelled.",
-        verificationFailed: "Payment verification failed. Please contact support.",
         recordOrderError: "Failed to record your order. Please contact support."
       }
     },
     checkout: {
       shipping: {
         title: "Shipping Information",
-        subtitle: "Where should we deliver your order?",
         useSavedAddress: "Use Saved Address",
         curatedAddresses: "Your Curated Addresses",
         default: "DEFAULT",
         firstName: "First Name",
         lastName: "Last Name",
         streetAddress: "Street Address",
-        city: "City",
-        state: "State / Province",
-        zipCode: "ZIP / Postal Code",
         phone: "Phone Number (For Delivery Updates)",
-        billingSame: "Billing address is same as shipping",
         placeholders: {
           firstName: "Riya",
           lastName: "Sharma",
           street: "Flat 4B, 12 MG Road, Andheri West",
-          city: "Mumbai",
-          state: "Maharashtra",
-          zip: "400058",
           phone: "98765 43210",
         }
       },
@@ -780,8 +728,6 @@ export const en = {
         emailNote: "A confirmation email with your order details has been sent to your registered email address.",
         trackOrder: "Track Order",
         continueExploring: "Continue Exploring",
-        pageTitle: "Thank You",
-        pageSubtitle: "The beginning of something beautiful.",
         breadcrumb: "Success",
       }
     },
@@ -791,17 +737,12 @@ export const en = {
       established: "Est. 2013 · Handcrafted in India",
       signatureLine1: "Culture is our",
       signatureLine2: "Signature",
-      badge: "Rooted in India",
-      title1: "Crafted by Hand.",
       title2: "Worn for Generations.",
-      description: "Jewelry and bags built on artisanal mastery — founded by Jalpa Thakkar to celebrate the soul of Indian craftsmanship.",
-      imageAlt: "Model wearing Culture Signature jewelry",
       cta: "Explore the Collection",
       ctaSecondary: "Our Story"
     },
     categories: {
       title: "Shop By Category",
-      subtitle: "Curated Heritage",
       heading: "Explore Our Collections",
       shopAll: "Shop All",
       pieces: "Items"
@@ -809,13 +750,9 @@ export const en = {
     featured: {
       title: "Iconic Items",
       subtitle: "Handcrafted Legacy",
-      viewCollection: "View Collection",
-      shopAll: "Shop All"
     },
     newArrivals: {
       title: "New Arrivals",
-      subtitle: "Freshly Crafted",
-      description: "The latest items added to our collection.",
       empty: "New items coming soon.",
       viewMore: "View All"
     },
@@ -859,23 +796,10 @@ export const en = {
       imageAlt: "Spotted in Culture Signature",
       fullscreenAlt: "Fullscreen view"
     },
-    instagram: {
-      title: "Follow Our Journey",
-      subtitle: "@culture_signature_jalpathakkar",
-      imageAlt: "Culture Signature on Instagram",
-      cta: "Follow us on Instagram"
-    },
-    testimonials: {
-      title: "Voices of Elegance",
-      subtitle: "From Our Patrons",
-      anonymous: "Anonymous"
-    },
     faq: {
       title: "Common Inquiries",
       subtitle: "Your Questions Answered",
       breadcrumb: "FAQ",
-      pageHeading: "Frequently Asked Questions",
-      pageDescription: "Everything you need to know about our jewelry, shipping, care, and returns. Can't find your answer? We're just a message away.",
       ctaTitle: "Still have questions?",
       ctaDescription: "Our team is happy to help with anything not covered here.",
       ctaButton: "Contact Us",
@@ -900,19 +824,16 @@ export const en = {
     }
   },
   shop: {
-    title: "The Collection",
     subtitle: "Collections",
-    description: "Explore our curated selection of handcrafted jewels, bags, and home decor that celebrate Indian heritage.",
     showing: "Showing {count} items",
     noMatches: "No matches found in the current collection.",
     clearFilters: "Clear all filters",
-    resultsFor: 'Results for "{query}"',
-    itemsFound: "{count} items found",
-    loadCollectionError: "Could not load the collection.",
+    seenCount: "You've seen {shown} of {total} products",
+    seenAll: "You've seen all {total} products",
+    loadMore: "Load more",
     categoryEmpty: "No products found in this category yet.",
     exploreAll: "Explore All Collections",
     filter: {
-      title: "Filter By",
       availability: "Availability",
       inStock: "In Stock Only",
       onSale: "On Sale",
@@ -938,14 +859,11 @@ export const en = {
       off: "OFF",
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
-      quickView: "Quick View",
       view: "View",
-      removedFromWishlist: "removed from wishlist",
       defaultCollection: "Collection",
       viewCollection: "View Collection",
       recentlyViewed: "Recently Viewed",
       details: {
-        loadError: "Could not load product details.",
         notFound: "Product not found.",
         relatedTitle: "Complete the Look",
         relatedSubtitle: "You May Also Like",
@@ -989,12 +907,7 @@ export const en = {
         },
         reviews: {
           verifiedBuyer: "Verified Buyer",
-          purchaseToReview: "Purchase this product to leave a review",
-          signInToReview: "Sign in and purchase to leave a review",
-          shareThoughts: "Share your thoughts on this product and help other buyers.",
           title: "Customer Reviews",
-          beFirst: "Be the First to Review",
-          beFirstDesc: "Share your experience with this piece and help others discover its beauty.",
           basedOn: "Based on {count}",
           reviewSingular: "Review",
           reviewPlural: "Reviews",
@@ -1002,20 +915,6 @@ export const en = {
           customer: "Customer",
         },
         buyNow: "Buy Now",
-        premiumShipping: "Premium Shipping",
-        lifetimeWarranty: "Lifetime Warranty",
-        tabs: {
-          story: "The Story",
-          specs: "Specifications",
-          shipping: "Shipping & Returns",
-          shippingTitle: "Premium Shipping",
-          shippingDesc: "Every Culture Signature piece is delivered in our signature lacquered box, wrapped in silk ribbon, and accompanied by a certificate of authenticity.",
-          shippingList: [
-            "Insured worldwide express delivery (3-5 business days).",
-            "Free store pickup available in selected cities.",
-            "30-day extended returns for all standard collection items."
-          ]
-        }
       }
     },
     footer: {
@@ -1047,7 +946,6 @@ export const en = {
     previous: "Previous",
     next: "Next",
     viewFullscreen: "View {alt} fullscreen",
-    addToWishlist: "Add to wishlist",
     decreaseQuantity: "Decrease quantity",
     increaseQuantity: "Increase quantity",
     cancel: "Cancel",
@@ -1060,7 +958,6 @@ export const en = {
       enterState: "Enter state",
       city: "City",
       selectCity: "Select city",
-      enterCity: "Enter city",
       selectStateFirst: "Select a state first",
       zipCode: "Pin Code / Zip Code",
       enterZip: "Enter zip code",
@@ -1068,8 +965,6 @@ export const en = {
   },
   wishlist: {
     breadcrumb: "Your Wishlist",
-    heading: "Wishlist",
-    description: "Items you have saved to buy later.",
     emptyTitle: "Your wishlist is empty",
     emptyDescription: "Browse our collection and save your favorites here.",
     explore: "Explore Collection",
@@ -1088,15 +983,11 @@ export const en = {
     emptyDescription: "Try a different search term or browse our collections.",
   },
   collections: {
-    title: "Categories clusters",
     subtitle: "Categories",
-    description: "Curated anthologies of heritage and style.",
     empty: "Our curations are being prepared for your view.",
   },
   about: {
     breadcrumb: "About Us",
-    heading: "Crafting Legacy Since 2013",
-    description: "Where elegance and functionality intertwine to create timeless artisanal masterpieces.",
     visionary: {
       header: "The Visionary",
       name: "Jalpa Thakkar",
@@ -1132,8 +1023,6 @@ export const en = {
   },
   contact: {
     breadcrumb: "Contact Us",
-    heading: "Get in Touch",
-    description: "Our concierge team is at your service for inquiries, bespoke orders, and artisanal consultations.",
     channels: {
       header: "Inquiry Channels",
       call: "Call Us",
@@ -1177,11 +1066,6 @@ export const en = {
       breadcrumb: "Shipping Policy",
       title: "Shipping Policy",
       subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
-      badges: {
-        discrete: { title: "Discrete Delivery", desc: "Signature packaging that ensures privacy and elegance." },
-        insured: { title: "Fully Insured", desc: "Every shipment is 100% insured until it reaches your hands." },
-        global: { title: "Global Reach", desc: "Partnering with premium couriers for worldwide delivery." }
-      },
       sections: {
         processing: { title: "1. Processing Times", content: "As our pieces are often finished to order, please allow 4-8 business days for processing. Custom masterpieces may require extended timeframes, which will be communicated through email." },
         methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", complimentary: "Complimentary", international: "International", internationalCourier: "DHL/FedEx Priority" } },
@@ -1198,7 +1082,6 @@ export const en = {
         eligibility: { title: "2. Eligibility for Exchange", intro: "An exchange is offered only if your order arrives damaged, defective, or with an item missing - due to an error on our part. To qualify:", items: ["You must report the issue within 48 hours of delivery, along with photos or a video of the item received.", "The item must be unused, unworn, and in its original packaging with all tags intact.", "The issue must be a manufacturing or dispatch error on our part, not damage occurring after delivery."] },
         nonReturnable: { title: "3. What We Offer", content: "If your claim is approved, we will exchange the item for the same product in the same design. We do not offer refunds, store credit, or exchanges for a different product. Custom-designed pieces and personalized engravings are not eligible for exchange under any circumstance." },
         process: { title: "4. Exchange Process", intro: "Once you report an issue with supporting evidence:", items: ["Our team will review the claim within 2-3 business days.", "If approved, we will arrange pickup of the item and dispatch its replacement at no extra cost.", "If the claim is not approved - for example, damage after delivery, normal wear, or a change of mind — the order will not be eligible for exchange."] },
-        assistance: { title: "Need Assistance?", content: "Spotted an issue with your order? Reach out within 48 hours of delivery at", email: "concierge@culturesignature.com" }
       }
     },
     privacy: {
@@ -1217,14 +1100,12 @@ export const en = {
       breadcrumb: "Terms of Service",
       title: "Terms & Conditions",
       subtitle: "Defining the standards of our relationship and your journey with Culture Signature.",
-      lastUpdated: "Last Updated: May 2026",
       sections: {
         agreement: { title: "1. Agreement to Terms", content: "By accessing or using the Culture Signature website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our boutique services." },
         intellectualProperty: { title: "2. Artisanal Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
         accounts: { title: "3. User Accounts", content: "Members of the \"Inner Circle\" are responsible for maintaining the confidentiality of their account credentials. You agree to notify us immediately of any unauthorized use of your account." },
         pricing: { title: "4. Pricing & Availability", content: "While we strive for absolute accuracy, pricing or availability errors may occur. We reserve the right to correct any errors and cancel orders if necessary.", note: "Prices are subject to change based on the fluctuating market value of precious metals and gemstones." },
         liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
-        jurisdiction: "These terms are governed by the laws of India. Any disputes shall be resolved in the courts of Mumbai."
       }
     }
   }

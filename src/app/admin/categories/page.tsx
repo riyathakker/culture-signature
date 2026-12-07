@@ -21,8 +21,6 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useCategoryStore } from "@/store/categoryStore";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { CategoryDialog } from "@/components/admin/CategoryDialog";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
@@ -177,19 +175,7 @@ export default function CategoriesPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 relative">
-      <AdminPageHeader
-        title={t("admin.categories.title")}
-        description={t("admin.categories.description")}
-        action={
-          <CategoryDialog />
-        }
-      />
-
-      <AdminFilterBar
-        searchPlaceholder={t("admin.categories.searchPlaceholder")}
-        searchValue={searchQuery}
-        onSearchChange={setSearchQuery}
-      />
+      <CategoryDialog />
 
       <AdminTable
         columns={columns}

@@ -347,7 +347,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       )}
 
       <div className="space-y-4">
-        {!isAdmin ? (
+        {(
           variant === "cart" ? (
             session?.user ? (
               <Link href="/bag/checkout" className="block">
@@ -373,13 +373,6 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               {t("cart.summary.finalizeAcquisition")} <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           )
-        ) : (
-          <div className="p-4 bg-primary/5 border border-primary/20 rounded-sm text-center">
-            <p className="text-spaced-bold text-primary">{t("cart.summary.adminPreview.title")}</p>
-            <p className="text-[9px] text-muted-foreground mt-1 uppercase tracking-widest leading-relaxed">
-              {t("cart.summary.adminPreview.description")}
-            </p>
-          </div>
         )}
 
         {!isAdmin && (
