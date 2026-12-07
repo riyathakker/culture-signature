@@ -14,11 +14,11 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const body = await req.json();
     const { title: name, description, price, discount, stock, categoryId, images, isFeatured, isLimitedDrop, colors } = body;
 
-    if (name !== undefined && name.length > 25) {
-      return NextResponse.json({ error: "Product name must be 25 characters or fewer" }, { status: 400 });
+    if (name !== undefined && name.length > 50) {
+      return NextResponse.json({ error: "Product name must be 50 characters or fewer" }, { status: 400 });
     }
-    if (description !== undefined && description && description.length > 150) {
-      return NextResponse.json({ error: "Description must be 150 characters or fewer" }, { status: 400 });
+    if (description !== undefined && description && description.length > 255) {
+      return NextResponse.json({ error: "Description must be 255 characters or fewer" }, { status: 400 });
     }
 
     const product = await prisma.product.update({

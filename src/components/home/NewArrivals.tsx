@@ -14,60 +14,21 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { optimizeImage } from "@/lib/imageUrl";
 
-const DISPLAY_LIMIT = 8;
-
 export function NewArrivals() {
   const { fetchHomeSections, newArrivals, isLoading } = useProductStore();
 
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const products = (newArrivals ?? []).slice(0, DISPLAY_LIMIT);
-  const canLoop = products.length > 1;
+  const products = newArrivals ?? [];
 
   useEffect(() => {
     fetchHomeSections();
   }, [fetchHomeSections]);
 
-  // Start the scroll position on the first real card (index 1), past the
-  // leading clone of the last product used for the wrap-around illusion.
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !canLoop) return;
-    const card = el.querySelector<HTMLElement>("[data-card]");
-    const amount = (card?.offsetWidth ?? 220) + 24;
-    el.scrollTo({ left: amount, behavior: "instant" });
-  }, [canLoop, products.length]);
-
-  // Once a smooth scroll lands on a clone at either edge, snap (no animation)
-  // back to the matching real card so the loop feels seamless.
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !canLoop) return;
-
-    const handleScrollEnd = () => {
-      const card = el.querySelector<HTMLElement>("[data-card]");
-      const amount = (card?.offsetWidth ?? 220) + 24;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-
-      if (el.scrollLeft <= 1) {
-        el.scrollTo({ left: maxScroll - amount, behavior: "instant" });
-      } else if (el.scrollLeft >= maxScroll - 1) {
-        el.scrollTo({ left: amount, behavior: "instant" });
-      }
-    };
-
-    el.addEventListener("scrollend", handleScrollEnd);
-    return () => el.removeEventListener("scrollend", handleScrollEnd);
-  }, [canLoop, products.length]);
-
   if (!isLoading && (!newArrivals || newArrivals.length === 0)) {
     return null;
   }
-
-  const loopedProducts = canLoop
-    ? [products[products.length - 1], ...products, products[0]]
-    : products;
 
   const scrollByCard = (direction: 1 | -1) => {
     const el = scrollRef.current;
@@ -125,10 +86,10 @@ export function NewArrivals() {
             ref={scrollRef}
             className="flex-1 min-w-0 flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory px-1"
           >
-            {loopedProducts.map((product, i) => {
+            {products.map((product) => {
               const finalPrice = product.price - (product.discount || 0);
               return (
-                <div key={`${product.id}-${i}`} className="flex-shrink-0">
+                <div key={product.id} className="flex-shrink-0">
                   <Link
                     href={`/product/${product.id}`}
                     data-card

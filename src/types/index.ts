@@ -45,7 +45,6 @@ export interface Product {
   categoryId: string;
   isFeatured: boolean;
   isLimitedDrop?: boolean;
-  isNew?: boolean;
   rating?: number;
   createdAt: string | Date;
   updatedAt: string | Date;

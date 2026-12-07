@@ -118,10 +118,35 @@ function MiniProductCardSkeleton({ className }: { className?: string }) {
   );
 }
 
+/** The arched hero image, shared by the desktop (absolute) and mobile (in-flow) layouts. */
+function HeroArch({ hero }: { hero: Product }) {
+  return (
+    <>
+      <div className="absolute inset-x-0 top-3 bottom-0 rounded-t-full border border-primary-foreground/20 bg-primary" />
+      <Link
+        href={`/product/${hero.id}`}
+        className="absolute inset-x-[5%] top-5 bottom-0 rounded-t-full overflow-hidden block bg-secondary/30 pointer-events-auto"
+      >
+        {hero.images?.[0] ? (
+          <Image
+            src={optimizeImage(hero.images[0], 760)}
+            alt={hero.name}
+            fill
+            sizes="(max-width: 768px) 50vw, 340px"
+            className="object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-muted" />
+        )}
+      </Link>
+    </>
+  );
+}
+
 /** Matches the hero arch's position/size so loading doesn't shift the layout. */
 function HeroArchSkeleton() {
   return (
-    <div className="absolute left-1/2 top-5 bottom-0 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] z-0">
+    <div className="hidden sm:block absolute left-1/2 top-5 bottom-0 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] z-0">
       <Skeleton className="absolute inset-x-0 top-3 bottom-0 rounded-t-full bg-primary-foreground/10" />
     </div>
   );
@@ -198,24 +223,8 @@ export function FeaturedProducts() {
             <HeroArchSkeleton />
           ) : (
             hero && (
-              <div className="absolute left-1/2 top-5 bottom-15 -translate-x-1/2 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] pointer-events-none z-0">
-                <div className="absolute inset-x-0 top-3 bottom-0 rounded-t-full border border-primary-foreground/20 bg-primary" />
-                <Link
-                  href={`/product/${hero.id}`}
-                  className="absolute inset-x-[5%] top-5 bottom-0 rounded-t-full overflow-hidden block bg-secondary/30 pointer-events-auto"
-                >
-                  {hero.images?.[0] ? (
-                    <Image
-                      src={optimizeImage(hero.images[0], 760)}
-                      alt={hero.name}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 340px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-muted" />
-                  )}
-                </Link>
+              <div className="hidden sm:block absolute left-1/2 top-5 bottom-15 -translate-x-1/2 w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px] pointer-events-none z-0">
+                <HeroArch hero={hero} />
               </div>
             )
           )}
@@ -262,8 +271,28 @@ export function FeaturedProducts() {
             )}
           </div>
 
+          {/* Mobile: arch in normal flow, then a swipeable strip of the other products. */}
+          <div className="sm:hidden relative z-10">
+            <div className="relative mx-auto h-[280px] w-[200px]">
+              {isLoading ? (
+                <Skeleton className="absolute inset-x-0 top-3 bottom-0 rounded-t-full bg-primary-foreground/10" />
+              ) : (
+                hero && <HeroArch hero={hero} />
+              )}
+            </div>
+            <div className="-mx-1 mt-5 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory px-1 pb-1">
+              {isLoading
+                ? [0, 1, 2].map((i) => <MiniProductCardSkeleton key={i} className="snap-start" />)
+                : satellites.map((product) => (
+                    <div key={product.id} className="snap-start shrink-0">
+                      <MiniProductCard product={product} onPromote={(p) => setSelectedId(p.id)} />
+                    </div>
+                  ))}
+            </div>
+          </div>
+
           {isLoading ? (
-            <div className="relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
+            <div className="hidden sm:block relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
               <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
                 <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
                   <MiniProductCardSkeleton />
@@ -279,7 +308,7 @@ export function FeaturedProducts() {
               </div>
             </div>
           ) : (
-            <div className="relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
+            <div className="hidden sm:block relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
               <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
                 <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
                   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
@@ -347,7 +376,7 @@ export function FeaturedProducts() {
           )}
 
           {!isLoading && totalPages > 1 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+            <div className="hidden sm:flex absolute bottom-3 left-1/2 -translate-x-1/2 z-20 items-center gap-2">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button
                   key={i}

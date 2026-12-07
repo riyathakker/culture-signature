@@ -21,20 +21,6 @@ export class ProductService {
     });
   }
 
-  static async getNewArrivals(): Promise<Product[]> {
-    return api<Product[]>({
-      method: "GET",
-      endpoint: "/products?isNew=true",
-    });
-  }
-
-  static async getFeatured(): Promise<Product[]> {
-    return api<Product[]>({
-      method: "GET",
-      endpoint: "/products?isFeatured=true",
-    });
-  }
-
   static async getHomeSections(): Promise<{ newArrivals: Product[]; featured: Product[] }> {
     return api<{ newArrivals: Product[]; featured: Product[] }>({
       method: "GET",

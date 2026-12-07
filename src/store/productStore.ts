@@ -17,10 +17,10 @@ const SHOP_PAGE_SIZE = 12;
 let homeSectionsPromise: Promise<void> | null = null;
 
 // Fetches one page of shop products from the paginated API.
-async function fetchShopPage(filters: ShopFilters, page: number) {
+async function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
   const params = new URLSearchParams();
   params.set("page", String(page));
-  params.set("limit", String(SHOP_PAGE_SIZE));
+  params.set("limit", String(pageSize));
   if (filters.categoryIds?.length) params.set("categoryId", filters.categoryIds.join(","));
   if (filters.search?.trim()) params.set("search", filters.search.trim());
   if (filters.minPrice) params.set("minPrice", String(filters.minPrice));
@@ -54,6 +54,7 @@ interface ProductState {
   shopTotal: number;
   shopPage: number;
   shopFilters: ShopFilters;
+  shopPageSize: number;
   shopHasMore: boolean;
   shopPriceMax: number;
   shopLoading: boolean;      // first page (shows skeletons)
@@ -64,10 +65,8 @@ interface ProductState {
   addProduct: (product: Product) => void;
 
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
-  fetchNewArrivals: (force?: boolean) => Promise<void>;
-  fetchFeaturedProducts: (force?: boolean) => Promise<void>;
   fetchHomeSections: () => Promise<void>;
-  loadShopProducts: (filters: ShopFilters) => Promise<void>;  // page 1 (filters changed)
+  loadShopProducts: (filters: ShopFilters, pageSize?: number) => Promise<void>;  // page 1 (filters changed)
   loadMoreShopProducts: () => Promise<void>;                  // next page (scroll)
 
   createProduct: (data: any) => Promise<Product>;
@@ -90,6 +89,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
   shopTotal: 0,
   shopPage: 0,
   shopFilters: {},
+  shopPageSize: SHOP_PAGE_SIZE,
   shopHasMore: false,
   shopPriceMax: 0,
   shopLoading: false,
@@ -173,54 +173,6 @@ export const useProductStore = create<ProductState>((set, get) => ({
     }
   },
 
-  fetchNewArrivals: async (force = false) => {
-    const state = get();
-
-    // Cache for 5 minutes
-    if (!force && state.newArrivals.length > 0 && state.lastFetchedNewArrivals && (Date.now() - state.lastFetchedNewArrivals < 300000)) {
-      return;
-    }
-
-    set({ isLoading: true });
-
-    try {
-      const data = await ProductService.getNewArrivals();
-
-      set({
-        newArrivals: data,
-        lastFetchedNewArrivals: Date.now(),
-      });
-    } catch (error) {
-      console.error("Failed to fetch new arrivals", error);
-    } finally {
-      set({ isLoading: false });
-    }
-  },
-
-  fetchFeaturedProducts: async (force = false) => {
-    const state = get();
-
-    // Cache for 5 minutes
-    if (!force && state.featuredProducts.length > 0 && state.lastFetchedFeatured && (Date.now() - state.lastFetchedFeatured < 300000)) {
-      return;
-    }
-
-    set({ isLoading: true });
-
-    try {
-      const data = await ProductService.getFeatured();
-
-      set({
-        featuredProducts: data,
-        lastFetchedFeatured: Date.now(),
-      });
-    } catch (error) {
-      console.error("Failed to fetch featured products", error);
-    } finally {
-      set({ isLoading: false });
-    }
-  },
-
   fetchHomeSections: async () => {
     const state = get();
 
@@ -258,10 +210,10 @@ export const useProductStore = create<ProductState>((set, get) => ({
   },
 
   // Load the first page for the current filters (called when filters change).
-  loadShopProducts: async (filters) => {
-    set({ shopLoading: true, shopFilters: filters, shopPage: 1 });
+  loadShopProducts: async (filters, pageSize = SHOP_PAGE_SIZE) => {
+    set({ shopLoading: true, shopFilters: filters, shopPage: 1, shopPageSize: pageSize });
     try {
-      const data = await fetchShopPage(filters, 1);
+      const data = await fetchShopPage(filters, 1, pageSize);
       set({
         shopProducts: data.items,
         shopTotal: data.total,
@@ -278,13 +230,13 @@ export const useProductStore = create<ProductState>((set, get) => ({
 
   // Load the next page and append it (called on scroll).
   loadMoreShopProducts: async () => {
-    const { shopLoading, shopLoadingMore, shopHasMore, shopPage, shopFilters } = get();
+    const { shopLoading, shopLoadingMore, shopHasMore, shopPage, shopFilters, shopPageSize } = get();
     if (shopLoading || shopLoadingMore || !shopHasMore) return;
 
     const nextPage = shopPage + 1;
     set({ shopLoadingMore: true });
     try {
-      const data = await fetchShopPage(shopFilters, nextPage);
+      const data = await fetchShopPage(shopFilters, nextPage, shopPageSize);
       set((s) => ({
         shopProducts: [...s.shopProducts, ...data.items],
         shopTotal: data.total,
