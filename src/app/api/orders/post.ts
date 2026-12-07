@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
+import { invalidateCatalog } from "@/lib/catalog";
 import { sendOrderConfirmation } from "@/lib/email";
 import { PaymentService } from "@/services/payment.service";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
@@ -252,6 +253,9 @@ export default async function handler(req: NextRequest & { userId?: string; user
 
       return newOrder.id;
     }, { timeout: 20000 });
+
+    // Stock just changed — purge cached catalogue reads so listings reflect it immediately.
+    invalidateCatalog();
 
     // Read the full order back after the transaction commits — heavy includes
     // don't belong inside the write transaction.

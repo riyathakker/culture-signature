@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
+import { invalidateCatalog } from "@/lib/catalog";
 
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -40,6 +41,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       },
     });
 
+    invalidateCatalog();
     return NextResponse.json(product);
   } catch (error) {
     console.error("[PRODUCT_PATCH]", error);

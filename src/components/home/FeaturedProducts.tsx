@@ -152,12 +152,15 @@ function HeroArchSkeleton() {
   );
 }
 
-export function FeaturedProducts() {
+export function FeaturedProducts({ initialProducts }: { initialProducts?: Product[] }) {
   const {
     fetchHomeSections,
-    featuredProducts,
-    isLoading,
+    featuredProducts: storeProducts,
+    isLoading: storeLoading,
   } = useProductStore();
+  // Server-provided products render immediately; the store is only a fallback.
+  const featuredProducts = initialProducts ?? storeProducts;
+  const isLoading = !initialProducts && storeLoading;
   const { addItem } = useCartStore();
   const { t } = useTranslation();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -165,8 +168,8 @@ export function FeaturedProducts() {
   const [direction, setDirection] = useState(0);
 
   useEffect(() => {
-    fetchHomeSections();
-  }, [fetchHomeSections]);
+    if (!initialProducts) fetchHomeSections();
+  }, [initialProducts, fetchHomeSections]);
 
   if (!isLoading && (!featuredProducts || featuredProducts.length === 0)) {
     return null;

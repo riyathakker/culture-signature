@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
+import { invalidateCatalog } from "@/lib/catalog";
 
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -29,6 +30,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       prisma.product.delete({ where: { id } }),
     ]);
 
+    invalidateCatalog();
     return NextResponse.json({ message: "Deleted" });
   } catch (error) {
     console.error("[PRODUCT_DELETE]", error);

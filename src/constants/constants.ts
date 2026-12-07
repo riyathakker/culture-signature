@@ -1,9 +1,11 @@
 
-import InstagramIcon from "@mui/icons-material/Instagram";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import PinterestIcon from "@mui/icons-material/Pinterest";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import WhatsappIcon from "@mui/icons-material/WhatsApp";
+import {
+  InstagramIcon,
+  WhatsappIcon,
+  FacebookIcon,
+  PinterestIcon,
+  LinkedInIcon,
+} from "@/components/common/SocialIcons";
 import { ROUTES } from "./routes";
 
 export const socialLinks = [

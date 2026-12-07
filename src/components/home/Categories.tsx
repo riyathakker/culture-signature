@@ -58,13 +58,17 @@ function CategoryList({ categories }: { categories: Category[] }) {
   );
 }
 
-export function Categories() {
+export function Categories({ initialCategories }: { initialCategories?: Category[] }) {
   const { t } = useTranslation();
-  const { categories, isLoading, fetchCategories } = useCategoryStore();
+  const { categories: storeCategories, isLoading: storeLoading, fetchCategories } = useCategoryStore();
+  // Server-provided categories render immediately; the store is only a fallback.
+  const categories = initialCategories ?? storeCategories;
+  const isLoading = !initialCategories && storeLoading;
 
   useEffect(() => {
-    fetchCategories();
-  }, []);
+    if (!initialCategories) fetchCategories();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCategories]);
 
   const visibleCategories = categories.filter((cat) => (cat._count?.products ?? 0) > 0);
 
