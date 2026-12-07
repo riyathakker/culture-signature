@@ -13,7 +13,6 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { usePWA } from "@/hooks/usePWA";
 
 const PATH_LABELS: { prefix: string; label: string }[] = [
-  { prefix: "/account/wishlist", label: "My Wishlist" },
   { prefix: "/account/orders", label: "Order History" },
   { prefix: "/account", label: "My Account" },
   { prefix: "/new-arrivals", label: "New Arrivals" },

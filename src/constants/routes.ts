@@ -30,7 +30,6 @@ export const ROUTES = {
   ACCOUNT: {
     DASHBOARD: "/account",
     ORDERS: "/account/orders",
-    WISHLIST: "/account/wishlist",
   },
   AUTH: {
     LOGIN: "/login",

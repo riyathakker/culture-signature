@@ -84,7 +84,7 @@ export default function DiscountsPage() {
       header: t("admin.discounts.table.code"),
       render: (discount) => (
         <div className="flex items-center gap-2 py-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+          <div className="w-1.5 h-1.5 rounded-lg bg-primary" />
           <span className="font-mono text-sm font-bold tracking-wider">{discount.code}</span>
         </div>
       ),
@@ -107,7 +107,7 @@ export default function DiscountsPage() {
       render: (discount) => (
         <div className="flex flex-col items-center gap-1">
           <span className="text-xs font-medium">{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : 'Unlimited'}</span>
-          <div className="w-20 h-1 bg-secondary/30 rounded-full overflow-hidden">
+          <div className="w-20 h-1 bg-secondary/30 rounded-lg overflow-hidden">
             <div
               className="h-full bg-primary"
               style={{
@@ -197,7 +197,7 @@ export default function DiscountsPage() {
           <div className="bg-background border border-border/50 rounded-sm p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-lg bg-primary flex-shrink-0" />
                 <span className="font-mono text-sm font-bold tracking-wider">{discount.code}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -240,7 +240,7 @@ export default function DiscountsPage() {
                 <span>{t("admin.discounts.table.usage")}</span>
                 <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : "Unlimited"}</span>
               </div>
-              <div className="w-full h-1 bg-secondary/30 rounded-full overflow-hidden">
+              <div className="w-full h-1 bg-secondary/30 rounded-lg overflow-hidden">
                 <div
                   className="h-full bg-primary"
                   style={{ width: discount.usageLimit ? `${(discount.usedCount / discount.usageLimit) * 100}%` : "0%" }}

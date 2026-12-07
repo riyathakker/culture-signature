@@ -553,13 +553,6 @@ export const en = {
         current: "Current",
       },
     },
-    wishlist: {
-      heading: "Wishlist",
-      subtitle: "Items you have saved.",
-      emptyDescription: "Your saved items will appear here.",
-      emptyTitle: "Your wishlist is empty",
-      exploreCollection: "Explore Collection",
-    },
     addresses: {
       heading: "Saved Addresses",
       subtitle: "Manage your delivery and billing addresses.",
@@ -636,7 +629,6 @@ export const en = {
     },
     sidebar: {
       overview: "My Account",
-      wishlist: "My Wishlist",
     },
     overview: {
       order: "Order",
@@ -672,6 +664,7 @@ export const en = {
       label: "Account",
       menuLabel: "Account menu",
       signIn: "Sign In",
+      signInOrCreate: "Sign In / Create Account",
     },
     wishlist: "Wishlist",
     bag: "Shopping bag",
@@ -682,7 +675,10 @@ export const en = {
       categories: "Categories",
       aboutUs: "About Us",
       contactUs: "Contact Us",
-    }
+    },
+    searchTeaser: "Search earrings, neck pieces...",
+    viewAllCategories: "View All Categories",
+    freeShippingNote: "Free shipping on orders over ₹2,000",
   },
   cart: {
     goToBag: "Go to shopping bag",

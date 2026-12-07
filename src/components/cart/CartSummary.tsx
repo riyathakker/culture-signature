@@ -246,7 +246,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const total = netAmount + shippingCost;
 
   return (
-    <div className="bg-secondary/30 p-8 rounded-sm space-y-8 sticky top-32 border border-border/10 shadow-luxury">
+    <div className="bg-secondary/30 p-6 md:p-8 rounded-lg space-y-6 md:space-y-8 sticky top-32 border border-border/10 shadow-luxury">
       <h3 className="text-2xl font-heading">
         {variant === "checkout" ? t("cart.summary.reviewTitle") : t("cart.summary.title")}
       </h3>

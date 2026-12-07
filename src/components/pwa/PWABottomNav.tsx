@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Home, Sparkles, LayoutGrid, ShoppingBag, User,
-  Package, Heart, ChevronLeft,
+  Package, ChevronLeft,
   LayoutDashboard,
   Users,
   Tag,
@@ -30,7 +30,6 @@ const accountTabs = [
   { label: "Back", href: ROUTES.HOME, icon: ChevronLeft, isBack: true },
   { label: "Account", href: ROUTES.ACCOUNT.DASHBOARD, icon: User },
   { label: "Orders", href: ROUTES.ACCOUNT.ORDERS, icon: Package },
-  { label: "Wishlist", href: ROUTES.ACCOUNT.WISHLIST, icon: Heart },
 ];
 
 const adminTabs = [
@@ -134,7 +133,7 @@ export function PWABottomNav() {
               : pathname === href || pathname.startsWith(href + "/");
 
           // Account tab on main nav: admins → admin dashboard, logged-in
-          // shoppers → the merged account hub (profile, orders, wishlist).
+          // shoppers → the merged account hub (profile, orders).
           const resolvedHref = authRequired && isAdmin ? ROUTES.ADMIN.DASHBOARD : href;
 
           // Only divert to /login once we KNOW the user is signed out.
