@@ -32,7 +32,6 @@ import { useCategoryStore } from "@/store/categoryStore";
 import { useProductStore } from "@/store/productStore";
 import { ROUTES } from "@/constants/routes";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
@@ -391,25 +390,18 @@ export default function AdminProducts() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      <AdminPageHeader
-        title={t("admin.products.title")}
-        description={t("admin.products.description")}
-        action={
-          <div className="flex items-center gap-3">
-            <Link href={ROUTES.ADMIN.PRODUCTS_BULK}>
-              <Button variant="outline" className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-6 border-border/60">
-                <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" />  {t("admin.products.bulkUpload")}
-              </Button>
-            </Link>
-            <Link href={ROUTES.ADMIN.PRODUCTS_NEW}>
-              <Button className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20">
-                <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" /> {t("admin.products.newProduct")}
-              </Button>
-            </Link>
-          </div>
-        }
-      />
-
+      <div className="flex items-center gap-3">
+        <Link href={ROUTES.ADMIN.PRODUCTS_BULK}>
+          <Button variant="outline" className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-6 border-border/60">
+            <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" />  {t("admin.products.bulkUpload")}
+          </Button>
+        </Link>
+        <Link href={ROUTES.ADMIN.PRODUCTS_NEW}>
+          <Button className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20">
+            <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" /> {t("admin.products.newProduct")}
+          </Button>
+        </Link>
+      </div>
       <AdminFilterBar
         searchPlaceholder={t("admin.products.searchPlaceholder")}
         searchValue={searchQuery}

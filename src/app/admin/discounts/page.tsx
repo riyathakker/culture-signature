@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 import { useDiscountStore } from "@/store/discountStore";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
@@ -162,12 +161,7 @@ export default function DiscountsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 relative">
-      <AdminPageHeader
-        title={t("admin.discounts.title")}
-        description={t("admin.discounts.description")}
-        action={<DiscountDialog />}
-      />
-
+      <DiscountDialog />
       <AdminFilterBar
         searchPlaceholder={t("admin.discounts.searchPlaceholder")}
         searchValue={searchQuery}
@@ -206,8 +200,8 @@ export default function DiscountsPage() {
                   className={cn(
                     "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
                     discount.status === "ACTIVE" ? "border-green-500 text-green-500 bg-green-500/5" :
-                    discount.status === "SCHEDULED" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
-                    "border-red-500 text-red-500 bg-red-500/5"
+                      discount.status === "SCHEDULED" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
+                        "border-red-500 text-red-500 bg-red-500/5"
                   )}
                 >
                   {discount.status}

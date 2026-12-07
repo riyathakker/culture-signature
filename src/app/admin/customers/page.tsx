@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 
 import { useCustomerStore } from "@/store/customerStore";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
@@ -82,10 +81,6 @@ export default function AdminCustomers() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <AdminPageHeader 
-        title="Customers"
-        description="Manage your community of luxury connoisseurs."
-      />
 
       <AdminFilterBar 
         searchPlaceholder="Search by name or email..."

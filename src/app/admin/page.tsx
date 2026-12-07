@@ -23,7 +23,6 @@ import {cn} from "@/lib/utils"
 import { useAdminStore } from "@/store/adminStore";
 import { Button } from "@/components/ui/button";
 import { CommonLoader } from "@/components/common/Loader";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { WaitlistLaunch } from "@/components/admin/WaitlistLaunch";
 
 export default function AdminOverview() {
@@ -60,10 +59,6 @@ export default function AdminOverview() {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
-      <AdminPageHeader
-        title="Executive Overview"
-        description="Real-time pulse of the Culture Signature house."
-      />
       <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
         <StatCard label="Total Revenue" value={formatPrice(data.revenue)} trend={data.revenueTrend} icon={IndianRupee} />
         <StatCard label="Active Orders" value={data.activeOrders.toString()} trend={data.ordersTrend} icon={ShoppingBag} />
