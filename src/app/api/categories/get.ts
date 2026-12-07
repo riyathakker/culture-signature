@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
+import { getActiveCategories } from "@/lib/catalog";
 
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   try {
@@ -8,6 +9,11 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     const query = searchParams.get("query") || "";
     const pageVal = searchParams.get("page");
     const limitVal = searchParams.get("limit");
+
+    // The public default (active categories, no search/paging) is served from the cache.
+    if (!includeArchived && !query && !pageVal && !limitVal) {
+      return NextResponse.json(await getActiveCategories());
+    }
 
     const where = {
       status: includeArchived ? undefined : "ACTIVE" as const,

@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import prisma from "@/lib/prisma";
+import { getProductById, getRelatedProducts } from "@/lib/catalog";
 import { ProductPageClient } from "./ProductPageClient";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
-
-async function getProduct(id: string) {
-  return prisma.product.findUnique({
-    where: { id, isDeleted: false },
-    include: { category: true },
-  });
-}
 
 export async function generateMetadata({
   params,
@@ -17,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const product = await getProduct(id);
+  const product = await getProductById(id);
 
   if (!product) {
     return { title: "Product Not Found | Culture Signature" };
@@ -50,7 +43,10 @@ export default async function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = await getProduct(id);
+  const product = await getProductById(id);
+  const related = product?.categoryId
+    ? await getRelatedProducts(product.categoryId, product.id)
+    : [];
 
   const jsonLd = product
     ? {
@@ -83,7 +79,7 @@ export default async function ProductPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <ProductPageClient initialProduct={product} />
+      <ProductPageClient initialProduct={product} initialRelated={related} />
     </>
   );
 }

@@ -13,20 +13,23 @@ import { useProductStore } from "@/store/productStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { optimizeImage } from "@/lib/imageUrl";
+import type { Product } from "@/types";
 
-export function NewArrivals() {
-  const { fetchHomeSections, newArrivals, isLoading } = useProductStore();
+export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }) {
+  const { fetchHomeSections, newArrivals, isLoading: storeLoading } = useProductStore();
 
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const products = newArrivals ?? [];
+  // Server-provided products render immediately; the store is only a fallback.
+  const products = initialProducts ?? newArrivals ?? [];
+  const isLoading = !initialProducts && storeLoading;
 
   useEffect(() => {
-    fetchHomeSections();
-  }, [fetchHomeSections]);
+    if (!initialProducts) fetchHomeSections();
+  }, [initialProducts, fetchHomeSections]);
 
-  if (!isLoading && (!newArrivals || newArrivals.length === 0)) {
+  if (!isLoading && products.length === 0) {
     return null;
   }
 

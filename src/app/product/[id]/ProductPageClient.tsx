@@ -13,7 +13,13 @@ import { useSearchParams } from "next/navigation";
 import { useTranslation } from "@/context/TranslationContext";
 import { useRecentlyViewedStore } from "@/store/recentlyViewedStore";
 
-export function ProductPageClient({ initialProduct }: { initialProduct: any }) {
+export function ProductPageClient({
+  initialProduct,
+  initialRelated = [],
+}: {
+  initialProduct: any;
+  initialRelated?: any[];
+}) {
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
   const { t } = useTranslation();
@@ -49,15 +55,14 @@ export function ProductPageClient({ initialProduct }: { initialProduct: any }) {
 
   const product = shaped?.product ?? null;
   const [galleryImages, setGalleryImages] = useState<string[]>(shaped?.images ?? []);
-  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
+  // Related products are fetched on the server with the page, so they render
+  // with the first paint instead of popping in after a client request.
+  const relatedProducts = initialRelated;
 
   // Side effects that must NOT block the product view: reset the gallery when
-  // navigating to another product, record "recently viewed", and load related
-  // products (which live below the fold).
+  // navigating to another product, and record "recently viewed".
   useEffect(() => {
     if (!initialProduct) return;
-    let cancelled = false;
-
     setGalleryImages(shaped?.images ?? []);
 
     addRecentlyViewed({
@@ -69,25 +74,6 @@ export function ProductPageClient({ initialProduct }: { initialProduct: any }) {
       category: initialProduct.category?.name || t("shop.product.defaultCollection"),
     });
 
-    if (initialProduct.categoryId) {
-      (async () => {
-        try {
-          const relRes = await fetch(`/api/products?categoryId=${initialProduct.categoryId}&limit=5`);
-          const relData = await relRes.json();
-          if (!cancelled) {
-            setRelatedProducts(
-              (Array.isArray(relData) ? relData : [])
-                .filter((p: any) => p.id !== initialProduct.id)
-                .slice(0, 4)
-            );
-          }
-        } catch {
-          /* ignore related-products failure */
-        }
-      })();
-    }
-
-    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialProduct?.id]);
 

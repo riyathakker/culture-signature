@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
+import { invalidateCatalog } from "@/lib/catalog";
 
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   const session = await auth();
@@ -15,6 +16,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       where: { id },
       data: { name, status, ...(image !== undefined && { image: image || null }) },
     });
+    invalidateCatalog();
     return NextResponse.json(category);
   } catch (error) {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

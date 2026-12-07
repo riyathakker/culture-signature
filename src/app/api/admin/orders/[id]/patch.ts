@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { sendOrderStatusUpdate } from "@/lib/email";
+import { invalidateCatalog } from "@/lib/catalog";
 
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -82,6 +83,8 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
           include,
         });
       });
+      // Stock just changed — purge cached catalogue reads.
+      invalidateCatalog();
     } else {
       const updateData: any = { status };
       if (status === "SHIPPED") {
