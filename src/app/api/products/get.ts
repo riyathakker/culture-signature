@@ -5,6 +5,9 @@ import { getHomeSections, getShopPage } from "@/lib/catalog";
 
 const toNumberOrNull = (v: string | null) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
 
+// Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
+const NEW_ARRIVALS_LIMIT = 12;
+
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   const { searchParams } = new URL(req.url);
   const categoryParam = searchParams.get("categoryId");
