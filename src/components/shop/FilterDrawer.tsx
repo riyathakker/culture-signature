@@ -55,10 +55,11 @@ export function FilterDrawer(props: FilterDrawerProps) {
         }
       />
       <SheetContent side="left" className="w-full sm:max-w-xs flex flex-col p-0">
-        <SheetHeader className="p-6 border-b">
-          <SheetTitle className="font-heading text-2xl">{t("shop.filter.selection")}</SheetTitle>
+        <SheetHeader className="px-6 py-4  border-b">
+          <SheetTitle className="font-heading text-xl">{t("shop.filter.selection")}</SheetTitle>
+          
         </SheetHeader>
-        <div className="p-6 flex-1 overflow-y-auto">
+        <div className="px-6 flex-1 overflow-y-auto">
           <FilterSidebar
             key={mountKey}
             {...props}

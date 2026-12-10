@@ -36,10 +36,10 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const SLOTS = [
-  { position: "top-2 left-0 sm:left-4 lg:left-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "-rotate-6", sequence: 0 },
-  { position: "top-0 right-0 sm:right-4 lg:right-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "rotate-6", sequence: 1 },
-  { position: "bottom-0 left-6 sm:left-12 lg:left-28", size: "w-24 h-32 sm:w-32 sm:h-44 lg:w-40 lg:h-52", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
-  { position: "bottom-2 right-2 sm:right-16 lg:right-32", size: "w-24 h-32 sm:w-28 sm:h-36 lg:w-36 lg:h-48", rotate: "-rotate-3", sequence: 2 },
+  { position: "top-2 left-0 sm:left-4 lg:left-16 xl:left-24 2xl:left-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "-rotate-6", sequence: 0 },
+  { position: "top-0 right-0 sm:right-4 lg:right-16 xl:right-24 2xl:right-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "rotate-6", sequence: 1 },
+  { position: "bottom-0 left-4 sm:left-12 lg:left-28 xl:left-40 2xl:left-60", size: "w-32 h-44 sm:w-40 sm:h-56 lg:w-48 lg:h-64 xl:w-56 xl:h-72 2xl:w-64 2xl:h-80", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
+  { position: "bottom-2 right-2 sm:right-16 lg:right-32 xl:right-44 2xl:right-64", size: "w-32 h-44 sm:w-36 sm:h-48 lg:w-44 lg:h-60 xl:w-52 xl:h-72 2xl:w-60 2xl:h-80", rotate: "-rotate-3", sequence: 2 },
 ];
 
 export function HeroSection() {
@@ -82,7 +82,7 @@ export function HeroSection() {
                 src={src}
                 alt=""
                 fill
-                sizes="220px"
+                sizes="(min-width:1536px) 288px, (min-width:1280px) 240px, 180px"
                 className="object-cover"
               />
             </motion.div>

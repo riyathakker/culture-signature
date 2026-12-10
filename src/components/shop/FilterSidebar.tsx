@@ -92,7 +92,7 @@ export function FilterSidebar({
               {t("shop.filter.availability")}
             </AccordionTrigger>
             <AccordionContent>
-              <div className="space-y-3 pt-4 px-1">
+              <div className="space-y-2 pt-2 px-2">
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
@@ -130,7 +130,7 @@ export function FilterSidebar({
                 )}
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-3 pt-4 px-1">
+                <div className="space-y-2 pt-2 px-2">
                   {categories.map((category) => (
                     <label key={category.id} className="flex items-center gap-3 cursor-pointer group">
                       <input
@@ -157,7 +157,7 @@ export function FilterSidebar({
               {t("shop.filter.priceRange")}
             </AccordionTrigger>
             <AccordionContent>
-              <div className="space-y-6 pt-4 px-1">
+              <div className="pt-2 px-2">
                 <Slider
                   value={draftPrice}
                   max={maxPrice}
@@ -165,7 +165,7 @@ export function FilterSidebar({
                   className="text-primary"
                   onValueChange={(val) => setDraftPrice(val as [number, number])}
                 />
-                <div className="flex justify-between text-spaced-bold text-muted-foreground">
+                <div className="flex justify-between mt-2 text-spaced-bold text-muted-foreground">
                   <span>₹{draftPrice[0].toLocaleString("en-IN")}</span>
                   <span>₹{draftPrice[1].toLocaleString("en-IN")}{draftPrice[1] >= maxPrice ? "+" : ""}</span>
                 </div>

@@ -11,11 +11,9 @@ import {
   Minus,
   ChevronRight,
   Package,
-  X,
 } from "lucide-react";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -131,17 +129,11 @@ export function MobileMenu() {
             <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label="Menu" />
           }
         />
-        <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0" showCloseButton={false}>
+        <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0">
           <SheetHeader className="px-6 py-4 border-b">
-            <div className="flex items-center justify-between">
-              <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
-                Culture Signature
-              </SheetTitle>
-              <SheetClose className="text-muted-foreground hover:text-foreground transition-colors p-1 -mr-1">
-                <X className="w-5 h-5" />
-                <span className="sr-only">Close</span>
-              </SheetClose>
-            </div>
+            <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
+              Culture Signature
+            </SheetTitle>
           </SheetHeader>
 
           <div className="px-6 py-3 border-b">
