@@ -14,7 +14,8 @@ import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { useTranslation } from "@/context/TranslationContext";
 
 const DEFAULT_PRICE_MAX = 100000;
-const PAGE_SIZE = 16;
+const PAGE_SIZE = 12;
+const MAX_NEW_ARRIVALS = 12;
 
 export default function NewArrivalsPage() {
   const { t } = useTranslation();
@@ -49,6 +50,7 @@ export default function NewArrivalsPage() {
     inStock: inStockOnly,
     hasDiscount: hasDiscountOnly,
     sort: sortBy,
+    maxTotal: MAX_NEW_ARRIVALS,
   };
 
   // Reload page 1 whenever the filters change (and on first mount).

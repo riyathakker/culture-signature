@@ -94,6 +94,7 @@ export interface ShopPageQuery {
   inStock: boolean;
   hasDiscount: boolean;
   sort: string;
+  maxTotal?: number | null;
 }
 
 async function queryShopPage(q: ShopPageQuery & { search: string }) {
@@ -117,6 +118,16 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
   }
   if (q.inStock) where.stock = { gt: 0 };
   if (q.hasDiscount) where.discount = { gt: 0 };
+
+  if (q.maxTotal) {
+    const newest = await prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: q.maxTotal,
+      select: { id: true },
+    });
+    where.id = { in: newest.map((p) => p.id) };
+  }
 
   const orderBy: Prisma.ProductOrderByWithRelationInput =
     q.sort === "price-low"

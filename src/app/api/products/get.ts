@@ -67,6 +67,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
       inStock: searchParams.get("inStock") === "true",
       hasDiscount: searchParams.get("hasDiscount") === "true",
       sort: searchParams.get("sort") || "newest",
+      maxTotal: toNumberOrNull(searchParams.get("maxTotal")),
     });
 
     return NextResponse.json(result);
