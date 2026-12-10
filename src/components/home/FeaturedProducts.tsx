@@ -69,7 +69,7 @@ function MiniProductCard({
   };
 
   return (
-    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl ${className ?? ""}`}>
+    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col ${className ?? ""}`}>
       <a href={`/product/${product.id}`} onClick={handleClick} className="block cursor-pointer">
         <div className="relative aspect-square rounded-lg overflow-hidden bg-secondary/30 mb-2">
           {product.images?.[0] ? (
@@ -87,14 +87,14 @@ function MiniProductCard({
         <p className="text-sm md:text-base font-bold">₹{finalPrice.toLocaleString()}</p>
         <p className="text-xs text-muted-foreground truncate mb-2">{product.name}</p>
       </a>
-      <div className="flex items-center justify-between gap-2">
-        {discountPercentage ? <span className="text-[10px] font-bold uppercase tracking-wide text-primary whitespace-nowrap">
+      <div className="mt-auto flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+        {discountPercentage ? <span className="text-[10px] font-bold uppercase tracking-wide text-primary whitespace-nowrap text-center sm:text-left">
           {`${discountPercentage}% ${t("shop.product.off")}`}
         </span> : null}
 
         <Link
           href={`/product/${product.id}`}
-          className="ml-auto inline-flex items-center justify-center rounded-full bg-foreground text-background text-[10px] font-bold px-2 sm:px-3 py-1.5 whitespace-nowrap"
+          className="sm:ml-auto inline-flex items-center justify-center rounded-full bg-foreground text-background text-[10px] font-bold px-3 py-1.5 whitespace-nowrap"
         >
           {t("shop.product.view")}
         </Link>
@@ -287,7 +287,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
               {isLoading
                 ? [0, 1, 2].map((i) => <MiniProductCardSkeleton key={i} className="snap-start" />)
                 : satellites.map((product) => (
-                    <div key={product.id} className="snap-start shrink-0">
+                    <div key={product.id} className="snap-start shrink-0 flex">
                       <MiniProductCard product={product} onPromote={(p) => setSelectedId(p.id)} />
                     </div>
                   ))}
