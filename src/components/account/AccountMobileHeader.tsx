@@ -38,9 +38,9 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
         style={{ paddingTop: "calc(1rem + env(safe-area-inset-top))" }}
       >
         <Link href={ROUTES.HOME} className="text-xl text-primary-foreground font-heading tracking-tighter leading-none">
-          Culture Signature
+          {t("common.brandName")}
           <span className="block text-primary-foreground/60 font-serif italic text-xs font-normal">
-            {(user as any)?.role === "ADMIN" ? t("account.mobileHeader.admin") : t("account.layout.heading")}
+            {(user as any)?.role === "ADMIN" ? t("common.admin") : t("common.myAccount")}
           </span>
         </Link>
 
@@ -57,7 +57,7 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
             {user?.image ? (
               <img
                 src={user.image}
-                alt={user.name ?? t("account.mobileHeader.userAlt")}
+                alt={user.name ?? t("common.user")}
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (

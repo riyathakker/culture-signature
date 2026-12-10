@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userId?: string }) {
   const userId = req.userId;
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!userId) return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
 
   try {
     const orders = await prisma.order.findMany({
@@ -33,6 +34,6 @@ export default async function handler(req: NextRequest & { userId?: string }) {
     return NextResponse.json(withReviews);
   } catch (error) {
     console.error("[ORDERS_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

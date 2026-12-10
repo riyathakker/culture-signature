@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { en, Translations } from "../locales/en";
+import { translate } from "@/lib/translate";
 
 type Locale = "en"; // Add more as needed
 
@@ -20,29 +21,7 @@ const translations: Record<Locale, Translations> = {
 export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocale] = useState<Locale>("en");
 
-  const t = (key: string, params?: Record<string, string | number>): any => {
-    const keys = key.split(".");
-    let value: any = translations[locale];
-
-    for (const k of keys) {
-      if (value && value[k] !== undefined) {
-        value = value[k];
-      } else {
-        console.warn(`Translation key not found: ${key}`);
-        return key;
-      }
-    }
-
-    if (typeof value === "string" && params) {
-      let stringValue = value;
-      Object.entries(params).forEach(([k, v]) => {
-        stringValue = stringValue.replace(`{${k}}`, String(v));
-      });
-      return stringValue;
-    }
-
-    return value;
-  };
+  const t = translate;
 
   return (
     <TranslationContext.Provider value={{ t, locale, setLocale }}>

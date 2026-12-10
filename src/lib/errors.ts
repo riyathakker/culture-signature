@@ -1,9 +1,11 @@
+import { translate } from "@/lib/translate";
+
 /** User-facing messages and helpers shared by every client-side request path. */
 
-export const NETWORK_ERROR = "Can't reach the server. Check your internet connection and try again.";
-export const OFFLINE_ERROR = "You're offline. Some things won't work until your connection is back.";
-export const SESSION_EXPIRED = "Your session has expired. Please sign in again.";
-export const SERVER_ERROR = "Something went wrong on our side. Please try again in a moment.";
+export const NETWORK_ERROR = translate("errors.network");
+export const OFFLINE_ERROR = translate("errors.offline");
+export const SESSION_EXPIRED = translate("errors.sessionExpired");
+export const SERVER_ERROR = translate("errors.server");
 
 /** An error from our own API, carrying the HTTP status (0 = the request never reached the server). */
 export class ApiError extends Error {
@@ -16,7 +18,7 @@ export class ApiError extends Error {
 }
 
 /** True when a request failed before getting any response (offline, DNS, server unreachable, CORS…). */
-export function isNetworkError(error: unknown): boolean {
+function isNetworkError(error: unknown): boolean {
   if (error instanceof ApiError) return error.status === 0;
   if (error instanceof TypeError) return true; // what fetch() throws on network failure
   return error instanceof Error && /failed to fetch|networkerror|load failed|network request failed/i.test(error.message);

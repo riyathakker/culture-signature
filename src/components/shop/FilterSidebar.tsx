@@ -179,7 +179,7 @@ export function FilterSidebar({
       <div className="space-y-3 border-muted-foreground/10">
         {previewCount !== undefined && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold text-center">
-            {previewCount} {previewCount === 1 ? t("shop.filter.product") : t("common.products")}
+            {previewCount} {previewCount === 1 ? t("common.product") : t("common.products")}
           </p>
         )}
         <Button

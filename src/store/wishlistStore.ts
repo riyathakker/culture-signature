@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Product } from "@/types";
 import { WishlistService } from "@/services/wishlist";
 
+import { translate } from "@/lib/translate";
 type WishlistItem = Product;
 
 type WishlistStore = {
@@ -72,7 +73,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
     } catch (error) {
       console.error("Failed to add to wishlist:", error);
       set((state) => ({ items: state.items.filter((i) => i.id !== item.id) }));
-      toast.error("Couldn't add to wishlist. Please try again.");
+      toast.error(translate("wishlist.addError"));
     }
   },
 
@@ -91,7 +92,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
     } catch (error) {
       console.error("Failed to remove from wishlist:", error);
       set({ items: prevItems });
-      toast.error("Couldn't update wishlist. Please try again.");
+      toast.error(translate("wishlist.updateError"));
     }
   },
 

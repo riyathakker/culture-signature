@@ -1,12 +1,12 @@
 export type Role = "ADMIN" | "USER";
 
-export type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 
-export type CategoryStatus = "ACTIVE" | "ARCHIVED";
+type CategoryStatus = "ACTIVE" | "ARCHIVED";
 
-export type DiscountStatus = "ACTIVE" | "EXPIRED" | "SCHEDULED";
+type DiscountStatus = "ACTIVE" | "EXPIRED" | "SCHEDULED";
 
-export type DiscountType = "PERCENTAGE" | "FIXED";
+type DiscountType = "PERCENTAGE" | "FIXED";
 
 export interface User {
   id: string;

@@ -51,9 +51,9 @@ export function PWAInstallPrompt() {
           <Download className="w-5 h-5 text-primary" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-bold uppercase tracking-widest">Add to Home Screen</p>
+          <p className="text-xs font-bold uppercase tracking-widest">{t("pwa.installTitle")}</p>
           <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed">
-            Install Culture Signature for the best experience
+            {t("pwa.installDescription")}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">

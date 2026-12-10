@@ -66,7 +66,7 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
         <div className="relative h-18 bg-primary flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 bg-luxury-gradient opacity-20" />
           <h2 className="text-secondary font-heading text-xl tracking-widest uppercase relative z-10">
-            Culture Signature
+            {t("common.brandName")}
           </h2>
         </div>
 

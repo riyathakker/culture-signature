@@ -115,7 +115,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
             <Input placeholder={t("admin.content.dialog.placeholders.title")} {...register("title", { required: true })} className={inputCls} />
           </Field>
 
-          <Field label={t("admin.content.dialog.labels.description")}>
+          <Field label={t("common.description")}>
             <Textarea placeholder={t("admin.content.dialog.placeholders.description")} {...register("description")} className="border-border/50 resize-none" rows={3} />
           </Field>
 
@@ -145,7 +145,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
 
           <Button type="submit" disabled={isLoading} className="w-full h-14 uppercase tracking-[0.2em] text-[10px] font-bold mt-2">
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
-            {exhibition ? t("common.saveChanges") : t("admin.content.dialog.buttons.add")}
+            {exhibition ? t("common.saveChanges") : t("admin.content.addButton")}
           </Button>
         </form>
       </DialogContent>
@@ -243,7 +243,7 @@ export default function ContentPage() {
                         className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-wider hover:underline"
                       >
                         <MapPin className="w-3 h-3" />
-                        {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || "View on map"}
+                        {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || t("admin.content.viewOnMap")}
                       </a>
                     )}
                     <span className="text-[10px] text-muted-foreground uppercase tracking-wider">

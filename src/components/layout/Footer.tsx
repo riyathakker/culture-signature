@@ -18,19 +18,19 @@ export function Footer() {
     {
       title: t("shop.footer.sections.explore.title"),
       links: [
-        { name: t("shop.footer.sections.explore.home"), href: ROUTES.HOME },
-        { name: t("shop.footer.sections.explore.about"), href: ROUTES.ABOUT_US },
-        { name: t("shop.footer.sections.explore.contact"), href: ROUTES.CONTACT_US },
-        { name: t("shop.footer.sections.explore.faq"), href: ROUTES.FAQ },
+        { name: t("nav.links.home"), href: ROUTES.HOME },
+        { name: t("about.breadcrumb"), href: ROUTES.ABOUT_US },
+        { name: t("contact.breadcrumb"), href: ROUTES.CONTACT_US },
+        { name: t("home.faq.breadcrumb"), href: ROUTES.FAQ },
       ],
     },
     {
-      title: t("shop.footer.sections.legal.title"),
+      title: t("footer.sections.legal.title"),
       links: [
-        { name: t("shop.footer.sections.legal.privacy"), href: ROUTES.PRIVACY },
-        { name: t("shop.footer.sections.legal.refund"), href: ROUTES.REFUND },
-        { name: t("shop.footer.sections.legal.shipping"), href: ROUTES.SHIPPING },
-        { name: t("shop.footer.sections.legal.terms"), href: ROUTES.TERMS },
+        { name: t("legal.privacy.title"), href: ROUTES.PRIVACY },
+        { name: t("legal.refund.breadcrumb"), href: ROUTES.REFUND },
+        { name: t("legal.shipping.title"), href: ROUTES.SHIPPING },
+        { name: t("legal.terms.title"), href: ROUTES.TERMS },
       ],
     },
   ];
@@ -54,7 +54,7 @@ export function Footer() {
               href={ROUTES.HOME}
               className="block text-3xl font-heading tracking-tighter text-primary-foreground"
             >
-              Culture Signature
+              {t("common.brandName")}
             </Link>
 
             <p className="text-sm text-primary-foreground/70 leading-relaxed font-serif italic max-w-md">

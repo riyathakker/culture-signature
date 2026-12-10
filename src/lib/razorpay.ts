@@ -15,7 +15,7 @@ const razorpay = new Razorpay({
   key_secret: keySecret ?? "",
 });
 
-export interface RazorpayOrder {
+interface RazorpayOrder {
   id: string;
   amount: number; // in paise
   currency: string;

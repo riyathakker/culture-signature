@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getProductById, getRelatedProducts } from "@/lib/catalog";
 import { ProductPageClient } from "./ProductPageClient";
 
+import { translate } from "@/lib/translate";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
 
 export async function generateMetadata({
@@ -13,7 +14,7 @@ export async function generateMetadata({
   const product = await getProductById(id);
 
   if (!product) {
-    return { title: "Product Not Found | Culture Signature" };
+    return { title: translate("seo.productNotFound") };
   }
 
   const title = `${product.name} | Culture Signature`;
@@ -56,7 +57,7 @@ export default async function ProductPage({
         description: product.description || undefined,
         image: product.images,
         sku: product.id,
-        brand: { "@type": "Brand", name: "Culture Signature" },
+        brand: { "@type": "Brand", name: translate("common.brandName") },
         category: product.category?.name,
         offers: {
           "@type": "Offer",

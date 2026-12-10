@@ -97,7 +97,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-luxury italic opacity-60 uppercase">{product.category || t("shop.product.defaultCollection")}</p>
+          <p className="text-luxury italic opacity-60 uppercase">{product.category || t("common.collection")}</p>
           <div className="flex items-center gap-2">
             {!isAdmin && (
               <Button
@@ -201,7 +201,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
                 />
               ) : (
                 <Button onClick={handleAddToCart} className="flex-1 h-12 uppercase tracking-[0.2em] text-xs">
-                  {t("shop.product.details.addToCollection")}
+                  {t("shop.product.addToCart")}
                 </Button>
               )}
               <Button onClick={handleBuyNow} variant="outline" className="flex-1 h-12 uppercase tracking-[0.2em] text-xs border-primary text-primary hover:bg-primary hover:text-primary-foreground">

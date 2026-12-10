@@ -48,7 +48,7 @@ export default function AdminReviews() {
       const data = await res.json();
       setReviews(Array.isArray(data) ? data : []);
     } catch {
-      toast.error("Failed to load reviews");
+      toast.error(t("admin.reviews.loadError"));
     } finally {
       setIsLoading(false);
     }
@@ -66,9 +66,9 @@ export default function AdminReviews() {
       });
       if (!res.ok) throw new Error();
       setReviews((prev) => prev.filter((r) => r.id !== deleteTarget));
-      toast.success("Review removed");
+      toast.success(t("admin.reviews.removed"));
     } catch {
-      toast.error("Failed to remove review");
+      toast.error(t("admin.reviews.removeError"));
     } finally {
       setDeleteTarget(null);
     }
@@ -98,7 +98,7 @@ export default function AdminReviews() {
   const columns: Column<any>[] = [
     {
       accessor: "product",
-      header: "Product",
+      header: t("common.product"),
       render: (r) => (
         <div className="flex items-center gap-3">
           {r.product?.images?.[0] ? (
@@ -118,17 +118,17 @@ export default function AdminReviews() {
     },
     {
       accessor: "customer",
-      header: "Customer",
+      header: t("common.customer"),
       render: (r) => (
         <div>
-          <p className="text-xs font-medium">{r.user?.name || "Anonymous"}</p>
+          <p className="text-xs font-medium">{r.user?.name || t("common.anonymous")}</p>
           <p className="text-[10px] text-muted-foreground">{r.user?.email || ""}</p>
         </div>
       ),
     },
     {
       accessor: "rating",
-      header: "Rating",
+      header: t("admin.reviews.rating"),
       render: (r) => (
         <div className="space-y-1">
           <StarRating rating={r.rating} />
@@ -138,16 +138,16 @@ export default function AdminReviews() {
     },
     {
       accessor: "comment",
-      header: "Review",
+      header: t("common.review"),
       render: (r) => (
         <p className="text-xs text-muted-foreground italic max-w-[260px] line-clamp-2">
-          {r.comment || <span className="opacity-40">No comment</span>}
+          {r.comment || <span className="opacity-40">{t("admin.reviews.noComment")}</span>}
         </p>
       ),
     },
     {
       accessor: "date",
-      header: "Date",
+      header: t("common.date"),
       render: (r) => (
         <span className="text-xs text-muted-foreground">
           {format(new Date(r.createdAt), "dd MMM yyyy")}
@@ -180,9 +180,9 @@ export default function AdminReviews() {
 
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: "Total Reviews", value: reviews.length },
-          { label: "Avg Rating", value: avgRating },
-          { label: "5-Star", value: reviews.filter((r) => r.rating === 5).length },
+          { label: t("admin.reviews.total"), value: reviews.length },
+          { label: t("admin.reviews.avgRating"), value: avgRating },
+          { label: t("admin.reviews.fiveStar"), value: reviews.filter((r) => r.rating === 5).length },
         ].map((s) => (
           <div key={s.label} className="bg-background border border-border/50 rounded-sm p-4 space-y-1">
             <p className="text-spaced-bold text-muted-foreground">{s.label}</p>
@@ -207,7 +207,7 @@ export default function AdminReviews() {
         columns={columns}
         data={paginatedData}
         isLoading={isLoading}
-        emptyMessage="No reviews found."
+        emptyMessage={t("admin.reviews.empty")}
         rowKey={(r) => r.id}
         mobileCard={(r) => (
           <div className="bg-background border border-border/50 rounded-sm p-4 space-y-3">
@@ -220,7 +220,7 @@ export default function AdminReviews() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{r.product?.name || "—"}</p>
-                  <p className="text-[10px] text-muted-foreground">{r.user?.name || "Anonymous"}</p>
+                  <p className="text-[10px] text-muted-foreground">{r.user?.name || t("common.anonymous")}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -257,8 +257,8 @@ export default function AdminReviews() {
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={handleDelete}
         title={t("admin.reviews.remove")}
-        description="This review will be permanently hidden from the product page. This cannot be undone."
-        confirmText="Remove"
+        description={t("admin.reviews.removeDescription")}
+        confirmText={t("common.remove")}
         variant="destructive"
       />
     </div>

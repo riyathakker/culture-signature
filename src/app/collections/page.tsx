@@ -86,7 +86,7 @@ export default function ShopPage() {
 
   return (
     <HomePageContainer
-      label={[{ label: t("shop.subtitle") }]}
+      label={[{ label: t("nav.links.collections") }]}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-4 lg:pb-6  ">

@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { getHomeSections, getShopPage } from "@/lib/catalog";
 
+import { translate } from "@/lib/translate";
 const toNumberOrNull = (v: string | null) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
 
 export default async function handler(req: NextRequest & { userEmail?: string }) {
@@ -70,6 +71,6 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     return NextResponse.json(result);
   } catch (error) {
     console.error("[PRODUCTS_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

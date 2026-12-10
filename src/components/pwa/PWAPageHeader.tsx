@@ -11,18 +11,18 @@ import { useTranslation } from "@/context/TranslationContext";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { usePWA } from "@/hooks/usePWA";
 
-const PATH_LABELS: { prefix: string; label: string }[] = [
-  { prefix: "/account/orders", label: "Order History" },
-  { prefix: "/account", label: "My Account" },
-  { prefix: "/new-arrivals", label: "New Arrivals" },
-  { prefix: "/collections", label: "Collections" },
-  { prefix: "/categories", label: "Categories" },
-  { prefix: "/bag", label: "My Bag" },
-  { prefix: "/product", label: "Product Detail" },
-  { prefix: "/wishlist", label: "My Wishlist" },
-  { prefix: "/about-us", label: "About Us" },
-  { prefix: "/contact-us", label: "Contact" },
-  { prefix: "/faq", label: "FAQ" },
+const PATH_LABELS: { prefix: string; labelKey: string }[] = [
+  { prefix: "/account/orders", labelKey: "account.orders.heading" },
+  { prefix: "/account", labelKey: "common.myAccount" },
+  { prefix: "/new-arrivals", labelKey: "nav.links.newArrivals" },
+  { prefix: "/collections", labelKey: "nav.links.collections" },
+  { prefix: "/categories", labelKey: "common.categories" },
+  { prefix: "/bag", labelKey: "pwa.titles.bag" },
+  { prefix: "/product", labelKey: "pwa.titles.product" },
+  { prefix: "/wishlist", labelKey: "pwa.titles.wishlist" },
+  { prefix: "/about-us", labelKey: "about.breadcrumb" },
+  { prefix: "/contact-us", labelKey: "pwa.titles.contact" },
+  { prefix: "/faq", labelKey: "home.faq.breadcrumb" },
 ];
 
 export function PWAPageHeader() {
@@ -40,7 +40,7 @@ export function PWAPageHeader() {
 
   const isPWA = usePWA();
   const subtitle =
-    PATH_LABELS.find((p) => pathname.startsWith(p.prefix))?.label ?? "";
+    (() => { const match = PATH_LABELS.find((p) => pathname.startsWith(p.prefix)); return match ? t(match.labelKey) : ""; })();
 
   return (
     <>
@@ -51,7 +51,7 @@ export function PWAPageHeader() {
         <div className="flex items-center gap-2 min-w-0">
           {!isPWA && <MobileMenu />}
           <Link href={ROUTES.HOME} className="text-base text-primary-foreground font-heading tracking-tighter leading-none min-w-0">
-            Culture Signature
+            {t("common.brandName")}
             {subtitle && (
               <span className="block text-primary-foreground/60 font-serif italic text-[11px] font-normal truncate">
                 {subtitle}
@@ -74,7 +74,7 @@ export function PWAPageHeader() {
               {user.image ? (
                 <img
                   src={user.image}
-                  alt={user.name ?? "User"}
+                  alt={user.name ?? t("common.user")}
                   className="w-full h-full rounded-full object-cover"
                 />
               ) : (

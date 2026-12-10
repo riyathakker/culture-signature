@@ -101,8 +101,8 @@ export function ProductReviews({ productName = "this product" }: ProductReviewsP
                 <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold">
                   {t("shop.product.details.reviews.basedOn", { count: reviews.length })}{" "}
                   {reviews.length === 1
-                    ? t("shop.product.details.reviews.reviewSingular")
-                    : t("shop.product.details.reviews.reviewPlural")}
+                    ? t("common.review")
+                    : t("common.reviews")}
                 </p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function ProductReviews({ productName = "this product" }: ProductReviewsP
                 <div className="flex justify-between items-start">
                   <div className="space-y-1">
                     <StarDisplay rating={review.rating} />
-                    <h4 className="font-heading text-xl">{review.user?.name || t("shop.product.details.reviews.customer")}</h4>
+                    <h4 className="font-heading text-xl">{review.user?.name || t("common.customer")}</h4>
                   </div>
                   <span className="text-spaced-bold text-muted-foreground">
                     {new Date(review.createdAt).toLocaleDateString("en-US", {

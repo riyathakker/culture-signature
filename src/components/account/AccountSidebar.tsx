@@ -17,7 +17,7 @@ import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
 
 const navItems = [
-  { id: "overview", labelKey: "account.sidebar.overview", href: "/account", icon: User },
+  { id: "overview", labelKey: "common.myAccount", href: "/account", icon: User },
   { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: ShoppingBag },
 ];
 

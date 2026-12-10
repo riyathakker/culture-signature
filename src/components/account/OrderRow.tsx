@@ -23,7 +23,7 @@ function OrderItems({ order }: { order: any }) {
   const { t } = useTranslation();
   return (
     <div className="p-4 space-y-3 animate-in slide-in-from-top-2 duration-300 border-t border-border/50 bg-secondary/5">
-      <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-60">{t("account.orders.orderItems")}</h4>
+      <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-60">{t("common.orderItems")}</h4>
       <div className="space-y-3">
         {order.items?.map((item: any) => (
           <div key={item.id} className="flex items-center justify-between bg-background p-3 rounded-sm border border-border/50">
@@ -113,7 +113,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
               className="flex-1 text-spaced-bold gap-2 border border-border/50 h-8"
             >
               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              {isExpanded ? t("account.orders.hide") : t("account.orders.itemsLabel")}
+              {isExpanded ? t("account.orders.hide") : t("common.items")}
             </Button>
             <Link
               href={href}
@@ -147,7 +147,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
           <div className="flex items-center justify-end gap-3">
             <Button variant="ghost" size="sm" onClick={() => setIsExpanded(!isExpanded)} className="text-spaced-bold gap-1.5 h-8">
               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              {isExpanded ? t("account.orders.hide") : t("account.orders.itemsLabel")}
+              {isExpanded ? t("account.orders.hide") : t("common.items")}
             </Button>
             <Link
               href={href}

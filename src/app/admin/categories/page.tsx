@@ -99,7 +99,7 @@ export default function CategoriesPage() {
 
   const columns: Column<Category>[] = [
     {
-      header: t("admin.categories.table.collection"),
+      header: t("common.collection"),
       render: (cat) => (
         <div className="flex items-center gap-3 py-2">
           {cat.image ?
@@ -162,7 +162,7 @@ export default function CategoriesPage() {
               variant="ghost"
               size="icon"
               className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-              title={t("admin.products.actions.remove")}
+              title={t("common.remove")}
               onClick={() => handleDeleteClick(cat)}
             >
               <Trash2 className="w-4 h-4" />
@@ -231,15 +231,15 @@ export default function CategoriesPage() {
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={(e) => { e.preventDefault(); toggleArchive(cat); }} className="gap-2 cursor-pointer">
                     {isArchived
-                      ? <><ArchiveRestore className="w-4 h-4" /> Activate</>
-                      : <><Archive className="w-4 h-4" /> Archive</>}
+                      ? <><ArchiveRestore className="w-4 h-4" /> {t("admin.categories.actions.activate")}</>
+                      : <><Archive className="w-4 h-4" /> {t("admin.categories.actions.archive")}</>}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     variant="destructive"
                     onClick={(e) => { e.preventDefault(); handleDeleteClick(cat); }}
                     className="gap-2 cursor-pointer"
                   >
-                    <Trash2 className="w-4 h-4" /> {t("admin.products.actions.remove")}
+                    <Trash2 className="w-4 h-4" /> {t("common.remove")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

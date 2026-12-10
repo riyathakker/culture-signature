@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { Product } from "@/types";
 import { ProductService } from "@/services/product";
 
-export interface ShopFilters {
+interface ShopFilters {
   categoryIds?: string[];
   search?: string;
   minPrice?: number;

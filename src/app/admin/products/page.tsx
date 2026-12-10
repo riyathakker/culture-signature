@@ -259,7 +259,7 @@ export default function AdminProducts() {
 
   const columns: Column<any>[] = [
     {
-      header: t("admin.products.columns.product"),
+      header: t("common.product"),
       render: (product) => (
         <div className="flex items-center gap-4 py-2">
           {product.images?.[0] ? (
@@ -277,7 +277,7 @@ export default function AdminProducts() {
           )}
           <div className="flex flex-col text-left">
             <span className="font-bold text-sm tracking-tight">{product.name}</span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{product.category?.name || "Uncategorized"}</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{product.category?.name || t("admin.products.uncategorized")}</span>
           </div>
         </div>
       ),
@@ -366,7 +366,7 @@ export default function AdminProducts() {
               isLowStock ? "border-amber-500 text-amber-500 bg-amber-500/5" : "border-success text-success bg-success/5"
             )}
           >
-            {isOutOfStock ? t("common.outOfStock") : isLowStock ? t("admin.products.status.lowStock") : t("common.inStock")}
+            {isOutOfStock ? t("common.outOfStock") : isLowStock ? t("common.lowStock") : t("common.inStock")}
           </Badge>
         );
       },
@@ -379,7 +379,7 @@ export default function AdminProducts() {
           variant="ghost"
           size="icon"
           className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-          title={t("admin.products.actions.remove")}
+          title={t("common.remove")}
           onClick={() => handleDeleteClick(product.id)}
         >
           <Trash2 className="w-4 h-4" />
@@ -419,7 +419,7 @@ export default function AdminProducts() {
           label={t("common.status")}
           icon={Activity}
           options={[
-            { label: t("admin.products.status.lowStock"), value: "LOW_STOCK" },
+            { label: t("common.lowStock"), value: "LOW_STOCK" },
             { label: t("common.outOfStock"), value: "OUT_OF_STOCK" }
           ]}
           selectedValue={activeStatus}
@@ -457,7 +457,7 @@ export default function AdminProducts() {
                 <div className="flex items-start justify-between gap-1">
                   <div className="min-w-0">
                     <p className="font-bold text-sm tracking-tight truncate">{product.name}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{(product.category as Category)?.name || "Uncategorized"}</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{(product.category as Category)?.name || t("admin.products.uncategorized")}</p>
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger>
@@ -472,7 +472,7 @@ export default function AdminProducts() {
                         </DropdownMenuItem>
                       </Link>
                       <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive cursor-pointer" onClick={() => handleDeleteClick(product.id)}>
-                        <Trash2 className="w-4 h-4" /> {t("admin.products.actions.remove")}
+                        <Trash2 className="w-4 h-4" /> {t("common.remove")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -480,7 +480,7 @@ export default function AdminProducts() {
                 <div className="flex items-center divide-x divide-border/50 text-xs text-muted-foreground">
                   <span className="flex items-center gap-0.5 pr-3">₹<MobileEditField value={finalPrice} onSave={(v) => handleInlineUpdate(product.id, "finalPrice", v)} /></span>
                   <span className="flex items-center gap-0.5 px-3"><MobileEditField value={Math.round(discountPercent)} onSave={(v) => handleInlineUpdate(product.id, "discountPercent", v)} />%</span>
-                  <span className="flex items-center gap-0.5 pl-3">Stock <MobileEditField value={product.stock} onSave={(v) => handleInlineUpdate(product.id, "stock", v)} /></span>
+                  <span className="flex items-center gap-0.5 pl-3">{t("common.stock")} <MobileEditField value={product.stock} onSave={(v) => handleInlineUpdate(product.id, "stock", v)} /></span>
                 </div>
                 <div className="flex items-center justify-end">
                   <div className="flex items-center gap-1.5">
@@ -508,7 +508,7 @@ export default function AdminProducts() {
         onConfirm={deleteProduct}
         title={t("admin.products.delete.title")}
         description={t("admin.products.delete.description")}
-        confirmText={t("admin.products.delete.confirm")}
+        confirmText={t("common.remove")}
         variant="destructive"
       />
 

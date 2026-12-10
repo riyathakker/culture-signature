@@ -203,7 +203,7 @@ export default function BulkProductUpload() {
           <ArrowLeft className="w-5 h-5" />
         </Button>
         <div className="flex-1 min-w-0">
-          <h1 className="text-3xl font-heading tracking-tight">{t("admin.products.bulk.title")}</h1>
+          <h1 className="text-3xl font-heading tracking-tight">{t("admin.products.bulkUpload")}</h1>
         </div>
       </div>
 
@@ -276,7 +276,7 @@ export default function BulkProductUpload() {
       >
         {isSubmitting
           ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {t("admin.products.bulk.buttons.uploading")}</>
-          : <><UploadCloud className="w-4 h-4 mr-2" />{t("admin.products.bulk.buttons.upload")} ({validRows.length})</>}
+          : <><UploadCloud className="w-4 h-4 mr-2" />{t("common.upload")} ({validRows.length})</>}
       </Button>
     </div>
   );

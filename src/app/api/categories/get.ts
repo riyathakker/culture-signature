@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { getActiveCategories } from "@/lib/catalog";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   try {
     const { searchParams } = new URL(req.url);
@@ -61,6 +62,6 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     return NextResponse.json(categories);
   } catch (error) {
     console.error("[CATEGORIES_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

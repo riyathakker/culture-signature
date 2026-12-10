@@ -35,7 +35,7 @@ export function AdminSidebar() {
     { label: t("common.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
     { label: t("admin.sidebar.content"), href: ROUTES.ADMIN.CONTENT, icon: Sparkles },
     { label: t("admin.sidebar.customers"), href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
-    { label: "Reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
+    { label: t("common.reviews"), href: ROUTES.ADMIN.REVIEWS, icon: Star },
     { label: t("admin.sidebar.overview"), href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
   ];
 
@@ -43,9 +43,9 @@ export function AdminSidebar() {
     <aside className="w-64 h-screen bg-primary border-r border-border/50 fixed left-0 top-0 hidden lg:flex flex-col">
       <div className="p-8">
         <Link href={ROUTES.ADMIN.DASHBOARD} className="text-2xl text-primary-foreground font-heading tracking-tighter">
-          Culture Signature
+          {t("common.brandName")}
         </Link>
-        <p className="text-primary-foreground font-serif italic text-sm">Admin</p>
+        <p className="text-primary-foreground font-serif italic text-sm">{t("common.admin")}</p>
       </div>
 
       <nav className="flex-1 px-4 space-y-1">

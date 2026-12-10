@@ -1,12 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   const { searchParams } = new URL(req.url);
   const productId = searchParams.get("productId");
 
   if (!productId) {
-    return NextResponse.json({ error: "Product ID required" }, { status: 400 });
+    return NextResponse.json({ error: translate("api.productIdRequired") }, { status: 400 });
   }
 
   try {
@@ -22,6 +23,6 @@ export default async function handler(req: NextRequest & { userEmail?: string })
 
     return NextResponse.json(reviews);
   } catch {
-    return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.failedToFetchReviews") }, { status: 500 });
   }
 }

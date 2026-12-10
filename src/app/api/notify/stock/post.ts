@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { EMAIL_RE } from "@/lib/stockNotify";
 
+import { translate } from "@/lib/translate";
 /**
  * "Notify me when it's back in stock". Signed-in shoppers use their account
  * email; guests supply one. Idempotent: asking twice never creates a second
@@ -12,7 +13,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
   try {
     const ip = getClientIp(req);
     if (!rateLimit(`stock-notify:${ip}`, 15, 10 * 60 * 1000).allowed) {
-      return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
+      return NextResponse.json({ error: translate("api.tooManyRequestsPleaseTryAgain2") }, { status: 429 });
     }
 
     const body = await req.json().catch(() => ({}));
@@ -21,10 +22,10 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
 
     if (!productId) {
-      return NextResponse.json({ error: "Product is required." }, { status: 400 });
+      return NextResponse.json({ error: translate("api.productIsRequired2") }, { status: 400 });
     }
     if (!EMAIL_RE.test(email) || email.length > 254) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+      return NextResponse.json({ error: translate("common.invalidEmail") }, { status: 400 });
     }
 
     const product = await prisma.product.findFirst({
@@ -32,7 +33,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       select: { id: true, stock: true },
     });
     if (!product) {
-      return NextResponse.json({ error: "Product not found." }, { status: 404 });
+      return NextResponse.json({ error: translate("api.productNotFound2") }, { status: 404 });
     }
 
     // Already available — no need to wait; let the page tell the shopper.
@@ -50,6 +51,6 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("[NOTIFY_STOCK_POST]", error);
-    return NextResponse.json({ error: "Could not save your request. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: translate("shop.product.details.notify.error") }, { status: 500 });
   }
 }

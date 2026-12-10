@@ -171,17 +171,69 @@ export const en = {
       totalRevenue: "Total Revenue",
       activeOrders: "Active Orders",
       totalCustomers: "Total Customers",
-      lowStock: "Low Stock",
+      failedLoad: "Failed to load the executive summary.",
+      priorityOrders: "Priority Orders",
+      noRecentOrders: "No recent orders",
+      inventoryAlerts: "Inventory Alerts",
+      inventorySecured: "Inventory Secured",
+      lowStockUnits: "Low stock: {count} units left",
     },
     customers: {
       role: "Role",
+      connoisseur: "Connoisseur",
+      joined: "Joined",
+      empty: "No customers found matching your criteria.",
     },
     reviews: {
       remove: "Remove Review",
       rating: "Rating",
+      noComment: "No comment",
+      loadError: "Failed to load reviews",
+      removed: "Review removed",
+      removeError: "Failed to remove review",
+      total: "Total Reviews",
+      avgRating: "Avg Rating",
+      fiveStar: "5-Star",
+      removeDescription: "This review will be permanently hidden from the product page. This cannot be undone.",
+      empty: "No reviews found.",
     },
     orders: {
       grandTotal: "Grand Total",
+      confirmPayment: "Confirm Payment",
+      markShipped: "Mark as Shipped",
+      markDelivered: "Mark as Delivered",
+      cancelOrder: "Cancel Order",
+      dateRange: "Date Range",
+      contact: "Contact:",
+      orderComposition: "Order Composition",
+      shippingLogistics: "Shipping Logistics",
+      financialSummary: "Financial Summary",
+      hideDetails: "Hide Details",
+      viewDetails: "View Details",
+      searchPlaceholder: "Search order ID or customer...",
+      empty: "No orders found matching your criteria.",
+      noAddress: "No address provided",
+      noPhone: "No phone provided",
+      shippedOn: "Shipped:",
+      deliveredOn: "Delivered:",
+      statusUpdated: "Order {status} successfully",
+      statusUpdateError: "Failed to update order status",
+    },
+    waitlist: {
+      title: "Waitlist",
+      subscribersLabel: "Subscribers",
+      subscriber: "subscriber",
+      subscribers: "subscribers",
+      notified: "Notified",
+      sendButton: "Send launch email",
+      sending: "Sending…",
+      confirmTitle: "Send launch email?",
+      confirmDescription: "This emails the launch announcement with a personal 10% coupon to {count} {subscribers} who haven't been notified yet. This cannot be undone.",
+      confirmButton: "Send now",
+      sent: "Launch email sent to {count} {subscribers}.",
+      someFailed: "{count} failed — try again to retry.",
+      sendFailed: "Failed to send.",
+      sendError: "Failed to send launch emails.",
     },
     sidebar: {
       overview: "Overview",
@@ -197,8 +249,27 @@ export const en = {
         all: "All Status",
         expired: "Expired"
       },
+      types: {
+        percentage: "Percentage",
+        fixed: "Fixed Amount",
+      },
+      new: {
+        title: "Create Discount",
+        subtitle: "Design an exclusive offer for your patrons.",
+        offerDetails: "Offer Details",
+        codeHint: "Patrons will enter this code at checkout.",
+        discountType: "Discount Type",
+        validityScope: "Validity & Scope",
+        publishing: "Publishing",
+        initialStatus: "Initial Status",
+        scheduled: "Scheduled",
+        createOffer: "Create Offer",
+        creating: "Curating...",
+        createFailed: "Failed to create discount",
+        createError: "Could not create the promotional offer.",
+        note: "Note: Once created, coupon codes are unique identifiers for your promotions and should be handled with care to maintain the house's exclusivity.",
+      },
       table: {
-        code: "Coupon Code",
         usage: "Usage",
         expires: "Expires",
       },
@@ -212,6 +283,14 @@ export const en = {
         titleEdit: "Modify Discount",
         descCreate: "Design an exclusive offer for your most valued patrons.",
         descEdit: "Refine the terms of this exclusive offer.",
+        placeholders: {
+          code: "e.g., ROYAL20",
+          usageLimit: "Unlimited",
+        },
+        validation: {
+          codeRequired: "Code is required",
+          valueRequired: "Value is required",
+        },
         labels: {
           code: "Coupon Code",
           usageLimit: "Usage Limit",
@@ -225,13 +304,15 @@ export const en = {
           createSuccess: "Discount created successfully.",
           updateSuccess: "Discount updated successfully.",
         }
-      }
+      },
+      never: "Never",
+      messages: {
+        deleteSuccess: "Discount deleted successfully.",
+        deleteError: "Could not delete the discount.",
+      },
     },
     categories: {
       newCategory: "New Category",
-      table: {
-        collection: "Collection",
-      },
       empty: "No collections match your search.",
       messages: {
         deleteSuccess: "Collection removed successfully",
@@ -286,7 +367,6 @@ export const en = {
         desc: "Add exhibitions, shoots, or pop-ups. Location opens in Google Maps.",
         labels: {
           title: "Title",
-          description: "Description",
           location: "Google Maps Link",
           locationHint: "(name & city are read from the link)",
           startDate: "Start Date",
@@ -300,9 +380,6 @@ export const en = {
           description: "Tell people about this event...",
           location: "Paste a Google Maps link",
         },
-        buttons: {
-          add: "Add Exhibition",
-        },
         messages: {
           updated: "Exhibition updated",
           added: "Exhibition added",
@@ -312,6 +389,7 @@ export const en = {
         title: "Delete Exhibition",
         description: "Are you sure you want to delete \"{title}\"?",
       },
+      viewOnMap: "View on map",
     },
     products: {
       newProduct: "New Product",
@@ -320,23 +398,17 @@ export const en = {
       noResults: "No masterpieces match your current search criteria.",
       doubleClick: "Double click to edit",
       columns: {
-        product: "Product",
         price: "Final Price",
       },
       status: {
-        lowStock: "Low Stock",
         allStock: "All Stock",
       },
       categories: {
         all: "All Categories",
       },
-      actions: {
-        remove: "Remove",
-      },
       delete: {
         title: "Remove Masterpiece",
         description: "Are you sure you want to remove this product from the catalog? This action cannot be undone.",
-        confirm: "Remove",
         success: "Masterpiece removed from the catalog.",
       },
       messages: {
@@ -345,8 +417,51 @@ export const en = {
         featuredSuccess: "Marked as Featured",
         unfeaturedSuccess: "Removed from Featured",
       },
+      form: {
+        titleCreate: "New Masterpiece",
+        titleEdit: "Refine Masterpiece",
+        subtitleEdit: "Update the details of your artisanal creation.",
+        name: "Product Name",
+        namePlaceholder: "e.g., Aurelia Diamond Ring",
+        descriptionPlaceholder: "Describe the inspiration, materials, and craftsmanship...",
+        selectCategory: "Select Category",
+        finalPrice: "Final Price (₹)",
+        discountPercent: "Discount (%)",
+        actualPrice: "Actual Price (before discount)",
+        stockCount: "Stock Count",
+        initialStock: "Initial Stock",
+        featured: "Featured Product",
+        featuredHint: "Show in featured collection",
+        limitedDrop: "Limited Drop",
+        limitedDropHint: "Highlight as limited / scarce piece",
+        preserving: "Preserving...",
+        update: "Update Masterpiece",
+        publish: "Publish Masterpiece",
+        discardChanges: "Discard Changes",
+        discardDraft: "Discard Draft",
+        loadProductError: "Failed to load masterpiece details",
+        loadCategoriesError: "Failed to load categories",
+        updateSuccess: "Masterpiece updated successfully",
+        createSuccess: "Masterpiece added to collection successfully",
+        updateError: "Failed to update product",
+        createError: "Failed to add product",
+      },
+      colors: {
+        enable: "Add color variants",
+        enableHint: "Turn on to add color variants, each with its own images.",
+        single: "color",
+        plural: "colors",
+        defaultName: "Color {n}",
+        empty: "No color variants added. Click \"Add\" to create one with its own images. Price is shared across all colors.",
+        pick: "Pick color — name auto-fills",
+        second: "Second color",
+        removeSecond: "Remove second color",
+        addSecond: "Add a second color (two-tone)",
+        namePlaceholder: "Color name (e.g. Midnight Black)",
+        remove: "Remove this color",
+        images: "Images for this color",
+      },
       bulk: {
-        title: "Bulk Upload",
         applyAll: "Apply Same Value to All Rows",
         applyBtn: "Apply to All",
         labels: {
@@ -379,7 +494,6 @@ export const en = {
         buttons: {
           addAnother: "Add Another Product",
           uploading: "Uploading...",
-          upload: "Upload",
         },
         stats: {
           published: "published",
@@ -398,7 +512,8 @@ export const en = {
           maxImages: "Max 4 images per product.",
           failed: "Failed",
         }
-      }
+      },
+      uncategorized: "Uncategorized",
     }
   },
   auth: {
@@ -450,14 +565,17 @@ export const en = {
       showPassword: "Show password",
       hidePassword: "Hide password",
       processing: "Processing...",
-      back: "Back",
       brandTagline: "Culture Signature by Jalpa Thakkar",
-    }
+    },
+    passwordStrength: {
+      tooShort: "Too short",
+      weak: "Weak",
+      fair: "Fair",
+      good: "Good",
+      strong: "Strong",
+    },
   },
   account: {
-    layout: {
-      heading: "My Account",
-    },
     orders: {
       heading: "Order History",
       emptyDescription: "No orders yet. Start shopping!",
@@ -471,18 +589,12 @@ export const en = {
       notFound: "Order not found",
       backToOrders: "Back to Orders",
       placedOn: "Placed On",
-      itemsLabel: "Items",
       itemSingular: "item",
       itemPlural: "items",
       qty: "Qty",
       yourReview: "Your review",
-      subtotal: "Subtotal",
-      orderItems: "Order Items",
       hide: "Hide",
       details: "Details",
-      table: {
-        date: "Date",
-      },
       status: {
         pending: "Pending",
         paid: "Paid",
@@ -493,8 +605,6 @@ export const en = {
       tracker: {
         placed: "Order Placed",
         paid: "Payment Confirmed",
-        shipped: "Shipped",
-        delivered: "Delivered",
         cancelled: "Order Cancelled",
         cancelledDesc: "This order has been cancelled. If you have any questions, please contact support.",
         current: "Current",
@@ -561,15 +671,7 @@ export const en = {
     common: {
       discoverCollection: "Discover Collection",
     },
-    sidebar: {
-      overview: "My Account",
-    },
-    mobileHeader: {
-      admin: "Admin",
-      userAlt: "User",
-    },
     review: {
-      button: "Review",
       title: "Write a Review",
       subtitle: "Sharing your experience with the {name}.",
       rating: "Your Rating",
@@ -584,7 +686,6 @@ export const en = {
   nav: {
     account: {
       adminPanel: "Admin Panel",
-      myAccount: "My Account",
       signOut: "Sign Out",
       signOutConfirm: "Are you sure you want to end your current session?",
       label: "Account",
@@ -598,9 +699,11 @@ export const en = {
       newArrivals: "New Arrivals",
       collections: "Collections",
       cart: "Cart",
+      bag: "Bag",
     },
     searchTeaser: "Search earrings, neck pieces...",
     viewAllCategories: "View All Categories",
+    menu: "Menu",
   },
   cart: {
     goToBag: "Go to shopping bag",
@@ -617,7 +720,6 @@ export const en = {
       moveToWishlist: "Move all to Wishlist",
     },
     summary: {
-      remove: "Remove",
       signInToCheckout: "Sign In to Checkout",
       processing: {
         verifyingTitle: "Confirming Payment",
@@ -633,7 +735,6 @@ export const en = {
       finalTotal: "Final Total",
       promotionalCode: "Promotional Discount",
       codePlaceholder: "ENTER CODE",
-      apply: "Apply",
       proceedToCheckout: "Proceed to Checkout",
       finalizeAcquisition: "Place Order",
       footerNote: "Free shipping above ₹{threshold}. Delivery in 4–8 working days. Securely processed via Razorpay.",
@@ -645,8 +746,7 @@ export const en = {
       whatsappFallback: {
         title: "Payment Failed",
         description: "We couldn't process your payment. Would you like to continue your order over WhatsApp instead?",
-        confirm: "Continue via WhatsApp",
-        cancel: "Try Again"
+        confirm: "Continue via WhatsApp"
       },
       messages: {
         invalidCode: "Please enter a valid promotional code.",
@@ -682,8 +782,13 @@ export const en = {
         trackOrder: "Track Order",
         continueExploring: "Continue Exploring",
         breadcrumb: "Success",
-      }
+      },
+      returnToBag: "Return to Bag",
+      title: "Checkout",
     },
+    stockLimit: "Only {count} {items} available in stock.",
+    addError: "Failed to add to cart",
+    updateError: "Failed to update quantity",
   },
   home: {
     hero: {
@@ -698,17 +803,14 @@ export const en = {
       title: "Shop By Category",
       heading: "Explore Our Collections",
       shopAll: "Shop All",
-      pieces: "Items"
     },
     featured: {
       title: "Iconic Items",
       subtitle: "Handcrafted Legacy",
     },
     newArrivals: {
-      title: "New Arrivals",
       subtitle: "Just In",
       empty: "New items coming soon.",
-      viewMore: "View All"
     },
     trust: {
       delivery: {
@@ -731,7 +833,6 @@ export const en = {
     celebSpotting: {
       title: "Celeb Spotting",
       subtitle: "Spotted in Culture Signature",
-      imageAlt: "Spotted in Culture Signature",
       fullscreenAlt: "Fullscreen view"
     },
     faq: {
@@ -740,7 +841,6 @@ export const en = {
       breadcrumb: "FAQ",
       ctaTitle: "Still have questions?",
       ctaDescription: "Our team is happy to help with anything not covered here.",
-      ctaButton: "Contact Us",
       questions: [
         {
           question: "How do I care for my jewelry?",
@@ -762,7 +862,6 @@ export const en = {
     }
   },
   shop: {
-    subtitle: "Collections",
     showing: "Showing {count} items",
     noMatches: "No matches found in the current collection.",
     clearFilters: "Clear all filters",
@@ -777,7 +876,6 @@ export const en = {
       onSale: "On Sale",
       noCategories: "No categories found",
       priceRange: "Price Range",
-      product: "Product",
       apply: "Apply Filters",
       clearAll: "Clear All Filters",
       filter: "Filter",
@@ -794,14 +892,12 @@ export const en = {
       off: "OFF",
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
-      defaultCollection: "Collection",
       viewCollection: "View Collection",
       details: {
         notFound: "Product not found.",
         relatedTitle: "Complete the Look",
         relatedSubtitle: "You May Also Like",
         shippingNote: "Free worldwide shipping on all orders over ₹10,000.",
-        addToCollection: "Add to Cart",
         color: "Color",
         onlyLeft: "Only {count} left",
         soldOut: "Sold out",
@@ -841,10 +937,7 @@ export const en = {
           verifiedBuyer: "Verified Buyer",
           title: "Customer Reviews",
           basedOn: "Based on {count}",
-          reviewSingular: "Review",
-          reviewPlural: "Reviews",
           shareExperience: "Share your experience",
-          customer: "Customer",
         },
         buyNow: "Buy Now",
       }
@@ -857,18 +950,7 @@ export const en = {
       sections: {
         explore: {
           title: "Explore",
-          home: "Home",
-          about: "About Us",
-          contact: "Contact Us",
-          faq: "FAQ",
         },
-        legal: {
-          title: "Legal",
-          privacy: "Privacy Policy",
-          refund: "Return & Refund Policy",
-          shipping: "Shipping Policy",
-          terms: "Terms & Conditions",
-        }
       }
     }
   },
@@ -880,6 +962,8 @@ export const en = {
     viewFullscreen: "View {alt} fullscreen",
     decreaseQuantity: "Decrease quantity",
     increaseQuantity: "Increase quantity",
+    add: "Add",
+    description: "Description",
     continue: "Continue",
     breadcrumb: "Breadcrumb",
     brandName: "Culture Signature",
@@ -928,12 +1012,47 @@ export const en = {
       zipCode: "Pin Code / Zip Code",
       enterZip: "Enter zip code",
     },
+    tryAgain: "Try Again",
+    viewAll: "View All",
+    id: "ID",
+    customer: "Customer",
+    anonymous: "Anonymous",
+    subtotal: "Subtotal",
+    items: "Items",
+    date: "Date",
+    amount: "Amount",
+    product: "Product",
+    remove: "Remove",
+    all: "All",
+    noRecords: "No records found.",
+    saving: "Saving...",
+    apply: "Apply",
+    rowsPerPage: "Rows per page:",
+    maxImages: "You can only upload up to {count} images.",
+    imageSaved: "Image saved",
+    imageUploadFailed: "Failed to upload image",
+    drop: "Drop",
+    upload: "Upload",
+    noImage: "No image",
+    back: "Back",
+    user: "User",
+    lowStock: "Low Stock",
+    admin: "Admin",
+    orderItems: "Order Items",
+    pending: "Pending",
+    review: "Review",
+    reviews: "Reviews",
+    collection: "Collection",
+    myAccount: "My Account",
+    adjustImage: "Adjust Image",
   },
   wishlist: {
     breadcrumb: "Your Wishlist",
     emptyTitle: "Your wishlist is empty",
     emptyDescription: "Browse our collection and save your favorites here.",
     explore: "Explore Collection",
+    addError: "Couldn't add to wishlist. Please try again.",
+    updateError: "Couldn't update wishlist. Please try again.",
   },
   search: {
     label: "Search",
@@ -947,7 +1066,6 @@ export const en = {
     emptyDescription: "Try a different search term or browse our collections.",
   },
   collections: {
-    subtitle: "Categories",
     empty: "Our curations are being prepared for your view.",
   },
   about: {
@@ -1025,7 +1143,6 @@ export const en = {
   },
   legal: {
     shipping: {
-      breadcrumb: "Shipping Policy",
       title: "Shipping Policy",
       subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
       sections: {
@@ -1047,7 +1164,6 @@ export const en = {
       }
     },
     privacy: {
-      breadcrumb: "Privacy Policy",
       title: "Privacy Policy",
       subtitle: "Your trust is our most precious masterpiece. Learn how we protect your information.",
       lastUpdated: "Last Updated: 14 September 2026",
@@ -1057,6 +1173,12 @@ export const en = {
         "By using our website, you acknowledge that you have read and understood this Privacy Policy."
       ],
       sections: PRIVACY_SECTIONS,
+      contactLabels: {
+        website: "Website:",
+        email: "Email:",
+        phone: "Phone:",
+        address: "Address:",
+      },
     },
     terms: {
       breadcrumb: "Terms of Service",
@@ -1070,7 +1192,107 @@ export const en = {
         liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
       }
     }
-  }
+  },
+  errors: {
+    network: "Can't reach the server. Check your internet connection and try again.",
+    offline: "You're offline. Some things won't work until your connection is back.",
+    sessionExpired: "Your session has expired. Please sign in again.",
+    server: "Something went wrong on our side. Please try again in a moment.",
+    generic: "That didn't work. Please try again.",
+  },
+  social: {
+    instagram: "Instagram",
+    whatsapp: "WhatsApp",
+    facebook: "Facebook",
+    pinterest: "Pinterest",
+    linkedin: "LinkedIn",
+  },
+  pwa: {
+    newIn: "New In",
+    titles: {
+      bag: "My Bag",
+      product: "Product Detail",
+      wishlist: "My Wishlist",
+      contact: "Contact",
+    },
+    installTitle: "Add to Home Screen",
+    installDescription: "Install Culture Signature for the best experience",
+  },
+  announcement: {
+    message: "Free Shipping on all orders over ₹2,000  •  New Collection Available Now  •  ",
+  },
+  seo: {
+    home: {
+      title: "Culture Signature by Jalpa Thakkar | Luxury Jewellery & Timepieces",
+      description: "Culture Signature by Jalpa Thakkar — experience the pinnacle of artisanal craftsmanship and timeless elegance.",
+    },
+    openGraphDescription: "Culture Signature by Jalpa Thakkar — luxury jewellery & fashion, artisanal craftsmanship, timeless elegance.",
+    productNotFound: "Product Not Found | Culture Signature",
+  },
+  api: {
+    internalServerError: "Internal server error",
+    productNotFound: "Product not found",
+    unauthorized: "Unauthorized",
+    missingRequiredFields: "Missing required fields",
+    couponCodeAlreadyExists: "Coupon code already exists",
+    productNameMustBe50Characters: "Product name must be 50 characters or fewer",
+    descriptionMustBe255CharactersOr: "Description must be 255 characters or fewer",
+    cannotDeleteProductAssociatedWithOrders: "Cannot delete product associated with orders. Consider reducing stock to zero instead.",
+    deleted: "Deleted",
+    idIsRequired: "ID is required",
+    statusIsRequired: "Status is required",
+    failedToFetchReviews: "Failed to fetch reviews",
+    failedToLoadWaitlistStats: "Failed to load waitlist stats.",
+    tooManyOrderAttemptsPleaseTry: "Too many order attempts. Please try again later.",
+    missingOrderInformation: "Missing order information",
+    paymentVerificationRequired: "Payment verification required",
+    paymentCouldNotBeVerified: "Payment could not be verified",
+    thisPaymentHasAlreadyBeenRecorded: "This payment has already been recorded",
+    paymentAmountDoesNotMatchOrder: "Payment amount does not match order total",
+    invalidPromotionalCode: "Invalid promotional code",
+    thisPromotionalCodeHasExpired: "This promotional code has expired",
+    tooManyRequestsPleaseTryAgain: "Too many requests. Please try again later.",
+    nameEmailAndMessageAreRequired: "Name, email and message are required.",
+    failedToSubmitInquiry: "Failed to submit inquiry.",
+    noFileUploaded: "No file uploaded",
+    onlyJpegPngWebpGifOr: "Only JPEG, PNG, WebP, GIF, or AVIF images are allowed",
+    fileExceedsThe8mbSizeLimit: "File exceeds the 8MB size limit",
+    cloudinaryUploadFailed: "Cloudinary upload failed",
+    invalidCloudinaryUrl: "Invalid Cloudinary url",
+    couldNotResolvePublicId: "Could not resolve public id",
+    cloudinaryDeleteFailed: "Cloudinary delete failed",
+    customerDetailsAreRequired: "Customer details are required",
+    invalidOrderAmount: "Invalid order amount",
+    requiredFieldsAreMissing: "Required fields are missing",
+    addressNotFound: "Address not found",
+    productIsRequired: "Product is required",
+    ratingMustBeBetween1And: "Rating must be between 1 and 5.",
+    userNotFound: "User not found",
+    youCanOnlyReviewProductsYou: "You can only review products you have purchased.",
+    youHaveAlreadyReviewedThisProduct: "You have already reviewed this product.",
+    failedToCreateReview: "Failed to create review",
+    productIdRequired: "Product ID required",
+    thisItemIsOutOfStock: "This item is out of stock.",
+    failedToSubscribePleaseTryAgain: "Failed to subscribe. Please try again.",
+    tooManyRequestsPleaseTryAgain2: "Too many requests. Please try again shortly.",
+    productIsRequired2: "Product is required.",
+    productNotFound2: "Product not found.",
+    tooManySignupAttemptsPleaseTry: "Too many signup attempts. Please try again later.",
+    nameEmailAndPasswordAreRequired: "Name, email and password are required",
+    verificationCodeIsRequired: "Verification code is required",
+    verificationCodeIsInvalidOrHas: "Verification code is invalid or has expired",
+    tooManyAttemptsPleaseRequestA: "Too many attempts. Please request a new code.",
+    anAccountWithThisEmailAlready: "An account with this email already exists",
+    accountCreatedSuccessfully: "Account created successfully",
+    accountDeletedSuccessfully: "Account deleted successfully",
+    tooManyCodesRequestedPleaseTry: "Too many codes requested. Please try again later.",
+    weCouldnTSendTheVerification: "We couldn't send the verification email right now. Please try again later.",
+    failedToSendVerificationCode: "Failed to send verification code",
+    noItemsProvided: "No items provided.",
+    oneOrMoreItemsAreNo: "One or more items are no longer available.",
+    internalServerError2: "Internal Server Error",
+    aValidEmailIsRequired: "A valid email is required",
+  },
 };
 
 export type Translations = typeof en;

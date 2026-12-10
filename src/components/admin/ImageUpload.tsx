@@ -42,7 +42,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
       if (value.length + acceptedFiles.length > maxFiles) {
-        toast.error(`You can only upload up to ${maxFiles} images.`);
+        toast.error(t("common.maxImages", { count: maxFiles }));
         return;
       }
       setPendingFiles(acceptedFiles);
@@ -87,9 +87,9 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
       } else {
         onChange([...value, url]);
       }
-      toast.success("Image saved");
+      toast.success(t("common.imageSaved"));
     } catch {
-      toast.error("Failed to upload image");
+      toast.error(t("common.imageUploadFailed"));
     } finally {
       setIsUploading(false);
       if (editingIndex !== null) {
@@ -171,7 +171,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
             <Upload className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-muted-foreground group-hover:text-primary transition-colors`} />
           )}
           <span className="text-[8px] uppercase tracking-widest font-bold text-muted-foreground">
-            {isDragActive ? "Drop" : "Upload"}
+            {isDragActive ? t("common.drop") : t("common.upload")}
           </span>
         </div>
       )}

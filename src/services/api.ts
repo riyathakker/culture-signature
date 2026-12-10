@@ -1,6 +1,7 @@
 import { ApiError, NETWORK_ERROR, SERVER_ERROR, SESSION_EXPIRED } from "@/lib/errors";
 import { handleSessionExpired } from "@/lib/sessionExpiry";
 
+import { translate } from "@/lib/translate";
 interface ApiOptions {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   endpoint: string;
@@ -44,7 +45,7 @@ export async function api<T>({
       throw new ApiError(SESSION_EXPIRED, 401);
     }
     const errorData = await response.json().catch(() => ({}));
-    const fallback = response.status >= 500 ? SERVER_ERROR : "That didn't work. Please try again.";
+    const fallback = response.status >= 500 ? SERVER_ERROR : translate("errors.generic");
     throw new ApiError(errorData.error || errorData.message || fallback, response.status);
   }
 

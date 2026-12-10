@@ -25,6 +25,7 @@ import { PWAInstallPrompt } from "@/components/pwa/PWAInstallPrompt";
 import NextTopLoader from "nextjs-toploader";
 import { auth } from "@/auth";
 
+import { translate } from "@/lib/translate";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -37,22 +38,22 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatu
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Culture Signature by Jalpa Thakkar | Luxury Jewellery & Timepieces",
-  description: "Culture Signature by Jalpa Thakkar — experience the pinnacle of artisanal craftsmanship and timeless elegance.",
+  title: translate("seo.home.title"),
+  description: translate("seo.home.description"),
   //  manifest: "/manifest.json", //restore when lauch
 
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Culture Signature by Jalpa Thakkar",
+    title: translate("auth.common.brandTagline"),
   },
   formatDetection: { telephone: false },
   themeColor: "#1a1a1a",
   openGraph: {
     type: "website",
-    title: "Culture Signature by Jalpa Thakkar",
-    description: "Culture Signature by Jalpa Thakkar — luxury jewellery & fashion, artisanal craftsmanship, timeless elegance.",
-    siteName: "Culture Signature by Jalpa Thakkar",
+    title: translate("auth.common.brandTagline"),
+    description: translate("seo.openGraphDescription"),
+    siteName: translate("auth.common.brandTagline"),
   },
   icons: {
     icon: "/icons/icon-32.png",

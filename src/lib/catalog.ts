@@ -12,7 +12,7 @@ import prisma from "@/lib/prisma";
  * purged immediately by `invalidateCatalog()`, which every write path
  * (admin product/category edits, order placement and payment) calls.
  */
-export const CATALOG_TAG = "catalog";
+const CATALOG_TAG = "catalog";
 const CATALOG_REVALIDATE_SECONDS = 60;
 const cacheOpts = { revalidate: CATALOG_REVALIDATE_SECONDS, tags: [CATALOG_TAG] };
 
@@ -27,7 +27,7 @@ export function invalidateCatalog() {
 }
 
 // Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
-export const NEW_ARRIVALS_LIMIT = 12;
+const NEW_ARRIVALS_LIMIT = 12;
 
 export const getHomeSections = unstable_cache(
   async () => {
@@ -85,7 +85,7 @@ export const getRelatedProducts = unstable_cache(
   cacheOpts
 );
 
-export interface ShopPageQuery {
+interface ShopPageQuery {
   page: number;
   pageSize: number;
   categoryIds: string[];

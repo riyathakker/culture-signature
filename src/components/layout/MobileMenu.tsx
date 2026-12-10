@@ -126,13 +126,13 @@ export function MobileMenu() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={
-            <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label="Menu" />
+            <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label={t("nav.menu")} />
           }
         />
         <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0">
           <SheetHeader className="px-6 py-4 border-b">
             <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
-              Culture Signature
+              {t("common.brandName")}
             </SheetTitle>
           </SheetHeader>
 
@@ -237,7 +237,7 @@ export function MobileMenu() {
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-foreground">
-                      {session?.user?.name || t("nav.account.myAccount")}
+                      {session?.user?.name || t("common.myAccount")}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {session?.user?.email}
@@ -252,7 +252,7 @@ export function MobileMenu() {
                     className="flex flex-col items-center gap-1.5 rounded-xl bg-secondary/30 py-3 text-xs text-foreground transition-colors hover:bg-secondary/50"
                   >
                     <Package className="w-4 h-4" />
-                    Orders
+                    {t("admin.sidebar.orders")}
                   </Link>
                   <Link
                     href="/wishlist"
@@ -260,7 +260,7 @@ export function MobileMenu() {
                     className="flex flex-col items-center gap-1.5 rounded-xl bg-secondary/30 py-3 text-xs text-foreground transition-colors hover:bg-secondary/50"
                   >
                     <Heart className="w-4 h-4" />
-                    Wishlist
+                    {t("nav.wishlist")}
                   </Link>
                   <Link
                     href={ROUTES.SHOPPING_BAG}

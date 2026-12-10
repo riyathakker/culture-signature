@@ -12,6 +12,7 @@ import {
   type RequestedItem,
 } from "@/lib/orderPricing";
 
+import { translate } from "@/lib/translate";
 // If a logged-in customer has no saved addresses yet, save the address they
 // just ordered with and mark it as their default. Best-effort: never block the
 // order if this fails.
@@ -46,7 +47,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
   const ip = getClientIp(req);
   const { allowed } = rateLimit(`orders:${ip}`, 10, 10 * 60 * 1000);
   if (!allowed) {
-    return NextResponse.json({ error: "Too many order attempts. Please try again later." }, { status: 429 });
+    return NextResponse.json({ error: translate("api.tooManyOrderAttemptsPleaseTry") }, { status: 429 });
   }
 
   try {
@@ -54,7 +55,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       await req.json();
 
     if (!items?.length || !shippingAddress) {
-      return NextResponse.json({ error: "Missing order information" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.missingOrderInformation") }, { status: 400 });
     }
 
     const isManualOrder = !razorpay_order_id && !razorpay_payment_id && !razorpay_signature;
@@ -125,7 +126,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
     }
 
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return NextResponse.json({ error: "Payment verification required" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.paymentVerificationRequired") }, { status: 400 });
     }
 
     // Server-side truth: verify the Razorpay signature and confirm the payment
@@ -141,10 +142,10 @@ export default async function handler(req: NextRequest & { userId?: string; user
       });
     } catch (verifyError) {
       console.error("[ORDERS_POST] verifyPayment failed", verifyError);
-      return NextResponse.json({ error: "Payment could not be verified" }, { status: 402 });
+      return NextResponse.json({ error: translate("api.paymentCouldNotBeVerified") }, { status: 402 });
     }
     if (!verification.success) {
-      return NextResponse.json({ error: "Payment could not be verified" }, { status: 402 });
+      return NextResponse.json({ error: translate("api.paymentCouldNotBeVerified") }, { status: 402 });
     }
 
     // Reject if this payment has already been used to create an order.
@@ -152,7 +153,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       where: { OR: [{ paymentId: razorpay_payment_id }, { paymentOrderId: razorpay_order_id }] },
     });
     if (existingOrder) {
-      return NextResponse.json({ error: "This payment has already been recorded" }, { status: 409 });
+      return NextResponse.json({ error: translate("api.thisPaymentHasAlreadyBeenRecorded") }, { status: 409 });
     }
 
     const requestedItems = items as RequestedItem[];
@@ -181,7 +182,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       Math.abs(verification.amountPaid - totals.total) > AMOUNT_TOLERANCE
     ) {
       console.error("[ORDERS_POST] amount mismatch", { razorpay_order_id, amountPaid: verification.amountPaid, expected: totals.total });
-      return NextResponse.json({ error: "Payment amount does not match order total" }, { status: 409 });
+      return NextResponse.json({ error: translate("api.paymentAmountDoesNotMatchOrder") }, { status: 409 });
     }
 
     // Precompute stock mutations OUTSIDE the transaction (using the products

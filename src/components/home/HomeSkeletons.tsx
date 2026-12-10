@@ -1,5 +1,4 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { Container } from "@/components/layout/Container";
 
 /** Centered eyebrow + heading, mirrors <SectionTitle align="center" />. */
 function SectionTitleSkeleton() {

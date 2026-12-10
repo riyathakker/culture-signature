@@ -47,7 +47,7 @@ export function UserMenu({
   const menuItems = useMemo(
     () => isAdmin
       ? [{ href: "/admin", label: t("nav.account.adminPanel"), icon: LayoutDashboard }]
-      : [{ href: "/account", label: t("nav.account.myAccount"), icon: User }],
+      : [{ href: "/account", label: t("common.myAccount"), icon: User }],
     [isAdmin, t]
   );
 

@@ -92,7 +92,7 @@ export function ReviewModal({ productId, productName, orderId, onSuccess }: Revi
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button variant="outline" size="sm" className="text-spaced-bold gap-2">
-          <Star className="w-3 h-3" /> {t("account.review.button")}
+          <Star className="w-3 h-3" /> {t("common.review")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md bg-background border-none">

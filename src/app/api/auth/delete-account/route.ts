@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export async function POST() {
   try {
     const session = await auth();
 
     if (!session?.user?.id) {
-      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ message: translate("api.unauthorized") }, { status: 401 });
     }
 
     const userId = session.user.id;
@@ -40,9 +41,9 @@ export async function POST() {
       }),
     ]);
 
-    return NextResponse.json({ message: "Account deleted successfully" });
+    return NextResponse.json({ message: translate("api.accountDeletedSuccessfully") });
   } catch (error: any) {
     console.error("Delete account error:", error);
-    return NextResponse.json({ message: error.message || "Internal server error" }, { status: 500 });
+    return NextResponse.json({ message: error.message || translate("api.internalServerError") }, { status: 500 });
   }
 }

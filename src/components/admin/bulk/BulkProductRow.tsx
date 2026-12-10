@@ -185,7 +185,7 @@ export function BulkProductRow({
                   onCheckedChange={(v) => onUpdate({ enableColors: v })}
                   disabled={disabled || row.status === "success"}
                 />
-                <span className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">Add color variants</span>
+                <span className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">{t("admin.products.colors.enable")}</span>
               </label>
 
               {row.enableColors && (
@@ -206,7 +206,7 @@ export function BulkProductRow({
                       )}
                     >
                       <span className="w-3 h-3 rounded-full border border-border/50" style={swatchStyle(c.hex, c.hex2)} />
-                      {c.name?.trim() || `Color ${ci + 1}`}
+                      {c.name?.trim() || t("admin.products.colors.defaultName", { n: ci + 1 })}
                     </button>
                   );
                 })}
@@ -219,7 +219,7 @@ export function BulkProductRow({
                   }}
                   className="flex items-center gap-1 h-8 px-2.5 rounded-full border border-dashed border-primary/50 text-[10px] uppercase tracking-widest font-bold text-primary hover:bg-primary/5 transition-colors disabled:opacity-40"
                 >
-                  <Plus className="w-3 h-3" /> Add
+                  <Plus className="w-3 h-3" /> {t("common.add")}
                 </button>
               </div>
 
@@ -244,7 +244,7 @@ export function BulkProductRow({
                           update({ hex: newHex, ...(isAutoNamed ? { name: autoName(newHex, c.hex2) } : {}) });
                         }}
                         className="w-9 h-9 rounded cursor-pointer border border-border/50 p-0.5 bg-transparent"
-                        title="Pick color — name auto-fills"
+                        title={t("admin.products.colors.pick")}
                       />
                       {c.hex2 ? (
                         <div className="relative">
@@ -257,14 +257,14 @@ export function BulkProductRow({
                               update({ hex2: newHex2, ...(isAutoNamed ? { name: autoName(c.hex, newHex2) } : {}) });
                             }}
                             className="w-9 h-9 rounded cursor-pointer border border-border/50 p-0.5 bg-transparent"
-                            title="Second color"
+                            title={t("admin.products.colors.second")}
                           />
                           <button
                             type="button"
                             disabled={locked}
                             onClick={() => update({ hex2: undefined, ...(isAutoNamed ? { name: autoName(c.hex) } : {}) })}
                             className="absolute -top-1.5 -right-1.5 bg-background border border-border rounded-full p-0.5 text-muted-foreground hover:text-destructive disabled:opacity-40"
-                            title="Remove second color"
+                            title={t("admin.products.colors.removeSecond")}
                           >
                             <X className="w-2.5 h-2.5" />
                           </button>
@@ -275,13 +275,13 @@ export function BulkProductRow({
                           disabled={locked}
                           onClick={() => update({ hex2: "#ffffff", ...(isAutoNamed ? { name: autoName(c.hex, "#ffffff") } : {}) })}
                           className="w-9 h-9 rounded border border-dashed border-primary/50 text-primary hover:bg-primary/5 flex items-center justify-center disabled:opacity-40"
-                          title="Add a second color (two-tone)"
+                          title={t("admin.products.colors.addSecond")}
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       )}
                       <Input
-                        placeholder="Color name (e.g. Midnight Black)"
+                        placeholder={t("admin.products.colors.namePlaceholder")}
                         value={c.name}
                         disabled={locked}
                         onChange={(e) => update({ name: e.target.value })}
@@ -295,13 +295,13 @@ export function BulkProductRow({
                           onUpdate({ colors: row.colors.filter((_, xi) => xi !== ci) });
                         }}
                         className="text-muted-foreground hover:text-destructive disabled:opacity-40 p-1"
-                        title="Remove this color"
+                        title={t("admin.products.colors.remove")}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Images for this color</Label>
+                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">{t("admin.products.colors.images")}</Label>
 
                       {/* Pool / Upload toggle for this color's images */}
                       <div className="flex items-center gap-0 border-b border-border/30">

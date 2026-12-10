@@ -10,10 +10,10 @@ import { ApiError, SERVER_ERROR, getErrorMessage } from "@/lib/errors";
 import { postJson } from "@/lib/http";
 
 export type AuthView = "login" | "signup" | "forgot-password";
-export type AuthField = "name" | "email" | "password" | "code";
-export type AuthErrors = Partial<Record<AuthField, string>>;
+type AuthField = "name" | "email" | "password" | "code";
+type AuthErrors = Partial<Record<AuthField, string>>;
 
-export const RESEND_COOLDOWN = 30;
+const RESEND_COOLDOWN = 30;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Which field a server validation message is about, so it can be shown under that field. */

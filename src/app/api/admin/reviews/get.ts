@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 
+import { translate } from "@/lib/translate";
 export default async function handler() {
     const session = await auth();
 
     if (!session || (session.user as any).role !== "ADMIN") {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
     }
 
     try {
@@ -21,6 +22,6 @@ export default async function handler() {
         return NextResponse.json(reviews);
     } catch (e: any) {
         console.error("[ADMIN_REVIEWS_GET]", e);
-        return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });
+        return NextResponse.json({ error: translate("api.failedToFetchReviews") }, { status: 500 });
     }
 }

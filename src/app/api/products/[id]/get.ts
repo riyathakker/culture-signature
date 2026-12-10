@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export default async function handler(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -14,12 +15,12 @@ export default async function handler(
     });
 
     if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: translate("api.productNotFound") }, { status: 404 });
     }
 
     return NextResponse.json(product);
   } catch (error) {
     console.error("[PUBLIC_PRODUCT_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

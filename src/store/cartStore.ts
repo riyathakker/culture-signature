@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Discount } from "@/types";
 import { CartService } from "@/services/cart";
 
+import { translate } from "@/lib/translate";
 export type CartItem = {
   id: string;
   name: string;
@@ -34,7 +35,6 @@ type CartStore = {
   updateQuantity: (id: string, quantity: number, color?: string) => Promise<void>;
   clearCart: () => Promise<void>;
   setAppliedPromo: (promo: Discount | null) => void;
-  getTotalPrice: () => number;
   getDiscountAmount: () => number;
 };
 
@@ -85,7 +85,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
 
     // Client-side stock check
     if (newQuantity > item.stock) {
-      toast.error(`Only ${item.stock} ${item.stock === 1 ? "item" : "items"} available in stock.`);
+      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }));
       return;
     }
 
@@ -108,7 +108,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
       await CartService.addItem(item.id, item.quantity, item.color);
     } catch (error: any) {
       console.error("Failed to add to cart:", error);
-      toast.error(error.message || "Failed to add to cart");
+      toast.error(error.message || translate("cart.addError"));
       get().fetchCart(); // Re-sync with server
     }
   },
@@ -137,7 +137,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     const item = state.items.find((i) => sameLine(i, id, color));
 
     if (item && quantity > item.stock) {
-      toast.error(`Only ${item.stock} ${item.stock === 1 ? "item" : "items"} available in stock.`);
+      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }));
       return;
     }
 
@@ -153,7 +153,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
       await CartService.updateQuantity(id, quantity, color);
     } catch (error: any) {
       console.error("Failed to update quantity:", error);
-      toast.error(error.message || "Failed to update quantity");
+      toast.error(error.message || translate("cart.updateError"));
       get().fetchCart(); // Re-sync
     }
   },
@@ -170,10 +170,6 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
   },
 
   setAppliedPromo: (promo) => set({ appliedPromo: promo }),
-
-  getTotalPrice: () => {
-    return get().items.reduce((total, item) => total + item.price * item.quantity, 0);
-  },
 
   getDiscountAmount: () => {
     const { items, appliedPromo } = get();

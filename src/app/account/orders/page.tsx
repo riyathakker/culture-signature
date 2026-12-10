@@ -69,7 +69,7 @@ export default function OrdersPage() {
               <TableHeader className="bg-secondary/20">
                 <TableRow>
                   <TableHead className="text-spaced-bold h-14">{t("common.orderId")}</TableHead>
-                  <TableHead className="text-spaced-bold h-14">{t("account.orders.table.date")}</TableHead>
+                  <TableHead className="text-spaced-bold h-14">{t("common.date")}</TableHead>
                   <TableHead className="text-spaced-bold h-14">{t("common.status")}</TableHead>
                   <TableHead className="text-spaced-bold h-14 text-right">{t("common.total")}</TableHead>
                   <TableHead className="h-14"></TableHead>

@@ -150,7 +150,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           order_id: razorpay_order_id,
           amount,
           currency,
-          name: "Culture Signature",
+          name: t("common.brandName"),
           description: t("cart.summary.title"),
           prefill: {
             name: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
@@ -332,7 +332,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 variant="outline"
                 className="h-11 px-6 uppercase tracking-widest text-[10px] border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground transition-all duration-500"
               >
-                {t("cart.summary.remove")}
+                {t("common.remove")}
               </Button>
             ) : (
               <Button
@@ -341,7 +341,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 variant="outline"
                 className="h-11 px-6 uppercase tracking-widest text-[10px] border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500"
               >
-                {isApplying ? <Loader2 className="w-3 h-3 animate-spin" /> : t("cart.summary.apply")}
+                {isApplying ? <Loader2 className="w-3 h-3 animate-spin" /> : t("common.apply")}
               </Button>
             )}
           </div>
@@ -443,7 +443,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         title={t("cart.summary.whatsappFallback.title")}
         description={t("cart.summary.whatsappFallback.description")}
         confirmText={t("cart.summary.whatsappFallback.confirm")}
-        cancelText={t("cart.summary.whatsappFallback.cancel")}
+        cancelText={t("common.tryAgain")}
         isLoading={isWhatsAppFallbackLoading}
       />
     </div>

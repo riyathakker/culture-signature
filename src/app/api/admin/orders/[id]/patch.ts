@@ -4,10 +4,11 @@ import { auth } from "@/auth";
 import { sendOrderStatusUpdate } from "@/lib/email";
 import { invalidateCatalog } from "@/lib/catalog";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -15,7 +16,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const { status } = await req.json();
 
     if (!status) {
-      return NextResponse.json({ error: "Status is required" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.statusIsRequired") }, { status: 400 });
     }
 
     const existing = await prisma.order.findUnique({
@@ -23,7 +24,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       include: { items: true },
     });
     if (!existing) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      return NextResponse.json({ error: translate("account.orders.notFound") }, { status: 404 });
     }
 
     const include = { user: true, items: { include: { product: true } } } as const;
@@ -105,6 +106,6 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     return NextResponse.json(order);
   } catch (error) {
     console.error("[ORDER_PATCH]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

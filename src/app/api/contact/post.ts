@@ -3,18 +3,19 @@ import prisma from "@/lib/prisma";
 import { sendContactInquiry } from "@/lib/email";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest) {
   const ip = getClientIp(req);
   const { allowed } = rateLimit(`contact:${ip}`, 5, 10 * 60 * 1000);
   if (!allowed) {
-    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+    return NextResponse.json({ error: translate("api.tooManyRequestsPleaseTryAgain") }, { status: 429 });
   }
 
   try {
     const { name, email, subject, message } = await req.json();
 
     if (!name?.trim() || !email?.trim() || !message?.trim()) {
-      return NextResponse.json({ error: "Name, email and message are required." }, { status: 400 });
+      return NextResponse.json({ error: translate("api.nameEmailAndMessageAreRequired") }, { status: 400 });
     }
 
     const inquiry = await prisma.inquiry.create({
@@ -31,6 +32,6 @@ export default async function handler(req: NextRequest) {
     return NextResponse.json({ id: inquiry.id }, { status: 201 });
   } catch (e) {
     console.error("[/api/contact]", e);
-    return NextResponse.json({ error: "Failed to submit inquiry." }, { status: 500 });
+    return NextResponse.json({ error: translate("api.failedToSubmitInquiry") }, { status: 500 });
   }
 }

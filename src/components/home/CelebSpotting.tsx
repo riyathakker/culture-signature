@@ -103,7 +103,7 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
         >
           <Image
             src={src}
-            alt={t("home.celebSpotting.imageAlt")}
+            alt={t("home.celebSpotting.subtitle")}
             fill
             sizes="(max-width: 640px) 160px, (max-width: 768px) 224px, 256px"
             className="object-cover"

@@ -35,13 +35,13 @@ export function ProductPageClient({
     const product = {
       ...data,
       image: data.images?.[0] || "/placeholder.jpg",
-      category: data.category?.name || t("shop.product.defaultCollection"),
+      category: data.category?.name || t("common.collection"),
       categoryId: data.categoryId,
       colors,
       details: {
         description: data.description,
         specifications: [
-          { label: t("common.category"), value: data.category?.name || t("shop.product.defaultCollection") },
+          { label: t("common.category"), value: data.category?.name || t("common.collection") },
           { label: t("common.stock"), value: data.stock > 0 ? t("common.inStock") : t("common.outOfStock") },
         ],
         shipping: t("shop.product.details.shippingNote"),
@@ -77,10 +77,10 @@ export function ProductPageClient({
         <Breadcrumbs
           items={[
             from === "categories"
-              ? { label: t("common.categories") || "Categories", href: "/categories" }
+              ? { label: t("common.categories"), href: "/categories" }
               : from === "new-arrivals"
-              ? { label: t("nav.links.newArrivals") || "New Arrivals", href: "/new-arrivals" }
-              : { label: t("nav.links.collections") || "Collections", href: "/collections" },
+              ? { label: t("nav.links.newArrivals"), href: "/new-arrivals" }
+              : { label: t("nav.links.collections"), href: "/collections" },
 
             ...(from === "categories"
               ? [{ label: product.category, href: `/categories/${product.categoryId}` }]

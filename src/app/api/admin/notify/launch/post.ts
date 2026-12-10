@@ -4,10 +4,11 @@ import { auth } from "@/auth";
 import { sendLaunchAnnouncement } from "@/lib/email";
 import { ensureWaitlistCoupon, WAITLIST_DISCOUNT_PERCENT } from "@/lib/waitlistCoupon";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest) {
   const session = await auth();
   if (!session || (session.user as { role?: string }).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -49,6 +50,6 @@ export default async function handler(req: NextRequest) {
     return NextResponse.json({ ok: true, sent, failed: failed.length, failedEmails: failed });
   } catch (e) {
     console.error("[/api/admin/notify/launch POST]", e);
-    return NextResponse.json({ error: "Failed to send launch emails." }, { status: 500 });
+    return NextResponse.json({ error: translate("admin.waitlist.sendError") }, { status: 500 });
   }
 }

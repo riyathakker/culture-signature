@@ -3,11 +3,12 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { invalidateCatalog } from "@/lib/catalog";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
 
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -19,7 +20,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
 
     if (orderCount > 0) {
       return NextResponse.json({ 
-        error: "Cannot delete product associated with orders. Consider reducing stock to zero instead." 
+        error: translate("api.cannotDeleteProductAssociatedWithOrders") 
       }, { status: 400 });
     }
 
@@ -31,9 +32,9 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     ]);
 
     invalidateCatalog();
-    return NextResponse.json({ message: "Deleted" });
+    return NextResponse.json({ message: translate("api.deleted") });
   } catch (error) {
     console.error("[PRODUCT_DELETE]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

@@ -129,7 +129,7 @@ export default function OrderDetailPage() {
         </div>
         <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-            <Package className="w-3 h-3" /> {t("account.orders.itemsLabel")}
+            <Package className="w-3 h-3" /> {t("common.items")}
           </div>
           <p className="text-sm font-medium">{order.items?.length || 0} {order.items?.length === 1 ? t("account.orders.itemSingular") : t("account.orders.itemPlural")}</p>
         </div>
@@ -191,7 +191,7 @@ export default function OrderDetailPage() {
           <h3 className="text-lg font-heading">{t("account.orders.priceBreakdown")}</h3>
           <div className="bg-secondary/20 rounded-sm p-6 border border-border/30 space-y-3">
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("account.orders.subtotal")}</span>
+              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("common.subtotal")}</span>
               <span>₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
             </div>
             {discount > 0 && (

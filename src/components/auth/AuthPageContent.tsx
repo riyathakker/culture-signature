@@ -41,7 +41,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
         {/* top logo */}
         <div className="relative z-10 p-10">
           <Link href="/">
-            <Image src="/Logo_new.png" alt="Culture Signature" width={60} height={60} className="brightness-0 invert" />
+            <Image src="/Logo_new.png" alt={t("common.brandName")} width={60} height={60} className="brightness-0 invert" />
           </Link>
         </div>
 
@@ -70,7 +70,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
               <Link href="/" className="flex items-center justify-center w-8 h-8 -m-1.5 text-white/80 hover:text-white transition-colors">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <Image src="/Logo_new.png" alt="Culture Signature" width={80} height={80} className="brightness-0 invert" />
+              <Image src="/Logo_new.png" alt={t("common.brandName")} width={80} height={80} className="brightness-0 invert" />
               <div className="w-5" />
             </div>
           </div>
@@ -83,7 +83,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
             className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-bold py-2.5 -my-2.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            {t("auth.common.back")}
+            {t("common.back")}
           </Link>
         </div>
 

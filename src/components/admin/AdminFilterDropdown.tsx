@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { LucideIcon } from "lucide-react";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface FilterOption {
   label: string;
   value: string;
@@ -29,8 +30,9 @@ export function AdminFilterDropdown({
   options,
   selectedValue,
   onSelect,
-  allLabel = "All",
+  allLabel,
 }: AdminFilterDropdownProps) {
+  const { t } = useTranslation();
   const selectedOption = options.find((opt) => opt.value === selectedValue);
 
   return (
@@ -43,7 +45,7 @@ export function AdminFilterDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 max-h-64 overflow-y-auto">
         <DropdownMenuItem onClick={() => onSelect("")} className="uppercase text-[10px] font-bold tracking-widest">
-          {allLabel}
+          {allLabel ?? t("common.all")}
         </DropdownMenuItem>
         {options.map((opt) => (
           <DropdownMenuItem 

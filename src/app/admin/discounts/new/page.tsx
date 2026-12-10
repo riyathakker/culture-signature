@@ -25,7 +25,9 @@ import {
 import { toast } from "sonner";
 import Link from "next/link";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function NewDiscountPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -55,14 +57,14 @@ export default function NewDiscountPage() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || "Failed to create discount");
+        throw new Error(errorData.error || t("admin.discounts.new.createFailed"));
       }
 
-      toast.success("Discount created successfully.");
+      toast.success(t("admin.discounts.dialog.messages.createSuccess"));
       router.push("/admin/discounts");
       router.refresh();
     } catch {
-      toast.error("Could not create the promotional offer.");
+      toast.error(t("admin.discounts.new.createError"));
     } finally {
       setIsLoading(false);
     }
@@ -78,8 +80,8 @@ export default function NewDiscountPage() {
             </Button>
           </Link>
           <div className="space-y-1">
-            <h1 className="text-3xl font-heading tracking-tight">Create Discount</h1>
-            <p className="muted-italic text-sm">Design an exclusive offer for your patrons.</p>
+            <h1 className="text-3xl font-heading tracking-tight">{t("admin.discounts.new.title")}</h1>
+            <p className="muted-italic text-sm">{t("admin.discounts.new.subtitle")}</p>
           </div>
         </div>
       </div>
@@ -90,25 +92,25 @@ export default function NewDiscountPage() {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Tag className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">Offer Details</h3>
+              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.offerDetails")}</h3>
             </div>
 
             <div className="grid grid-cols-1 gap-6">
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Coupon Code</Label>
+                <Label className="text-spaced-bold">{t("admin.discounts.dialog.labels.code")}</Label>
                 <Input
-                  placeholder="e.g., ROYAL20"
+                  placeholder={t("admin.discounts.dialog.placeholders.code")}
                   className="h-12 rounded-none border-border/50 font-mono tracking-wider uppercase"
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                   required
                 />
-                <p className="text-[10px] text-muted-foreground italic">Patrons will enter this code at checkout.</p>
+                <p className="text-[10px] text-muted-foreground italic">{t("admin.discounts.new.codeHint")}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-spaced-bold">Discount Type</Label>
+                  <Label className="text-spaced-bold">{t("admin.discounts.new.discountType")}</Label>
                   <Select
                     value={formData.type}
                     onValueChange={(val) => val && setFormData({ ...formData, type: val })}
@@ -119,12 +121,12 @@ export default function NewDiscountPage() {
                     <SelectContent>
                       <SelectItem value="PERCENTAGE">
                         <div className="flex items-center gap-2">
-                          <Percent className="w-3 h-3" /> Percentage
+                          <Percent className="w-3 h-3" /> {t("admin.discounts.types.percentage")}
                         </div>
                       </SelectItem>
                       <SelectItem value="FIXED">
                         <div className="flex items-center gap-2">
-                          <IndianRupee className="w-3 h-3" /> Fixed Amount
+                          <IndianRupee className="w-3 h-3" /> {t("admin.discounts.types.fixed")}
                         </div>
                       </SelectItem>
                     </SelectContent>
@@ -132,7 +134,7 @@ export default function NewDiscountPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-spaced-bold">Value</Label>
+                  <Label className="text-spaced-bold">{t("common.value")}</Label>
                   <Input
                     type="number"
                     placeholder={formData.type === "PERCENTAGE" ? "20" : "500"}
@@ -150,17 +152,17 @@ export default function NewDiscountPage() {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Calendar className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">Validity & Scope</h3>
+              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.validityScope")}</h3>
             </div>
 
             <div className="grid-split">
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Usage Limit</Label>
+                <Label className="text-spaced-bold">{t("admin.discounts.dialog.labels.usageLimit")}</Label>
                 <div className="relative">
                   <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     type="number"
-                    placeholder="Unlimited"
+                    placeholder={t("admin.discounts.dialog.placeholders.usageLimit")}
                     className="h-12 pl-10 rounded-none border-border/50"
                     value={formData.usageLimit}
                     onChange={(e) => setFormData({ ...formData, usageLimit: e.target.value })}
@@ -169,7 +171,7 @@ export default function NewDiscountPage() {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Expiry Date</Label>
+                <Label className="text-spaced-bold">{t("admin.discounts.dialog.labels.expiryDate")}</Label>
                 <div className="relative">
                   <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
@@ -181,18 +183,18 @@ export default function NewDiscountPage() {
                 </div>
               </div>
             </div>
-          </div>Create
+          </div>
         </div>
 
         <div className="space-y-6">
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Activity className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">Publishing</h3>
+              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.publishing")}</h3>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-spaced-bold">Initial Status</Label>
+              <Label className="text-spaced-bold">{t("admin.discounts.new.initialStatus")}</Label>
               <Select
                 value={formData.status}
                 onValueChange={(val) => val && setFormData({ ...formData, status: val })}
@@ -201,9 +203,9 @@ export default function NewDiscountPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ACTIVE">Active</SelectItem>
-                  <SelectItem value="SCHEDULED">Scheduled</SelectItem>
-                  <SelectItem value="EXPIRED">Expired</SelectItem>
+                  <SelectItem value="ACTIVE">{t("common.active")}</SelectItem>
+                  <SelectItem value="SCHEDULED">{t("admin.discounts.new.scheduled")}</SelectItem>
+                  <SelectItem value="EXPIRED">{t("admin.discounts.filters.expired")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -214,7 +216,7 @@ export default function NewDiscountPage() {
                 className="w-full h-12 uppercase tracking-[0.2em] text-[10px] font-bold"
                 disabled={isLoading}
               >
-                {isLoading ? "Curating..." : "Create Offer"}
+                {isLoading ? t("admin.discounts.new.creating") : t("admin.discounts.new.createOffer")}
                 <Save className="w-4 h-4 ml-2" />
               </Button>
               <Button
@@ -223,13 +225,13 @@ export default function NewDiscountPage() {
                 className="w-full h-12 uppercase tracking-[0.2em] text-[10px] font-bold border-border/50"
                 onClick={() => router.push("/admin/discounts")}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
             </div>
           </div>
 
           <div className="p-6 bg-secondary/20 border border-border/30 rounded-sm italic text-[11px] text-muted-foreground font-serif">
-            Note: Once created, coupon codes are unique identifiers for your promotions and should be handled with care to maintain the house's exclusivity.
+            {t("admin.discounts.new.note")}
           </div>
         </div>
       </form>

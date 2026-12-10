@@ -10,6 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { useTranslation } from "@/context/TranslationContext";
 export interface Column<T> {
   header: string;
   accessor?: keyof T;
@@ -46,12 +47,13 @@ export function AdminTable<T>({
   columns,
   data,
   isLoading = false,
-  emptyMessage = "No records found.",
+  emptyMessage,
   rowKey,
   expandable,
   mobileCard,
   onRowClick,
 }: AdminTableProps<T>) {
+  const { t } = useTranslation();
   const handleRowClick = (item: T) => (e: React.MouseEvent) => {
     if (!onRowClick) return;
     if ((e.target as HTMLElement).closest("button, a, input, label, [role='button'], [role='switch'], [data-no-row-click]")) {
@@ -66,7 +68,7 @@ export function AdminTable<T>({
           {isLoading && <LoadingOverlay />}
           {data.length === 0 && !isLoading ? (
             <div className="h-40 flex items-center justify-center text-sm text-muted-foreground italic">
-              {emptyMessage}
+              {emptyMessage ?? t("common.noRecords")}
             </div>
           ) : (
             <div className="space-y-3">
@@ -100,7 +102,7 @@ export function AdminTable<T>({
               {data.length === 0 && !isLoading ? (
                 <TableRow>
                   <TableCell colSpan={columns.length} className="h-40 text-center muted-italic">
-                    {emptyMessage}
+                    {emptyMessage ?? t("common.noRecords")}
                   </TableCell>
                 </TableRow>
               ) : (

@@ -7,7 +7,6 @@ interface CustomerState {
   totalCustomers: number;
   isLoading: boolean;
   lastFetched: number | null;
-  setCustomers: (customers: User[]) => void;
   setLoading: (isLoading: boolean) => void;
   fetchCustomers: (params?: { page?: number; limit?: number; query?: string; role?: string }) => Promise<void>;
 }
@@ -17,7 +16,6 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
   totalCustomers: 0,
   isLoading: false,
   lastFetched: null,
-  setCustomers: (customers) => set({ customers, totalCustomers: customers.length, lastFetched: Date.now() }),
   setLoading: (isLoading) => set({ isLoading }),
   fetchCustomers: async (params) => {
     const state = get();

@@ -7,8 +7,8 @@ import { useTranslation } from "@/context/TranslationContext";
 const STEPS = [
   { status: "PENDING",   labelKey: "account.orders.tracker.placed",    icon: ClipboardList },
   { status: "PAID",      labelKey: "account.orders.tracker.paid",      icon: CreditCard },
-  { status: "SHIPPED",   labelKey: "account.orders.tracker.shipped",   icon: Truck },
-  { status: "DELIVERED", labelKey: "account.orders.tracker.delivered", icon: PackageCheck },
+  { status: "SHIPPED",   labelKey: "account.orders.status.shipped",   icon: Truck },
+  { status: "DELIVERED", labelKey: "account.orders.status.delivered", icon: PackageCheck },
 ];
 
 const ORDER = ["PENDING", "PAID", "SHIPPED", "DELIVERED"];

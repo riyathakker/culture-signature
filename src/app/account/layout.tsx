@@ -2,12 +2,13 @@ import { AccountSidebar } from "@/components/account/AccountSidebar";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { AccountMobileHeader } from "@/components/account/AccountMobileHeader";
 
+import { translate } from "@/lib/translate";
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AccountMobileHeader />
       <HomePageContainer
-        label={[{ label: "My Account" }]}
+        label={[{ label: translate("common.myAccount") }]}
         breadcrumbClassName="[@media(display-mode:standalone)]:hidden"
         headerClassName="hidden lg:block [@media(display-mode:standalone)]:hidden [@media(display-mode:standalone)]:py-0 pt-10"
       >

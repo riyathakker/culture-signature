@@ -4,11 +4,12 @@ import { auth } from "@/auth";
 import { invalidateCatalog } from "@/lib/catalog";
 import { notifyBackInStock } from "@/lib/stockNotify";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
   const session = await auth();
 
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -17,10 +18,10 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const { title: name, description, price, discount, stock, categoryId, images, isFeatured, isLimitedDrop, colors } = body;
 
     if (name !== undefined && name.length > 50) {
-      return NextResponse.json({ error: "Product name must be 50 characters or fewer" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.productNameMustBe50Characters") }, { status: 400 });
     }
     if (description !== undefined && description && description.length > 255) {
-      return NextResponse.json({ error: "Description must be 255 characters or fewer" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.descriptionMustBe255CharactersOr") }, { status: 400 });
     }
 
     // Needed to detect an out-of-stock → in-stock transition (for "notify me" emails).
@@ -57,6 +58,6 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     return NextResponse.json(product);
   } catch (error) {
     console.error("[PRODUCT_PATCH]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

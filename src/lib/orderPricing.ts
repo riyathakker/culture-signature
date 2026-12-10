@@ -1,5 +1,6 @@
 import { resolveVariant } from "./colorVariant";
 
+import { translate } from "@/lib/translate";
 // Mirrors the display math in cartStore/CartSummary — this file is the
 // server-trusted source of truth; client numbers are never used to price an order.
 const FREE_SHIPPING_THRESHOLD = 2000;
@@ -14,7 +15,7 @@ export interface RequestedItem {
   color?: string | null;
 }
 
-export interface ProductForPricing {
+interface ProductForPricing {
   id: string;
   name: string;
   price: number;
@@ -24,7 +25,7 @@ export interface ProductForPricing {
   colors?: unknown;
 }
 
-export interface ResolvedLine {
+interface ResolvedLine {
   productId: string;
   name: string;
   quantity: number;
@@ -36,12 +37,12 @@ export function resolveOrderLines(
   items: RequestedItem[],
   products: Map<string, ProductForPricing>
 ): { lines: ResolvedLine[] | null; error: string | null } {
-  if (!items?.length) return { lines: null, error: "No items provided." };
+  if (!items?.length) return { lines: null, error: translate("api.noItemsProvided") };
 
   const lines: ResolvedLine[] = [];
   for (const item of items) {
     const product = products.get(item.id);
-    if (!product) return { lines: null, error: "One or more items are no longer available." };
+    if (!product) return { lines: null, error: translate("api.oneOrMoreItemsAreNo") };
 
     const quantity = Number(item.quantity);
     if (!Number.isFinite(quantity) || quantity <= 0) {
@@ -60,7 +61,7 @@ export function resolveOrderLines(
   return { lines, error: null };
 }
 
-export interface DiscountLike {
+interface DiscountLike {
   type: "PERCENTAGE" | "FIXED";
   value: number;
   status: string;
@@ -76,7 +77,7 @@ export function isDiscountUsable(discount: DiscountLike): boolean {
   return true;
 }
 
-export interface OrderTotals {
+interface OrderTotals {
   subtotal: number;
   discountAmount: number;
   netAmount: number;

@@ -31,7 +31,7 @@ export function FAQ() {
               </h2>
               <Link href={ROUTES.CONTACT_US}>
                 <Button className="h-auto px-6 py-3 text-xs font-bold uppercase tracking-[0.2em]">
-                  {t("home.faq.ctaButton")}
+                  {t("contact.breadcrumb")}
                 </Button>
               </Link>
             </div>

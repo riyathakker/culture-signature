@@ -16,7 +16,7 @@ type PricingProduct = {
   colors?: unknown;
 };
 
-export type ResolvedVariant = {
+type ResolvedVariant = {
   /** Net unit price (product price minus discount); identical for every color. */
   price: number;
   /** Gross unit price before discount. */
@@ -27,8 +27,6 @@ export type ResolvedVariant = {
   image: string;
   /** Selected color's hex, if any. */
   colorHex: string;
-  /** Whether the product defines any color variants. */
-  hasVariants: boolean;
 };
 
 /**
@@ -50,6 +48,5 @@ export function resolveVariant(
     stock: product.stock,
     image: variant?.images?.[0] || product.images?.[0] || "",
     colorHex: variant?.hex ?? "",
-    hasVariants: colors.length > 0,
   };
 }

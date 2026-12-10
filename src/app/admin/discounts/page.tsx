@@ -80,7 +80,7 @@ export default function DiscountsPage() {
 
   const columns: Column<any>[] = useMemo(() => [
     {
-      header: t("admin.discounts.table.code"),
+      header: t("admin.discounts.dialog.labels.code"),
       render: (discount) => (
         <div className="flex items-center gap-2 py-2">
           <div className="w-1.5 h-1.5 rounded-lg bg-primary" />
@@ -105,7 +105,7 @@ export default function DiscountsPage() {
       className: "text-center",
       render: (discount) => (
         <div className="flex flex-col items-center gap-1">
-          <span className="text-xs font-medium">{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : 'Unlimited'}</span>
+          <span className="text-xs font-medium">{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : t("admin.discounts.dialog.placeholders.usageLimit")}</span>
           <div className="w-20 h-1 bg-secondary/30 rounded-lg overflow-hidden">
             <div
               className="h-full bg-primary"
@@ -122,7 +122,7 @@ export default function DiscountsPage() {
     {
       header: t("admin.discounts.table.expires"),
       className: "text-xs font-medium text-muted-foreground",
-      render: (discount) => discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : "Never",
+      render: (discount) => discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : t("admin.discounts.never"),
     },
     {
       header: t("common.status"),
@@ -149,7 +149,7 @@ export default function DiscountsPage() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-            title={t("admin.products.actions.remove")}
+            title={t("common.remove")}
             onClick={() => handleDeleteClick(discount)}
           >
             <Trash2 className="w-4 h-4" />
@@ -217,7 +217,7 @@ export default function DiscountsPage() {
                       <Edit2 className="w-4 h-4" /> {t("common.edit")}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleDeleteClick(discount); }} className="gap-2 text-destructive cursor-pointer focus:bg-destructive focus:text-destructive-foreground">
-                      <Trash2 className="w-4 h-4" /> {t("admin.products.actions.remove")}
+                      <Trash2 className="w-4 h-4" /> {t("common.remove")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -232,7 +232,7 @@ export default function DiscountsPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-muted-foreground">
                 <span>{t("admin.discounts.table.usage")}</span>
-                <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : "Unlimited"}</span>
+                <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : t("admin.discounts.dialog.placeholders.usageLimit")}</span>
               </div>
               <div className="w-full h-1 bg-secondary/30 rounded-lg overflow-hidden">
                 <div
@@ -244,7 +244,7 @@ export default function DiscountsPage() {
             <div className="flex items-center justify-between border-t border-border/30 pt-2">
               <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("admin.discounts.table.expires")}</span>
               <span className="text-xs text-muted-foreground">
-                {discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : "Never"}
+                {discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : t("admin.discounts.never")}
               </span>
             </div>
           </div>
