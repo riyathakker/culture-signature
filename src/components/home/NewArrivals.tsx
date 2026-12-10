@@ -111,10 +111,10 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
                         <div className="w-full h-full bg-muted" />
                       )}
                     </div>
-                    <h3 className="mt-3 font-heading text-sm md:text-base text-center text-foreground">
+                    <h3 className="mt-2 font-heading text-sm md:text-base text-center text-foreground">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-muted-foreground">
                       ₹{finalPrice.toLocaleString()}
                     </p>
                   </Link>

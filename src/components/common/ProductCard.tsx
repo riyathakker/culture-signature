@@ -120,6 +120,17 @@ export function ProductCard({ product, variant = "default", hideActions = false,
             )}
           </div>
 
+          {variant === "wishlist" && (
+            <button
+              type="button"
+              onClick={toggleWishlist}
+              aria-label={isWishlisted ? t("shop.product.details.removeFromWishlist") : t("shop.product.details.addToWishlist")}
+              className="absolute top-3 right-3 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background hover:text-primary"
+            >
+              <Heart className={cn("h-4 w-4 transition-all", isWishlisted ? "fill-primary text-primary scale-110" : "text-foreground")} />
+            </button>
+          )}
+
           {!isOutOfStock && !isMobile && !hideActions && (
             <div className="absolute bottom-4 left-0 w-full px-4 translate-y-4 opacity-0 pointer-events-none group-hover:translate-y-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-500 z-20 flex gap-2">
               {!isAdmin && (

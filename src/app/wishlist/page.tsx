@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import type { Product } from "@/types";
 import { ProductCard } from "@/components/common/ProductCard";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useSession } from "next-auth/react";
@@ -19,9 +20,20 @@ export default function WishlistPage() {
     if (session?.user) fetchWishlist();
   }, [session?.user]);
 
+  // Cards you un-heart stay on the page (heart goes empty) so the click can be undone;
+  // they drop off the next time you open the wishlist.
+  const [shown, setShown] = useState<Product[]>(items);
+  useEffect(() => {
+    setShown((prev) => {
+      const known = new Set(prev.map((p) => p.id));
+      const added = items.filter((p) => !known.has(p.id));
+      return added.length ? [...prev, ...added] : prev;
+    });
+  }, [items]);
+
   return (
     <HomePageContainer label={[{ label: t("wishlist.breadcrumb") }]}>
-      {items.length === 0 ? (
+      {shown.length === 0 ? (
         <EmptyState
           icon={Heart}
           title={t("wishlist.emptyTitle")}
@@ -30,7 +42,7 @@ export default function WishlistPage() {
         />
       ) : (
         <div className="grid-gallery animate-in fade-in duration-700">
-          {items.map((product) => (
+          {shown.map((product) => (
             <ProductCard key={product.id} product={product} variant="wishlist" />
           ))}
         </div>

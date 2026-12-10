@@ -15,13 +15,8 @@ export default async function handler(req: NextRequest & { userEmail?: string })
 
   if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
 
-  await prisma.wishlistItem.delete({
-    where: {
-      userId_productId: {
-        userId: user.id,
-        productId: productId
-      }
-    }
+  await prisma.wishlistItem.deleteMany({
+    where: { userId: user.id, productId },
   });
 
   return NextResponse.json({ success: true });

@@ -55,8 +55,9 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const cartItem = items.find(
     (i) => i.id === product.id && (i.color || "") === activeColorName
   );
-  const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
-  const isWishlisted = isInWishlist(product.id);
+  const addToWishlist = useWishlistStore((s) => s.addItem);
+  const removeFromWishlist = useWishlistStore((s) => s.removeItem);
+  const isWishlisted = useWishlistStore((s) => s.items.some((i) => i.id === product.id));
 
   const toggleWishlist = () => {
     if (status !== "authenticated") {
