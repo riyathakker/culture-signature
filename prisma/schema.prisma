@@ -56,25 +56,26 @@ model WishlistItem {
 }
 
 model Product {
-  id            String         @id @default(cuid())
-  description   String?
-  price         Float
-  stock         Int
-  images        String[]
-  categoryId    String
-  isFeatured    Boolean        @default(false)
-  discount      Float          @default(0)
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  isDeleted     Boolean        @default(false)
-  name          String
-  isLimitedDrop Boolean        @default(false)
-  colors        Json?
-  cart          CartItem[]
-  orderItems    OrderItem[]
-  category      Category       @relation(fields: [categoryId], references: [id])
-  reviews       Review[]
-  wishlist      WishlistItem[]
+  id                 String              @id @default(cuid())
+  description        String?
+  price              Float
+  stock              Int
+  images             String[]
+  categoryId         String
+  isFeatured         Boolean             @default(false)
+  discount           Float               @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  isDeleted          Boolean             @default(false)
+  name               String
+  isLimitedDrop      Boolean             @default(false)
+  colors             Json?
+  cart               CartItem[]
+  orderItems         OrderItem[]
+  category           Category            @relation(fields: [categoryId], references: [id])
+  reviews            Review[]
+  wishlist           WishlistItem[]
+  stockNotifications StockNotification[]
 
   @@index([categoryId])
   @@index([isLimitedDrop, isDeleted, createdAt])
@@ -199,6 +200,21 @@ model NotifySubscriber {
   notified   Boolean  @default(false)
   createdAt  DateTime @default(now())
   isDeleted  Boolean  @default(false)
+}
+
+/// "Notify me when back in stock" requests. One row per (product, email); notifiedAt
+/// is set once the back-in-stock email has been sent, and reset if the person asks again.
+model StockNotification {
+  id         String    @id @default(cuid())
+  productId  String
+  email      String
+  userId     String?
+  createdAt  DateTime  @default(now())
+  notifiedAt DateTime?
+  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, email])
+  @@index([productId, notifiedAt])
 }
 
 model Exhibition {

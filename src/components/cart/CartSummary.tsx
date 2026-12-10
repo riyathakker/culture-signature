@@ -193,6 +193,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      toast.success(t("cart.summary.messages.orderPlaced"));
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
     } catch (error: any) {
@@ -228,6 +229,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      toast.success(t("cart.summary.messages.orderPlaced"));
     } catch (error: any) {
       console.error("WhatsApp fallback error:", error);
       toast.error(error.message || t("cart.summary.messages.orderError"));

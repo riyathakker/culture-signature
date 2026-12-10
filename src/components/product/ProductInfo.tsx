@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Heart, Share2, Truck, ShieldCheck, Bell, BellRing } from "lucide-react";
+import { Heart, Share2 } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { cn } from "@/lib/utils";
 import { swatchStyle, resolveVariant } from "@/lib/colorVariant";
@@ -13,8 +13,8 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ShareDialog } from "./ShareDialog";
 import { QuantitySelector } from "../common/QuantitySelector";
 import { PincodeChecker } from "./PincodeChecker";
+import { NotifyMe } from "./NotifyMe";
 import { ROUTES } from "@/constants/routes";
-import { toast } from "sonner";
 import { ColorVariant } from "@/types";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 
@@ -37,10 +37,6 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const [shareOpen, setShareOpen] = useState(false);
   const colors = product.colors ?? [];
   const [activeColor, setActiveColor] = useState<ColorVariant | null>(colors.length > 0 ? colors[0] : null);
-  const [notified, setNotified] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(`stock_notify_${product.id}`) === "1";
-  });
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -191,20 +187,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {!isAdmin && (
         <div className="pt-3 mb-2">
           {effStock === 0 ? (
-            <Button
-              onClick={() => {
-                if (notified) return;
-                localStorage.setItem(`stock_notify_${product.id}`, "1");
-                setNotified(true);
-                toast.success(t("shop.product.details.notify.success"));
-              }}
-              variant="outline"
-              className="w-full h-12 uppercase tracking-[0.2em] text-xs border-primary gap-2"
-              disabled={notified}
-            >
-              {notified ? <BellRing className="w-4 h-4" /> : <Bell className="w-4 h-4" />}
-              {notified ? t("shop.product.details.notify.notified") : t("shop.product.details.notify.notifyMe")}
-            </Button>
+            <NotifyMe productId={product.id} />
           ) : (
             <div className="flex gap-3">
               {cartItem ? (

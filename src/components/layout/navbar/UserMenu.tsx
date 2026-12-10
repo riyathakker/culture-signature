@@ -9,7 +9,6 @@ import {
   LogOut,
   LayoutDashboard,
 } from "lucide-react";
-import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,7 +53,6 @@ export function UserMenu({
 
   const handleSignOut = async () => {
     await signOut({ callbackUrl: "/" });
-    toast.success(t("nav.account.signOutSuccess"));
   };
 
   if (!isLoggedIn) {

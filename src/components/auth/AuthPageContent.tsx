@@ -1,119 +1,39 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from "lucide-react";
 import { useTranslation } from "@/context/TranslationContext";
-import { toast } from "sonner";
-import { signIn } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
 import { Logo } from "../layout/navbar/Logo";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
-import { useCountdown } from "@/hooks/useCountdown";
-
-export const RESEND_COOLDOWN = 30;
-
-type AuthView = "login" | "signup" | "forgot-password";
+import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
+import { FieldError } from "./FieldError";
 
 interface AuthPageContentProps {
   initialView?: AuthView;
   callbackUrl?: string;
+  /** Arrived here because the previous session expired. */
+  sessionExpired?: boolean;
 }
 
-export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: AuthPageContentProps) {
+export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
 
   const [view, setView] = useState<AuthView>(initialView);
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [code, setCode] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
-  const { seconds: resendIn, start: startResend } = useCountdown();
 
-  // Reset the OTP step when leaving signup or editing the email.
-  useEffect(() => { setOtpSent(false); setCode(""); }, [view]);
-  useEffect(() => { if (otpSent) { setOtpSent(false); setCode(""); } }, [email]);
-
-  const handleResendCode = async () => {
-    if (resendIn > 0) return;
-    try {
-      const res = await fetch("/api/auth/otp/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("auth.signup.error"));
-      startResend(RESEND_COOLDOWN);
-      toast.success(t("auth.signup.codeSent"));
-    } catch (error: any) {
-      toast.error(error.message);
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    try {
-      if (view === "login") {
-        const result = await signIn("credentials", { email, password, redirect: false });
-        if (result?.error) {
-          toast.error(t("auth.login.error"));
-        } else {
-          toast.success(t("auth.login.success"));
-          router.push(callbackUrl);
-        }
-      } else if (view === "signup") {
-        // Step 1 — request the emailed verification code.
-        if (!otpSent) {
-          if (!name.trim() || !email.trim() || password.length < 8) {
-            toast.error(t("auth.signup.validation"));
-            return;
-          }
-          const otpRes = await fetch("/api/auth/otp/send", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email }),
-          });
-          const otpData = await otpRes.json();
-          if (!otpRes.ok) throw new Error(otpData.error || t("auth.signup.error"));
-          setOtpSent(true);
-          startResend(RESEND_COOLDOWN);
-          toast.success(t("auth.signup.codeSent"));
-          return;
-        }
-
-        // Step 2 — create the account with the code.
-        const response = await fetch("/api/auth/signup", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, password, code }),
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || t("auth.signup.error"));
-        toast.success(t("auth.signup.success"));
-        const loginResult = await signIn("credentials", { email, password, redirect: false });
-        if (loginResult?.error) {
-          toast.error(t("auth.signup.autoLoginError"));
-          setView("login");
-        } else {
-          router.push(callbackUrl);
-        }
-      }
-    } catch (error: any) {
-      toast.error(error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const form = useAuthForm({
+    view,
+    onSignedIn: () => router.push(callbackUrl),
+    onAutoLoginFailed: () => setView("login"),
+  });
+  const { name, email, password, code, otpSent, isLoading, errors, resendIn } = form;
 
   return (
     <div className="flex min-h-dvh [@media(display-mode:standalone)]:h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] [@media(display-mode:standalone)]:min-h-0 [@media(display-mode:standalone)]:overflow-hidden">
@@ -192,7 +112,13 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-5 mb-[12px]">
+            {sessionExpired && view === "login" && (
+              <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+                {t("auth.common.sessionExpired")}
+              </div>
+            )}
+
+            <form onSubmit={form.handleSubmit} noValidate className="space-y-5 mb-[12px]">
               {view === "signup" && (
                 <div className="space-y-1.5">
                   <Label htmlFor="name" className="label-luxury">
@@ -204,11 +130,13 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                       id="name"
                       placeholder={t("auth.signup.fullNamePlaceholder")}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
+                      onChange={(e) => form.setName(e.target.value)}
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                       className="pl-11 input-luxury"
                     />
                   </div>
+                  <FieldError id="name-error" message={errors.name} />
                 </div>
               )}
 
@@ -222,12 +150,14 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                     id="email"
                     type="email"
                     placeholder={t("auth.common.emailPlaceholder")}
-                    required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => form.setEmail(e.target.value)}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     className="pl-11 input-luxury w-full"
                   />
                 </div>
+                <FieldError id="email-error" message={errors.email} />
               </div>
 
               {view !== "forgot-password" && (
@@ -252,10 +182,11 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                       id="password"
                       type={showPassword ? "text" : "password"}
                       placeholder={t("auth.common.passwordPlaceholder")}
-                      required
                       maxLength={view === "signup" ? 15 : undefined}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => form.setPassword(e.target.value)}
+                      aria-invalid={!!errors.password}
+                      aria-describedby={errors.password ? "password-error" : undefined}
                       className="pl-11 pr-12 input-luxury w-full"
                     />
                     <button
@@ -267,6 +198,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
                   </div>
+                  <FieldError id="password-error" message={errors.password} />
                   {view === "signup" && password.length > 0 && <PasswordStrength password={password} />}
                 </div>
               )}
@@ -282,18 +214,20 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/" }: Au
                     autoComplete="one-time-code"
                     maxLength={6}
                     placeholder="••••••"
-                    required
                     value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                    onChange={(e) => form.setCode(e.target.value)}
+                    aria-invalid={!!errors.code}
+                    aria-describedby={errors.code ? "code-error" : undefined}
                     className="input-luxury w-full tracking-[0.5em] text-center"
                   />
+                  <FieldError id="code-error" message={errors.code} />
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground font-serif italic truncate">
                       {t("auth.signup.codeHint")}
                     </span>
                     <button
                       type="button"
-                      onClick={handleResendCode}
+                      onClick={form.handleResendCode}
                       disabled={resendIn > 0}
                       className="font-bold text-primary hover:opacity-70 disabled:text-muted-foreground disabled:cursor-default whitespace-nowrap ml-2"
                     >

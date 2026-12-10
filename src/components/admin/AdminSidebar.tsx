@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 
 import { ROUTES } from "@/constants/routes";
@@ -101,7 +100,7 @@ export function AdminSidebar() {
       <ConfirmationDialog
         open={signOutOpen}
         onOpenChange={setSignOutOpen}
-        onConfirm={() => { signOut({ callbackUrl: ROUTES.HOME }); toast.success(t("nav.account.signOutSuccess")); }}
+        onConfirm={() => { signOut({ callbackUrl: ROUTES.HOME }); }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}
         confirmText={t("nav.account.signOut")}

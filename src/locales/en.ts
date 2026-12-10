@@ -434,7 +434,6 @@ export const en = {
       forgotPassword: "Lost?",
       newToBrand: "New to Culture Signature?",
       createAccount: "Create an Account",
-      success: "Welcome back to Culture Signature!",
       error: "Invalid email or password",
       eyebrow: "Welcome back",
       editorial: "Welcome back to\nthe world of fine luxury.",
@@ -443,7 +442,6 @@ export const en = {
       title: "Join Our Community",
       description: "Create your account for exclusive collection updates.",
       submit: "Create account",
-      success: "Welcome to the Culture Signature!",
       error: "Something went wrong",
       autoLoginError: "Account created, but there was an error signing you in. Please login manually.",
       fullName: "Full Name",
@@ -456,7 +454,9 @@ export const en = {
       codeHint: "Enter the 6-digit code sent to your email",
       resend: "Resend code",
       resendIn: "Resend in {seconds}s",
-      validation: "Please enter your name, email, and a password of at least 8 characters.",
+      nameRequired: "Please enter your full name.",
+      passwordTooShort: "Password must be at least {min} characters.",
+      codeIncomplete: "Enter the 6-digit code we emailed you.",
     },
     forgotPassword: {
       title: "Reset Password",
@@ -464,9 +464,13 @@ export const en = {
       submit: "Send Reset Link",
       backToLogin: "Back to Sign In",
       eyebrow: "Account recovery",
+      unavailable: "Password reset isn't available online yet. Please contact us and we'll help you get back in.",
     },
     common: {
       email: "Email",
+      emailInvalid: "Please enter a valid email address.",
+      passwordRequired: "Please enter your password.",
+      sessionExpired: "Your session expired. Please sign in again to continue.",
       emailPlaceholder: "name@example.com",
       password: "Password",
       passwordPlaceholder: "Enter your password",
@@ -628,7 +632,6 @@ export const en = {
       myAccount: "My Account",
       signOut: "Sign Out",
       signOutConfirm: "Are you sure you want to end your current session?",
-      signOutSuccess: "Successfully signed out",
       label: "Account",
       menuLabel: "Account menu",
       signIn: "Sign In",
@@ -657,7 +660,6 @@ export const en = {
       browseCollection: "Browse Collection",
       continueShopping: "Continue Shopping",
       moveToWishlist: "Move all to Wishlist",
-      movedToWishlist: "All items moved to wishlist",
     },
     summary: {
       remove: "Remove",
@@ -701,7 +703,8 @@ export const en = {
         orderError: "Something went wrong while finalizing your order.",
         paymentOrderError: "Failed to create payment order",
         paymentFailed: "Payment failed or was cancelled.",
-        recordOrderError: "Failed to record your order. Please contact support."
+        recordOrderError: "Failed to record your order. Please contact support.",
+        orderPlaced: "Order placed successfully. Thank you!"
       }
     },
     checkout: {
@@ -885,6 +888,12 @@ export const en = {
           success: "We'll notify you when this piece is back in stock.",
           notified: "You'll be notified",
           notifyMe: "Notify me when available",
+          sending: "Saving…",
+          emailPlaceholder: "Your email address",
+          invalidEmail: "Please enter a valid email address.",
+          nowAvailable: "Good news — this piece is available again. Refresh the page to order it.",
+          confirmation: "We'll email {email} as soon as it's back in stock.",
+          error: "Could not save your request. Please try again.",
         },
         pincode: {
           check: "Check delivery",

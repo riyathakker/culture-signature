@@ -1,3 +1,6 @@
+import { ApiError, NETWORK_ERROR, SERVER_ERROR, SESSION_EXPIRED } from "@/lib/errors";
+import { handleSessionExpired } from "@/lib/sessionExpiry";
+
 interface ApiOptions {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   endpoint: string;
@@ -27,11 +30,22 @@ export async function api<T>({
     config.body = JSON.stringify(body);
   }
 
-  const response = await fetch(url, config);
+  let response: Response;
+  try {
+    response = await fetch(url, config);
+  } catch {
+    // The request never got an answer: offline, DNS failure, server unreachable.
+    throw new ApiError(NETWORK_ERROR, 0);
+  }
 
   if (!response.ok) {
+    if (response.status === 401) {
+      handleSessionExpired();
+      throw new ApiError(SESSION_EXPIRED, 401);
+    }
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.error || `HTTP error! Status: ${response.status}`);
+    const fallback = response.status >= 500 ? SERVER_ERROR : "That didn't work. Please try again.";
+    throw new ApiError(errorData.error || errorData.message || fallback, response.status);
   }
 
   const contentType = response.headers.get("content-type");

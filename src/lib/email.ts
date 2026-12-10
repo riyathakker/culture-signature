@@ -220,6 +220,42 @@ export async function sendWaitlistWelcome(args: { to: string }) {
   });
 }
 
+const escapeHtml = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** "Notify me" follow-up: a product the customer asked about is back in stock. Returns true if sent. */
+export async function sendBackInStock(args: {
+  to: string;
+  productName: string;
+  productUrl: string;
+  imageUrl?: string | null;
+  price?: number;
+}): Promise<boolean> {
+  const { to, productName, productUrl, imageUrl, price } = args;
+  const name = escapeHtml(productName);
+  const image = imageUrl
+    ? `<div style="text-align:center;margin:20px 0;"><img src="${escapeHtml(imageUrl)}" alt="${name}" width="240" style="max-width:100%;border-radius:8px;" /></div>`
+    : "";
+  return send({
+    to,
+    subject: `${productName} is back in stock`,
+    html: layout(
+      "Back in stock ✦",
+      `<p style="font-size:14px;line-height:1.6;color:#444;">
+         Good news — <strong>${name}</strong>, the piece you asked us about, is available again${price ? ` at ${inr(price)}` : ""}.
+         Pieces like this tend to go quickly, so we'd suggest not waiting too long.
+       </p>
+       ${image}
+       <div style="text-align:center;margin:24px 0;">
+         <a href="${escapeHtml(productUrl)}" style="display:inline-block;padding:14px 32px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;">View ${name}</a>
+       </div>
+       <p style="font-size:12px;line-height:1.6;color:#888;">
+         You're receiving this one-time email because you asked to be notified about this product.
+       </p>`
+    ),
+  });
+}
+
 /** Launch day → announcement email carrying the subscriber's personal coupon. */
 export async function sendLaunchAnnouncement(args: {
   to: string;

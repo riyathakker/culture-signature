@@ -1,0 +1,110 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+import { Bell, BellRing } from "lucide-react";
+import { toast } from "sonner";
+import { useSession } from "next-auth/react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useTranslation } from "@/context/TranslationContext";
+import { NotifyService } from "@/services/notify";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const storageKey = (productId: string) => `stock_notify_${productId}`;
+const CHANGE_EVENT = "stock-notify-change";
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+/** "Notify me when available" for an out-of-stock product. Guests enter an email; signed-in shoppers need one tap. */
+export function NotifyMe({ productId }: { productId: string }) {
+  const { t } = useTranslation();
+  const { data: session } = useSession();
+  const accountEmail = session?.user?.email ?? "";
+
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // A successful request is remembered on this device. The server snapshot is
+  // always null, so SSR and hydration render identically.
+  const savedEmail = useSyncExternalStore(
+    subscribe,
+    () => localStorage.getItem(storageKey(productId)),
+    () => null
+  );
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    const target = (accountEmail || email).trim();
+    if (!EMAIL_RE.test(target)) {
+      toast.error(t("shop.product.details.notify.invalidEmail"));
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await NotifyService.whenBackInStock(productId, accountEmail ? undefined : target);
+      if (res.inStock) {
+        toast.info(t("shop.product.details.notify.nowAvailable"));
+        return;
+      }
+      localStorage.setItem(storageKey(productId), target);
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+      toast.success(t("shop.product.details.notify.success"));
+    } catch (error) {
+      toast.error(error instanceof Error && error.message ? error.message : t("shop.product.details.notify.error"));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (savedEmail) {
+    return (
+      <div className="space-y-2">
+        <Button variant="outline" disabled className="w-full h-12 uppercase tracking-[0.2em] text-xs border-primary gap-2">
+          <BellRing className="w-4 h-4" />
+          {t("shop.product.details.notify.notified")}
+        </Button>
+        <p className="text-xs text-muted-foreground text-center">
+          {t("shop.product.details.notify.confirmation").replace("{email}", savedEmail)}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-3" noValidate>
+      {!accountEmail && (
+        <Input
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          maxLength={254}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={t("shop.product.details.notify.emailPlaceholder")}
+          aria-label={t("shop.product.details.notify.emailPlaceholder")}
+          className="h-12"
+          required
+        />
+      )}
+      <Button
+        type="submit"
+        variant="outline"
+        disabled={submitting}
+        className="w-full h-12 uppercase tracking-[0.2em] text-xs border-primary gap-2"
+      >
+        <Bell className="w-4 h-4" />
+        {submitting ? t("shop.product.details.notify.sending") : t("shop.product.details.notify.notifyMe")}
+      </Button>
+    </form>
+  );
+}

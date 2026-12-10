@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { TranslationProvider } from "@/context/TranslationContext";
 import { Suspense } from "react";
 import { MotionConfig } from "framer-motion";
+import { NetworkStatus } from "@/components/NetworkStatus";
 
 export function Providers({ children, session }: { children: React.ReactNode; session: Session | null }) {
   return (
@@ -17,6 +18,7 @@ export function Providers({ children, session }: { children: React.ReactNode; se
         <MotionConfig reducedMotion="user">
           {children}
           <Toaster position="top-right" richColors closeButton />
+          <NetworkStatus />
         </MotionConfig>
       </TranslationProvider>
     </SessionProvider>

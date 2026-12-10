@@ -26,7 +26,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { navigationLinks } from "@/constants/constants";
 import { useCartStore } from "@/store/cartStore";
@@ -337,7 +336,6 @@ export function MobileMenu() {
         onConfirm={() => {
           setOpen(false);
           signOut({ callbackUrl: "/" });
-          toast.success(t("nav.account.signOutSuccess"));
         }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}

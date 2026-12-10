@@ -9,7 +9,9 @@ function LoginContent() {
   const callbackUrl = searchParams.get("callbackUrl") || "/";
   const view = searchParams.get("view") as "login" | "signup" | "forgot-password" | null;
 
-  return <AuthPageContent initialView={view || "login"} callbackUrl={callbackUrl} />;
+  const sessionExpired = searchParams.get("expired") === "1";
+
+  return <AuthPageContent initialView={view || "login"} callbackUrl={callbackUrl} sessionExpired={sessionExpired} />;
 }
 
 export default function LoginPage() {

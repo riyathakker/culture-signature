@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ROUTES } from "@/constants/routes";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useTranslation } from "@/context/TranslationContext";
@@ -91,7 +90,6 @@ export function PWAPageHeader() {
         onOpenChange={setSignOutOpen}
         onConfirm={() => {
           signOut({ redirect: false }).then(() => {
-            toast.success(t("nav.account.signOutSuccess"));
             window.location.href = ROUTES.HOME;
           });
         }}

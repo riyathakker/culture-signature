@@ -14,9 +14,15 @@ export default auth((req) => {
   const isAccountRoute = path.startsWith("/account");
   const isAdminRoute = path.startsWith("/admin");
 
-  // Auth guard: must be logged in to access /account or /admin
+  // Auth guard: must be logged in to access /account or /admin. Send them to the
+  // login page (which returns them here afterwards). If they still carry a session
+  // cookie, it is an expired/invalid one, so the login page explains that.
   if ((isAccountRoute || isAdminRoute) && !isLoggedIn) {
-    return NextResponse.redirect(new URL("/", nextUrl));
+    const hadSession = req.cookies.getAll().some((c) => c.name.endsWith("session-token"));
+    const loginUrl = new URL("/login", nextUrl);
+    loginUrl.searchParams.set("callbackUrl", path + nextUrl.search);
+    if (hadSession) loginUrl.searchParams.set("expired", "1");
+    return NextResponse.redirect(loginUrl);
   }
 
   // Non-admins cannot access the admin panel
