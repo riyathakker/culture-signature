@@ -44,7 +44,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const isAdmin = session?.user && (session.user as any).role === "ADMIN";
   const { addItem, items, updateQuantity, removeItem } = useCartStore();
 
-  // Price (and image) can be color-specific; stock comes from the base product.
+  // Price and stock are product-level; only the image is color-specific.
   const activeColorName = activeColor?.name || "";
   const variant = resolveVariant(product, activeColorName);
   const effBasePrice = variant.basePrice;

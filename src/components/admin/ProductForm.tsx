@@ -304,7 +304,7 @@ export function ProductForm({ productId }: ProductFormProps) {
             </div>
 
             {formData.colors.length === 0 ? (
-              <p className="text-xs text-muted-foreground italic">No color variants added. Click "Add" to create one with its own price, stock, and images.</p>
+              <p className="text-xs text-muted-foreground italic">No color variants added. Click "Add" to create one with its own images. Price is shared across all colors.</p>
             ) : (() => {
               const idx = Math.min(activeColorIdx, formData.colors.length - 1);
               const color = formData.colors[idx];
@@ -399,39 +399,6 @@ export function ProductForm({ productId }: ProductFormProps) {
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Final price (₹)</Label>
-                      <Input
-                        type="number"
-                        min={0}
-                        placeholder={`Product: ₹${Math.round(parseFloat(formData.finalPrice) || 0).toLocaleString()}`}
-                        value={color.price ?? ""}
-                        onChange={(e) => {
-                          const v = parseFloat(e.target.value);
-                          updateColor({ price: e.target.value === "" || isNaN(v) ? null : Math.max(v, 0) });
-                        }}
-                        className="h-10 border-border/50"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Discount (%)</Label>
-                      <Input
-                        type="number"
-                        min={0}
-                        max={MAX_DISCOUNT_PERCENT}
-                        placeholder={`Product: ${parseFloat(formData.discountPercent) || 0}%`}
-                        value={color.discountPercent ?? ""}
-                        onChange={(e) => {
-                          const v = parseFloat(e.target.value);
-                          updateColor({
-                            discountPercent: e.target.value === "" || isNaN(v) ? null : Math.min(Math.max(v, 0), MAX_DISCOUNT_PERCENT),
-                          });
-                        }}
-                        className="h-10 border-border/50"
-                      />
-                    </div>
                   </div>
                   <div className="space-y-2">
                     <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Images for this color</Label>

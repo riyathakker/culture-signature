@@ -59,8 +59,6 @@ export interface ColorVariant {
   hex: string;
   hex2?: string | null;
   images: string[];
-  price?: number | null;
-  discountPercent?: number | null;
   stock?: number | null;
 }
 
