@@ -9,7 +9,6 @@ import {
   X,
 } from "lucide-react";
 import { swatchStyle } from "@/lib/colorVariant";
-import { NoImage } from "@/components/common/NoImage";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,7 +38,7 @@ interface ProductFormProps {
 export function ProductForm({ productId }: ProductFormProps) {
   const router = useRouter();
   const isEdit = !!productId;
-  const { categories, fetchCategories, addCategory: storeAddCategory } = useCategoryStore();
+  const { categories, fetchCategories } = useCategoryStore();
   const { fetchProductById, createProduct, updateProductById } = useProductStore();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -135,7 +134,7 @@ export function ProductForm({ productId }: ProductFormProps) {
         });
         setEnableColors((((prod.colors as ColorVariant[]) || []).length) > 0);
       }
-    } catch (error) {
+    } catch {
       toast.error(isEdit ? "Failed to load masterpiece details" : "Failed to load categories");
     } finally {
       setIsFetching(false);

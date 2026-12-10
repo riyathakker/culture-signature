@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     });
 
     // 2. Update discounts where usage limit has been reached
-    const expiredByUsage = await prisma.discount.updateMany({
+    await prisma.discount.updateMany({
       where: {
         status: "ACTIVE",
         usageLimit: {

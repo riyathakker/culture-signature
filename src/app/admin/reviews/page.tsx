@@ -16,6 +16,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { optimizeImage } from "@/lib/imageUrl";
 
+import { useTranslation } from "@/context/TranslationContext";
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-0.5">
@@ -33,6 +34,7 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default function AdminReviews() {
+  const { t } = useTranslation();
   const [reviews, setReviews] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -160,7 +162,7 @@ export default function AdminReviews() {
           variant="ghost"
           size="icon"
           className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-          title="Remove review"
+          title={t("admin.reviews.remove")}
           onClick={() => setDeleteTarget(r.id)}
         >
           <Trash2 className="w-4 h-4" />
@@ -194,7 +196,7 @@ export default function AdminReviews() {
         searchPlaceholder="Search by product, customer, or review..."
       >
         <AdminFilterDropdown
-          label="Rating"
+          label={t("admin.reviews.rating")}
           selectedValue={ratingFilter}
           options={ratingOptions}
           onSelect={setRatingFilter}
@@ -254,7 +256,7 @@ export default function AdminReviews() {
         open={!!deleteTarget}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={handleDelete}
-        title="Remove Review"
+        title={t("admin.reviews.remove")}
         description="This review will be permanently hidden from the product page. This cannot be undone."
         confirmText="Remove"
         variant="destructive"

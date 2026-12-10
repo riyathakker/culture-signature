@@ -114,7 +114,7 @@ export function MobileMenu() {
       case "Home": return t("nav.links.home");
       case "New Arrivals": return t("nav.links.newArrivals");
       case "Collections": return t("nav.links.collections");
-      case "Categories": return t("nav.links.categories");
+      case "Categories": return t("common.categories");
       default: return name;
     }
   };
@@ -289,7 +289,7 @@ export function MobileMenu() {
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border/60 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary/30"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Cart</span>
+                    <span>{t("nav.links.cart")}</span>
                     {itemCount > 0 && (
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                         {itemCount}

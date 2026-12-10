@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import { useTranslation } from "@/context/TranslationContext";
 const DISMISS_KEY = "pwa_install_dismissed";
 const DISMISS_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export function PWAInstallPrompt() {
+  const { t } = useTranslation();
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [visible, setVisible] = useState(false);
 
@@ -32,7 +34,7 @@ export function PWAInstallPrompt() {
 
   const handleInstall = async () => {
     deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
+    await deferredPrompt.userChoice;
     setDeferredPrompt(null);
     setVisible(false);
   };
@@ -60,12 +62,12 @@ export function PWAInstallPrompt() {
             size="sm"
             className="h-8 px-3 text-[10px] uppercase tracking-widest"
           >
-            Install
+            {t("common.install")}
           </Button>
           <button
             onClick={handleDismiss}
             className="text-muted-foreground hover:text-foreground transition-colors p-1"
-            aria-label="Dismiss"
+            aria-label={t("common.dismiss")}
           >
             <X className="w-4 h-4" />
           </button>

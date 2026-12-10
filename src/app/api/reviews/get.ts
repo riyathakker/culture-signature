@@ -21,7 +21,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     });
 
     return NextResponse.json(reviews);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });
   }
 }

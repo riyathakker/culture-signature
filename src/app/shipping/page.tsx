@@ -2,7 +2,6 @@
 
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
-import { Truck, ShieldCheck, Globe } from "lucide-react";
 import { useTranslation } from "@/context/TranslationContext";
 import { TitleAndDescription } from "@/components/common/HomePageContainer";
 

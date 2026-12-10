@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 
@@ -102,7 +102,7 @@ const EditableCell = ({
     try {
       await onSave(productId, field, value);
       setIsEditing(false);
-    } catch (error) {
+    } catch {
       setValue(initialValue);
     } finally {
       setIsLoading(false);
@@ -252,7 +252,7 @@ export default function AdminProducts() {
     try {
       const updatedProduct = await updateProductById(id, { isFeatured: !currentFeatured });
       toast.success(updatedProduct.isFeatured ? t("admin.products.messages.featuredSuccess") : t("admin.products.messages.unfeaturedSuccess"));
-    } catch (error) {
+    } catch {
       toast.error(t("admin.products.messages.updateError"));
     }
   };
@@ -298,7 +298,7 @@ export default function AdminProducts() {
       ),
     },
     {
-      header: `${t("admin.products.columns.discount")} (%)`,
+      header: `${t("common.discount")} (%)`,
       headerClassName: "text-right",
       className: "text-right",
       render: (product) => (
@@ -313,7 +313,7 @@ export default function AdminProducts() {
       ),
     },
     {
-      header: t("admin.products.columns.stock"),
+      header: t("common.stock"),
       headerClassName: "text-center",
       className: "text-center",
       render: (product) => (
@@ -340,7 +340,7 @@ export default function AdminProducts() {
       ),
     },
     {
-      header: t("admin.products.columns.featured"),
+      header: t("common.featured"),
       headerClassName: "text-center",
       className: "text-center",
       render: (product) => (
@@ -353,7 +353,7 @@ export default function AdminProducts() {
       ),
     },
     {
-      header: t("admin.products.columns.status"),
+      header: t("common.status"),
       render: (product) => {
         const isOutOfStock = product.stock === 0;
         const isLowStock = product.stock > 0 && product.stock <= 5;
@@ -366,7 +366,7 @@ export default function AdminProducts() {
               isLowStock ? "border-amber-500 text-amber-500 bg-amber-500/5" : "border-success text-success bg-success/5"
             )}
           >
-            {isOutOfStock ? t("admin.products.status.outOfStock") : isLowStock ? t("admin.products.status.lowStock") : t("admin.products.status.inStock")}
+            {isOutOfStock ? t("common.outOfStock") : isLowStock ? t("admin.products.status.lowStock") : t("common.inStock")}
           </Badge>
         );
       },
@@ -408,7 +408,7 @@ export default function AdminProducts() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown
-          label={t("admin.products.categories.label")}
+          label={t("common.categories")}
           icon={Filter}
           options={categories.map(c => ({ label: c.name, value: c.id }))}
           selectedValue={selectedCategoryId}
@@ -416,11 +416,11 @@ export default function AdminProducts() {
           allLabel={t("admin.products.categories.all")}
         />
         <AdminFilterDropdown
-          label={t("admin.products.columns.status")}
+          label={t("common.status")}
           icon={Activity}
           options={[
             { label: t("admin.products.status.lowStock"), value: "LOW_STOCK" },
-            { label: t("admin.products.status.outOfStock"), value: "OUT_OF_STOCK" }
+            { label: t("common.outOfStock"), value: "OUT_OF_STOCK" }
           ]}
           selectedValue={activeStatus}
           onSelect={setActiveStatus}
@@ -436,15 +436,6 @@ export default function AdminProducts() {
         rowKey={(p) => p.id}
         onRowClick={(p) => router.push(ROUTES.ADMIN.PRODUCTS_EDIT(p.id))}
         mobileCard={(product) => {
-          const outOfStock = product.stock === 0;
-          const lowStock = product.stock > 0 && product.stock <= 5;
-          const stockCls = outOfStock
-            ? "border-destructive text-destructive bg-destructive/5"
-            : lowStock ? "border-amber-500 text-amber-500 bg-amber-500/5"
-              : "border-success text-success bg-success/5";
-          const stockLabel = outOfStock ? t("admin.products.status.outOfStock")
-            : lowStock ? t("admin.products.status.lowStock")
-              : t("admin.products.status.inStock");
           const finalPrice = product.price - (product.discount || 0);
           const discountPercent = product.price > 0 ? ((product.discount || 0) / product.price) * 100 : 0;
           return (
@@ -477,7 +468,7 @@ export default function AdminProducts() {
                     <DropdownMenuContent align="end" className="w-40">
                       <Link href={ROUTES.ADMIN.PRODUCTS_EDIT(product.id)}>
                         <DropdownMenuItem className="gap-2 cursor-pointer">
-                          <Edit2 className="w-4 h-4" /> {t("admin.products.actions.edit")}
+                          <Edit2 className="w-4 h-4" /> {t("common.edit")}
                         </DropdownMenuItem>
                       </Link>
                       <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive cursor-pointer" onClick={() => handleDeleteClick(product.id)}>
@@ -493,7 +484,7 @@ export default function AdminProducts() {
                 </div>
                 <div className="flex items-center justify-end">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("admin.products.columns.featured")}</span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("common.featured")}</span>
                     <Switch checked={product.isFeatured} onCheckedChange={() => toggleFeatured(product.id, product.isFeatured)} />
                   </div>
                 </div>

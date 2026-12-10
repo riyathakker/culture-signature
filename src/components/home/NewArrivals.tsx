@@ -46,7 +46,7 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
       <Container>
         <div className="flex items-center justify-between gap-4 mb-2">
           <SectionTitle
-            subtitle="Just In"
+            subtitle={t("home.newArrivals.subtitle")}
             title={t("home.newArrivals.title")}
             align="left"
             showUnderline={false}

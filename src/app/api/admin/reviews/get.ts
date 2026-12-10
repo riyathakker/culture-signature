@@ -1,8 +1,8 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 
-export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
+export default async function handler() {
     const session = await auth();
 
     if (!session || (session.user as any).role !== "ADMIN") {

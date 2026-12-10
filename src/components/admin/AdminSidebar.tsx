@@ -16,7 +16,7 @@ import {
   Star,
   Home,
 } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
 import { useState } from "react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 
@@ -26,19 +26,13 @@ import { useTranslation } from "@/context/TranslationContext";
 export function AdminSidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
-  const { data: session } = useSession();
-  const user = session?.user;
   const [signOutOpen, setSignOutOpen] = useState(false);
 
-  const initials = user?.name
-    ? user.name.split(" ").map((n: string) => n[0]).join("").slice(0, 2).toUpperCase()
-    : user?.email ? user.email[0].toUpperCase() : "A";
-
   const menuItems = [
-    { label: t("admin.sidebar.products"), href: ROUTES.ADMIN.PRODUCTS, icon: Package },
+    { label: t("common.products"), href: ROUTES.ADMIN.PRODUCTS, icon: Package },
     { label: t("admin.sidebar.discounts"), href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
     { label: t("admin.sidebar.orders"), href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
-    { label: t("admin.sidebar.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
+    { label: t("common.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
     { label: t("admin.sidebar.content"), href: ROUTES.ADMIN.CONTENT, icon: Sparkles },
     { label: t("admin.sidebar.customers"), href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
     { label: "Reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },

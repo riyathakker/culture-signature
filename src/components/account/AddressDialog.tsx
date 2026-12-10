@@ -97,7 +97,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
       if (!address) reset();
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || t("account.common.error"));
+      toast.error(error.message || t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -123,7 +123,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName" className="text-xs font-bold uppercase tracking-widest">{t("account.addresses.form.firstName")}</Label>
+                <Label htmlFor="firstName" className="text-xs font-bold uppercase tracking-widest">{t("common.firstName")}</Label>
                 <Input
                   id="firstName"
                   placeholder={t("account.addresses.form.placeholders.firstName")}
@@ -133,7 +133,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
                 {errors.firstName && <p className="text-xs text-destructive">{errors.firstName.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName" className="text-xs font-bold uppercase tracking-widest">{t("account.addresses.form.lastName")}</Label>
+                <Label htmlFor="lastName" className="text-xs font-bold uppercase tracking-widest">{t("common.lastName")}</Label>
                 <Input
                   id="lastName"
                   placeholder={t("account.addresses.form.placeholders.lastName")}
@@ -145,7 +145,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="street" className="text-xs font-bold uppercase tracking-widest">{t("account.addresses.form.street")}</Label>
+              <Label htmlFor="street" className="text-xs font-bold uppercase tracking-widest">{t("common.streetAddress")}</Label>
               <Input
                 id="street"
                 placeholder={t("account.addresses.form.placeholders.street")}

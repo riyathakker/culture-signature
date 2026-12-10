@@ -31,7 +31,7 @@ import { optimizeImage } from "@/lib/imageUrl";
 
 export default function CategoriesPage() {
   const { categories, totalCategories, isLoading, fetchCategories, deleteCategoryById, updateCategoryById } = useCategoryStore();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -80,7 +80,7 @@ export default function CategoriesPage() {
         setSelectedCategory(null);
         toast.success(t("admin.categories.messages.deleteSuccess"));
         router.refresh();
-      } catch (err) {
+      } catch {
         toast.error(t("admin.categories.messages.deleteError"));
       }
     }
@@ -92,7 +92,7 @@ export default function CategoriesPage() {
       await updateCategoryById(cat.id, cat.name, newStatus);
       toast.success(newStatus === "ARCHIVED" ? t("admin.categories.messages.archiveSuccess") : t("admin.categories.messages.activateSuccess"));
       router.refresh();
-    } catch (err) {
+    } catch {
       toast.error(t("admin.categories.messages.statusError"));
     }
   };
@@ -118,13 +118,13 @@ export default function CategoriesPage() {
       ),
     },
     {
-      header: t("admin.categories.table.products"),
+      header: t("common.products"),
       headerClassName: "text-center",
       className: "text-center font-bold text-xs",
       render: (cat) => cat._count?.products || 0,
     },
     {
-      header: t("admin.categories.table.status"),
+      header: t("common.status"),
       render: (cat) => {
         const isArchived = cat.status === "ARCHIVED";
         return (
@@ -137,7 +137,7 @@ export default function CategoriesPage() {
                 : "border-primary/30 text-primary bg-primary/5"
             )}
           >
-            {isArchived ? t("admin.categories.status.archived") : t("admin.categories.status.active")}
+            {isArchived ? t("common.archived") : t("common.active")}
           </Badge>
         );
       },
@@ -212,11 +212,11 @@ export default function CategoriesPage() {
                         : "border-primary/30 text-primary bg-primary/5"
                     )}
                   >
-                    {isArchived ? t("admin.categories.status.archived") : t("admin.categories.status.active")}
+                    {isArchived ? t("common.archived") : t("common.active")}
                   </Badge>
                 </div>
                 <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">
-                  {cat._count?.products || 0} {t("admin.categories.table.products").toLowerCase()}
+                  {cat._count?.products || 0} {t("common.products").toLowerCase()}
                 </p>
               </div>
               <DropdownMenu>
@@ -227,7 +227,7 @@ export default function CategoriesPage() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-40 bg-background border border-border/50 shadow-xl z-[100]">
                   <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleEdit(cat); }} className="gap-2 cursor-pointer">
-                    <Edit2 className="w-4 h-4" /> {t("admin.products.actions.edit")}
+                    <Edit2 className="w-4 h-4" /> {t("common.edit")}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={(e) => { e.preventDefault(); toggleArchive(cat); }} className="gap-2 cursor-pointer">
                     {isArchived
@@ -276,8 +276,8 @@ export default function CategoriesPage() {
         title={t("admin.categories.delete.title")}
         description={selectedCategory ? t("admin.categories.delete.description").replace("{name}", selectedCategory.name) : ""}
         onConfirm={confirmDelete}
-        cancelText={t("admin.common.cancel")}
-        confirmText={t("admin.common.delete")}
+        cancelText={t("common.cancel")}
+        confirmText={t("common.delete")}
       />
     </div>
   );

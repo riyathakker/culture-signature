@@ -57,7 +57,7 @@ export default function CategoryPage() {
 
   return (
     <HomePageContainer
-      label={[{ label: t("nav.links.categories"), href: ROUTES.CATEGORIES }, { label: category?.name ?? "" }]}
+      label={[{ label: t("common.categories"), href: ROUTES.CATEGORIES }, { label: category?.name ?? "" }]}
     >
       <div className="space-y-8">
         <div className="flex flex-row justify-between items-center gap-3 border-b border-muted-foreground/10 pb-6">

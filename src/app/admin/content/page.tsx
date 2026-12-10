@@ -94,7 +94,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
       onOpenChange?.(false);
       router.refresh();
     } catch {
-      toast.error(t("admin.content.dialog.messages.error"));
+      toast.error(t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -145,7 +145,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
 
           <Button type="submit" disabled={isLoading} className="w-full h-14 uppercase tracking-[0.2em] text-[10px] font-bold mt-2">
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
-            {exhibition ? t("admin.content.dialog.buttons.save") : t("admin.content.dialog.buttons.add")}
+            {exhibition ? t("common.saveChanges") : t("admin.content.dialog.buttons.add")}
           </Button>
         </form>
       </DialogContent>
@@ -284,8 +284,8 @@ export default function ContentPage() {
         title={t("admin.content.delete.title")}
         description={deleteTarget ? t("admin.content.delete.description").replace("{title}", deleteTarget.title) : ""}
         onConfirm={handleDelete}
-        cancelText={t("admin.content.delete.cancel")}
-        confirmText={t("admin.content.delete.confirm")}
+        cancelText={t("common.cancel")}
+        confirmText={t("common.delete")}
       />
     </div>
   );

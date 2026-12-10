@@ -15,7 +15,9 @@ import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function AdminCustomers() {
+  const { t } = useTranslation();
   const { customers, totalCustomers, isLoading, fetchCustomers } = useCustomerStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeRole, setActiveRole] = useState("");
@@ -88,7 +90,7 @@ export default function AdminCustomers() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown 
-          label="Role"
+          label={t("admin.customers.role")}
           icon={Filter}
           options={[
             { label: "Admin", value: "ADMIN" },

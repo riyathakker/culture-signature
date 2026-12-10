@@ -122,7 +122,7 @@ export function FilterSidebar({
           {showCategories && (
             <AccordionItem value="categories" className="border-b border-muted-foreground/10">
               <AccordionTrigger className="hover:no-underline uppercase tracking-widest text-sm py-3">
-                {t("shop.filter.categories")}
+                {t("common.categories")}
                 {draftCategoryIds.length > 0 && (
                   <span className="ml-2 text-[10px] bg-primary text-primary-foreground rounded-full px-1.5 py-0.5">
                     {draftCategoryIds.length}
@@ -179,7 +179,7 @@ export function FilterSidebar({
       <div className="space-y-3 border-muted-foreground/10">
         {previewCount !== undefined && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold text-center">
-            {previewCount} {previewCount === 1 ? t("shop.filter.product") : t("shop.filter.products")}
+            {previewCount} {previewCount === 1 ? t("shop.filter.product") : t("common.products")}
           </p>
         )}
         <Button

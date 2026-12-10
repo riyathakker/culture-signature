@@ -96,7 +96,7 @@ function MiniProductCard({
           href={`/product/${product.id}`}
           className="sm:ml-auto inline-flex items-center justify-center rounded-full bg-foreground text-background text-[10px] font-bold px-3 py-1.5 whitespace-nowrap"
         >
-          {t("shop.product.view")}
+          {t("common.view")}
         </Link>
       </div>
     </div>

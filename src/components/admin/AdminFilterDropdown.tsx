@@ -7,7 +7,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { ReactNode } from "react";
 import { LucideIcon } from "lucide-react";
 
 interface FilterOption {

@@ -25,7 +25,9 @@ import { Button } from "@/components/ui/button";
 import { CommonLoader } from "@/components/common/Loader";
 import { WaitlistLaunch } from "@/components/admin/WaitlistLaunch";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function AdminOverview() {
+  const { t } = useTranslation();
   const { overview: data, isLoading, fetchOverview } = useAdminStore();
 
   useEffect(() => {
@@ -60,10 +62,10 @@ export default function AdminOverview() {
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
       <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-        <StatCard label="Total Revenue" value={formatPrice(data.revenue)} trend={data.revenueTrend} icon={IndianRupee} />
-        <StatCard label="Active Orders" value={data.activeOrders.toString()} trend={data.ordersTrend} icon={ShoppingBag} />
-        <StatCard label="Total Customers" value={data.customers.toString()} trend={data.customersTrend} icon={Users} />
-        <StatCard label="Low Stock" value={data.lowStockProducts.length.toString()} icon={Package} />
+        <StatCard label={t("admin.overview.totalRevenue")} value={formatPrice(data.revenue)} icon={IndianRupee} />
+        <StatCard label={t("admin.overview.activeOrders")} value={data.activeOrders.toString()} icon={ShoppingBag} />
+        <StatCard label={t("admin.overview.totalCustomers")} value={data.customers.toString()} icon={Users} />
+        <StatCard label={t("admin.overview.lowStock")} value={data.lowStockProducts.length.toString()} icon={Package} />
       </div>
 
       <WaitlistLaunch />

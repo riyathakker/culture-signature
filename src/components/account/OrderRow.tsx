@@ -153,7 +153,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
               href={href}
               className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors"
             >
-              {t("account.orders.view")} <ArrowRight className="w-3 h-3" />
+              {t("common.view")} <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
         </TableCell>

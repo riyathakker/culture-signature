@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Star, MessageSquare } from "lucide-react";
+import { Star } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 import { useReviewStore } from "@/store/reviewStore";
 import { useTranslation } from "@/context/TranslationContext";
 

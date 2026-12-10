@@ -58,7 +58,6 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
     reset,
     setValue,
     watch,
-    formState: { errors },
   } = useForm<DiscountFormValues>({
     defaultValues: {
       code: "",
@@ -110,7 +109,7 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
       if (!discount) reset();
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || t("admin.common.error"));
+      toast.error(error.message || t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -152,7 +151,7 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
             </div>
 
             <div className="space-y-2">
-              <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.type")}</Label>
+              <Label className="text-spaced-bold opacity-60">{t("common.type")}</Label>
               <Select
                 value={discountType}
                 onValueChange={(val: any) => setValue("type", val)}
@@ -168,7 +167,7 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
             </div>
 
             <div className="space-y-2">
-              <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.value")}</Label>
+              <Label className="text-spaced-bold opacity-60">{t("common.value")}</Label>
               <Input
                 type="number"
                 placeholder="0"

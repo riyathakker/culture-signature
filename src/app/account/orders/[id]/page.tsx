@@ -46,7 +46,7 @@ function statusClass(status: string) {
 
 export default function OrderDetailPage() {
   const { id } = useParams();
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
   const { t } = useTranslation();
@@ -115,7 +115,7 @@ export default function OrderDetailPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-            <Hash className="w-3 h-3" /> {t("account.orders.orderId")}
+            <Hash className="w-3 h-3" /> {t("common.orderId")}
           </div>
           <p className="font-mono text-sm font-bold">#{(order.id as string).slice(-8).toUpperCase()}</p>
         </div>
@@ -197,22 +197,22 @@ export default function OrderDetailPage() {
             {discount > 0 && (
               <div className="flex justify-between text-sm text-primary">
                 <span className="uppercase tracking-widest text-[11px] font-bold">
-                  {t("account.orders.discount")} {(order as any).promoCode ? `(${(order as any).promoCode})` : ""}
+                  {t("common.discount")} {(order as any).promoCode ? `(${(order as any).promoCode})` : ""}
                 </span>
                 <span className="font-bold">-₹{discount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("account.orders.shipping")}</span>
+              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("common.shipping")}</span>
               {shipping === 0 ? (
-                <span className="text-primary font-bold text-[11px] uppercase tracking-widest">{t("account.orders.shippingFree")}</span>
+                <span className="text-primary font-bold text-[11px] uppercase tracking-widest">{t("common.free")}</span>
               ) : (
                 <span>₹{shipping}</span>
               )}
             </div>
             <Separator className="bg-border/40" />
             <div className="flex justify-between font-heading text-lg text-primary">
-              <span>{t("account.orders.total")}</span>
+              <span>{t("common.total")}</span>
               <span>₹{order.totalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
             </div>
           </div>

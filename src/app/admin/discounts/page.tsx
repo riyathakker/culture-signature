@@ -89,12 +89,12 @@ export default function DiscountsPage() {
       ),
     },
     {
-      header: t("admin.discounts.table.type"),
+      header: t("common.type"),
       className: "text-xs uppercase tracking-widest font-bold text-muted-foreground",
       accessor: "type",
     },
     {
-      header: t("admin.discounts.table.value"),
+      header: t("common.value"),
       headerClassName: "text-right",
       className: "text-right font-bold text-sm",
       render: (discount) => discount.type === "PERCENTAGE" ? `${discount.value}%` : `₹${discount.value.toLocaleString()}`,
@@ -125,7 +125,7 @@ export default function DiscountsPage() {
       render: (discount) => discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : "Never",
     },
     {
-      header: t("admin.discounts.table.status"),
+      header: t("common.status"),
       render: (discount) => (
         <Badge
           variant="outline"
@@ -168,10 +168,10 @@ export default function DiscountsPage() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown
-          label={t("admin.discounts.filters.status")}
+          label={t("common.status")}
           icon={Filter}
           options={[
-            { label: t("admin.discounts.filters.active"), value: "ACTIVE" },
+            { label: t("common.active"), value: "ACTIVE" },
             { label: t("admin.discounts.filters.expired"), value: "EXPIRED" }
           ]}
           selectedValue={activeStatus}
@@ -214,7 +214,7 @@ export default function DiscountsPage() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-40 bg-background border border-border/50 shadow-xl z-[100]">
                     <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleEdit(discount); }} className="gap-2 cursor-pointer focus:bg-primary focus:text-primary-foreground">
-                      <Edit2 className="w-4 h-4" /> {t("admin.products.actions.edit")}
+                      <Edit2 className="w-4 h-4" /> {t("common.edit")}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleDeleteClick(discount); }} className="gap-2 text-destructive cursor-pointer focus:bg-destructive focus:text-destructive-foreground">
                       <Trash2 className="w-4 h-4" /> {t("admin.products.actions.remove")}
@@ -279,8 +279,8 @@ export default function DiscountsPage() {
         title={t("admin.discounts.delete.title")}
         description={selectedDiscount ? t("admin.discounts.delete.description").replace("{code}", selectedDiscount.code) : ""}
         onConfirm={confirmDelete}
-        cancelText={t("admin.common.cancel")}
-        confirmText={t("admin.common.delete")}
+        cancelText={t("common.cancel")}
+        confirmText={t("common.delete")}
       />
     </div>
   );

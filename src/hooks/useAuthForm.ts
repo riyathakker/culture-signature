@@ -93,7 +93,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed }: UseAuthForm
   const requestCode = async (): Promise<boolean> => {
     const { ok, status, data } = await postJson<{ error?: string }>("/api/auth/otp/send", { email: email.trim() });
     if (!ok) {
-      showRejection(status, data.error || t("auth.signup.error"), "email");
+      showRejection(status, data.error || t("common.error"), "email");
       return false;
     }
     startResend(RESEND_COOLDOWN);
@@ -111,7 +111,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed }: UseAuthForm
 
   const validateCommon = (needsPassword: boolean): AuthErrors => {
     const next: AuthErrors = {};
-    if (!EMAIL_RE.test(email.trim())) next.email = t("auth.common.emailInvalid");
+    if (!EMAIL_RE.test(email.trim())) next.email = t("common.invalidEmail");
     if (needsPassword && !password) next.password = t("auth.common.passwordRequired");
     return next;
   };
@@ -172,7 +172,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed }: UseAuthForm
         code,
       });
       if (!ok) {
-        showRejection(status, data.message || t("auth.signup.error"), "code");
+        showRejection(status, data.message || t("common.error"), "code");
         return;
       }
 

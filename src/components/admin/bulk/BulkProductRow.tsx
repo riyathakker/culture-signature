@@ -150,13 +150,13 @@ export function BulkProductRow({
                   disabled={disabled || row.status === "success"} className="h-9 border-border/50" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-spaced-bold">{t("admin.products.bulk.labels.stock")}</Label>
+                <Label className="text-spaced-bold">{t("common.stock")}</Label>
                 <Input type="number" placeholder="1" min={0} value={row.stock}
                   onChange={(e) => onUpdate({ stock: e.target.value })}
                   disabled={disabled || row.status === "success"} className="h-9 border-border/50" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-spaced-bold">{t("admin.products.bulk.labels.featured")}</Label>
+                <Label className="text-spaced-bold">{t("common.featured")}</Label>
                 <div className="h-9 flex items-center">
                   <Switch checked={row.isFeatured}
                     onCheckedChange={(v) => onUpdate({ isFeatured: v })}

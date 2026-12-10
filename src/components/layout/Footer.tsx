@@ -45,7 +45,7 @@ export function Footer() {
             <div className="w-12 h-12 rounded-full bg-primary-foreground/10 flex items-center justify-center p-2.5">
               <img
                 src="/Logo_new.png"
-                alt="Culture Signature"
+                alt={t("common.brandName")}
                 className="w-full h-full object-contain brightness-0 invert"
               />
             </div>

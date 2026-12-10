@@ -9,7 +9,6 @@ import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from "lucide-react";
 import { useTranslation } from "@/context/TranslationContext";
 import Link from "next/link";
 import Image from "next/image";
-import { Logo } from "../layout/navbar/Logo";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
@@ -122,7 +121,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
               {view === "signup" && (
                 <div className="space-y-1.5">
                   <Label htmlFor="name" className="label-luxury">
-                    {t("auth.signup.fullName")}
+                    {t("common.fullName")}
                   </Label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/60" />

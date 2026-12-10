@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  Download,
   Filter,
   MoreVertical,
   Eye,
   CheckCircle2,
   XCircle,
   Truck,
-  Package,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -20,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +30,9 @@ import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function AdminOrders() {
+  const { t } = useTranslation();
   const { orders, totalOrders, isLoading, fetchOrders, updateOrderStatus } = useOrderStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -237,7 +237,7 @@ export default function AdminOrders() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown
-          label="Status"
+          label={t("common.status")}
           icon={Filter}
           options={["PENDING", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"].map(s => ({ label: s, value: s }))}
           selectedValue={activeStatus}
@@ -400,7 +400,7 @@ export default function AdminOrders() {
                     </div>
                   )}
                   <div className="flex justify-between text-base font-heading text-primary border-t border-border/30 pt-2">
-                    <span>Grand Total</span>
+                    <span>{t("admin.orders.grandTotal")}</span>
                     <span>₹{order.totalPrice.toLocaleString()}</span>
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export default function AdminOrders() {
                       )}
                       <Separator className="bg-border/30" />
                       <div className="flex justify-between text-base font-heading text-primary">
-                        <span>Grand Total</span>
+                        <span>{t("admin.orders.grandTotal")}</span>
                         <span>₹{order.totalPrice.toLocaleString()}</span>
                       </div>
                     </div>

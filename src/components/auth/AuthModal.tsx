@@ -88,7 +88,7 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
             {view === "signup" && (
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  {t("auth.signup.fullName")} {view === "signup" && <span className="text-primary">*</span>}
+                  {t("common.fullName")} {view === "signup" && <span className="text-primary">*</span>}
                 </Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />

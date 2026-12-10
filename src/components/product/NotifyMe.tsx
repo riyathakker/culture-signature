@@ -45,7 +45,7 @@ export function NotifyMe({ productId }: { productId: string }) {
 
     const target = (accountEmail || email).trim();
     if (!EMAIL_RE.test(target)) {
-      toast.error(t("shop.product.details.notify.invalidEmail"));
+      toast.error(t("common.invalidEmail"));
       return;
     }
 

@@ -62,7 +62,7 @@ export const useDiscountStore = create<DiscountState>((set, get) => ({
         discounts: state.discounts.filter((d) => d.id !== id),
       }));
       toast.success("Discount deleted successfully.");
-    } catch (error) {
+    } catch {
       toast.error("Could not delete the discount.");
     }
   },

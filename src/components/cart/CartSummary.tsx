@@ -298,9 +298,9 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         )}
 
         <div className="flex justify-between text-sm uppercase tracking-widest">
-          <span className="text-muted-foreground">{t("cart.summary.shipping")}</span>
+          <span className="text-muted-foreground">{t("common.shipping")}</span>
           {shippingCost === 0 ? (
-            <span className="text-primary font-bold">{t("cart.summary.shippingComplimentary")}</span>
+            <span className="text-primary font-bold">{t("common.free")}</span>
           ) : (
             <span className="font-medium">₹{shippingCost.toLocaleString()}</span>
           )}

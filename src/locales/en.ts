@@ -167,31 +167,40 @@ export const en = {
     }
   },
   admin: {
+    overview: {
+      totalRevenue: "Total Revenue",
+      activeOrders: "Active Orders",
+      totalCustomers: "Total Customers",
+      lowStock: "Low Stock",
+    },
+    customers: {
+      role: "Role",
+    },
+    reviews: {
+      remove: "Remove Review",
+      rating: "Rating",
+    },
+    orders: {
+      grandTotal: "Grand Total",
+    },
     sidebar: {
       overview: "Overview",
-      products: "Products",
       orders: "Orders",
       customers: "Customers",
       discounts: "Discounts",
-      categories: "Categories",
       content: "Content",
     },
     discounts: {
       newOffer: "New Offer",
       searchPlaceholder: "Search coupon codes...",
       filters: {
-        status: "Status",
         all: "All Status",
-        active: "Active",
         expired: "Expired"
       },
       table: {
         code: "Coupon Code",
-        type: "Type",
-        value: "Value",
         usage: "Usage",
         expires: "Expires",
-        status: "Status"
       },
       empty: "No promotional offers match your criteria.",
       delete: {
@@ -205,8 +214,6 @@ export const en = {
         descEdit: "Refine the terms of this exclusive offer.",
         labels: {
           code: "Coupon Code",
-          type: "Type",
-          value: "Value",
           usageLimit: "Usage Limit",
           expiryDate: "Expiry Date",
         },
@@ -224,8 +231,6 @@ export const en = {
       newCategory: "New Category",
       table: {
         collection: "Collection",
-        products: "Products",
-        status: "Status"
       },
       empty: "No collections match your search.",
       messages: {
@@ -234,10 +239,6 @@ export const en = {
         archiveSuccess: "Collection archived successfully",
         activateSuccess: "Collection activated successfully",
         statusError: "Failed to change collection status",
-      },
-      status: {
-        active: "Active",
-        archived: "Archived",
       },
       actions: {
         activate: "Activate",
@@ -255,17 +256,12 @@ export const en = {
         labels: {
           name: "Collection Name",
           image: "Collection Image",
-          status: "Status",
         },
         placeholders: {
           name: "e.g., Heritage Gold",
         },
         validation: {
           nameRequired: "Name is required",
-        },
-        status: {
-          active: "Active",
-          archived: "Archived",
         },
         buttons: {
           create: "Establish Collection",
@@ -276,11 +272,6 @@ export const en = {
           updateSuccess: "Collection updated successfully.",
         }
       }
-    },
-    common: {
-      cancel: "Cancel",
-      delete: "Delete",
-      error: "Something went wrong",
     },
     content: {
       addButton: "Add Exhibition",
@@ -310,20 +301,16 @@ export const en = {
           location: "Paste a Google Maps link",
         },
         buttons: {
-          save: "Save Changes",
           add: "Add Exhibition",
         },
         messages: {
           updated: "Exhibition updated",
           added: "Exhibition added",
-          error: "Something went wrong",
         },
       },
       delete: {
         title: "Delete Exhibition",
         description: "Are you sure you want to delete \"{title}\"?",
-        confirm: "Delete",
-        cancel: "Cancel",
       },
     },
     products: {
@@ -335,23 +322,15 @@ export const en = {
       columns: {
         product: "Product",
         price: "Final Price",
-        discount: "Discount",
-        stock: "Stock",
-        featured: "Featured",
-        status: "Status",
       },
       status: {
-        inStock: "In Stock",
         lowStock: "Low Stock",
-        outOfStock: "Out of Stock",
         allStock: "All Stock",
       },
       categories: {
-        label: "Categories",
         all: "All Categories",
       },
       actions: {
-        edit: "Edit",
         remove: "Remove",
       },
       delete: {
@@ -372,11 +351,8 @@ export const en = {
         applyBtn: "Apply to All",
         labels: {
           name: "Name",
-          category: "Category",
           price: "Price (₹)",
           discount: "Discount (₹)",
-          stock: "Stock",
-          featured: "Featured",
           description: "Description (optional)",
           categoryRequired: "Category *",
           priceRequired: "Price (₹) *",
@@ -442,9 +418,7 @@ export const en = {
       title: "Join Our Community",
       description: "Create your account for exclusive collection updates.",
       submit: "Create account",
-      error: "Something went wrong",
       autoLoginError: "Account created, but there was an error signing you in. Please login manually.",
-      fullName: "Full Name",
       fullNamePlaceholder: "Enter your name",
       eyebrow: "New member",
       editorial: "Begin your journey\ninto timeless elegance.",
@@ -468,7 +442,6 @@ export const en = {
     },
     common: {
       email: "Email",
-      emailInvalid: "Please enter a valid email address.",
       passwordRequired: "Please enter your password.",
       sessionExpired: "Your session expired. Please sign in again to continue.",
       emailPlaceholder: "name@example.com",
@@ -494,11 +467,9 @@ export const en = {
       yourItems: "Your Items",
       priceBreakdown: "Price Breakdown",
       shippingAddress: "Shipping Address",
-      shippingFree: "Free",
       emptyTitle: "No orders yet",
       notFound: "Order not found",
       backToOrders: "Back to Orders",
-      orderId: "Order ID",
       placedOn: "Placed On",
       itemsLabel: "Items",
       itemSingular: "item",
@@ -506,18 +477,11 @@ export const en = {
       qty: "Qty",
       yourReview: "Your review",
       subtotal: "Subtotal",
-      discount: "Discount",
-      shipping: "Shipping",
-      total: "Total",
       orderItems: "Order Items",
       hide: "Hide",
       details: "Details",
-      view: "View",
       table: {
-        id: "Order ID",
         date: "Date",
-        status: "Status",
-        total: "Total",
       },
       status: {
         pending: "Pending",
@@ -555,9 +519,6 @@ export const en = {
         added: "Address added",
       },
       form: {
-        firstName: "First Name",
-        lastName: "Last Name",
-        street: "Street Address",
         phone: "Phone Number",
         setDefaultLabel: "Set as default address",
         save: "Save Address",
@@ -583,8 +544,6 @@ export const en = {
     settings: {
       deleteWarning: "This will permanently delete your account and order history.",
       personalInfo: "Personal Information",
-      fullName: "Full Name",
-      email: "Email Address",
       mobileNumber: "Mobile Number",
       mobilePlaceholder: "+91 99999 99999",
       dangerZone: "Danger Zone",
@@ -595,16 +554,12 @@ export const en = {
       deleteConfirm: "Delete Account",
       messages: {
         updateSuccess: "Profile updated successfully",
-        updateError: "Something went wrong",
         deleteSuccess: "Account deleted successfully. Farewell.",
         deleteError: "Failed to delete account",
       },
     },
     common: {
-      error: "Something went wrong",
       discoverCollection: "Discover Collection",
-      saveChanges: "Save Changes",
-      edit: "Edit",
     },
     sidebar: {
       overview: "My Account",
@@ -642,7 +597,7 @@ export const en = {
       home: "Home",
       newArrivals: "New Arrivals",
       collections: "Collections",
-      categories: "Categories",
+      cart: "Cart",
     },
     searchTeaser: "Search earrings, neck pieces...",
     viewAllCategories: "View All Categories",
@@ -674,8 +629,6 @@ export const en = {
       reviewTitle: "Order Review",
       qty: "Qty: {count}",
       subtotal: "Value (incl. GST)",
-      shipping: "Shipping",
-      shippingComplimentary: "Free",
       total: "Total Amount",
       finalTotal: "Final Total",
       promotionalCode: "Promotional Discount",
@@ -713,9 +666,6 @@ export const en = {
         useSavedAddress: "Use Saved Address",
         curatedAddresses: "Your Curated Addresses",
         default: "DEFAULT",
-        firstName: "First Name",
-        lastName: "Last Name",
-        streetAddress: "Street Address",
         phone: "Phone Number (For Delivery Updates)",
         placeholders: {
           firstName: "Riya",
@@ -756,24 +706,9 @@ export const en = {
     },
     newArrivals: {
       title: "New Arrivals",
+      subtitle: "Just In",
       empty: "New items coming soon.",
       viewMore: "View All"
-    },
-    exhibitions: {
-      title: "Exhibitions & Shoots",
-      subtitle: "Where to Find Us",
-      viewLocation: "View location on map",
-      imageAria: "Image {n}",
-      status: {
-        ongoing: "Ongoing",
-        upcoming: "Upcoming",
-        past: "Past"
-      }
-    },
-    limitedDrops: {
-      title: "Limited Drops",
-      subtitle: "Only a Few Left",
-      stockLeft: "{count} left"
     },
     trust: {
       delivery: {
@@ -840,11 +775,9 @@ export const en = {
       availability: "Availability",
       inStock: "In Stock Only",
       onSale: "On Sale",
-      categories: "Categories",
       noCategories: "No categories found",
       priceRange: "Price Range",
       product: "Product",
-      products: "Products",
       apply: "Apply Filters",
       clearAll: "Clear All Filters",
       filter: "Filter",
@@ -858,24 +791,15 @@ export const en = {
       popular: "Most Popular",
     },
     product: {
-      outOfStock: "Out of Stock",
       off: "OFF",
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
-      view: "View",
       defaultCollection: "Collection",
       viewCollection: "View Collection",
-      recentlyViewed: "Recently Viewed",
       details: {
         notFound: "Product not found.",
         relatedTitle: "Complete the Look",
         relatedSubtitle: "You May Also Like",
-        specs: {
-          category: "Category",
-          stock: "Stock",
-          inStock: "In Stock",
-          outOfStock: "Out of Stock"
-        },
         shippingNote: "Free worldwide shipping on all orders over ₹10,000.",
         addToCollection: "Add to Cart",
         color: "Color",
@@ -890,7 +814,6 @@ export const en = {
           notifyMe: "Notify me when available",
           sending: "Saving…",
           emailPlaceholder: "Your email address",
-          invalidEmail: "Please enter a valid email address.",
           nowAvailable: "Good news — this piece is available again. Refresh the page to order it.",
           confirmation: "We'll email {email} as soon as it's back in stock.",
           error: "Could not save your request. Please try again.",
@@ -957,8 +880,42 @@ export const en = {
     viewFullscreen: "View {alt} fullscreen",
     decreaseQuantity: "Decrease quantity",
     increaseQuantity: "Increase quantity",
-    cancel: "Cancel",
     continue: "Continue",
+    breadcrumb: "Breadcrumb",
+    brandName: "Culture Signature",
+    install: "Install",
+    dismiss: "Dismiss",
+    cropImage: "Crop image",
+    removeImage: "Remove image",
+    cancel: "Cancel",
+    delete: "Delete",
+    error: "Something went wrong",
+    saveChanges: "Save Changes",
+    edit: "Edit",
+    status: "Status",
+    active: "Active",
+    archived: "Archived",
+    products: "Products",
+    categories: "Categories",
+    fullName: "Full Name",
+    firstName: "First Name",
+    lastName: "Last Name",
+    streetAddress: "Street Address",
+    emailAddress: "Email Address",
+    total: "Total",
+    shipping: "Shipping",
+    view: "View",
+    free: "Free",
+    stock: "Stock",
+    inStock: "In Stock",
+    outOfStock: "Out of Stock",
+    type: "Type",
+    value: "Value",
+    category: "Category",
+    discount: "Discount",
+    featured: "Featured",
+    invalidEmail: "Please enter a valid email address.",
+    orderId: "Order ID",
     location: {
       country: "Country",
       selectCountry: "Select country",
@@ -983,8 +940,6 @@ export const en = {
     placeholder: "Search products, categories...",
     typeToSearch: "Type to search products and categories",
     noResults: "No results for \"{query}\"",
-    categories: "Categories",
-    products: "Products",
     viewAllResults: "View all {count} results",
     heading: "Search Results",
     resultsFor: "Results for \"{query}\"",
@@ -1048,8 +1003,6 @@ export const en = {
     form: {
       title: "Send a Message",
       subtitle: "We typically respond within 24 business hours.",
-      fullName: "Full Name",
-      email: "Email Address",
       subject: "Subject",
       message: "Message",
       placeholders: {

@@ -21,7 +21,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     });
     invalidateCatalog();
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

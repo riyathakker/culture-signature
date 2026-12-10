@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ImageCropModal } from "@/components/admin/ImageCropModal";
 import { optimizeImage } from "@/lib/imageUrl";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface ImageUploadProps {
   value: string[];
   onChange: (value: string[]) => void;
@@ -30,6 +31,7 @@ async function uploadBlob(blob: Blob, filename: string): Promise<string> {
 }
 
 export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, aspect = 1 }: ImageUploadProps) {
+  const { t } = useTranslation();
   const [isUploading, setIsUploading] = useState(false);
   // Files waiting to be cropped, one at a time, after a drop.
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
@@ -141,7 +143,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
               type="button"
               onClick={() => editImage(url, idx)}
               className="p-1 bg-background/80 rounded-full hover:bg-primary hover:text-primary-foreground"
-              aria-label="Crop image"
+              aria-label={t("common.cropImage")}
             >
               <Crop className="w-3 h-3" />
             </button>
@@ -149,7 +151,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
               type="button"
               onClick={() => removeImage(url)}
               className="p-1 bg-background/80 rounded-full hover:bg-destructive hover:text-white"
-              aria-label="Remove image"
+              aria-label={t("common.removeImage")}
             >
               <X className="w-3 h-3" />
             </button>

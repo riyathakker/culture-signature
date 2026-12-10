@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 
 export default function NewDiscountPage() {
   const router = useRouter();
@@ -62,7 +61,7 @@ export default function NewDiscountPage() {
       toast.success("Discount created successfully.");
       router.push("/admin/discounts");
       router.refresh();
-    } catch (error) {
+    } catch {
       toast.error("Could not create the promotional offer.");
     } finally {
       setIsLoading(false);

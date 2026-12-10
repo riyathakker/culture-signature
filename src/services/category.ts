@@ -8,7 +8,7 @@ export class CategoryService {
         includeArchived: String(includeArchived),
         ...params
       })
-      .filter(([_, v]) => v !== undefined && v !== "")
+      .filter(([, v]) => v !== undefined && v !== "")
       .map(([k, v]) => [k, String(v)])
     ).toString();
     return api<Category[] | { items: Category[]; total: number }>({
