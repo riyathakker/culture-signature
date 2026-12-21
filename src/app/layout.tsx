@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: translate("seo.home.title"),
+  title: { default: translate("seo.home.title"), template: `%s | ${translate("common.brandName")}` },
   description: translate("seo.home.description"),
   //  manifest: "/manifest.json", //restore when lauch
 

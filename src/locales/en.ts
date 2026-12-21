@@ -332,7 +332,7 @@ export const en = {
       dialog: {
         titleCreate: "Initiate Collection",
         titleEdit: "Refine Collection",
-        descCreate: "Establish a new category for your artisanal masterpieces.",
+        descCreate: "Add a new category to organise your collection.",
         descEdit: "Update the thematic details of this curated collection.",
         labels: {
           name: "Collection Name",
@@ -420,7 +420,7 @@ export const en = {
       form: {
         titleCreate: "New Masterpiece",
         titleEdit: "Refine Masterpiece",
-        subtitleEdit: "Update the details of your artisanal creation.",
+        subtitleEdit: "Update the details of this product.",
         name: "Product Name",
         namePlaceholder: "e.g., Aurelia Diamond Ring",
         descriptionPlaceholder: "Describe the inspiration, materials, and craftsmanship...",
@@ -1095,7 +1095,7 @@ export const en = {
       header: "The Visionary",
       name: "Jalpa Thakkar",
       quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to the meticulous skill of Indian artisans."
+      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to meticulous Indian craftsmanship."
     },
     cards: {
       vision: {
@@ -1119,7 +1119,7 @@ export const en = {
         { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
         { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
         { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
-        { title: "Respectful Bonds", desc: "Fostering positive connections with our artisans and clients." },
+        { title: "Respectful Bonds", desc: "Fostering positive connections with our team and clients." },
         { title: "Global Delight", desc: "Anticipating desires and fulfilling cultural preferences worldwide." }
       ]
     }
@@ -1147,12 +1147,12 @@ export const en = {
       placeholders: {
         fullName: "John Doe",
         email: "john@example.com",
-        subject: "Inquiry about artisanal jewellery",
+        subject: "Inquiry about jewellery",
         message: "How can we assist you today?"
       },
       submit: "Send Inquiry",
       sending: "Sending...",
-      success: "Thank you — your inquiry has been received.",
+      success: "Thank you - your inquiry has been received.",
       error: "Something went wrong. Please try again.",
       validation: "Please fill in your name, email and message.",
       errors: {
@@ -1207,7 +1207,7 @@ export const en = {
       subtitle: "Defining the standards of our relationship and your journey with Culture Signature.",
       sections: {
         agreement: { title: "1. Agreement to Terms", content: "By accessing or using the Culture Signature website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our boutique services." },
-        intellectualProperty: { title: "2. Artisanal Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
+        intellectualProperty: { title: "2. Our Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
         accounts: { title: "3. User Accounts", content: "Members of the \"Inner Circle\" are responsible for maintaining the confidentiality of their account credentials. You agree to notify us immediately of any unauthorized use of your account." },
         pricing: { title: "4. Pricing & Availability", content: "While we strive for absolute accuracy, pricing or availability errors may occur. We reserve the right to correct any errors and cancel orders if necessary.", note: "Prices are subject to change based on the fluctuating market value of precious metals and gemstones." },
         liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
@@ -1244,11 +1244,36 @@ export const en = {
   },
   seo: {
     home: {
-      title: "Culture Signature by Jalpa Thakkar | Luxury Jewellery & Timepieces",
-      description: "Culture Signature by Jalpa Thakkar — experience the pinnacle of artisanal craftsmanship and timeless elegance.",
+      title: "Culture Signature by Jalpa Thakkar | Celebrating Heritage & Rarity",
+      description: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery and timeless elegance.",
     },
-    openGraphDescription: "Culture Signature by Jalpa Thakkar — luxury jewellery & fashion, artisanal craftsmanship, timeless elegance.",
-    productNotFound: "Product Not Found | Culture Signature",
+    openGraphDescription: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery, timeless elegance.",
+    productNotFound: "Product Not Found",
+    pages: {
+      newArrivals: "New Arrivals",
+      collections: "Collections",
+      categories: "Categories",
+      aboutUs: "About Us",
+      contactUs: "Contact Us",
+      faq: "FAQs",
+      privacy: "Privacy Policy",
+      refund: "Return & Refund Policy",
+      shipping: "Shipping Policy",
+      terms: "Terms & Conditions",
+      search: "Search",
+      wishlist: "My Wishlist",
+      bag: "Shopping Bag",
+      checkout: "Checkout",
+      orderConfirmed: "Order Confirmed",
+      login: "Sign In",
+      signup: "Create Account",
+      account: "My Account",
+      orders: "My Orders",
+      orderDetails: "Order Details",
+      addresses: "My Addresses",
+      settings: "Account Settings",
+      admin: "Admin",
+    },
   },
   api: {
     internalServerError: "Internal server error",
