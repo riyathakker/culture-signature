@@ -1265,6 +1265,13 @@ export const en = {
       category: "Shop {name} from Culture Signature by Jalpa Thakkar — antique-inspired jewellery, designed with heritage in mind.",
     },
     productNotFound: "Product Not Found",
+    notFound: {
+      title: "Page not found",
+      heading: "Page not found",
+      message: "The page you're looking for doesn't exist or has moved. Try one of our popular categories instead.",
+      popular: "Popular categories",
+      browseAll: "Browse all jewellery",
+    },
     pages: {
       newArrivals: "New Arrivals",
       collections: "Collections",
