@@ -126,6 +126,8 @@ export const HERO_IMAGE_POOL = [
   "/hero/hero_image10.png",
   "/hero/hero_image11.png",
   "/hero/hero_image12.png",
+  "/hero/hero_image13.png",
+  "/hero/hero_image14.png",
 ];
 
 export const HERO_FLOAT_COUNT = 4;
