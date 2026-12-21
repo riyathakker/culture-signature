@@ -12,15 +12,20 @@ import Image from "next/image";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
+import { ResetLinkSent } from "./ResetLinkSent";
+import { ResetPasswordForm } from "./ResetPasswordForm";
+import { ROUTES } from "@/constants/routes";
 
 interface AuthPageContentProps {
   initialView?: AuthView;
   callbackUrl?: string;
   /** Arrived here because the previous session expired. */
   sessionExpired?: boolean;
+  /** One-time token from the password-reset email (for the "reset-password" view). */
+  resetToken?: string | null;
 }
 
-export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false }: AuthPageContentProps) {
+export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, resetToken = null }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -29,6 +34,12 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
 
   const form = useAuthForm({
     view,
+    resetToken,
+    source: "page",
+    onPasswordReset: () => {
+      setView("login");
+      router.replace(ROUTES.AUTH.LOGIN); // drop the used token from the URL
+    },
     onSignedIn: () => router.push(callbackUrl),
     onAutoLoginFailed: () => setView("login"),
   });
@@ -97,16 +108,19 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
                 {view === "login" && t("auth.login.eyebrow")}
                 {view === "signup" && t("auth.signup.eyebrow")}
                 {view === "forgot-password" && t("auth.forgotPassword.eyebrow")}
+                {view === "reset-password" && t("auth.resetPassword.eyebrow")}
               </p>
               <h1 className="font-heading text-3xl text-foreground leading-tight">
                 {view === "login" && t("auth.login.title")}
                 {view === "signup" && t("auth.signup.title")}
                 {view === "forgot-password" && t("auth.forgotPassword.title")}
+                {view === "reset-password" && t("auth.resetPassword.title")}
               </h1>
               <p className="text-sm text-muted-foreground font-serif italic">
                 {view === "login" && t("auth.login.description")}
                 {view === "signup" && t("auth.signup.description")}
                 {view === "forgot-password" && t("auth.forgotPassword.description")}
+                {view === "reset-password" && t("auth.resetPassword.description")}
               </p>
             </div>
 
@@ -117,6 +131,11 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
               </div>
             )}
 
+            {view === "reset-password" ? (
+              <ResetPasswordForm form={form} onRequestNewLink={() => setView("forgot-password")} />
+            ) : view === "forgot-password" && form.resetSent ? (
+              <ResetLinkSent email={email.trim()} resendIn={resendIn} onResend={form.handleResendReset} />
+            ) : (
             <form onSubmit={form.handleSubmit} noValidate className="space-y-5 mb-[12px]">
               {view === "signup" && (
                 <div className="space-y-1.5">
@@ -255,6 +274,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
                 )}
               </Button>
             </form>
+            )}
 
             {/* Toggle login / signup */}
             <div className="text-center">

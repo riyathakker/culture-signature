@@ -281,6 +281,12 @@ export const OTP_SEND_GENERIC_MESSAGE = "If the email is valid, a verification c
 
 export const OTP_RESEND_COOLDOWN_SECONDS = 30;
 
+export const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000; // 30 minutes
+
+// Same response whether or not the email has an account, so the endpoint can't be
+// used to enumerate registered emails.
+export const PASSWORD_RESET_GENERIC_MESSAGE = "If an account exists for this email, a password reset link has been sent.";
+
 export const ADMIN_INPUT_CLASS = "h-12 border-border/50";
 
 export const INITIAL_SHIPPING_ADDRESS: ShippingAddress = {

@@ -24,6 +24,7 @@ model User {
   orders    Order[]
   reviews   Review[]
   wishlist  WishlistItem[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Address {
@@ -151,6 +152,18 @@ model Inquiry {
   message   String
   createdAt DateTime @default(now())
   isDeleted Boolean  @default(false)
+}
+
+// Single-use password reset links; only the token hash is stored.
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }
 
 // One-time signup email verification codes. One active row per email (upsert on
