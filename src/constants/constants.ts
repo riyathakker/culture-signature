@@ -276,6 +276,12 @@ export const CELEB_IMAGES = [
   "/celebs/celeb-6.jpg",
   "/celebs/celeb-7.jpg",
   "/celebs/celeb-8.jpg",
+  "/celebs/celeb-9.jpg",
+  "/celebs/celeb-10.jpg",
+  "/celebs/celeb-11.jpg",
+  "/celebs/celeb-12.jpg",
+  "/celebs/celeb-13.jpg",
+  "/celebs/celeb-14.jpg",
 ];
 
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
