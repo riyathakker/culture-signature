@@ -16,10 +16,12 @@ export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
 export const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
+export const INSTAGRAM_URL = "https://www.instagram.com/culture_signature_jalpathakkar/";
+
 export const socialLinks = [
   {
     icon: InstagramIcon,
-    href: "https://www.instagram.com/culture_signature_jalpathakkar/",
+    href: INSTAGRAM_URL,
     label: translate("social.instagram"),
   },
   {
@@ -124,6 +126,8 @@ export const HERO_IMAGE_POOL = [
   "/hero/hero_image10.png",
   "/hero/hero_image11.png",
   "/hero/hero_image12.png",
+  "/hero/hero_image13.png",
+  "/hero/hero_image14.png",
 ];
 
 export const HERO_FLOAT_COUNT = 4;
@@ -157,6 +161,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culture
 export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
+
+/** Shown in email footers as "write to …"; the line is left out when unset. */
+export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || "";
 
 export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
 
@@ -269,6 +276,12 @@ export const CELEB_IMAGES = [
   "/celebs/celeb-6.jpg",
   "/celebs/celeb-7.jpg",
   "/celebs/celeb-8.jpg",
+  "/celebs/celeb-9.jpg",
+  "/celebs/celeb-10.jpg",
+  "/celebs/celeb-11.jpg",
+  "/celebs/celeb-12.jpg",
+  "/celebs/celeb-13.jpg",
+  "/celebs/celeb-14.jpg",
 ];
 
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
@@ -280,6 +293,12 @@ export const UPLOAD_MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
 export const OTP_SEND_GENERIC_MESSAGE = "If the email is valid, a verification code has been sent.";
 
 export const OTP_RESEND_COOLDOWN_SECONDS = 30;
+
+export const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000; // 30 minutes
+
+// Same response whether or not the email has an account, so the endpoint can't be
+// used to enumerate registered emails.
+export const PASSWORD_RESET_GENERIC_MESSAGE = "If an account exists for this email, a password reset link has been sent.";
 
 export const ADMIN_INPUT_CLASS = "h-12 border-border/50";
 

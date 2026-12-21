@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
+import { translate as translateTitle } from "@/lib/translate";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AccountMobileHeader } from "@/components/account/AccountMobileHeader";
+
+export const metadata: Metadata = { title: translateTitle("seo.pages.admin") };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

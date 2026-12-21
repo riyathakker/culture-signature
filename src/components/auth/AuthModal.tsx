@@ -22,11 +22,13 @@ interface AuthModalProps {
 import { useTranslation } from "@/context/TranslationContext";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
+import { ResetLinkSent } from "./ResetLinkSent";
+import { ResetPasswordForm } from "./ResetPasswordForm";
 import { PasswordStrength } from "./PasswordStrength";
 
 export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: AuthModalProps) {
   const { t } = useTranslation();
-  const { isModalOpen, callbackUrl, closeModal } = useAuthStore();
+  const { isModalOpen, callbackUrl, closeModal, initialView, resetToken } = useAuthStore();
   const open = openProp ?? isModalOpen;
   const onOpenChange = onOpenChangeProp ?? ((val: boolean) => { if (!val) closeModal(); });
   const [view, setView] = useState<AuthView>("login");
@@ -37,13 +39,27 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
   useEffect(() => {
     if (open && window.innerWidth < 768) {
       onOpenChange(false);
-      const query = callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : "";
+      const query = resetToken
+        ? `?view=reset-password&token=${encodeURIComponent(resetToken)}`
+        : callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : "";
       router.push(`/login${query}`);
     }
   }, [open]);
 
+  // Opened from a link (e.g. the reset email) → land on that view; closing leaves no reset form behind.
+  // (State adjusted during render rather than in an effect, like useAuthForm does.)
+  const syncKey = open ? `open:${initialView ?? ""}` : "closed";
+  const [lastSyncKey, setLastSyncKey] = useState(syncKey);
+  if (lastSyncKey !== syncKey) {
+    setLastSyncKey(syncKey);
+    if (open && initialView) setView(initialView);
+    else if (!open && view === "reset-password") setView("login");
+  }
+
   const form = useAuthForm({
     view,
+    resetToken,
+    onPasswordReset: () => setView("login"),
     onSignedIn: async () => {
       onOpenChange(false);
       const session = await getSession();
@@ -76,14 +92,21 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
               {view === "login" && t("auth.login.title")}
               {view === "signup" && t("auth.signup.title")}
               {view === "forgot-password" && t("auth.forgotPassword.title")}
+              {view === "reset-password" && t("auth.resetPassword.title")}
             </h3>
             <p className="text-sm muted-italic">
               {view === "login" && t("auth.login.description")}
               {view === "signup" && t("auth.signup.description")}
               {view === "forgot-password" && t("auth.forgotPassword.description")}
+              {view === "reset-password" && t("auth.resetPassword.description")}
             </p>
           </div>
 
+          {view === "reset-password" ? (
+            <ResetPasswordForm form={form} onRequestNewLink={() => setView("forgot-password")} />
+          ) : view === "forgot-password" && form.resetSent ? (
+            <ResetLinkSent email={email.trim()} resendIn={resendIn} onResend={form.handleResendReset} />
+          ) : (
           <form onSubmit={form.handleSubmit} noValidate className="space-y-5 mb-[12px]">
             {view === "signup" && (
               <div className="space-y-2">
@@ -113,7 +136,7 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
                 </Label>
                 {view === "login" && (
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="remember" className="rounded-sm border-muted-foreground/30" />
+                    {/* <Checkbox id="remember" className="rounded-sm border-muted-foreground/30" /> */}
                     <Label htmlFor="remember" className="text-xs font-medium text-muted-foreground cursor-pointer">{t("auth.login.remember")}</Label>
                   </div>
                 )}
@@ -227,6 +250,7 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
               )}
             </Button>
           </form>
+          )}
 
           <div className="text-center">
             {view === "login" ? (

@@ -17,10 +17,10 @@ export async function generateMetadata({
     return { title: translate("seo.productNotFound") };
   }
 
-  const title = `${product.name} | Culture Signature`;
+  const title = product.name; // root layout adds " | Culture Signature"
   const description =
     product.description?.slice(0, 160) ||
-    `Shop ${product.name} from Culture Signature — luxury jewellery & timepieces.`;
+    `Shop ${product.name} from Culture Signature — luxury jewellery.`;
   const url = `${SITE_URL}/product/${product.id}`;
   const images = product.images?.length ? product.images : undefined;
 

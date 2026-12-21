@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useCartStore } from "@/store/cartStore";
 import { useSession } from "next-auth/react";
+import { ResetPasswordLauncher } from "@/components/auth/ResetPasswordLauncher";
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -71,6 +72,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       isAccount && "pt-[88px] md:pt-[115px] lg:pt-[110px] [@media(display-mode:standalone)]:!pt-0",
       showPWAHeader && "pwa-page-content",
     )}>
+      <ResetPasswordLauncher />
       {isAdminPanel ? (
         children
       ) : (

@@ -12,15 +12,20 @@ import Image from "next/image";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
+import { ResetLinkSent } from "./ResetLinkSent";
+import { ResetPasswordForm } from "./ResetPasswordForm";
+import { ROUTES } from "@/constants/routes";
 
 interface AuthPageContentProps {
   initialView?: AuthView;
   callbackUrl?: string;
   /** Arrived here because the previous session expired. */
   sessionExpired?: boolean;
+  /** One-time token from the password-reset email (for the "reset-password" view). */
+  resetToken?: string | null;
 }
 
-export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false }: AuthPageContentProps) {
+export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, resetToken = null }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -29,6 +34,12 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
 
   const form = useAuthForm({
     view,
+    resetToken,
+    source: "page",
+    onPasswordReset: () => {
+      setView("login");
+      router.replace(ROUTES.AUTH.LOGIN); // drop the used token from the URL
+    },
     onSignedIn: () => router.push(callbackUrl),
     onAutoLoginFailed: () => setView("login"),
   });
@@ -37,11 +48,29 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
   return (
     <div className="flex min-h-dvh [@media(display-mode:standalone)]:h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] [@media(display-mode:standalone)]:min-h-0 [@media(display-mode:standalone)]:overflow-hidden">
       {/* ── Left editorial panel (desktop only) ── */}
-      <div className="hidden md:flex md:w-1/2 lg:w-[55%] relative flex-col bg-gradient-to-br from-[#160806] via-primary to-[#c4705a]">
-        {/* top logo */}
-        <div className="relative z-10 p-10">
-          <Link href="/">
-            <Image src="/Logo_new.png" alt={t("common.brandName")} width={60} height={60} className="brightness-0 invert" />
+      <div className="hidden md:flex md:w-1/2 lg:w-[55%] relative flex-col overflow-hidden bg-gradient-to-br from-[#4a1f19] via-[#7d3a31] to-primary">
+        {/* soft glow + faint logo marks, same as the mobile header */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f0b9a5]/25 blur-3xl" />
+        <Image
+          src="/Logo_new.png"
+          alt=""
+          width={480}
+          height={480}
+          className="pointer-events-none absolute -right-28 -top-28 w-[26rem] rotate-12 opacity-[0.06] brightness-0 invert"
+        />
+        <Image
+          src="/Logo_new.png"
+          alt=""
+          width={480}
+          height={480}
+          className="pointer-events-none absolute -left-32 top-1/2 w-[22rem] -rotate-12 opacity-[0.05] brightness-0 invert"
+        />
+
+        {/* centred logo + brand name */}
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <Link href="/" className="pointer-events-auto flex flex-col items-center">
+            <Image src="/Logo_new.png" alt="" width={140} height={140} priority className="h-32 w-32 brightness-0 invert" />
+            <span className="mt-4 font-heading text-xl uppercase tracking-[0.3em] text-white">{t("common.brandName")}</span>
           </Link>
         </div>
 
@@ -62,17 +91,34 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
       {/* ── Right form panel ── */}
       <div className="flex-1 flex flex-col bg-background relative overflow-y-auto">
 
-        {/* Mobile: branded header */}
-        <div className="md:hidden relative h-36 overflow-hidden shrink-0 bg-gradient-to-br from-[#160806] via-primary to-[#c4705a]">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/70" />
-          <div className="absolute inset-0 flex flex-col justify-between p-6 pb-0">
-            <div className="flex items-center justify-between">
-              <Link href="/" className="flex items-center justify-center w-8 h-8 -m-1.5 text-white/80 hover:text-white transition-colors">
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
-              <Image src="/Logo_new.png" alt={t("common.brandName")} width={80} height={80} className="brightness-0 invert" />
-              <div className="w-5" />
-            </div>
+        {/* Mobile: brand header (no photo) with the form on a rounded card overlapping it */}
+        <div className="md:hidden relative shrink-0 h-[14rem] overflow-hidden bg-gradient-to-br from-[#4a1f19] via-[#7d3a31] to-primary">
+          <div className="pointer-events-none absolute left-1/2 top-6 h-60 w-60 -translate-x-1/2 rounded-full bg-[#f0b9a5]/30 blur-3xl" />
+          <Image
+            src="/Logo_new.png"
+            alt=""
+            width={240}
+            height={240}
+            className="pointer-events-none absolute -right-16 -top-16 w-60 rotate-12 opacity-[0.07] brightness-0 invert"
+          />
+          <Image
+            src="/Logo_new.png"
+            alt=""
+            width={240}
+            height={240}
+            className="pointer-events-none absolute -left-20 top-16 w-52 -rotate-12 opacity-[0.06] brightness-0 invert"
+          />
+
+          <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-4">
+            <Link href="/" aria-label={t("common.back")} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/90 backdrop-blur-sm transition-colors hover:bg-white/20">
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+            <div className="w-9" />
+          </div>
+
+          <div className="absolute inset-x-0 top-8 z-10 flex flex-col items-center">
+            <Image src="/Logo_new.png" alt="" width={96} height={96} priority className="h-[5.5rem] w-[5.5rem] brightness-0 invert" />
+            <p className="mt-2 font-heading text-base uppercase tracking-[0.3em] text-white">{t("common.brandName")}</p>
           </div>
         </div>
 
@@ -88,7 +134,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
         </div>
 
         {/* Form content */}
-        <div className="flex-1 flex items-center justify-center px-6 py-10 md:px-14">
+        <div className="flex-1 flex items-start md:items-center justify-center px-6 pb-10 pt-8 md:py-10 md:px-14 max-md:relative max-md:z-20 max-md:-mt-10 max-md:rounded-t-[2.5rem] max-md:bg-background">
           <div className="w-full max-w-sm space-y-8">
 
             {/* Heading */}
@@ -97,16 +143,19 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
                 {view === "login" && t("auth.login.eyebrow")}
                 {view === "signup" && t("auth.signup.eyebrow")}
                 {view === "forgot-password" && t("auth.forgotPassword.eyebrow")}
+                {view === "reset-password" && t("auth.resetPassword.eyebrow")}
               </p>
               <h1 className="font-heading text-3xl text-foreground leading-tight">
                 {view === "login" && t("auth.login.title")}
                 {view === "signup" && t("auth.signup.title")}
                 {view === "forgot-password" && t("auth.forgotPassword.title")}
+                {view === "reset-password" && t("auth.resetPassword.title")}
               </h1>
               <p className="text-sm text-muted-foreground font-serif italic">
                 {view === "login" && t("auth.login.description")}
                 {view === "signup" && t("auth.signup.description")}
                 {view === "forgot-password" && t("auth.forgotPassword.description")}
+                {view === "reset-password" && t("auth.resetPassword.description")}
               </p>
             </div>
 
@@ -117,6 +166,11 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
               </div>
             )}
 
+            {view === "reset-password" ? (
+              <ResetPasswordForm form={form} onRequestNewLink={() => setView("forgot-password")} />
+            ) : view === "forgot-password" && form.resetSent ? (
+              <ResetLinkSent email={email.trim()} resendIn={resendIn} onResend={form.handleResendReset} />
+            ) : (
             <form onSubmit={form.handleSubmit} noValidate className="space-y-5 mb-[12px]">
               {view === "signup" && (
                 <div className="space-y-1.5">
@@ -255,6 +309,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
                 )}
               </Button>
             </form>
+            )}
 
             {/* Toggle login / signup */}
             <div className="text-center">

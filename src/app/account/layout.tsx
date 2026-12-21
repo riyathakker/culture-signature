@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
+import { translate as translateTitle } from "@/lib/translate";
 import { AccountSidebar } from "@/components/account/AccountSidebar";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { AccountMobileHeader } from "@/components/account/AccountMobileHeader";
 
 import { translate } from "@/lib/translate";
+export const metadata: Metadata = { title: translateTitle("seo.pages.account") };
+
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

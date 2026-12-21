@@ -332,7 +332,7 @@ export const en = {
       dialog: {
         titleCreate: "Initiate Collection",
         titleEdit: "Refine Collection",
-        descCreate: "Establish a new category for your artisanal masterpieces.",
+        descCreate: "Add a new category to organise your collection.",
         descEdit: "Update the thematic details of this curated collection.",
         labels: {
           name: "Collection Name",
@@ -420,7 +420,7 @@ export const en = {
       form: {
         titleCreate: "New Masterpiece",
         titleEdit: "Refine Masterpiece",
-        subtitleEdit: "Update the details of your artisanal creation.",
+        subtitleEdit: "Update the details of this product.",
         name: "Product Name",
         namePlaceholder: "e.g., Aurelia Diamond Ring",
         descriptionPlaceholder: "Describe the inspiration, materials, and craftsmanship...",
@@ -553,7 +553,24 @@ export const en = {
       submit: "Send Reset Link",
       backToLogin: "Back to Sign In",
       eyebrow: "Account recovery",
-      unavailable: "Password reset isn't available online yet. Please contact us and we'll help you get back in.",
+      sentTitle: "Check your email",
+      sent: "If an account exists for {email}, we've sent a link to reset your password. It expires in 30 minutes.",
+      sentHint: "Didn't get it? Check your spam folder, or try again in a minute.",
+      resend: "Send again",
+    },
+    resetPassword: {
+      eyebrow: "Account recovery",
+      title: "Choose a new password",
+      description: "Pick a password you haven't used before.",
+      newPassword: "New password",
+      confirmPassword: "Confirm password",
+      confirmPlaceholder: "Re-enter your password",
+      submit: "Update password",
+      mismatch: "Passwords don't match.",
+      tooShort: "Password must be at least {min} characters.",
+      missingToken: "This reset link is incomplete. Please request a new one.",
+      success: "Password updated. Please sign in with your new password.",
+      requestNew: "Request a new link",
     },
     common: {
       email: "Email",
@@ -843,20 +860,24 @@ export const en = {
       ctaDescription: "Our team is happy to help with anything not covered here.",
       questions: [
         {
-          question: "How do I care for my jewelry?",
-          answer: "Store your items in the provided velvet pouches. Avoid direct contact with perfumes and harsh chemicals. Gently wipe with a soft cloth after use."
+          question: "What is the quality of your jewellery?",
+          answer: "We provide only the best quality. Every piece is handcrafted in India with great attention to detail and carefully inspected before it reaches you, so what you receive is as beautiful as it looks on our website."
         },
         {
-          question: "Do you offer international shipping?",
-          answer: "Yes, we ship globally. Free shipping is available on orders above ₹2,000, and orders are delivered within 4–8 working days."
+          question: "What are the shipping charges?",
+          answer: "Shipping is complimentary on orders of ₹2,000 or more. For orders below that, a flat shipping fee of ₹100 applies. You'll see the exact amount at checkout before you pay."
         },
         {
-          question: "Are the bags made from genuine leather?",
-          answer: "We offer both premium genuine leather and high-quality sustainable vegan leather options, all handcrafted by skilled artisans."
+          question: "What is your return and exchange policy?",
+          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product at no extra cost. Custom-designed and personalized pieces aren't eligible for exchange."
         },
         {
-          question: "What is your return policy?",
-          answer: "We offer a 14-day return window for unworn items in their original packaging. Custom pieces are non-refundable."
+          question: "How can I track my order?",
+          answer: "We email you as soon as your order is confirmed, shipped and delivered. You can also check its latest status anytime under Account → Orders."
+        },
+        {
+          question: "Is it safe to pay on your website?",
+          answer: "Yes. Payments are handled by a secure payment gateway, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
         }
       ]
     }
@@ -1074,12 +1095,12 @@ export const en = {
       header: "The Visionary",
       name: "Jalpa Thakkar",
       quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewelry and bags that serve as a testament to the meticulous skill of Indian artisans."
+      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to meticulous Indian craftsmanship."
     },
     cards: {
       vision: {
         title: "Our Vision",
-        description: "To globally delight our clients with uniquely crafted jewelry, anticipating and fulfilling their diverse needs and cultural preferences."
+        description: "To globally delight our clients with uniquely crafted jewellery, anticipating and fulfilling their diverse needs and cultural preferences."
       },
       mission: {
         title: "Our Mission",
@@ -1094,11 +1115,11 @@ export const en = {
       subtitle: "Our Core Pillars",
       title: "The Values We Live By",
       list: [
-        { title: "Creative Designs", desc: "Unique and enchanting jewelry that captures the imagination." },
+        { title: "Creative Designs", desc: "Unique and enchanting jewellery that captures the imagination." },
         { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
         { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
         { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
-        { title: "Respectful Bonds", desc: "Fostering positive connections with our artisans and clients." },
+        { title: "Respectful Bonds", desc: "Fostering positive connections with our team and clients." },
         { title: "Global Delight", desc: "Anticipating desires and fulfilling cultural preferences worldwide." }
       ]
     }
@@ -1126,12 +1147,12 @@ export const en = {
       placeholders: {
         fullName: "John Doe",
         email: "john@example.com",
-        subject: "Inquiry about artisanal jewelry",
+        subject: "Inquiry about jewellery",
         message: "How can we assist you today?"
       },
       submit: "Send Inquiry",
       sending: "Sending...",
-      success: "Thank you — your inquiry has been received.",
+      success: "Thank you - your inquiry has been received.",
       error: "Something went wrong. Please try again.",
       validation: "Please fill in your name, email and message.",
       errors: {
@@ -1186,7 +1207,7 @@ export const en = {
       subtitle: "Defining the standards of our relationship and your journey with Culture Signature.",
       sections: {
         agreement: { title: "1. Agreement to Terms", content: "By accessing or using the Culture Signature website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our boutique services." },
-        intellectualProperty: { title: "2. Artisanal Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
+        intellectualProperty: { title: "2. Our Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
         accounts: { title: "3. User Accounts", content: "Members of the \"Inner Circle\" are responsible for maintaining the confidentiality of their account credentials. You agree to notify us immediately of any unauthorized use of your account." },
         pricing: { title: "4. Pricing & Availability", content: "While we strive for absolute accuracy, pricing or availability errors may occur. We reserve the right to correct any errors and cancel orders if necessary.", note: "Prices are subject to change based on the fluctuating market value of precious metals and gemstones." },
         liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
@@ -1223,11 +1244,59 @@ export const en = {
   },
   seo: {
     home: {
-      title: "Culture Signature by Jalpa Thakkar | Luxury Jewellery & Timepieces",
-      description: "Culture Signature by Jalpa Thakkar — experience the pinnacle of artisanal craftsmanship and timeless elegance.",
+      title: "Culture Signature by Jalpa Thakkar | Celebrating Heritage & Rarity",
+      description: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery and timeless elegance.",
     },
-    openGraphDescription: "Culture Signature by Jalpa Thakkar — luxury jewellery & fashion, artisanal craftsmanship, timeless elegance.",
-    productNotFound: "Product Not Found | Culture Signature",
+    openGraphDescription: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery, timeless elegance.",
+    descriptions: {
+      collections: "Browse the full Culture Signature collection — antique-inspired jewellery by Jalpa Thakkar. Filter by category, price and availability.",
+      categories: "Explore Culture Signature jewellery by category — necklaces, earrings, bangles and more, each piece designed by Jalpa Thakkar.",
+      newArrivals: "See the newest jewellery from Culture Signature by Jalpa Thakkar — fresh arrivals added to the collection.",
+      aboutUs: "The story behind Culture Signature — Jalpa Thakkar's vision of celebrating heritage and rarity through antique-inspired jewellery.",
+      contactUs: "Get in touch with Culture Signature for questions about orders, jewellery or custom requests. We're happy to help.",
+      faq: "Answers to common questions about Culture Signature jewellery — orders, shipping, returns, care and payments.",
+      privacy: "How Culture Signature collects, uses and protects your personal information when you shop with us.",
+      refund: "Culture Signature's return and refund policy: eligibility, how to request a return and how refunds are processed.",
+      shipping: "Shipping information for Culture Signature orders — delivery timelines, charges and order tracking.",
+      terms: "The terms and conditions for shopping at Culture Signature by Jalpa Thakkar, including orders, pricing and use of the site.",
+      search: "Search the Culture Signature catalogue for jewellery by name, category or description.",
+      login: "Sign in to your Culture Signature account to view orders, manage your wishlist and check out faster.",
+      signup: "Create a Culture Signature account to save your wishlist, track orders and check out faster.",
+      category: "Shop {name} from Culture Signature by Jalpa Thakkar — antique-inspired jewellery, designed with heritage in mind.",
+    },
+    productNotFound: "Product Not Found",
+    notFound: {
+      title: "Page not found",
+      heading: "Page not found",
+      message: "The page you're looking for doesn't exist or has moved. Try one of our popular categories instead.",
+      popular: "Popular categories",
+      browseAll: "Browse all jewellery",
+    },
+    pages: {
+      newArrivals: "New Arrivals",
+      collections: "Collections",
+      categories: "Categories",
+      aboutUs: "About Us",
+      contactUs: "Contact Us",
+      faq: "FAQs",
+      privacy: "Privacy Policy",
+      refund: "Return & Refund Policy",
+      shipping: "Shipping Policy",
+      terms: "Terms & Conditions",
+      search: "Search",
+      wishlist: "My Wishlist",
+      bag: "Shopping Bag",
+      checkout: "Checkout",
+      orderConfirmed: "Order Confirmed",
+      login: "Sign In",
+      signup: "Create Account",
+      account: "My Account",
+      orders: "My Orders",
+      orderDetails: "Order Details",
+      addresses: "My Addresses",
+      settings: "Account Settings",
+      admin: "Admin",
+    },
   },
   api: {
     internalServerError: "Internal server error",
@@ -1286,6 +1355,10 @@ export const en = {
     accountCreatedSuccessfully: "Account created successfully",
     accountDeletedSuccessfully: "Account deleted successfully",
     tooManyCodesRequestedPleaseTry: "Too many codes requested. Please try again later.",
+    tooManyResetRequests: "Too many reset requests. Please try again later.",
+    resetLinkInvalidOrExpired: "This reset link is invalid or has expired. Please request a new one.",
+    passwordLength: "Password must be between {min} and {max} characters",
+    passwordUpdated: "Your password has been updated. You can now sign in.",
     weCouldnTSendTheVerification: "We couldn't send the verification email right now. Please try again later.",
     failedToSendVerificationCode: "Failed to send verification code",
     noItemsProvided: "No items provided.",

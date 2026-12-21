@@ -40,6 +40,14 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   };
 }
 
+/** First page of a listing, rendered on the server. */
+export interface ShopSeed {
+  items: Product[];
+  total: number;
+  hasMore: boolean;
+  priceMax: number;
+}
+
 interface ProductState {
   products: Product[];
   totalProducts: number;
@@ -67,6 +75,7 @@ interface ProductState {
 
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
   fetchHomeSections: () => Promise<void>;
+  seedShopProducts: (data: ShopSeed, filters: ShopFilters, pageSize: number) => void;  // server-rendered page 1, no fetch
   loadShopProducts: (filters: ShopFilters, pageSize?: number) => Promise<void>;  // page 1 (filters changed)
   loadMoreShopProducts: () => Promise<void>;                  // next page (scroll)
 
@@ -209,6 +218,19 @@ export const useProductStore = create<ProductState>((set, get) => ({
 
     return homeSectionsPromise;
   },
+
+  // Adopt a page 1 that the server already rendered, so the first visit needs no fetch.
+  seedShopProducts: (data, filters, pageSize) =>
+    set({
+      shopProducts: data.items,
+      shopTotal: data.total,
+      shopHasMore: data.hasMore,
+      shopPriceMax: data.priceMax,
+      shopFilters: filters,
+      shopPage: 1,
+      shopPageSize: pageSize,
+      shopLoading: false,
+    }),
 
   // Load the first page for the current filters (called when filters change).
   loadShopProducts: async (filters, pageSize = SHOP_PAGE_SIZE) => {
