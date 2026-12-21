@@ -148,19 +148,6 @@ export async function sendOrderConfirmation(order: OrderLike, customerEmail?: st
     );
   }
 
-  tasks.push(
-    send({
-      to: ADMIN_EMAIL,
-      subject: `New order received — ${formatInr(order.totalPrice)}`,
-      html: layout(
-        "New order received",
-        `<p style="font-size:14px;line-height:1.6;color:#444;">
-           A new order has been placed by ${order.customerName || "a customer"}${customerEmail ? ` (${customerEmail})` : ""}.
-         </p>${summary}`
-      ),
-    })
-  );
-
   await Promise.all(tasks);
 }
 

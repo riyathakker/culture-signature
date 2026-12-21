@@ -262,7 +262,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
 
     await saveFirstAddressAsDefault(userId, shippingAddress);
 
-    // Fire order-confirmation emails to the customer + admin (best-effort).
+    // Fire order-confirmation email to the customer (best-effort).
     if (order) {
       await sendOrderConfirmation(order, userEmail);
     }
