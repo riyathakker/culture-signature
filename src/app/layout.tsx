@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: translate("seo.home.title"), template: `%s | ${translate("common.brandName")}` },
   description: translate("seo.home.description"),
+  // "./" resolves against metadataBase to each page's own URL, so every page gets its own canonical.
+  alternates: { canonical: "./" },
   //  manifest: "/manifest.json", //restore when lauch
 
   appleWebApp: {
@@ -54,6 +56,7 @@ export const metadata: Metadata = {
     description: translate("seo.openGraphDescription"),
     siteName: translate("auth.common.brandTagline"),
   },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/icons/icon-32.png",
     apple: "/icons/apple-touch-icon.png",
