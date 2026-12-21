@@ -860,20 +860,24 @@ export const en = {
       ctaDescription: "Our team is happy to help with anything not covered here.",
       questions: [
         {
-          question: "How do I care for my jewelry?",
-          answer: "Store your items in the provided velvet pouches. Avoid direct contact with perfumes and harsh chemicals. Gently wipe with a soft cloth after use."
+          question: "What is the quality of your jewellery?",
+          answer: "We provide only the best quality. Every piece is handcrafted in India with great attention to detail and carefully inspected before it reaches you, so what you receive is as beautiful as it looks on our website."
         },
         {
-          question: "Do you offer international shipping?",
-          answer: "Yes, we ship globally. Free shipping is available on orders above ₹2,000, and orders are delivered within 4–8 working days."
+          question: "What are the shipping charges?",
+          answer: "Shipping is complimentary on orders of ₹2,000 or more. For orders below that, a flat shipping fee of ₹100 applies. You'll see the exact amount at checkout before you pay."
         },
         {
-          question: "Are the bags made from genuine leather?",
-          answer: "We offer both premium genuine leather and high-quality sustainable vegan leather options, all handcrafted by skilled artisans."
+          question: "What is your return and exchange policy?",
+          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product at no extra cost. Custom-designed and personalized pieces aren't eligible for exchange."
         },
         {
-          question: "What is your return policy?",
-          answer: "We offer a 14-day return window for unworn items in their original packaging. Custom pieces are non-refundable."
+          question: "How can I track my order?",
+          answer: "We email you as soon as your order is confirmed, shipped and delivered. You can also check its latest status anytime under Account → Orders."
+        },
+        {
+          question: "Is it safe to pay on your website?",
+          answer: "Yes. Payments are handled by a secure payment gateway, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
         }
       ]
     }
@@ -1091,12 +1095,12 @@ export const en = {
       header: "The Visionary",
       name: "Jalpa Thakkar",
       quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewelry and bags that serve as a testament to the meticulous skill of Indian artisans."
+      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to the meticulous skill of Indian artisans."
     },
     cards: {
       vision: {
         title: "Our Vision",
-        description: "To globally delight our clients with uniquely crafted jewelry, anticipating and fulfilling their diverse needs and cultural preferences."
+        description: "To globally delight our clients with uniquely crafted jewellery, anticipating and fulfilling their diverse needs and cultural preferences."
       },
       mission: {
         title: "Our Mission",
@@ -1111,7 +1115,7 @@ export const en = {
       subtitle: "Our Core Pillars",
       title: "The Values We Live By",
       list: [
-        { title: "Creative Designs", desc: "Unique and enchanting jewelry that captures the imagination." },
+        { title: "Creative Designs", desc: "Unique and enchanting jewellery that captures the imagination." },
         { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
         { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
         { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
@@ -1143,7 +1147,7 @@ export const en = {
       placeholders: {
         fullName: "John Doe",
         email: "john@example.com",
-        subject: "Inquiry about artisanal jewelry",
+        subject: "Inquiry about artisanal jewellery",
         message: "How can we assist you today?"
       },
       submit: "Send Inquiry",
