@@ -1,3 +1,4 @@
+import { WAITLIST_DISCOUNT_PERCENT } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
