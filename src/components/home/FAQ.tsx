@@ -20,7 +20,7 @@ export function FAQ() {
   const faqs = t("home.faq.questions") as FaqItem[];
 
   return (
-    <section className="section-tint pwa-hide">
+    <section className="section-tint">
       <Container>
         <div className="section-card bg-background">
           <div className="grid md:grid-cols-[1fr_1.6fr] gap-8 md:gap-12 items-start">

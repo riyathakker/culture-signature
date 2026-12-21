@@ -25,7 +25,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative pwa-hide bg-accent">
+    <section className="relative bg-accent">
       {/* Melts the hero's background into the section below instead of a hard cut. */}
       <div
         aria-hidden
