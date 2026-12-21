@@ -1,5 +1,5 @@
 import { formatInr, escapeHtml } from "@/utils/helper";
-import { ADMIN_EMAIL, EMAIL_FROM } from "@/constants/constants";
+import { ADMIN_EMAIL, EMAIL_FROM, INSTAGRAM_URL, SITE_URL, SUPPORT_EMAIL } from "@/constants/constants";
 import { Resend } from "resend";
 
 const apiKey = process.env.RESEND_API_KEY;
@@ -31,68 +31,105 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
   }
 }
 
-function layout(title: string, body: string) {
-  return `
-  <div style="font-family:Georgia,'Times New Roman',serif;max-width:600px;margin:0 auto;color:#1a1a1a;background:#ffffff;">
-    <div style="padding:28px 32px;border-bottom:2px solid #1a1a1a;">
-      <h1 style="margin:0;font-size:20px;letter-spacing:3px;text-transform:uppercase;">Culture Signature</h1>
-    </div>
-    <div style="padding:32px;">
-      <h2 style="font-size:18px;margin:0 0 16px;">${title}</h2>
-      ${body}
-    </div>
-    <div style="padding:20px 32px;border-top:1px solid #e5e5e5;font-size:12px;color:#888;">
-      This is an automated message from Culture Signature.
+// ── Look & feel ─────────────────────────────────────────────────────────────
+// Colours come from the site theme. The hero background is `accent` (#95473D at 20%);
+// email clients ignore alpha, so that is flattened onto the page colour (#FAF9F6) here.
+const C = {
+  page: "#E6D5D1", // hero background
+  card: "#ffffff",
+  panel: "#FAF3F1", // soft tint for boxes and the footer
+  line: "#EBDDD9",
+  brand: "#95473D", // primary
+  brandSoft: "#C99A93",
+  text: "#2A2323",
+  muted: "#8A7471",
+};
+// Same families as the site (Playfair Display headings, Geist body). Web fonts load in Apple Mail, iOS Mail
+// and most desktop clients; Gmail/Outlook ignore them and fall back to the next font in each stack.
+const SERIF = "'Playfair Display',Georgia,'Times New Roman',serif";
+const SANS = "Geist,'Helvetica Neue',Helvetica,Arial,sans-serif";
+const MONO = "'Geist Mono','Courier New',monospace";
+const FONT_CSS = `<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Geist:wght@400;600;700&family=Geist+Mono:wght@600;700&display=swap');</style>`;
+
+function layout(title: string, body: string, eyebrow?: string) {
+  const help = SUPPORT_EMAIL
+    ? `Need help? Reply to this email or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:${C.brand};">${SUPPORT_EMAIL}</a><br/>`
+    : "";
+  const siteLabel = SITE_URL.replace(/^https?:\/\/(www\.)?/, "");
+  return `${FONT_CSS}
+  <div style="margin:0;padding:32px 12px;background:${C.page};font-family:${SANS};color:${C.text};">
+    <div style="max-width:600px;margin:0 auto;background:${C.card};border:1px solid ${C.line};border-radius:18px;overflow:hidden;">
+      <div style="padding:30px 32px 22px;text-align:center;border-bottom:1px solid ${C.line};">
+        <div style="font-family:${SERIF};font-size:26px;letter-spacing:4px;text-transform:uppercase;color:${C.brand};">Culture Signature</div>
+        <div style="margin-top:6px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.brandSoft};">Est. 2013 · Handcrafted in India</div>
+      </div>
+      <div style="padding:36px 32px 32px;">
+        ${eyebrow ? `<div style="margin-bottom:10px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.brand};">${eyebrow}</div>` : ""}
+        <h2 style="margin:0 0 20px;font-family:${SERIF};font-size:26px;font-weight:normal;color:${C.text};">${title}</h2>
+        ${body}
+      </div>
+      <div style="padding:22px 32px;text-align:center;background:${C.panel};border-top:1px solid ${C.line};font-size:13px;line-height:1.8;color:${C.muted};">
+        ${help}<a href="${SITE_URL}" style="color:${C.muted};">${siteLabel}</a> · <a href="${INSTAGRAM_URL}" style="color:${C.muted};">Instagram</a><br/>
+        <span style="font-size:12px;">© Culture Signature by Jalpa Thakkar. All rights reserved.</span>
+      </div>
     </div>
   </div>`;
 }
 
+const p = (html: string) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${C.text};">${html}</p>`;
+const note = (html: string) => `<p style="margin:16px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">${html}</p>`;
+const greet = (name?: string | null) => p(`Hi ${escapeHtml(name?.trim().split(/\s+/)[0] || "there")},`);
+
+function button(href: string, label: string) {
+  return `<div style="text-align:center;margin:28px 0 8px;">
+    <a href="${escapeHtml(href)}" style="display:inline-block;padding:18px 40px;background:${C.brand};color:#ffffff;text-decoration:none;border-radius:8px;font-size:12px;font-weight:bold;letter-spacing:0.2em;text-transform:uppercase;">${label}</a>
+  </div>`;
+}
+
+/** Soft rounded box used for codes, order summaries and product cards. */
+const panel = (inner: string, extra = "") =>
+  `<div style="margin:22px 0;padding:22px;background:${C.panel};border:1px solid ${C.line};border-radius:14px;${extra}">${inner}</div>`;
+
+function kvRow(label: string, value: string, opts: { bold?: boolean; accent?: boolean } = {}) {
+  return `<tr>
+    <td style="padding:8px 0;font-size:14px;color:${C.muted};">${label}</td>
+    <td style="padding:8px 0;font-size:${opts.bold ? 16 : 14}px;text-align:right;${opts.bold || opts.accent ? "font-weight:bold;" : ""}color:${opts.accent ? C.brand : C.text};">${value}</td>
+  </tr>`;
+}
+
+// ── Account emails ──────────────────────────────────────────────────────────
+
 export async function sendOtpEmail(to: string, code: string) {
+  const digits = escapeHtml(code);
   const body = `
-    <p style="font-size:14px;line-height:1.6;color:#444;">
-      Use the verification code below to complete your Culture Signature sign-up.
-      This code expires in 10 minutes.
-    </p>
-    <div style="margin:24px 0;text-align:center;">
-      <span style="display:inline-block;font-size:32px;letter-spacing:10px;font-weight:bold;
-        background:#f7f4ef;border:1px solid #e5e5e5;border-radius:8px;padding:16px 28px;">
-        ${code}
-      </span>
+    ${p("Welcome to Culture Signature. Use the code below to finish creating your account.")}
+    <div style="margin:26px 0;text-align:center;">
+      <span style="display:inline-block;padding:18px 34px;background:${C.panel};border:1px dashed ${C.brand};border-radius:16px;font-family:${MONO};font-size:34px;font-weight:bold;letter-spacing:12px;padding-right:22px;color:${C.brand};">${digits}</span>
     </div>
-    <p style="font-size:12px;color:#888;">If you didn't request this, you can safely ignore this email.</p>
-  `;
+    ${p("This code expires in <strong>10 minutes</strong>.")}
+    ${note("If you didn't sign up, you can safely ignore this email.")}`;
   return send({ to, subject: "Your Culture Signature verification code", html: layout("Verify your email", body) });
 }
 
 /** Forgot password → one-time reset link. */
 export async function sendPasswordResetEmail(to: string, resetUrl: string, name?: string | null) {
   const url = escapeHtml(resetUrl);
-  return send({
-    to,
-    subject: "Reset your Culture Signature password",
-    html: layout(
-      "Reset your password",
-      `<p style="font-size:14px;line-height:1.6;color:#444;">
-         Hi ${escapeHtml(name || "there")}, we received a request to reset your password. This link works once and expires in 30 minutes.
-       </p>
-       <div style="text-align:center;margin:24px 0;">
-         <a href="${url}" style="display:inline-block;padding:14px 32px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;">Reset password</a>
-       </div>
-       <p style="font-size:12px;line-height:1.6;color:#888;">
-         Or paste this link into your browser:<br/><span style="word-break:break-all;">${url}</span>
-       </p>
-       <p style="font-size:12px;line-height:1.6;color:#888;">
-         If you didn't ask for this, you can ignore this email — your password won't change.
-       </p>`
-    ),
-  });
+  const body = `
+    ${greet(name)}
+    ${p("We received a request to reset your password. This link works once and expires in <strong>30 minutes</strong>.")}
+    ${button(resetUrl, "Reset password")}
+    ${note(`Or paste this link into your browser:<br/><span style="word-break:break-all;color:${C.brand};">${url}</span>`)}
+    ${note("If you didn't ask for this, you can ignore this email - your password won't change.")}`;
+  return send({ to, subject: "Reset your Culture Signature password", html: layout("Reset your password", body) });
 }
+
+// ── Orders ──────────────────────────────────────────────────────────────────
 
 type OrderItemLike = {
   quantity: number;
   price: number;
   color?: string | null;
-  product?: { name?: string | null } | null;
+  product?: { name?: string | null; images?: string[] | null } | null;
 };
 
 type OrderLike = {
@@ -100,6 +137,7 @@ type OrderLike = {
   totalPrice: number;
   discountAmount?: number | null;
   status: string;
+  createdAt?: Date | null;
   customerName?: string | null;
   street?: string | null;
   city?: string | null;
@@ -107,96 +145,126 @@ type OrderLike = {
   zipCode?: string | null;
   country?: string | null;
   phone?: string | null;
+  paidAt?: Date | null;
   shippedAt?: Date | null;
   deliveredAt?: Date | null;
   items?: OrderItemLike[];
 };
 
-function itemsTable(items: OrderItemLike[] = []) {
-  const rows = items
-    .map(
-      (i) => `
-      <tr>
-        <td style="padding:8px 0;border-bottom:1px solid #eee;">
-          ${i.product?.name || "Item"}${i.color ? ` <span style="color:#888;">(${i.color})</span>` : ""}
-          <span style="color:#888;"> × ${i.quantity}</span>
+const shortId = (id: string) => `#${id.slice(-8).toUpperCase()}`; // same short form the account pages show
+const ordersUrl = `${SITE_URL}/account/orders`;
+const longDate = (d: Date) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+function itemRows(items: OrderItemLike[] = []) {
+  return items
+    .map((i) => {
+      const name = escapeHtml(i.product?.name || "Item");
+      const img = i.product?.images?.[0];
+      const thumb = img
+        ? `<img src="${escapeHtml(img)}" alt="" width="64" height="64" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:10px;" />`
+        : `<div style="width:64px;height:64px;border-radius:10px;background:${C.line};"></div>`;
+      return `<tr>
+        <td style="padding:10px 14px 10px 0;width:64px;">${thumb}</td>
+        <td style="padding:10px 0;font-size:14px;">
+          <div style="font-weight:bold;color:${C.text};">${name}</div>
+          <div style="margin-top:3px;font-size:13px;color:${C.muted};">Qty: ${i.quantity}${i.color ? ` · ${escapeHtml(i.color)}` : ""}</div>
         </td>
-        <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;">${formatInr(i.price * i.quantity)}</td>
-      </tr>`
-    )
+        <td style="padding:10px 0;font-size:14px;text-align:right;white-space:nowrap;color:${C.text};">${formatInr(i.price * i.quantity)}</td>
+      </tr>`;
+    })
     .join("");
-  return `<table style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;">${rows}</table>`;
 }
 
-function addressBlock(o: OrderLike) {
-  return `
-  <p style="font-size:14px;line-height:1.6;margin:0;color:#444;">
-    ${o.customerName || ""}<br/>
-    ${o.street || ""}<br/>
-    ${[o.city, o.state, o.zipCode].filter(Boolean).join(", ")}<br/>
-    ${o.country || ""}<br/>
-    ${o.phone ? `Phone: ${o.phone}` : ""}
-  </p>`;
+function orderCard(o: OrderLike) {
+  const subtotal = (o.items ?? []).reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const discount = o.discountAmount || 0;
+  const shipping = Math.max(0, o.totalPrice - (subtotal - discount));
+  const heading = [shortId(o.id), o.createdAt ? longDate(o.createdAt) : ""].filter(Boolean).join(" · ");
+  return panel(`
+    <div style="margin-bottom:14px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.muted};">Order ${heading}</div>
+    <table role="presentation" style="width:100%;border-collapse:collapse;border-bottom:1px solid ${C.line};">${itemRows(o.items)}</table>
+    <table role="presentation" style="width:100%;border-collapse:collapse;margin-top:6px;">
+      ${kvRow("Subtotal", formatInr(subtotal))}
+      ${kvRow("Shipping", shipping ? formatInr(shipping) : "Free")}
+      ${discount ? kvRow("Discount", `−${formatInr(discount)}`) : ""}
+      ${kvRow("Total", formatInr(o.totalPrice), { bold: true, accent: true })}
+    </table>`);
 }
 
-function orderSummary(o: OrderLike) {
-  const discount = o.discountAmount
-    ? `<p style="font-size:14px;margin:4px 0;color:#444;">Discount: -${formatInr(o.discountAmount)}</p>`
-    : "";
+function shippingBlock(o: OrderLike) {
+  const lines = [o.customerName, o.street, [o.city, o.state, o.zipCode].filter(Boolean).join(", "), o.country, o.phone && `Phone: ${o.phone}`]
+    .filter(Boolean)
+    .map((l) => escapeHtml(String(l)));
+  if (!lines.length) return "";
   return `
-    ${itemsTable(o.items)}
-    ${discount}
-    <p style="font-size:16px;font-weight:bold;margin:12px 0;">Total: ${formatInr(o.totalPrice)}</p>
-    <h3 style="font-size:14px;text-transform:uppercase;letter-spacing:1px;margin:24px 0 8px;">Shipping to</h3>
-    ${addressBlock(o)}
-    <p style="font-size:12px;color:#888;margin-top:16px;">Order #${o.id}</p>`;
+    <div style="margin-top:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.muted};">Shipping to</div>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:${C.text};">${lines.join("<br/>")}</p>`;
 }
 
 export async function sendOrderConfirmation(order: OrderLike, customerEmail?: string | null) {
-  const summary = orderSummary(order);
+  if (!customerEmail) return;
+  const body = `
+    ${greet(order.customerName)}
+    ${p("We've received your order and we're getting it ready for you. We'll let you know as soon as it ships.")}
+    ${orderCard(order)}
+    ${shippingBlock(order)}
+    ${button(ordersUrl, "View your order")}`;
+  await send({
+    to: customerEmail,
+    subject: "Your Culture Signature order is confirmed",
+    html: layout("Thank you for your order", body),
+  });
+}
 
-  const tasks: Promise<boolean>[] = [];
+const TIMELINE = ["Ordered", "Paid", "Shipped", "Delivered"];
+const STATUS_STEP: Record<string, number> = { PENDING: 0, PAID: 1, SHIPPED: 2, DELIVERED: 3 };
+const STATUS_NOTE: Record<string, string> = {
+  PENDING: "We've received your order and will confirm payment shortly.",
+  PAID: "Payment received — we're preparing your order.",
+  SHIPPED: "Your parcel is on its way to you.",
+  DELIVERED: "Your order has been delivered. We hope you love it!",
+  CANCELLED: "Your order has been cancelled. If you didn't ask for this, or paid already, please get in touch and we'll sort it out.",
+};
 
-  if (customerEmail) {
-    tasks.push(
-      send({
-        to: customerEmail,
-        subject: "Your Culture Signature order is confirmed",
-        html: layout(
-          "Thank you for your order",
-          `<p style="font-size:14px;line-height:1.6;color:#444;">
-             Hi ${order.customerName || "there"}, we've received your order and it's now being prepared.
-           </p>${summary}`
-        ),
-      })
-    );
-  }
-
-  await Promise.all(tasks);
+/** Progress dots joined by a line; the line is filled up to the current step. Table-based so email clients render it. */
+function timeline(step: number) {
+  const seg = (filled: boolean | null) =>
+    filled === null
+      ? `<td style="width:50%;"></td>`
+      : `<td style="width:50%;vertical-align:middle;"><div style="height:2px;background:${filled ? C.brand : C.line};font-size:0;line-height:0;">&nbsp;</div></td>`;
+  const last = TIMELINE.length - 1;
+  const cells = TIMELINE.map((label, i) => {
+    const dot = `<td style="width:14px;"><div style="width:14px;height:14px;border-radius:50%;background:${i <= step ? C.brand : C.line};"></div></td>`;
+    return `<td style="width:25%;text-align:center;padding:0;margin:0;">
+      <table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr>
+        ${seg(i === 0 ? null : i <= step)}${dot}${seg(i === last ? null : i + 1 <= step)}
+      </tr></table>
+      <div style="margin-top:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">${label}</div>
+    </td>`;
+  }).join("");
+  return `<div style="margin-bottom:10px;padding-bottom:16px;border-bottom:1px solid ${C.line};"><table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed;"><tr>${cells}</tr></table></div>`;
 }
 
 export async function sendOrderStatusUpdate(order: OrderLike, customerEmail?: string | null) {
+  if (!customerEmail) return;
   const statusLabel = order.status.charAt(0) + order.status.slice(1).toLowerCase();
-  const summary = orderSummary(order);
-
-  const tasks: Promise<boolean>[] = [];
-
-  if (customerEmail) {
-    tasks.push(
-      send({
-        to: customerEmail,
-        subject: `Your Culture Signature order is ${statusLabel}`,
-        html: layout(
-          `Your order is ${statusLabel}`,
-          `<p style="font-size:14px;line-height:1.6;color:#444;">
-             Hi ${order.customerName || "there"}, your order is now <strong>${statusLabel}</strong>.
-           </p>${summary}`
-        ),
-      })
-    );
-  }
-
-  await Promise.all(tasks);
+  const step = STATUS_STEP[order.status];
+  const rows = [
+    kvRow("Status", statusLabel.toLowerCase(), { accent: true }),
+    order.shippedAt ? kvRow("Shipped on", longDate(order.shippedAt)) : "",
+    order.deliveredAt ? kvRow("Delivered on", longDate(order.deliveredAt)) : "",
+  ].join("");
+  const body = `
+    ${greet(order.customerName)}
+    ${p(`Good news! Your order <strong>${shortId(order.id)}</strong> has been updated.`)}
+    ${panel(`${step === undefined ? "" : timeline(step)}<table role="presentation" style="width:100%;border-collapse:collapse;">${rows}</table>`)}
+    ${p(STATUS_NOTE[order.status] ?? "")}
+    ${button(ordersUrl, order.status === "SHIPPED" ? "Track your order" : "View your order")}`;
+  await send({
+    to: customerEmail,
+    subject: `Your Culture Signature order is ${statusLabel}`,
+    html: layout(`Your order is ${statusLabel.toLowerCase()}`, body),
+  });
 }
 
 
@@ -211,25 +279,22 @@ export async function sendBackInStock(args: {
   const { to, productName, productUrl, imageUrl, price } = args;
   const name = escapeHtml(productName);
   const image = imageUrl
-    ? `<div style="text-align:center;margin:20px 0;"><img src="${escapeHtml(imageUrl)}" alt="${name}" width="240" style="max-width:100%;border-radius:8px;" /></div>`
+    ? `<img src="${escapeHtml(imageUrl)}" alt="${name}" width="260" style="display:block;width:260px;max-width:100%;margin:0 auto 18px;border-radius:12px;" />`
     : "";
+  const body = `
+    ${p("The piece you've been waiting for is available again. Handcrafted pieces sell out quickly, so grab yours before it's gone.")}
+    ${panel(
+      `${image}
+       <div style="font-family:${SERIF};font-size:20px;color:${C.text};">${name}</div>
+       ${price ? `<div style="margin-top:8px;font-size:16px;font-weight:bold;color:${C.brand};">${formatInr(price)}</div>` : ""}
+       ${button(productUrl, "Shop now")}`,
+      "text-align:center;"
+    )}
+    ${note("You're receiving this because you asked to be notified when this item returned.")}`;
   return send({
     to,
     subject: `${productName} is back in stock`,
-    html: layout(
-      "Back in stock ✦",
-      `<p style="font-size:14px;line-height:1.6;color:#444;">
-         Good news — <strong>${name}</strong>, the piece you asked us about, is available again${price ? ` at ${formatInr(price)}` : ""}.
-         Pieces like this tend to go quickly, so we'd suggest not waiting too long.
-       </p>
-       ${image}
-       <div style="text-align:center;margin:24px 0;">
-         <a href="${escapeHtml(productUrl)}" style="display:inline-block;padding:14px 32px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;">View ${name}</a>
-       </div>
-       <p style="font-size:12px;line-height:1.6;color:#888;">
-         You're receiving this one-time email because you asked to be notified about this product.
-       </p>`
-    ),
+    html: layout("It's back in stock", body, "Good news"),
   });
 }
 
@@ -248,13 +313,13 @@ export async function sendContactInquiry(inquiry: InquiryLike) {
     subject: `New enquiry${inquiry.subject ? `: ${inquiry.subject}` : ""} — from ${inquiry.name}`,
     html: layout(
       "New contact enquiry",
-      `<p style="font-size:14px;line-height:1.6;color:#444;">
-         <strong>Name:</strong> ${inquiry.name}<br/>
-         <strong>Email:</strong> ${inquiry.email}<br/>
-         ${inquiry.subject ? `<strong>Subject:</strong> ${inquiry.subject}<br/>` : ""}
+      `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:${C.text};">
+         <strong>Name:</strong> ${escapeHtml(inquiry.name)}<br/>
+         <strong>Email:</strong> ${escapeHtml(inquiry.email)}<br/>
+         ${inquiry.subject ? `<strong>Subject:</strong> ${escapeHtml(inquiry.subject)}<br/>` : ""}
        </p>
-       <div style="background:#f7f7f7;border-left:3px solid #1a1a1a;padding:16px;margin-top:12px;font-size:14px;line-height:1.6;color:#333;white-space:pre-wrap;">${inquiry.message}</div>
-       <p style="font-size:12px;color:#888;margin-top:16px;">Enquiry #${inquiry.id}</p>`
+       <div style="background:${C.panel};border-left:3px solid ${C.brand};border-radius:6px;padding:16px;margin-top:12px;font-size:14px;line-height:1.6;color:${C.text};white-space:pre-wrap;">${escapeHtml(inquiry.message)}</div>
+       <p style="font-size:12px;color:${C.muted};margin-top:16px;">Enquiry #${inquiry.id}</p>`
     ),
   });
 }

@@ -16,10 +16,12 @@ export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
 export const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
+export const INSTAGRAM_URL = "https://www.instagram.com/culture_signature_jalpathakkar/";
+
 export const socialLinks = [
   {
     icon: InstagramIcon,
-    href: "https://www.instagram.com/culture_signature_jalpathakkar/",
+    href: INSTAGRAM_URL,
     label: translate("social.instagram"),
   },
   {
@@ -157,6 +159,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culture
 export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
+
+/** Shown in email footers as "write to …"; the line is left out when unset. */
+export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || "";
 
 export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
 
