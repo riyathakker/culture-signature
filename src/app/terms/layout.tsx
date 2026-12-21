@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { translate } from "@/lib/translate";
 
-export const metadata: Metadata = { title: translate("seo.pages.terms") };
+export const metadata: Metadata = {
+  title: translate("seo.pages.terms"),
+  description: translate("seo.descriptions.terms"),
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
