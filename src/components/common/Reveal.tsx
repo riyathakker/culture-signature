@@ -1,11 +1,8 @@
 "use client";
 
+import { LUXURY_EASE } from "@/constants/constants";
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-// Shared easing used across the home sections (Categories, Hero, Testimonials)
-// so every reveal in the app feels like it belongs to the same system.
-const LUXURY_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 interface RevealItemProps extends HTMLMotionProps<"div"> {
   /** Position in the grid/list — drives the staggered delay. */

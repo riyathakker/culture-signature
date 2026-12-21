@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ROUTES } from "@/constants/routes";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useTranslation } from "@/context/TranslationContext";
@@ -39,9 +38,9 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
         style={{ paddingTop: "calc(1rem + env(safe-area-inset-top))" }}
       >
         <Link href={ROUTES.HOME} className="text-xl text-primary-foreground font-heading tracking-tighter leading-none">
-          Culture Signature
+          {t("common.brandName")}
           <span className="block text-primary-foreground/60 font-serif italic text-xs font-normal">
-            {(user as any)?.role === "ADMIN" ? t("account.mobileHeader.admin") : t("account.layout.heading")}
+            {(user as any)?.role === "ADMIN" ? t("common.admin") : t("common.myAccount")}
           </span>
         </Link>
 
@@ -58,7 +57,7 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
             {user?.image ? (
               <img
                 src={user.image}
-                alt={user.name ?? t("account.mobileHeader.userAlt")}
+                alt={user.name ?? t("common.user")}
                 className="w-full h-full rounded-full object-cover"
               />
             ) : (
@@ -73,7 +72,6 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
         onOpenChange={setSignOutOpen}
         onConfirm={() => {
           signOut({ redirect: false }).then(() => {
-            toast.success(t("nav.account.signOutSuccess"));
             window.location.href = ROUTES.HOME;
           });
         }}

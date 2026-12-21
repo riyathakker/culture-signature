@@ -1,16 +1,11 @@
+import { COUPON_ALPHABET, COUPON_VALID_DAYS, WAITLIST_DISCOUNT_PERCENT } from "@/constants/constants";
 import { randomBytes } from "crypto";
 import prisma from "@/lib/prisma";
-
-export const WAITLIST_DISCOUNT_PERCENT = 10;
-const COUPON_VALID_DAYS = 30;
-
-// Unambiguous alphabet (no O/0, I/1) for a readable, uppercase code.
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function makeCode() {
   const bytes = randomBytes(6);
   let suffix = "";
-  for (let i = 0; i < 6; i++) suffix += ALPHABET[bytes[i] % ALPHABET.length];
+  for (let i = 0; i < 6; i++) suffix += COUPON_ALPHABET[bytes[i] % COUPON_ALPHABET.length];
   return `WELCOME-${suffix}`;
 }
 

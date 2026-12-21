@@ -94,7 +94,7 @@ export function CategoryDialog({
       if (onSuccess) onSuccess(savedCategory);
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || t("admin.common.error"));
+      toast.error(error.message || t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -140,14 +140,14 @@ export function CategoryDialog({
 
             {category && (
               <div className="space-y-2">
-                <Label className="text-spaced-bold opacity-60">{t("admin.categories.dialog.labels.status")}</Label>
+                <Label className="text-spaced-bold opacity-60">{t("common.status")}</Label>
                 <Select value={categoryStatus} onValueChange={(val: any) => setValue("status", val)}>
                   <SelectTrigger className="h-12 border-border/50">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ACTIVE">{t("admin.categories.dialog.status.active")}</SelectItem>
-                    <SelectItem value="ARCHIVED">{t("admin.categories.dialog.status.archived")}</SelectItem>
+                    <SelectItem value="ACTIVE">{t("common.active")}</SelectItem>
+                    <SelectItem value="ARCHIVED">{t("common.archived")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

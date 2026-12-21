@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { getCroppedImageBlob } from "@/lib/cropImage";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface ImageCropModalProps {
   imageSrc: string | null;
   aspect?: number;
@@ -20,6 +21,7 @@ interface ImageCropModalProps {
 }
 
 export function ImageCropModal({ imageSrc, aspect = 1, onCancel, onConfirm }: ImageCropModalProps) {
+  const { t } = useTranslation();
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
@@ -55,7 +57,7 @@ export function ImageCropModal({ imageSrc, aspect = 1, onCancel, onConfirm }: Im
   return (
     <Dialog open={!!imageSrc} onOpenChange={(open) => !open && handleCancel()}>
       <DialogContent className="sm:max-w-lg p-0 border-none bg-background rounded-xl overflow-hidden">
-        <DialogTitle className="px-6 pt-6 text-lg font-heading">Adjust Image</DialogTitle>
+        <DialogTitle className="px-6 pt-6 text-lg font-heading">{t("common.adjustImage")}</DialogTitle>
 
         <div className="relative w-full h-[360px] bg-black/90 mt-4">
           {imageSrc && (
@@ -92,10 +94,10 @@ export function ImageCropModal({ imageSrc, aspect = 1, onCancel, onConfirm }: Im
               onClick={handleConfirm}
               disabled={isSaving || !croppedAreaPixels}
             >
-              {isSaving ? "Saving..." : "Apply"}
+              {isSaving ? t("common.saving") : t("common.apply")}
             </Button>
             <Button type="button" variant="ghost" className="h-10 px-8" onClick={handleCancel}>
-              Cancel
+              {t("common.cancel")}
             </Button>
           </div>
         </div>

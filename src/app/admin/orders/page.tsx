@@ -1,14 +1,13 @@
 "use client";
+import { formatPrice } from "@/utils/helper";
 
 import {
-  Download,
   Filter,
   MoreVertical,
   Eye,
   CheckCircle2,
   XCircle,
   Truck,
-  Package,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -20,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +31,9 @@ import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function AdminOrders() {
+  const { t } = useTranslation();
   const { orders, totalOrders, isLoading, fetchOrders, updateOrderStatus } = useOrderStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -78,17 +79,9 @@ export default function AdminOrders() {
     });
   }, [currentPage, pageSize, debouncedQuery, activeStatus, fetchOrders]);
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
   const columns: Column<any>[] = [
     {
-      header: "Order ID",
+      header: t("common.orderId"),
       className: "font-bold text-xs",
       render: (order) => (
         <div className="flex items-center gap-3">
@@ -105,7 +98,7 @@ export default function AdminOrders() {
       ),
     },
     {
-      header: "Items",
+      header: t("common.items"),
       className: "min-w-[120px]",
       render: (order) => (
         <div className="flex -space-x-2 overflow-hidden">
@@ -128,7 +121,7 @@ export default function AdminOrders() {
       ),
     },
     {
-      header: "Customer",
+      header: t("common.customer"),
       render: (order) => (
         <div className="flex flex-col text-left">
           <span className="font-medium text-sm">{order.user?.name ?? order.customerName}</span>
@@ -137,7 +130,7 @@ export default function AdminOrders() {
       ),
     },
     {
-      header: "Status",
+      header: t("common.status"),
       render: (order) => (
         <Badge
           variant="outline"
@@ -155,12 +148,12 @@ export default function AdminOrders() {
       ),
     },
     {
-      header: "Date",
+      header: t("common.date"),
       className: "text-muted-foreground text-xs",
       render: (order) => format(new Date(order.createdAt), "MMM dd, yyyy"),
     },
     {
-      header: "Amount",
+      header: t("common.amount"),
       headerClassName: "text-right",
       className: "text-right font-bold",
       render: (order) => formatPrice(order.totalPrice),
@@ -180,7 +173,7 @@ export default function AdminOrders() {
               className="gap-2 cursor-pointer"
               onClick={() => toggleOrderExpansion(order.id)}
             >
-              <Eye className="w-4 h-4" /> {expandedOrders.has(order.id) ? "Hide Details" : "View Details"}
+              <Eye className="w-4 h-4" /> {expandedOrders.has(order.id) ? t("admin.orders.hideDetails") : t("admin.orders.viewDetails")}
             </DropdownMenuItem>
             {order.status === "PENDING" && (
               <>
@@ -188,7 +181,7 @@ export default function AdminOrders() {
                   className="gap-2 text-green-600 focus:text-green-600 cursor-pointer"
                   onClick={() => updateOrderStatus(order.id, "PAID")}
                 >
-                  <CheckCircle2 className="w-4 h-4" /> Confirm Payment
+                  <CheckCircle2 className="w-4 h-4" /> {t("admin.orders.confirmPayment")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className="gap-2 text-destructive focus:text-destructive cursor-pointer"
@@ -203,7 +196,7 @@ export default function AdminOrders() {
                 className="gap-2 cursor-pointer"
                 onClick={() => updateOrderStatus(order.id, "SHIPPED")}
               >
-                <Truck className="w-4 h-4" /> Mark as Shipped
+                <Truck className="w-4 h-4" /> {t("admin.orders.markShipped")}
               </DropdownMenuItem>
             )}
             {order.status === "SHIPPED" && (
@@ -211,7 +204,7 @@ export default function AdminOrders() {
                 className="gap-2 cursor-pointer"
                 onClick={() => updateOrderStatus(order.id, "DELIVERED")}
               >
-                <CheckCircle2 className="w-4 h-4" /> Mark as Delivered
+                <CheckCircle2 className="w-4 h-4" /> {t("admin.orders.markDelivered")}
               </DropdownMenuItem>
             )}
             {(order.status === "PAID" || order.status === "SHIPPED") && (
@@ -219,7 +212,7 @@ export default function AdminOrders() {
                 className="gap-2 text-destructive focus:text-destructive cursor-pointer"
                 onClick={() => updateOrderStatus(order.id, "CANCELLED")}
               >
-                <XCircle className="w-4 h-4" /> Cancel Order
+                <XCircle className="w-4 h-4" /> {t("admin.orders.cancelOrder")}
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
@@ -232,20 +225,20 @@ export default function AdminOrders() {
     <div className="space-y-8 animate-in fade-in duration-700">
 
       <AdminFilterBar
-        searchPlaceholder="Search order ID or customer..."
+        searchPlaceholder={t("admin.orders.searchPlaceholder")}
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown
-          label="Status"
+          label={t("common.status")}
           icon={Filter}
           options={["PENDING", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"].map(s => ({ label: s, value: s }))}
           selectedValue={activeStatus}
           onSelect={setActiveStatus}
-          allLabel="All Status"
+          allLabel={t("admin.discounts.filters.all")}
         />
         <Button variant="outline" className="h-12 px-6 uppercase tracking-widest text-[10px] font-bold border-border/50 gap-2">
-          Date Range
+          {t("admin.orders.dateRange")}
         </Button>
       </AdminFilterBar>
 
@@ -253,7 +246,7 @@ export default function AdminOrders() {
         columns={columns}
         data={paginatedOrders}
         isLoading={isLoading}
-        emptyMessage="No orders found matching your criteria."
+        emptyMessage={t("admin.orders.empty")}
         rowKey={(o) => o.id}
         mobileCard={(order) => (
           <div>
@@ -292,12 +285,12 @@ export default function AdminOrders() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-48 bg-background border border-border/50 shadow-xl">
                       <DropdownMenuItem className="gap-2 cursor-pointer" onClick={() => toggleOrderExpansion(order.id)}>
-                        <Eye className="w-4 h-4" /> {expandedOrders.has(order.id) ? "Hide Details" : "View Details"}
+                        <Eye className="w-4 h-4" /> {expandedOrders.has(order.id) ? t("admin.orders.hideDetails") : t("admin.orders.viewDetails")}
                       </DropdownMenuItem>
                       {order.status === "PENDING" && (
                         <>
                           <DropdownMenuItem className="gap-2 text-green-600 focus:text-green-600 cursor-pointer" onClick={() => updateOrderStatus(order.id, "PAID")}>
-                            <CheckCircle2 className="w-4 h-4" /> Confirm Payment
+                            <CheckCircle2 className="w-4 h-4" /> {t("admin.orders.confirmPayment")}
                           </DropdownMenuItem>
                           <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive cursor-pointer" onClick={() => updateOrderStatus(order.id, "CANCELLED")}>
                             <XCircle className="w-4 h-4" /> Reject (Not Paid)
@@ -306,17 +299,17 @@ export default function AdminOrders() {
                       )}
                       {order.status === "PAID" && (
                         <DropdownMenuItem className="gap-2 cursor-pointer" onClick={() => updateOrderStatus(order.id, "SHIPPED")}>
-                          <Truck className="w-4 h-4" /> Mark as Shipped
+                          <Truck className="w-4 h-4" /> {t("admin.orders.markShipped")}
                         </DropdownMenuItem>
                       )}
                       {order.status === "SHIPPED" && (
                         <DropdownMenuItem className="gap-2 cursor-pointer" onClick={() => updateOrderStatus(order.id, "DELIVERED")}>
-                          <CheckCircle2 className="w-4 h-4" /> Mark as Delivered
+                          <CheckCircle2 className="w-4 h-4" /> {t("admin.orders.markDelivered")}
                         </DropdownMenuItem>
                       )}
                       {(order.status === "PAID" || order.status === "SHIPPED") && (
                         <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive cursor-pointer" onClick={() => updateOrderStatus(order.id, "CANCELLED")}>
-                          <XCircle className="w-4 h-4" /> Cancel Order
+                          <XCircle className="w-4 h-4" /> {t("admin.orders.cancelOrder")}
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -353,7 +346,7 @@ export default function AdminOrders() {
             {expandedOrders.has(order.id) && (
               <div className="p-6 bg-secondary/10 space-y-6 animate-in slide-in-from-top-4 duration-500 border border-t-0 border-border/50 rounded-b-sm">
                 <div className="space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">Order Items</h4>
+                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("common.orderItems")}</h4>
                   <div className="space-y-3">
                     {(order.items ?? []).map((item: any) => (
                       <div key={item.id} className="flex items-center justify-between bg-background p-3 border border-border/40">
@@ -376,21 +369,21 @@ export default function AdminOrders() {
                   </div>
                 </div>
                 <div className="space-y-3 border-t border-border/50 pt-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">Shipping</h4>
+                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("common.shipping")}</h4>
                   <div className="text-sm space-y-1 text-muted-foreground">
                     <p className="font-sans font-bold text-primary uppercase tracking-wider text-[10px]">{order.user?.name ?? order.customerName}</p>
-                    <p>{order.street || "No address provided"}</p>
+                    <p>{order.street || t("admin.orders.noAddress")}</p>
                     <p>{order.city}, {order.state} {order.zipCode}</p>
                     <p>{order.country}</p>
                     <p className="text-xs pt-1">
-                      <span className="opacity-60 uppercase text-[9px] font-bold mr-2">Contact:</span>
-                      {order.phone || "No phone provided"}
+                      <span className="opacity-60 uppercase text-[9px] font-bold mr-2">{t("admin.orders.contact")}</span>
+                      {order.phone || t("admin.orders.noPhone")}
                     </p>
                   </div>
                 </div>
                 <div className="space-y-2 border-t border-border/50 pt-4">
                   <div className="flex justify-between text-xs uppercase tracking-widest">
-                    <span className="text-muted-foreground">Subtotal</span>
+                    <span className="text-muted-foreground">{t("common.subtotal")}</span>
                     <span>₹{order.totalPrice.toLocaleString()}</span>
                   </div>
                   {order.discountAmount > 0 && (
@@ -400,7 +393,7 @@ export default function AdminOrders() {
                     </div>
                   )}
                   <div className="flex justify-between text-base font-heading text-primary border-t border-border/30 pt-2">
-                    <span>Grand Total</span>
+                    <span>{t("admin.orders.grandTotal")}</span>
                     <span>₹{order.totalPrice.toLocaleString()}</span>
                   </div>
                 </div>
@@ -415,7 +408,7 @@ export default function AdminOrders() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {/* Order Items */}
                 <div className="md:col-span-2 space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">Order Composition</h4>
+                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.orderComposition")}</h4>
                   <div className="space-y-3">
                     {(order.items ?? []).map((item: any) => (
                       <div key={item.id} className="flex items-center justify-between bg-background p-4 border border-border/40 shadow-sm">
@@ -444,15 +437,15 @@ export default function AdminOrders() {
                 {/* Shipping & Summary */}
                 <div className="space-y-8">
                   <div className="space-y-4">
-                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">Shipping Logistics</h4>
+                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.shippingLogistics")}</h4>
                     <div className="text-sm space-y-2 font-serif italic text-muted-foreground">
                       <p className="font-sans not-italic font-bold text-primary uppercase tracking-wider text-[10px]">{order.user?.name ?? order.customerName}</p>
-                      <p>{order.street || "No address provided"}</p>
+                      <p>{order.street || t("admin.orders.noAddress")}</p>
                       <p>{order.city}, {order.state} {order.zipCode}</p>
                       <p>{order.country}</p>
                       <p className="font-sans not-italic text-xs border-t border-border/50 pt-2 mt-2">
-                        <span className="opacity-60 uppercase text-[9px] font-bold mr-2">Contact:</span>
-                        {order.phone || "No phone provided"}
+                        <span className="opacity-60 uppercase text-[9px] font-bold mr-2">{t("admin.orders.contact")}</span>
+                        {order.phone || t("admin.orders.noPhone")}
                       </p>
                     </div>
 
@@ -460,12 +453,12 @@ export default function AdminOrders() {
                       <div className="space-y-2 pt-2 border-t border-border/50">
                         {order.shippedAt && (
                           <p className="text-spaced-bold text-muted-foreground font-bold">
-                            Shipped: <span className="text-primary ml-1">{format(new Date(order.shippedAt), "MMM dd, yyyy")}</span>
+                            {t("admin.orders.shippedOn")} <span className="text-primary ml-1">{format(new Date(order.shippedAt), "MMM dd, yyyy")}</span>
                           </p>
                         )}
                         {order.deliveredAt && (
                           <p className="text-spaced-bold text-muted-foreground font-bold">
-                            Delivered: <span className="text-primary ml-1">{format(new Date(order.deliveredAt), "MMM dd, yyyy")}</span>
+                            {t("admin.orders.deliveredOn")} <span className="text-primary ml-1">{format(new Date(order.deliveredAt), "MMM dd, yyyy")}</span>
                           </p>
                         )}
                       </div>
@@ -473,10 +466,10 @@ export default function AdminOrders() {
                   </div>
 
                   <div className="space-y-4 pt-4 border-t border-border/50">
-                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">Financial Summary</h4>
+                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.financialSummary")}</h4>
                     <div className="space-y-3">
                       <div className="flex justify-between text-xs uppercase tracking-widest">
-                        <span className="text-muted-foreground">Subtotal</span>
+                        <span className="text-muted-foreground">{t("common.subtotal")}</span>
                         <span>₹{order.totalPrice.toLocaleString()}</span>
                       </div>
                       {order.discountAmount > 0 && (
@@ -487,7 +480,7 @@ export default function AdminOrders() {
                       )}
                       <Separator className="bg-border/30" />
                       <div className="flex justify-between text-base font-heading text-primary">
-                        <span>Grand Total</span>
+                        <span>{t("admin.orders.grandTotal")}</span>
                         <span>₹{order.totalPrice.toLocaleString()}</span>
                       </div>
                     </div>

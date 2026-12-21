@@ -58,7 +58,7 @@ export function ActiveFilterChips({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {categoryIds.map((id) => {
-        const name = categories.find((c) => String(c.id) === id)?.name ?? "Category";
+        const name = categories.find((c) => String(c.id) === id)?.name ?? t("common.category");
         return chip(id, name, () => onCategoryChange(categoryIds.filter((c) => c !== id)));
       })}
       {inStockOnly && chip("instock", t("shop.filter.inStock"), () => onInStockChange(false))}

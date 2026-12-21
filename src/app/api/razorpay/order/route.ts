@@ -5,18 +5,19 @@ import prisma from "@/lib/prisma";
 import { razorpayKeyId } from "@/lib/razorpay";
 import { resolveOrderLines, isDiscountUsable, computeOrderTotals, type RequestedItem } from "@/lib/orderPricing";
 
+import { translate } from "@/lib/translate";
 export async function POST(req: Request) {
   try {
     const session = await auth();
     const { items, promoCode, customerName, customerEmail, customerPhone } = await req.json();
 
     if (!customerPhone || !customerName || !customerEmail) {
-      return NextResponse.json({ error: "Customer details are required" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.customerDetailsAreRequired") }, { status: 400 });
     }
 
     const requestedItems = items as RequestedItem[];
     if (!requestedItems?.length) {
-      return NextResponse.json({ error: "Your bag is empty" }, { status: 400 });
+      return NextResponse.json({ error: translate("cart.page.emptyTitle") }, { status: 400 });
     }
 
     const products = await prisma.product.findMany({
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
 
     const { total } = computeOrderTotals(resolved.lines, discount);
     if (total <= 0) {
-      return NextResponse.json({ error: "Invalid order amount" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.invalidOrderAmount") }, { status: 400 });
     }
 
     const order = await PaymentService.createOrder(total, {

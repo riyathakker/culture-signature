@@ -9,7 +9,6 @@ import {
   LogOut,
   LayoutDashboard,
 } from "lucide-react";
-import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,13 +47,12 @@ export function UserMenu({
   const menuItems = useMemo(
     () => isAdmin
       ? [{ href: "/admin", label: t("nav.account.adminPanel"), icon: LayoutDashboard }]
-      : [{ href: "/account", label: t("nav.account.myAccount"), icon: User }],
+      : [{ href: "/account", label: t("common.myAccount"), icon: User }],
     [isAdmin, t]
   );
 
   const handleSignOut = async () => {
     await signOut({ callbackUrl: "/" });
-    toast.success(t("nav.account.signOutSuccess"));
   };
 
   if (!isLoggedIn) {

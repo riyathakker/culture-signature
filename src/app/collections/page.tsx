@@ -1,4 +1,5 @@
 "use client";
+import { COLLECTIONS_PAGE_SIZE, DEFAULT_PRICE_MAX } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
@@ -12,9 +13,6 @@ import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
 import { useTranslation } from "@/context/TranslationContext";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { useSearchParams } from "next/navigation";
-
-const DEFAULT_PRICE_MAX = 100000;
-const PAGE_SIZE = 16;
 
 export default function ShopPage() {
   const { t } = useTranslation();
@@ -59,7 +57,7 @@ export default function ShopPage() {
   // key keeps this from firing on every render.
   const filtersKey = JSON.stringify(filters);
   useEffect(() => {
-    loadShopProducts(JSON.parse(filtersKey), PAGE_SIZE);
+    loadShopProducts(JSON.parse(filtersKey), COLLECTIONS_PAGE_SIZE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtersKey]);
 
@@ -86,7 +84,7 @@ export default function ShopPage() {
 
   return (
     <HomePageContainer
-      label={[{ label: t("shop.subtitle") }]}
+      label={[{ label: t("nav.links.collections") }]}
     >
       <div className="space-y-8">
         <div className="flex items-center justify-between gap-3 border-b pb-4 lg:pb-6  ">
@@ -137,7 +135,7 @@ export default function ShopPage() {
             <ShopLoadMore
               shown={shopProducts.length}
               total={shopTotal}
-              pageSize={PAGE_SIZE}
+              pageSize={COLLECTIONS_PAGE_SIZE}
               hasMore={shopHasMore}
               loading={shopLoadingMore}
               onLoadMore={loadMoreShopProducts}

@@ -3,12 +3,12 @@ import { toast } from 'sonner';
 import { Discount } from '@/types';
 import { DiscountService } from '@/services/discount';
 
+import { translate } from "@/lib/translate";
 interface DiscountState {
   discounts: Discount[];
   totalDiscounts: number;
   isLoading: boolean;
   lastFetched: number | null;
-  setDiscounts: (discounts: Discount[]) => void;
   setLoading: (isLoading: boolean) => void;
   fetchDiscounts: (force?: boolean, params?: { page?: number; limit?: number; query?: string }) => Promise<void>;
   deleteDiscount: (id: string) => Promise<void>;
@@ -21,7 +21,6 @@ export const useDiscountStore = create<DiscountState>((set, get) => ({
   totalDiscounts: 0,
   isLoading: false,
   lastFetched: null,
-  setDiscounts: (discounts) => set({ discounts, totalDiscounts: discounts.length, lastFetched: Date.now() }),
   setLoading: (isLoading) => set({ isLoading }),
   fetchDiscounts: async (force = false, params) => {
     const state = get();
@@ -61,9 +60,9 @@ export const useDiscountStore = create<DiscountState>((set, get) => ({
       set((state) => ({
         discounts: state.discounts.filter((d) => d.id !== id),
       }));
-      toast.success("Discount deleted successfully.");
-    } catch (error) {
-      toast.error("Could not delete the discount.");
+      toast.success(translate("admin.discounts.messages.deleteSuccess"));
+    } catch {
+      toast.error(translate("admin.discounts.messages.deleteError"));
     }
   },
 

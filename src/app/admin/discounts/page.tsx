@@ -80,7 +80,7 @@ export default function DiscountsPage() {
 
   const columns: Column<any>[] = useMemo(() => [
     {
-      header: t("admin.discounts.table.code"),
+      header: t("admin.discounts.dialog.labels.code"),
       render: (discount) => (
         <div className="flex items-center gap-2 py-2">
           <div className="w-1.5 h-1.5 rounded-lg bg-primary" />
@@ -89,12 +89,12 @@ export default function DiscountsPage() {
       ),
     },
     {
-      header: t("admin.discounts.table.type"),
+      header: t("common.type"),
       className: "text-xs uppercase tracking-widest font-bold text-muted-foreground",
       accessor: "type",
     },
     {
-      header: t("admin.discounts.table.value"),
+      header: t("common.value"),
       headerClassName: "text-right",
       className: "text-right font-bold text-sm",
       render: (discount) => discount.type === "PERCENTAGE" ? `${discount.value}%` : `₹${discount.value.toLocaleString()}`,
@@ -105,7 +105,7 @@ export default function DiscountsPage() {
       className: "text-center",
       render: (discount) => (
         <div className="flex flex-col items-center gap-1">
-          <span className="text-xs font-medium">{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : 'Unlimited'}</span>
+          <span className="text-xs font-medium">{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : t("admin.discounts.dialog.placeholders.usageLimit")}</span>
           <div className="w-20 h-1 bg-secondary/30 rounded-lg overflow-hidden">
             <div
               className="h-full bg-primary"
@@ -122,10 +122,10 @@ export default function DiscountsPage() {
     {
       header: t("admin.discounts.table.expires"),
       className: "text-xs font-medium text-muted-foreground",
-      render: (discount) => discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : "Never",
+      render: (discount) => discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : t("admin.discounts.never"),
     },
     {
-      header: t("admin.discounts.table.status"),
+      header: t("common.status"),
       render: (discount) => (
         <Badge
           variant="outline"
@@ -149,7 +149,7 @@ export default function DiscountsPage() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-            title={t("admin.products.actions.remove")}
+            title={t("common.remove")}
             onClick={() => handleDeleteClick(discount)}
           >
             <Trash2 className="w-4 h-4" />
@@ -168,10 +168,10 @@ export default function DiscountsPage() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown
-          label={t("admin.discounts.filters.status")}
+          label={t("common.status")}
           icon={Filter}
           options={[
-            { label: t("admin.discounts.filters.active"), value: "ACTIVE" },
+            { label: t("common.active"), value: "ACTIVE" },
             { label: t("admin.discounts.filters.expired"), value: "EXPIRED" }
           ]}
           selectedValue={activeStatus}
@@ -214,10 +214,10 @@ export default function DiscountsPage() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-40 bg-background border border-border/50 shadow-xl z-[100]">
                     <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleEdit(discount); }} className="gap-2 cursor-pointer focus:bg-primary focus:text-primary-foreground">
-                      <Edit2 className="w-4 h-4" /> {t("admin.products.actions.edit")}
+                      <Edit2 className="w-4 h-4" /> {t("common.edit")}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={(e) => { e.preventDefault(); handleDeleteClick(discount); }} className="gap-2 text-destructive cursor-pointer focus:bg-destructive focus:text-destructive-foreground">
-                      <Trash2 className="w-4 h-4" /> {t("admin.products.actions.remove")}
+                      <Trash2 className="w-4 h-4" /> {t("common.remove")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -232,7 +232,7 @@ export default function DiscountsPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-muted-foreground">
                 <span>{t("admin.discounts.table.usage")}</span>
-                <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : "Unlimited"}</span>
+                <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : t("admin.discounts.dialog.placeholders.usageLimit")}</span>
               </div>
               <div className="w-full h-1 bg-secondary/30 rounded-lg overflow-hidden">
                 <div
@@ -244,7 +244,7 @@ export default function DiscountsPage() {
             <div className="flex items-center justify-between border-t border-border/30 pt-2">
               <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("admin.discounts.table.expires")}</span>
               <span className="text-xs text-muted-foreground">
-                {discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : "Never"}
+                {discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : t("admin.discounts.never")}
               </span>
             </div>
           </div>
@@ -279,8 +279,8 @@ export default function DiscountsPage() {
         title={t("admin.discounts.delete.title")}
         description={selectedDiscount ? t("admin.discounts.delete.description").replace("{code}", selectedDiscount.code) : ""}
         onConfirm={confirmDelete}
-        cancelText={t("admin.common.cancel")}
-        confirmText={t("admin.common.delete")}
+        cancelText={t("common.cancel")}
+        confirmText={t("common.delete")}
       />
     </div>
   );

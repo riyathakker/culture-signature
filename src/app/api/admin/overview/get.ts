@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 
@@ -7,7 +7,7 @@ function trendPercent(current: number, previous: number): number {
   return Math.round(((current - previous) / previous) * 100);
 }
 
-export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
+export default async function handler() {
   const session = await auth();
 
   if (!session || (session.user as any).role !== "ADMIN") {

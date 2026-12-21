@@ -16,27 +16,22 @@ type PricingProduct = {
   colors?: unknown;
 };
 
-export type ResolvedVariant = {
-  /** Net unit price (per-color price if set, else base price) minus discount. */
+type ResolvedVariant = {
+  /** Net unit price (product price minus discount); identical for every color. */
   price: number;
   /** Gross unit price before discount. */
   basePrice: number;
-  /** Effective available stock for the selected color (or the product). */
+  /** Available stock (product-level, shared by all colors). */
   stock: number;
   /** Primary image for the selected color (or the product). */
   image: string;
   /** Selected color's hex, if any. */
   colorHex: string;
-  /** Whether the product defines any color variants. */
-  hasVariants: boolean;
 };
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
-
 /**
- * Resolves the price/stock/image for a product given a selected color.
- * A color may override the final price and/or the discount %; each falls back
- * to the product's own value independently. Stock comes from the base product.
+ * Resolves the display image/hex for a product given a selected color.
+ * Price, discount and stock are product-level and the same across all colors.
  */
 export function resolveVariant(
   product: PricingProduct,
@@ -46,33 +41,12 @@ export function resolveVariant(
     ? (product.colors as ColorVariant[])
     : [];
   const variant = color ? colors.find((c) => c.name === color) : undefined;
-  const image = variant?.images?.[0] || product.images?.[0] || "";
-
-  const globalDiscount = product.discount || 0;
-  const priceOverride = Number(variant?.price);
-  const pctOverride = Number(variant?.discountPercent);
-  const hasPrice = variant?.price != null && Number.isFinite(priceOverride) && priceOverride > 0;
-  const hasPct = variant?.discountPercent != null && Number.isFinite(pctOverride) && pctOverride >= 0 && pctOverride < 100;
-
-  let net = product.price - globalDiscount;
-  let basePrice = product.price;
-  if (hasPrice || hasPct) {
-    const globalPct = product.price > 0 ? (globalDiscount / product.price) * 100 : 0;
-    const pct = hasPct ? pctOverride : globalPct;
-    if (hasPrice) {
-      net = priceOverride;
-      basePrice = round2(priceOverride / (1 - pct / 100));
-    } else {
-      net = round2(product.price * (1 - pct / 100));
-    }
-  }
 
   return {
-    price: net,
-    basePrice,
+    price: product.price - (product.discount || 0),
+    basePrice: product.price,
     stock: product.stock,
-    image,
+    image: variant?.images?.[0] || product.images?.[0] || "",
     colorHex: variant?.hex ?? "",
-    hasVariants: colors.length > 0,
   };
 }

@@ -63,7 +63,7 @@ export function ShareDialog({ open, onOpenChange, productName, productImage }: S
 
   const shareTargets = [
     {
-      label: "WhatsApp",
+      label: t("social.whatsapp"),
       icon: WhatsAppIcon,
       color: "hover:bg-[#25D366]/10 hover:text-[#25D366] hover:border-[#25D366]/30",
       href: `https://wa.me/?text=${encodeURIComponent(`${text} — ${url}`)}`,
@@ -75,13 +75,13 @@ export function ShareDialog({ open, onOpenChange, productName, productImage }: S
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
     },
     {
-      label: "Facebook",
+      label: t("social.facebook"),
       icon: FacebookIcon,
       color: "hover:bg-[#1877F2]/10 hover:text-[#1877F2] hover:border-[#1877F2]/30",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
     },
     {
-      label: "Pinterest",
+      label: t("social.pinterest"),
       icon: PinterestIcon,
       color: "hover:bg-[#E60023]/10 hover:text-[#E60023] hover:border-[#E60023]/30",
       href: `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}${productImage ? `&media=${encodeURIComponent(productImage)}` : ""}&description=${encodeURIComponent(text)}`,

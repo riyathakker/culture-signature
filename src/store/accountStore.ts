@@ -21,7 +21,6 @@ interface AccountStore {
   lastFetched: number | null;
 
   fetchAccount: (force?: boolean) => Promise<void>;
-  invalidate: () => void;
 }
 
 export const useAccountStore = create<AccountStore>((set, get) => ({
@@ -42,6 +41,4 @@ export const useAccountStore = create<AccountStore>((set, get) => ({
       set({ isLoading: false });
     }
   },
-
-  invalidate: () => set({ lastFetched: null }),
 }));

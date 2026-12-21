@@ -1,30 +1,16 @@
 "use client";
 
+import { PWA_PATH_LABELS } from "@/constants/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ROUTES } from "@/constants/routes";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useTranslation } from "@/context/TranslationContext";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { usePWA } from "@/hooks/usePWA";
-
-const PATH_LABELS: { prefix: string; label: string }[] = [
-  { prefix: "/account/orders", label: "Order History" },
-  { prefix: "/account", label: "My Account" },
-  { prefix: "/new-arrivals", label: "New Arrivals" },
-  { prefix: "/collections", label: "Collections" },
-  { prefix: "/categories", label: "Categories" },
-  { prefix: "/bag", label: "My Bag" },
-  { prefix: "/product", label: "Product Detail" },
-  { prefix: "/wishlist", label: "My Wishlist" },
-  { prefix: "/about-us", label: "About Us" },
-  { prefix: "/contact-us", label: "Contact" },
-  { prefix: "/faq", label: "FAQ" },
-];
 
 export function PWAPageHeader() {
   const { data: session } = useSession();
@@ -41,7 +27,7 @@ export function PWAPageHeader() {
 
   const isPWA = usePWA();
   const subtitle =
-    PATH_LABELS.find((p) => pathname.startsWith(p.prefix))?.label ?? "";
+    (() => { const match = PWA_PATH_LABELS.find((p) => pathname.startsWith(p.prefix)); return match ? t(match.labelKey) : ""; })();
 
   return (
     <>
@@ -52,7 +38,7 @@ export function PWAPageHeader() {
         <div className="flex items-center gap-2 min-w-0">
           {!isPWA && <MobileMenu />}
           <Link href={ROUTES.HOME} className="text-base text-primary-foreground font-heading tracking-tighter leading-none min-w-0">
-            Culture Signature
+            {t("common.brandName")}
             {subtitle && (
               <span className="block text-primary-foreground/60 font-serif italic text-[11px] font-normal truncate">
                 {subtitle}
@@ -75,7 +61,7 @@ export function PWAPageHeader() {
               {user.image ? (
                 <img
                   src={user.image}
-                  alt={user.name ?? "User"}
+                  alt={user.name ?? t("common.user")}
                   className="w-full h-full rounded-full object-cover"
                 />
               ) : (
@@ -91,7 +77,6 @@ export function PWAPageHeader() {
         onOpenChange={setSignOutOpen}
         onConfirm={() => {
           signOut({ redirect: false }).then(() => {
-            toast.success(t("nav.account.signOutSuccess"));
             window.location.href = ROUTES.HOME;
           });
         }}

@@ -1,8 +1,8 @@
+import { formatInr, escapeHtml } from "@/utils/helper";
+import { ADMIN_EMAIL, EMAIL_FROM } from "@/constants/constants";
 import { Resend } from "resend";
 
 const apiKey = process.env.RESEND_API_KEY;
-const FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
 
 const resend = apiKey ? new Resend(apiKey) : null;
 
@@ -19,7 +19,7 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
     return false;
   }
   try {
-    const { error } = await resend.emails.send({ from: FROM, to, subject, html });
+    const { error } = await resend.emails.send({ from: EMAIL_FROM, to, subject, html });
     if (error) {
       console.error(`[email] send failed "${subject}":`, JSON.stringify(error));
       return false;
@@ -30,8 +30,6 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
     return false;
   }
 }
-
-const inr = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 function layout(title: string, body: string) {
   return `
@@ -99,7 +97,7 @@ function itemsTable(items: OrderItemLike[] = []) {
           ${i.product?.name || "Item"}${i.color ? ` <span style="color:#888;">(${i.color})</span>` : ""}
           <span style="color:#888;"> × ${i.quantity}</span>
         </td>
-        <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;">${inr(i.price * i.quantity)}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;">${formatInr(i.price * i.quantity)}</td>
       </tr>`
     )
     .join("");
@@ -119,12 +117,12 @@ function addressBlock(o: OrderLike) {
 
 function orderSummary(o: OrderLike) {
   const discount = o.discountAmount
-    ? `<p style="font-size:14px;margin:4px 0;color:#444;">Discount: -${inr(o.discountAmount)}</p>`
+    ? `<p style="font-size:14px;margin:4px 0;color:#444;">Discount: -${formatInr(o.discountAmount)}</p>`
     : "";
   return `
     ${itemsTable(o.items)}
     ${discount}
-    <p style="font-size:16px;font-weight:bold;margin:12px 0;">Total: ${inr(o.totalPrice)}</p>
+    <p style="font-size:16px;font-weight:bold;margin:12px 0;">Total: ${formatInr(o.totalPrice)}</p>
     <h3 style="font-size:14px;text-transform:uppercase;letter-spacing:1px;margin:24px 0 8px;">Shipping to</h3>
     ${addressBlock(o)}
     <p style="font-size:12px;color:#888;margin-top:16px;">Order #${o.id}</p>`;
@@ -149,19 +147,6 @@ export async function sendOrderConfirmation(order: OrderLike, customerEmail?: st
       })
     );
   }
-
-  tasks.push(
-    send({
-      to: ADMIN_EMAIL,
-      subject: `New order received — ${inr(order.totalPrice)}`,
-      html: layout(
-        "New order received",
-        `<p style="font-size:14px;line-height:1.6;color:#444;">
-           A new order has been placed by ${order.customerName || "a customer"}${customerEmail ? ` (${customerEmail})` : ""}.
-         </p>${summary}`
-      ),
-    })
-  );
 
   await Promise.all(tasks);
 }
@@ -215,6 +200,39 @@ export async function sendWaitlistWelcome(args: { to: string }) {
        </p>
        <p style="font-size:14px;line-height:1.6;color:#444;">
          Something timeless is being crafted. We can't wait to share it with you.
+       </p>`
+    ),
+  });
+}
+
+/** "Notify me" follow-up: a product the customer asked about is back in stock. Returns true if sent. */
+export async function sendBackInStock(args: {
+  to: string;
+  productName: string;
+  productUrl: string;
+  imageUrl?: string | null;
+  price?: number;
+}): Promise<boolean> {
+  const { to, productName, productUrl, imageUrl, price } = args;
+  const name = escapeHtml(productName);
+  const image = imageUrl
+    ? `<div style="text-align:center;margin:20px 0;"><img src="${escapeHtml(imageUrl)}" alt="${name}" width="240" style="max-width:100%;border-radius:8px;" /></div>`
+    : "";
+  return send({
+    to,
+    subject: `${productName} is back in stock`,
+    html: layout(
+      "Back in stock ✦",
+      `<p style="font-size:14px;line-height:1.6;color:#444;">
+         Good news — <strong>${name}</strong>, the piece you asked us about, is available again${price ? ` at ${formatInr(price)}` : ""}.
+         Pieces like this tend to go quickly, so we'd suggest not waiting too long.
+       </p>
+       ${image}
+       <div style="text-align:center;margin:24px 0;">
+         <a href="${escapeHtml(productUrl)}" style="display:inline-block;padding:14px 32px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase;">View ${name}</a>
+       </div>
+       <p style="font-size:12px;line-height:1.6;color:#888;">
+         You're receiving this one-time email because you asked to be notified about this product.
        </p>`
     ),
   });

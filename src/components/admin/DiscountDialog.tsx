@@ -58,7 +58,6 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
     reset,
     setValue,
     watch,
-    formState: { errors },
   } = useForm<DiscountFormValues>({
     defaultValues: {
       code: "",
@@ -110,7 +109,7 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
       if (!discount) reset();
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || t("admin.common.error"));
+      toast.error(error.message || t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -144,15 +143,15 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
             <div className="space-y-2 md:col-span-2">
               <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.code")}</Label>
               <Input
-                placeholder="e.g., ROYAL20"
-                {...register("code", { required: "Code is required" })}
+                placeholder={t("admin.discounts.dialog.placeholders.code")}
+                {...register("code", { required: t("admin.discounts.dialog.validation.codeRequired") })}
                 className="h-12 border-border/50 font-mono tracking-wider uppercase"
                 onChange={(e) => setValue("code", e.target.value.toUpperCase())}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.type")}</Label>
+              <Label className="text-spaced-bold opacity-60">{t("common.type")}</Label>
               <Select
                 value={discountType}
                 onValueChange={(val: any) => setValue("type", val)}
@@ -161,18 +160,18 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="PERCENTAGE">Percentage</SelectItem>
-                  <SelectItem value="FIXED">Fixed Amount</SelectItem>
+                  <SelectItem value="PERCENTAGE">{t("admin.discounts.types.percentage")}</SelectItem>
+                  <SelectItem value="FIXED">{t("admin.discounts.types.fixed")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.value")}</Label>
+              <Label className="text-spaced-bold opacity-60">{t("common.value")}</Label>
               <Input
                 type="number"
                 placeholder="0"
-                {...register("value", { required: "Value is required" })}
+                {...register("value", { required: t("admin.discounts.dialog.validation.valueRequired") })}
                 className="h-12 border-border/50"
               />
             </div>
@@ -181,7 +180,7 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
               <Label className="text-spaced-bold opacity-60">{t("admin.discounts.dialog.labels.usageLimit")}</Label>
               <Input
                 type="number"
-                placeholder="Unlimited"
+                placeholder={t("admin.discounts.dialog.placeholders.usageLimit")}
                 {...register("usageLimit")}
                 className="h-12 border-border/50"
               />

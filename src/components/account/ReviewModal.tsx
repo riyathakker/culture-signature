@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Star, MessageSquare } from "lucide-react";
+import { Star } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 import { useReviewStore } from "@/store/reviewStore";
 import { useTranslation } from "@/context/TranslationContext";
 
@@ -93,7 +92,7 @@ export function ReviewModal({ productId, productName, orderId, onSuccess }: Revi
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button variant="outline" size="sm" className="text-spaced-bold gap-2">
-          <Star className="w-3 h-3" /> {t("account.review.button")}
+          <Star className="w-3 h-3" /> {t("common.review")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md bg-background border-none">

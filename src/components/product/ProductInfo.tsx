@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Heart, Share2, Truck, ShieldCheck, Bell, BellRing } from "lucide-react";
+import { Heart, Share2 } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { cn } from "@/lib/utils";
 import { swatchStyle, resolveVariant } from "@/lib/colorVariant";
@@ -13,8 +13,8 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ShareDialog } from "./ShareDialog";
 import { QuantitySelector } from "../common/QuantitySelector";
 import { PincodeChecker } from "./PincodeChecker";
+import { NotifyMe } from "./NotifyMe";
 import { ROUTES } from "@/constants/routes";
-import { toast } from "sonner";
 import { ColorVariant } from "@/types";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 
@@ -37,10 +37,6 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const [shareOpen, setShareOpen] = useState(false);
   const colors = product.colors ?? [];
   const [activeColor, setActiveColor] = useState<ColorVariant | null>(colors.length > 0 ? colors[0] : null);
-  const [notified, setNotified] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(`stock_notify_${product.id}`) === "1";
-  });
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -48,7 +44,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const isAdmin = session?.user && (session.user as any).role === "ADMIN";
   const { addItem, items, updateQuantity, removeItem } = useCartStore();
 
-  // Price (and image) can be color-specific; stock comes from the base product.
+  // Price and stock are product-level; only the image is color-specific.
   const activeColorName = activeColor?.name || "";
   const variant = resolveVariant(product, activeColorName);
   const effBasePrice = variant.basePrice;
@@ -59,8 +55,9 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const cartItem = items.find(
     (i) => i.id === product.id && (i.color || "") === activeColorName
   );
-  const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
-  const isWishlisted = isInWishlist(product.id);
+  const addToWishlist = useWishlistStore((s) => s.addItem);
+  const removeFromWishlist = useWishlistStore((s) => s.removeItem);
+  const isWishlisted = useWishlistStore((s) => s.items.some((i) => i.id === product.id));
 
   const toggleWishlist = () => {
     if (status !== "authenticated") {
@@ -100,7 +97,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-luxury italic opacity-60 uppercase">{product.category || t("shop.product.defaultCollection")}</p>
+          <p className="text-luxury italic opacity-60 uppercase">{product.category || t("common.collection")}</p>
           <div className="flex items-center gap-2">
             {!isAdmin && (
               <Button
@@ -191,20 +188,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {!isAdmin && (
         <div className="pt-3 mb-2">
           {effStock === 0 ? (
-            <Button
-              onClick={() => {
-                if (notified) return;
-                localStorage.setItem(`stock_notify_${product.id}`, "1");
-                setNotified(true);
-                toast.success(t("shop.product.details.notify.success"));
-              }}
-              variant="outline"
-              className="w-full h-12 uppercase tracking-[0.2em] text-xs border-primary gap-2"
-              disabled={notified}
-            >
-              {notified ? <BellRing className="w-4 h-4" /> : <Bell className="w-4 h-4" />}
-              {notified ? t("shop.product.details.notify.notified") : t("shop.product.details.notify.notifyMe")}
-            </Button>
+            <NotifyMe productId={product.id} />
           ) : (
             <div className="flex gap-3">
               {cartItem ? (
@@ -217,7 +201,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
                 />
               ) : (
                 <Button onClick={handleAddToCart} className="flex-1 h-12 uppercase tracking-[0.2em] text-xs">
-                  {t("shop.product.details.addToCollection")}
+                  {t("shop.product.addToCart")}
                 </Button>
               )}
               <Button onClick={handleBuyNow} variant="outline" className="flex-1 h-12 uppercase tracking-[0.2em] text-xs border-primary text-primary hover:bg-primary hover:text-primary-foreground">

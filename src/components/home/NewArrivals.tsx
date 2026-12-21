@@ -46,8 +46,8 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
       <Container>
         <div className="flex items-center justify-between gap-4 mb-2">
           <SectionTitle
-            subtitle="Just In"
-            title={t("home.newArrivals.title")}
+            subtitle={t("home.newArrivals.subtitle")}
+            title={t("nav.links.newArrivals")}
             align="left"
             showUnderline={false}
           />
@@ -57,7 +57,7 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
               href={ROUTES.NEW_ARRIVALS}
               className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-[0.2em] text-xs transition-all hover:gap-3"
             >
-              {t("home.newArrivals.viewMore")}
+              {t("common.viewAll")}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
@@ -111,10 +111,10 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
                         <div className="w-full h-full bg-muted" />
                       )}
                     </div>
-                    <h3 className="mt-3 font-heading text-sm md:text-base text-center text-foreground">
+                    <h3 className="mt-2 font-heading text-sm md:text-base text-center text-foreground">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-muted-foreground">
                       ₹{finalPrice.toLocaleString()}
                     </p>
                   </Link>

@@ -5,13 +5,11 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfo } from "@/components/product/ProductInfo";
 import { ProductReviews } from "@/components/product/ProductReviews";
-import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { ProductCard } from "@/components/common/ProductCard";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslation } from "@/context/TranslationContext";
-import { useRecentlyViewedStore } from "@/store/recentlyViewedStore";
 
 export function ProductPageClient({
   initialProduct,
@@ -23,7 +21,6 @@ export function ProductPageClient({
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
   const { t } = useTranslation();
-  const addRecentlyViewed = useRecentlyViewedStore((s) => s.addProduct);
 
   // The server component already fetched this product, so shape it into the
   // view model and render immediately — no client refetch, no loading spinner
@@ -38,14 +35,14 @@ export function ProductPageClient({
     const product = {
       ...data,
       image: data.images?.[0] || "/placeholder.jpg",
-      category: data.category?.name || t("shop.product.defaultCollection"),
+      category: data.category?.name || t("common.collection"),
       categoryId: data.categoryId,
       colors,
       details: {
         description: data.description,
         specifications: [
-          { label: t("shop.product.details.specs.category"), value: data.category?.name || t("shop.product.defaultCollection") },
-          { label: t("shop.product.details.specs.stock"), value: data.stock > 0 ? t("shop.product.details.specs.inStock") : t("shop.product.details.specs.outOfStock") },
+          { label: t("common.category"), value: data.category?.name || t("common.collection") },
+          { label: t("common.stock"), value: data.stock > 0 ? t("common.inStock") : t("common.outOfStock") },
         ],
         shipping: t("shop.product.details.shippingNote"),
       },
@@ -59,20 +56,10 @@ export function ProductPageClient({
   // with the first paint instead of popping in after a client request.
   const relatedProducts = initialRelated;
 
-  // Side effects that must NOT block the product view: reset the gallery when
-  // navigating to another product, and record "recently viewed".
+  // Reset the gallery when navigating to another product.
   useEffect(() => {
     if (!initialProduct) return;
     setGalleryImages(shaped?.images ?? []);
-
-    addRecentlyViewed({
-      id: initialProduct.id,
-      name: initialProduct.name,
-      price: initialProduct.price,
-      discount: initialProduct.discount || 0,
-      images: initialProduct.images || [],
-      category: initialProduct.category?.name || t("shop.product.defaultCollection"),
-    });
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialProduct?.id]);
@@ -90,10 +77,10 @@ export function ProductPageClient({
         <Breadcrumbs
           items={[
             from === "categories"
-              ? { label: t("nav.links.categories") || "Categories", href: "/categories" }
+              ? { label: t("common.categories"), href: "/categories" }
               : from === "new-arrivals"
-              ? { label: t("nav.links.newArrivals") || "New Arrivals", href: "/new-arrivals" }
-              : { label: t("nav.links.collections") || "Collections", href: "/collections" },
+              ? { label: t("nav.links.newArrivals"), href: "/new-arrivals" }
+              : { label: t("nav.links.collections"), href: "/collections" },
 
             ...(from === "categories"
               ? [{ label: product.category, href: `/categories/${product.categoryId}` }]

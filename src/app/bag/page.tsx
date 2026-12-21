@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { EmptyState } from "@/components/common/EmptyState";
 import { CartSkeleton } from "@/components/account/AccountSkeletons";
-import { toast } from "sonner";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 
@@ -18,7 +17,6 @@ export default function BagPage() {
   const { items, clearCart, isLoading } = useCartStore();
   const { addItem: addToWishlist, isInWishlist } = useWishlistStore();
   const { t } = useTranslation();
-  const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
   const handleMoveAllToWishlist = async () => {
     for (const item of items) {
@@ -42,7 +40,6 @@ export default function BagPage() {
       }
     }
     await clearCart();
-    toast.success(t("cart.page.movedToWishlist"));
   };
 
   return (

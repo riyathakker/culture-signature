@@ -1,4 +1,5 @@
 "use client";
+import { orderStatusClass } from "@/utils/helper";
 
 import { useState } from "react";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -12,18 +13,11 @@ import Link from "next/link";
 import { useTranslation } from "@/context/TranslationContext";
 import { optimizeImage } from "@/lib/imageUrl";
 
-function statusClass(status: string) {
-  if (status === "DELIVERED") return "border-green-500 text-green-500";
-  if (status === "PENDING") return "border-amber-500 text-amber-500";
-  if (status === "CANCELLED") return "border-destructive text-destructive";
-  return "border-primary text-primary";
-}
-
 function OrderItems({ order }: { order: any }) {
   const { t } = useTranslation();
   return (
     <div className="p-4 space-y-3 animate-in slide-in-from-top-2 duration-300 border-t border-border/50 bg-secondary/5">
-      <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-60">{t("account.orders.orderItems")}</h4>
+      <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-60">{t("common.orderItems")}</h4>
       <div className="space-y-3">
         {order.items?.map((item: any) => (
           <div key={item.id} className="flex items-center justify-between bg-background p-3 rounded-sm border border-border/50">
@@ -68,7 +62,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
             <Link href={href} className="text-xs font-bold font-mono hover:text-primary transition-colors">
               #{order.id.slice(-8).toUpperCase()}
             </Link>
-            <Badge variant="outline" className={cn("text-[9px] font-bold uppercase tracking-widest h-5", statusClass(order.status))}>
+            <Badge variant="outline" className={cn("text-[9px] font-bold uppercase tracking-widest h-5", orderStatusClass(order.status))}>
               {t(`account.orders.status.${order.status.toLowerCase()}`)}
             </Badge>
           </div>
@@ -113,7 +107,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
               className="flex-1 text-spaced-bold gap-2 border border-border/50 h-8"
             >
               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              {isExpanded ? t("account.orders.hide") : t("account.orders.itemsLabel")}
+              {isExpanded ? t("account.orders.hide") : t("common.items")}
             </Button>
             <Link
               href={href}
@@ -140,20 +134,20 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
           {new Date(order.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
         </TableCell>
         <TableCell>
-          <Badge variant="outline" className={statusClass(order.status)}>{t(`account.orders.status.${order.status.toLowerCase()}`)}</Badge>
+          <Badge variant="outline" className={orderStatusClass(order.status)}>{t(`account.orders.status.${order.status.toLowerCase()}`)}</Badge>
         </TableCell>
         <TableCell className="text-right font-medium">₹{order.totalPrice.toLocaleString()}</TableCell>
         <TableCell className="text-right">
           <div className="flex items-center justify-end gap-3">
             <Button variant="ghost" size="sm" onClick={() => setIsExpanded(!isExpanded)} className="text-spaced-bold gap-1.5 h-8">
               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              {isExpanded ? t("account.orders.hide") : t("account.orders.itemsLabel")}
+              {isExpanded ? t("account.orders.hide") : t("common.items")}
             </Button>
             <Link
               href={href}
               className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors"
             >
-              {t("account.orders.view")} <ArrowRight className="w-3 h-3" />
+              {t("common.view")} <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
         </TableCell>

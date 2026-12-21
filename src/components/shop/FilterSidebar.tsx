@@ -1,4 +1,5 @@
 "use client";
+import { DEFAULT_PRICE_MAX } from "@/constants/constants";
 
 import { Slider } from "@/components/ui/slider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -30,9 +31,9 @@ export function FilterSidebar({
   onInStockChange,
   hasDiscountOnly = false,
   onHasDiscountChange,
-  priceRange = [0, 100000],
+  priceRange = [0, DEFAULT_PRICE_MAX],
   onPriceChange,
-  maxPrice = 100000,
+  maxPrice = DEFAULT_PRICE_MAX,
   filteredCount,
   onApply,
 }: FilterSidebarProps) {
@@ -92,7 +93,7 @@ export function FilterSidebar({
               {t("shop.filter.availability")}
             </AccordionTrigger>
             <AccordionContent>
-              <div className="space-y-3 pt-4 px-1">
+              <div className="space-y-2 pt-2 px-2">
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
@@ -122,7 +123,7 @@ export function FilterSidebar({
           {showCategories && (
             <AccordionItem value="categories" className="border-b border-muted-foreground/10">
               <AccordionTrigger className="hover:no-underline uppercase tracking-widest text-sm py-3">
-                {t("shop.filter.categories")}
+                {t("common.categories")}
                 {draftCategoryIds.length > 0 && (
                   <span className="ml-2 text-[10px] bg-primary text-primary-foreground rounded-full px-1.5 py-0.5">
                     {draftCategoryIds.length}
@@ -130,7 +131,7 @@ export function FilterSidebar({
                 )}
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-3 pt-4 px-1">
+                <div className="space-y-2 pt-2 px-2">
                   {categories.map((category) => (
                     <label key={category.id} className="flex items-center gap-3 cursor-pointer group">
                       <input
@@ -157,7 +158,7 @@ export function FilterSidebar({
               {t("shop.filter.priceRange")}
             </AccordionTrigger>
             <AccordionContent>
-              <div className="space-y-6 pt-4 px-1">
+              <div className="pt-2 px-2">
                 <Slider
                   value={draftPrice}
                   max={maxPrice}
@@ -165,7 +166,7 @@ export function FilterSidebar({
                   className="text-primary"
                   onValueChange={(val) => setDraftPrice(val as [number, number])}
                 />
-                <div className="flex justify-between text-spaced-bold text-muted-foreground">
+                <div className="flex justify-between mt-2 text-spaced-bold text-muted-foreground">
                   <span>₹{draftPrice[0].toLocaleString("en-IN")}</span>
                   <span>₹{draftPrice[1].toLocaleString("en-IN")}{draftPrice[1] >= maxPrice ? "+" : ""}</span>
                 </div>
@@ -179,7 +180,7 @@ export function FilterSidebar({
       <div className="space-y-3 border-muted-foreground/10">
         {previewCount !== undefined && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold text-center">
-            {previewCount} {previewCount === 1 ? t("shop.filter.product") : t("shop.filter.products")}
+            {previewCount} {previewCount === 1 ? t("common.product") : t("common.products")}
           </p>
         )}
         <Button

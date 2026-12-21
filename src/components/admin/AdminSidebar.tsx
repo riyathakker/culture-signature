@@ -16,9 +16,8 @@ import {
   Star,
   Home,
 } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 
 import { ROUTES } from "@/constants/routes";
@@ -27,22 +26,16 @@ import { useTranslation } from "@/context/TranslationContext";
 export function AdminSidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
-  const { data: session } = useSession();
-  const user = session?.user;
   const [signOutOpen, setSignOutOpen] = useState(false);
 
-  const initials = user?.name
-    ? user.name.split(" ").map((n: string) => n[0]).join("").slice(0, 2).toUpperCase()
-    : user?.email ? user.email[0].toUpperCase() : "A";
-
   const menuItems = [
-    { label: t("admin.sidebar.products"), href: ROUTES.ADMIN.PRODUCTS, icon: Package },
+    { label: t("common.products"), href: ROUTES.ADMIN.PRODUCTS, icon: Package },
     { label: t("admin.sidebar.discounts"), href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
     { label: t("admin.sidebar.orders"), href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
-    { label: t("admin.sidebar.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
+    { label: t("common.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
     { label: t("admin.sidebar.content"), href: ROUTES.ADMIN.CONTENT, icon: Sparkles },
     { label: t("admin.sidebar.customers"), href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
-    { label: "Reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
+    { label: t("common.reviews"), href: ROUTES.ADMIN.REVIEWS, icon: Star },
     { label: t("admin.sidebar.overview"), href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
   ];
 
@@ -50,9 +43,9 @@ export function AdminSidebar() {
     <aside className="w-64 h-screen bg-primary border-r border-border/50 fixed left-0 top-0 hidden lg:flex flex-col">
       <div className="p-8">
         <Link href={ROUTES.ADMIN.DASHBOARD} className="text-2xl text-primary-foreground font-heading tracking-tighter">
-          Culture Signature
+          {t("common.brandName")}
         </Link>
-        <p className="text-primary-foreground font-serif italic text-sm">Admin</p>
+        <p className="text-primary-foreground font-serif italic text-sm">{t("common.admin")}</p>
       </div>
 
       <nav className="flex-1 px-4 space-y-1">
@@ -101,7 +94,7 @@ export function AdminSidebar() {
       <ConfirmationDialog
         open={signOutOpen}
         onOpenChange={setSignOutOpen}
-        onConfirm={() => { signOut({ callbackUrl: ROUTES.HOME }); toast.success(t("nav.account.signOutSuccess")); }}
+        onConfirm={() => { signOut({ callbackUrl: ROUTES.HOME }); }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}
         confirmText={t("nav.account.signOut")}

@@ -36,6 +36,7 @@ function Subsection({ subsection }: { subsection: PrivacySubsection }) {
 }
 
 function Section({ section }: { section: PrivacySection }) {
+  const { t } = useTranslation();
   return (
     <section className="mb-8">
       <h2 className="text-2xl font-heading mb-4 text-primary">{section.title}</h2>
@@ -46,10 +47,10 @@ function Section({ section }: { section: PrivacySection }) {
       {section.contact && (
         <div className="text-sm text-muted-foreground leading-relaxed space-y-1">
           <p className="font-bold text-foreground">{section.contact.company}</p>
-          <p>Website: {section.contact.website}</p>
-          <p>Email: <span className="text-primary font-bold">{section.contact.email}</span></p>
-          <p>Phone: {section.contact.phone}</p>
-          <p>Address: {section.contact.address}</p>
+          <p>{t("legal.privacy.contactLabels.website")} {section.contact.website}</p>
+          <p>{t("legal.privacy.contactLabels.email")} <span className="text-primary font-bold">{section.contact.email}</span></p>
+          <p>{t("legal.privacy.contactLabels.phone")} {section.contact.phone}</p>
+          <p>{t("legal.privacy.contactLabels.address")} {section.contact.address}</p>
         </div>
       )}
     </section>
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
   return (
     <div className="bg-background min-h-screen pb-6 md:pb-8">
       <Container className="pt-4 pb-4 mb-4">
-        <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: t("legal.privacy.breadcrumb") }]} />
+        <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: t("legal.privacy.title") }]} />
         <TitleAndDescription heading={t("legal.privacy.title")} description={t("legal.privacy.subtitle")} />
       </Container>
 

@@ -52,7 +52,7 @@ export default function FAQPage() {
         <p className="muted-italic mb-6">{t("home.faq.ctaDescription")}</p>
         <Link href={ROUTES.CONTACT_US}>
           <Button variant="luxuryOutline" className="h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]">
-            {t("home.faq.ctaButton")}
+            {t("contact.breadcrumb")}
           </Button>
         </Link>
       </div>

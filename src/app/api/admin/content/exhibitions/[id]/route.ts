@@ -3,10 +3,11 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { reverseGeocodeCity } from "@/lib/geocode";
 
+import { translate } from "@/lib/translate";
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
   try {
     const { id } = await params;
@@ -24,13 +25,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
   try {
     const { id } = await params;
     await prisma.exhibition.update({ where: { id }, data: { isDeleted: true } });
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

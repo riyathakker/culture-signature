@@ -1,11 +1,9 @@
+import { FRESHNESS_TTL_MS } from "@/constants/constants";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Short-lived cache of the per-user freshness check so we don't hit the DB on
-// every authenticated API request (a logged-in page load fires several). A
-// revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
-const FRESHNESS_TTL_MS = 60 * 1000;
+import { translate } from "@/lib/translate";
 const freshnessCache = new Map<string, { ok: boolean; role: string | null; checkedAt: number }>();
 
 async function isSessionFresh(userId: string, sessionRole: string | undefined): Promise<boolean> {
@@ -38,7 +36,7 @@ export default function apiHandler(handler: (req: NextRequest & { userEmail?: st
         const fresh = await isSessionFresh(sessionUserId, (session?.user as any)?.role);
         if (!fresh) {
           freshnessCache.delete(sessionUserId);
-          return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+          return NextResponse.json({ success: false, error: translate("api.unauthorized") }, { status: 401 });
         }
 
         extendedReq.userId = sessionUserId;
@@ -48,7 +46,7 @@ export default function apiHandler(handler: (req: NextRequest & { userEmail?: st
       return await handler(extendedReq, context);
     } catch (error) {
       console.error("API Error:", error);
-      return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
+      return NextResponse.json({ success: false, error: translate("api.internalServerError2") }, { status: 500 });
     }
   };
 }

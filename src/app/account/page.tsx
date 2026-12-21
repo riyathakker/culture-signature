@@ -64,7 +64,7 @@ export default function AccountPage() {
         body: JSON.stringify({ name: profileForm.name, mobileNo: profileForm.mobileNo }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || t("account.settings.messages.updateError"));
+      if (!res.ok) throw new Error(data.message || t("common.error"));
       await update({ name: profileForm.name, mobileNo: profileForm.mobileNo });
       toast.success(t("account.settings.messages.updateSuccess"));
       setIsEditingProfile(false);
@@ -105,7 +105,7 @@ export default function AccountPage() {
               onClick={openEditProfile}
               className="text-spaced-bold text-primary hover:opacity-70 flex items-center gap-1.5"
             >
-              <Pencil className="w-3 h-3" /> {t("account.common.edit")}
+              <Pencil className="w-3 h-3" /> {t("common.edit")}
             </button>
           )}
         </div>
@@ -114,7 +114,7 @@ export default function AccountPage() {
           <form onSubmit={handleSaveProfile} className="space-y-6">
             <div className="grid-split">
               <div className="space-y-2">
-                <Label className="text-spaced-bold">{t("account.settings.fullName")}</Label>
+                <Label className="text-spaced-bold">{t("common.fullName")}</Label>
                 <Input
                   value={profileForm.name}
                   onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
@@ -134,7 +134,7 @@ export default function AccountPage() {
             <div className="flex flex-row lg:flex-col gap-3">
               <Button type="submit" disabled={isSavingProfile} className="text-spaced h-10 px-8">
                 {isSavingProfile && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
-                {t("account.common.saveChanges")}
+                {t("common.saveChanges")}
               </Button>
               <Button type="button" variant="ghost" className="h-10 px-8" onClick={() => setIsEditingProfile(false)}>
                 {t("common.cancel")}
@@ -144,11 +144,11 @@ export default function AccountPage() {
         ) : (
           <div className="grid-split text-sm">
             <div className="space-y-1">
-              <p className="text-spaced-bold text-muted-foreground">{t("account.settings.fullName")}</p>
+              <p className="text-spaced-bold text-muted-foreground">{t("common.fullName")}</p>
               <p>{session?.user?.name || "—"}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-spaced-bold text-muted-foreground">{t("account.settings.email")}</p>
+              <p className="text-spaced-bold text-muted-foreground">{t("common.emailAddress")}</p>
               <p>{session?.user?.email}</p>
             </div>
             <div className="space-y-1">

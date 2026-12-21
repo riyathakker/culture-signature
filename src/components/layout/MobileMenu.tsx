@@ -11,11 +11,9 @@ import {
   Minus,
   ChevronRight,
   Package,
-  X,
 } from "lucide-react";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -26,7 +24,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { navigationLinks } from "@/constants/constants";
 import { useCartStore } from "@/store/cartStore";
@@ -117,7 +114,7 @@ export function MobileMenu() {
       case "Home": return t("nav.links.home");
       case "New Arrivals": return t("nav.links.newArrivals");
       case "Collections": return t("nav.links.collections");
-      case "Categories": return t("nav.links.categories");
+      case "Categories": return t("common.categories");
       default: return name;
     }
   };
@@ -129,20 +126,14 @@ export function MobileMenu() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={
-            <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label="Menu" />
+            <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label={t("nav.menu")} />
           }
         />
-        <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0" showCloseButton={false}>
+        <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0">
           <SheetHeader className="px-6 py-4 border-b">
-            <div className="flex items-center justify-between">
-              <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
-                Culture Signature
-              </SheetTitle>
-              <SheetClose className="text-muted-foreground hover:text-foreground transition-colors p-1 -mr-1">
-                <X className="w-5 h-5" />
-                <span className="sr-only">Close</span>
-              </SheetClose>
-            </div>
+            <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
+              {t("common.brandName")}
+            </SheetTitle>
           </SheetHeader>
 
           <div className="px-6 py-3 border-b">
@@ -246,7 +237,7 @@ export function MobileMenu() {
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-foreground">
-                      {session?.user?.name || t("nav.account.myAccount")}
+                      {session?.user?.name || t("common.myAccount")}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {session?.user?.email}
@@ -261,7 +252,7 @@ export function MobileMenu() {
                     className="flex flex-col items-center gap-1.5 rounded-xl bg-secondary/30 py-3 text-xs text-foreground transition-colors hover:bg-secondary/50"
                   >
                     <Package className="w-4 h-4" />
-                    Orders
+                    {t("admin.sidebar.orders")}
                   </Link>
                   <Link
                     href="/wishlist"
@@ -269,7 +260,7 @@ export function MobileMenu() {
                     className="flex flex-col items-center gap-1.5 rounded-xl bg-secondary/30 py-3 text-xs text-foreground transition-colors hover:bg-secondary/50"
                   >
                     <Heart className="w-4 h-4" />
-                    Wishlist
+                    {t("nav.wishlist")}
                   </Link>
                   <Link
                     href={ROUTES.SHOPPING_BAG}
@@ -298,7 +289,7 @@ export function MobileMenu() {
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border/60 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary/30"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Cart</span>
+                    <span>{t("nav.links.cart")}</span>
                     {itemCount > 0 && (
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                         {itemCount}
@@ -337,7 +328,6 @@ export function MobileMenu() {
         onConfirm={() => {
           setOpen(false);
           signOut({ callbackUrl: "/" });
-          toast.success(t("nav.account.signOutSuccess"));
         }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}

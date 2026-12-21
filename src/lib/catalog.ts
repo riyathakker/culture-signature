@@ -1,19 +1,9 @@
+import { CATALOG_REVALIDATE_SECONDS, CATALOG_TAG, NEW_ARRIVALS_LIMIT } from "@/constants/constants";
 import { unstable_cache, revalidateTag } from "next/cache";
 import { cache } from "react";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 
-/**
- * Cached, read-only access to the public catalogue.
- *
- * Every public page (home, product, listings) reads through here, so a page
- * view costs one cache lookup instead of several database round-trips to a
- * remote Postgres. Entries live for CATALOG_REVALIDATE_SECONDS and are also
- * purged immediately by `invalidateCatalog()`, which every write path
- * (admin product/category edits, order placement and payment) calls.
- */
-export const CATALOG_TAG = "catalog";
-const CATALOG_REVALIDATE_SECONDS = 60;
 const cacheOpts = { revalidate: CATALOG_REVALIDATE_SECONDS, tags: [CATALOG_TAG] };
 
 /** Purge every cached catalogue read. Call after any product/category/stock write. */
@@ -25,9 +15,6 @@ export function invalidateCatalog() {
     console.error("[CATALOG_INVALIDATE]", error);
   }
 }
-
-// Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
-export const NEW_ARRIVALS_LIMIT = 12;
 
 export const getHomeSections = unstable_cache(
   async () => {
@@ -85,7 +72,7 @@ export const getRelatedProducts = unstable_cache(
   cacheOpts
 );
 
-export interface ShopPageQuery {
+interface ShopPageQuery {
   page: number;
   pageSize: number;
   categoryIds: string[];
@@ -94,6 +81,7 @@ export interface ShopPageQuery {
   inStock: boolean;
   hasDiscount: boolean;
   sort: string;
+  maxTotal?: number | null;
 }
 
 async function queryShopPage(q: ShopPageQuery & { search: string }) {
@@ -117,6 +105,16 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
   }
   if (q.inStock) where.stock = { gt: 0 };
   if (q.hasDiscount) where.discount = { gt: 0 };
+
+  if (q.maxTotal) {
+    const newest = await prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: q.maxTotal,
+      select: { id: true },
+    });
+    where.id = { in: newest.map((p) => p.id) };
+  }
 
   const orderBy: Prisma.ProductOrderByWithRelationInput =
     q.sort === "price-low"

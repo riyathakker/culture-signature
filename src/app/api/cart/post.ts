@@ -2,10 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { resolveVariant } from "@/lib/colorVariant";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   const userEmail = req.userEmail;
   if (!userEmail) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   const { productId, quantity, color } = await req.json();
@@ -15,19 +16,19 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     where: { email: userEmail }
   });
 
-  if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+  if (!user) return NextResponse.json({ error: translate("api.userNotFound") }, { status: 404 });
 
   const product = await prisma.product.findUnique({
     where: { id: productId }
   });
 
-  if (!product) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+  if (!product) return NextResponse.json({ error: translate("api.productNotFound") }, { status: 404 });
 
   const { stock } = resolveVariant(product as any, selectedColor);
 
   if (stock <= 0) {
     return NextResponse.json({
-      error: "This item is out of stock.",
+      error: translate("api.thisItemIsOutOfStock"),
       currentStock: 0
     }, { status: 400 });
   }

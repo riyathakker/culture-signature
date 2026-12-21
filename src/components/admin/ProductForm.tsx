@@ -9,7 +9,6 @@ import {
   X,
 } from "lucide-react";
 import { swatchStyle } from "@/lib/colorVariant";
-import { NoImage } from "@/components/common/NoImage";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,14 +31,16 @@ import { ImageUpload } from "./ImageUpload";
 import { ColorVariant } from "@/types";
 import { cn } from "@/lib/utils";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface ProductFormProps {
   productId?: string;
 }
 
 export function ProductForm({ productId }: ProductFormProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const isEdit = !!productId;
-  const { categories, fetchCategories, addCategory: storeAddCategory } = useCategoryStore();
+  const { categories, fetchCategories } = useCategoryStore();
   const { fetchProductById, createProduct, updateProductById } = useProductStore();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -135,8 +136,8 @@ export function ProductForm({ productId }: ProductFormProps) {
         });
         setEnableColors((((prod.colors as ColorVariant[]) || []).length) > 0);
       }
-    } catch (error) {
-      toast.error(isEdit ? "Failed to load masterpiece details" : "Failed to load categories");
+    } catch {
+      toast.error(isEdit ? t("admin.products.form.loadProductError") : t("admin.products.form.loadCategoriesError"));
     } finally {
       setIsFetching(false);
     }
@@ -168,11 +169,11 @@ export function ProductForm({ productId }: ProductFormProps) {
         await createProduct(payload);
       }
 
-      toast.success(isEdit ? "Masterpiece updated successfully" : "Masterpiece added to collection successfully");
+      toast.success(isEdit ? t("admin.products.form.updateSuccess") : t("admin.products.form.createSuccess"));
       if (!isEdit) localStorage.removeItem("product_draft");
       router.push("/admin/products");
     } catch (error: any) {
-      toast.error(error.message || (isEdit ? "Failed to update product" : "Failed to add product"));
+      toast.error(error.message || (isEdit ? t("admin.products.form.updateError") : t("admin.products.form.createError")));
     } finally {
       setIsLoading(false);
     }
@@ -197,9 +198,9 @@ export function ProductForm({ productId }: ProductFormProps) {
         </Button>
         <div>
           <h1 className="text-4xl font-heading tracking-tight">
-            {isEdit ? "Refine Masterpiece" : "New Masterpiece"}
+            {isEdit ? t("admin.products.form.titleEdit") : t("admin.products.form.titleCreate")}
           </h1>
-          {isEdit && <p className="muted-italic">Update the details of your artisanal creation.</p>}
+          {isEdit && <p className="muted-italic">{t("admin.products.form.subtitleEdit")}</p>}
         </div>
       </div>
 
@@ -208,9 +209,9 @@ export function ProductForm({ productId }: ProductFormProps) {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Product Name</Label>
+                <Label className="text-spaced-bold">{t("admin.products.form.name")}</Label>
                 <Input
-                  placeholder="e.g., Aurelia Diamond Ring"
+                  placeholder={t("admin.products.form.namePlaceholder")}
                   className="h-12 border-border/50"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
@@ -222,9 +223,9 @@ export function ProductForm({ productId }: ProductFormProps) {
                 </p>
               </div>
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Description</Label>
+                <Label className="text-spaced-bold">{t("common.description")}</Label>
                 <Textarea
-                  placeholder="Describe the inspiration, materials, and craftsmanship..."
+                  placeholder={t("admin.products.form.descriptionPlaceholder")}
                   className="min-h-[200px] border-border/50 resize-none"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -252,17 +253,17 @@ export function ProductForm({ productId }: ProductFormProps) {
             <div className="flex items-center justify-between border-b border-border/30 pb-4">
               <label className="flex items-center gap-3 cursor-pointer">
                 <Switch checked={enableColors} onCheckedChange={setEnableColors} />
-                <span className="text-[10px] uppercase tracking-[0.2em] font-bold">Add color variants</span>
+                <span className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.products.colors.enable")}</span>
               </label>
               {enableColors && (
                 <span className="text-[10px] text-muted-foreground">
-                  {formData.colors.length} {formData.colors.length === 1 ? "color" : "colors"}
+                  {formData.colors.length} {formData.colors.length === 1 ? t("admin.products.colors.single") : t("admin.products.colors.plural")}
                 </span>
               )}
             </div>
 
             {!enableColors ? (
-              <p className="text-xs text-muted-foreground italic">Turn on to add color variants, each with its own images.</p>
+              <p className="text-xs text-muted-foreground italic">{t("admin.products.colors.enableHint")}</p>
             ) : (
             <>
             {/* Tabs — one per color, plus an add button */}
@@ -285,7 +286,7 @@ export function ProductForm({ productId }: ProductFormProps) {
                       className="w-3.5 h-3.5 rounded-full border border-border/50"
                       style={swatchStyle(color.hex, color.hex2)}
                     />
-                    {color.name?.trim() || `Color ${i + 1}`}
+                    {color.name?.trim() || t("admin.products.colors.defaultName", { n: i + 1 })}
                   </button>
                 );
               })}
@@ -300,12 +301,12 @@ export function ProductForm({ productId }: ProductFormProps) {
                 }}
                 className="flex items-center gap-1.5 h-9 px-3 rounded-full border border-dashed border-primary/50 text-[11px] uppercase tracking-widest font-bold text-primary hover:bg-primary/5 transition-colors"
               >
-                <Plus className="w-3.5 h-3.5" /> Add
+                <Plus className="w-3.5 h-3.5" /> {t("common.add")}
               </button>
             </div>
 
             {formData.colors.length === 0 ? (
-              <p className="text-xs text-muted-foreground italic">No color variants added. Click "Add" to create one with its own price, stock, and images.</p>
+              <p className="text-xs text-muted-foreground italic">{t("admin.products.colors.empty")}</p>
             ) : (() => {
               const idx = Math.min(activeColorIdx, formData.colors.length - 1);
               const color = formData.colors[idx];
@@ -333,7 +334,7 @@ export function ProductForm({ productId }: ProductFormProps) {
                           });
                         }}
                         className="w-10 h-10 rounded cursor-pointer border border-border/50 p-0.5 bg-transparent"
-                        title="Pick color — name auto-fills"
+                        title={t("admin.products.colors.pick")}
                       />
                       {color.hex2 ? (
                         <div className="relative">
@@ -348,7 +349,7 @@ export function ProductForm({ productId }: ProductFormProps) {
                               });
                             }}
                             className="w-10 h-10 rounded cursor-pointer border border-border/50 p-0.5 bg-transparent"
-                            title="Second color"
+                            title={t("admin.products.colors.second")}
                           />
                           <button
                             type="button"
@@ -359,7 +360,7 @@ export function ProductForm({ productId }: ProductFormProps) {
                               })
                             }
                             className="absolute -top-1.5 -right-1.5 bg-background border border-border rounded-full p-0.5 text-muted-foreground hover:text-destructive"
-                            title="Remove second color"
+                            title={t("admin.products.colors.removeSecond")}
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -374,13 +375,13 @@ export function ProductForm({ productId }: ProductFormProps) {
                             })
                           }
                           className="w-10 h-10 rounded border border-dashed border-primary/50 text-primary hover:bg-primary/5 flex items-center justify-center"
-                          title="Add a second color (two-tone)"
+                          title={t("admin.products.colors.addSecond")}
                         >
                           <Plus className="w-4 h-4" />
                         </button>
                       )}
                       <Input
-                        placeholder="Color name (e.g. Midnight Black)"
+                        placeholder={t("admin.products.colors.namePlaceholder")}
                         value={color.name}
                         onChange={(e) => updateColor({ name: e.target.value })}
                         className="h-10 border-border/50 flex-1"
@@ -396,46 +397,13 @@ export function ProductForm({ productId }: ProductFormProps) {
                         }));
                       }}
                       className="text-muted-foreground hover:text-destructive transition-colors p-1"
-                      title="Remove this color"
+                      title={t("admin.products.colors.remove")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Final price (₹)</Label>
-                      <Input
-                        type="number"
-                        min={0}
-                        placeholder={`Product: ₹${Math.round(parseFloat(formData.finalPrice) || 0).toLocaleString()}`}
-                        value={color.price ?? ""}
-                        onChange={(e) => {
-                          const v = parseFloat(e.target.value);
-                          updateColor({ price: e.target.value === "" || isNaN(v) ? null : Math.max(v, 0) });
-                        }}
-                        className="h-10 border-border/50"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Discount (%)</Label>
-                      <Input
-                        type="number"
-                        min={0}
-                        max={MAX_DISCOUNT_PERCENT}
-                        placeholder={`Product: ${parseFloat(formData.discountPercent) || 0}%`}
-                        value={color.discountPercent ?? ""}
-                        onChange={(e) => {
-                          const v = parseFloat(e.target.value);
-                          updateColor({
-                            discountPercent: e.target.value === "" || isNaN(v) ? null : Math.min(Math.max(v, 0), MAX_DISCOUNT_PERCENT),
-                          });
-                        }}
-                        className="h-10 border-border/50"
-                      />
-                    </div>
-                  </div>
                   <div className="space-y-2">
-                    <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Images for this color</Label>
+                    <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">{t("admin.products.colors.images")}</Label>
                     <ImageUpload
                       value={color.images}
                       onChange={(urls) => updateColor({ images: urls })}
@@ -456,7 +424,7 @@ export function ProductForm({ productId }: ProductFormProps) {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label className="text-spaced-bold">Category</Label>
+                <Label className="text-spaced-bold">{t("common.category")}</Label>
               </div>
               <Select
                 value={formData.categoryId}
@@ -464,7 +432,7 @@ export function ProductForm({ productId }: ProductFormProps) {
                 required
               >
                 <SelectTrigger className="h-12 w-full border-border/50 uppercase text-[10px] tracking-widest font-bold">
-                  <SelectValue placeholder="Select Category">
+                  <SelectValue placeholder={t("admin.products.form.selectCategory")}>
                     {categories.find(c => c.id === formData.categoryId)?.name}
                   </SelectValue>
                 </SelectTrigger>
@@ -476,7 +444,7 @@ export function ProductForm({ productId }: ProductFormProps) {
               </Select>
 
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Final Price (₹)</Label>
+                <Label className="text-spaced-bold">{t("admin.products.form.finalPrice")}</Label>
                 <Input
                   type="number"
                   placeholder="0.00"
@@ -488,7 +456,7 @@ export function ProductForm({ productId }: ProductFormProps) {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-spaced-bold">Discount (%)</Label>
+                <Label className="text-spaced-bold">{t("admin.products.form.discountPercent")}</Label>
                 <Input
                   type="number"
                   placeholder="0"
@@ -508,14 +476,14 @@ export function ProductForm({ productId }: ProductFormProps) {
 
               {formData.finalPrice && (
                 <div className="space-y-1 p-3 border border-border/50 rounded-sm bg-secondary/5">
-                  <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">Actual Price (before discount)</Label>
+                  <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">{t("admin.products.form.actualPrice")}</Label>
                   <p className="text-sm font-semibold">₹{Math.round(actualPrice).toLocaleString()}</p>
                 </div>
               )}
 
               <div className="space-y-2">
                 <Label className="text-spaced-bold">
-                  {isEdit ? "Stock Count" : "Initial Stock"}
+                  {isEdit ? t("admin.products.form.stockCount") : t("admin.products.form.initialStock")}
                 </Label>
                 <Input
                   type="number"
@@ -530,8 +498,8 @@ export function ProductForm({ productId }: ProductFormProps) {
 
               <div className="flex items-center justify-between p-4 border border-border/50 rounded-sm bg-secondary/5">
                 <div className="space-y-1">
-                  <Label className="text-spaced-bold">Featured Product</Label>
-                  <p className="text-[9px] text-muted-foreground uppercase tracking-widest">Show in featured collection</p>
+                  <Label className="text-spaced-bold">{t("admin.products.form.featured")}</Label>
+                  <p className="text-[9px] text-muted-foreground uppercase tracking-widest">{t("admin.products.form.featuredHint")}</p>
                 </div>
                 <Switch
                   checked={formData.isFeatured}
@@ -541,8 +509,8 @@ export function ProductForm({ productId }: ProductFormProps) {
 
               <div className="flex items-center justify-between p-4 border border-border/50 rounded-sm bg-secondary/5">
                 <div className="space-y-1">
-                  <Label className="text-spaced-bold">Limited Drop</Label>
-                  <p className="text-[9px] text-muted-foreground uppercase tracking-widest">Highlight as limited / scarce piece</p>
+                  <Label className="text-spaced-bold">{t("admin.products.form.limitedDrop")}</Label>
+                  <p className="text-[9px] text-muted-foreground uppercase tracking-widest">{t("admin.products.form.limitedDropHint")}</p>
                 </div>
                 <Switch
                   checked={formData.isLimitedDrop}
@@ -558,7 +526,7 @@ export function ProductForm({ productId }: ProductFormProps) {
               disabled={isLoading}
               className="w-full h-14 uppercase tracking-[0.3em] text-[10px] font-bold shadow-xl shadow-primary/20"
             >
-              {isLoading ? (isEdit ? "Saving..." : "Preserving...") : (isEdit ? "Update Masterpiece" : "Publish Masterpiece")}
+              {isLoading ? (isEdit ? t("common.saving") : t("admin.products.form.preserving")) : (isEdit ? t("admin.products.form.update") : t("admin.products.form.publish"))}
             </Button>
             <Button
               type="button"
@@ -566,7 +534,7 @@ export function ProductForm({ productId }: ProductFormProps) {
               onClick={() => router.back()}
               className="w-full h-14 uppercase tracking-[0.3em] text-[10px] font-bold border-border/50"
             >
-              {isEdit ? "Discard Changes" : "Discard Draft"}
+              {isEdit ? t("admin.products.form.discardChanges") : t("admin.products.form.discardDraft")}
             </Button>
           </div>
         </div>

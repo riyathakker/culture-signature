@@ -29,8 +29,8 @@ export function AddressActions({ address }: AddressActionsProps) {
       toast.success(t("account.addresses.messages.deleted"));
       setIsDeleteDialogOpen(false);
       router.refresh();
-    } catch (error) {
-      toast.error(t("account.common.error"));
+    } catch {
+      toast.error(t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -43,8 +43,8 @@ export function AddressActions({ address }: AddressActionsProps) {
 
       toast.success(t("account.addresses.messages.defaultUpdated"));
       router.refresh();
-    } catch (error) {
-      toast.error(t("account.common.error"));
+    } catch {
+      toast.error(t("common.error"));
     } finally {
       setIsLoading(false);
     }

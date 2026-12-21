@@ -95,7 +95,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           ) : (
             <>
               {categories.length > 0 && (
-                <CommandGroup heading={t("search.categories")}>
+                <CommandGroup heading={t("common.categories")}>
                   {categories.map((c) => (
                     <CommandItem key={c.id} value={`category-${c.id}`} onSelect={() => go(`/categories/${c.id}`)}>
                       <Tag className="opacity-60" />
@@ -105,7 +105,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                 </CommandGroup>
               )}
               {products.length > 0 && (
-                <CommandGroup heading={t("search.products")}>
+                <CommandGroup heading={t("common.products")}>
                   {products.map((p) => (
                     <CommandItem key={p.id} value={`product-${p.id}`} onSelect={() => go(`/product/${p.id}`)}>
                       <div className="w-8 h-8 shrink-0 rounded overflow-hidden bg-secondary/30 relative">

@@ -1,18 +1,17 @@
+import { UPLOAD_ALLOWED_TYPES, UPLOAD_MAX_FILE_BYTES } from "@/constants/constants";
 import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
 import crypto from "crypto";
 import { auth } from "@/auth";
 
+import { translate } from "@/lib/translate";
 // Simple in-memory cache for upload deduplication
 const uploadCache = new Map<string, string>();
-
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
-const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
 
 export async function POST(req: Request) {
   const session = await auth();
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -20,15 +19,15 @@ export async function POST(req: Request) {
     const file = formData.get("file") as File;
 
     if (!file) {
-      return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.noFileUploaded") }, { status: 400 });
     }
 
-    if (!ALLOWED_TYPES.has(file.type)) {
-      return NextResponse.json({ error: "Only JPEG, PNG, WebP, GIF, or AVIF images are allowed" }, { status: 400 });
+    if (!UPLOAD_ALLOWED_TYPES.has(file.type)) {
+      return NextResponse.json({ error: translate("api.onlyJpegPngWebpGifOr") }, { status: 400 });
     }
 
-    if (file.size > MAX_FILE_BYTES) {
-      return NextResponse.json({ error: "File exceeds the 8MB size limit" }, { status: 400 });
+    if (file.size > UPLOAD_MAX_FILE_BYTES) {
+      return NextResponse.json({ error: translate("api.fileExceedsThe8mbSizeLimit") }, { status: 400 });
     }
 
     const bytes = await file.arrayBuffer();
@@ -60,7 +59,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ url });
   } catch (error) {
     console.error("[UPLOAD_POST]", error);
-    return NextResponse.json({ error: "Cloudinary upload failed" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.cloudinaryUploadFailed") }, { status: 500 });
   }
 }
 
@@ -72,24 +71,24 @@ function extractPublicId(url: string): string | null {
 export async function DELETE(req: Request) {
   const session = await auth();
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
     const { url } = await req.json();
     if (!url || typeof url !== "string" || !url.includes("res.cloudinary.com")) {
-      return NextResponse.json({ error: "Invalid Cloudinary url" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.invalidCloudinaryUrl") }, { status: 400 });
     }
 
     const publicId = extractPublicId(url);
     if (!publicId) {
-      return NextResponse.json({ error: "Could not resolve public id" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.couldNotResolvePublicId") }, { status: 400 });
     }
 
     await cloudinary.uploader.destroy(publicId);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("[UPLOAD_DELETE]", error);
-    return NextResponse.json({ error: "Cloudinary delete failed" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.cloudinaryDeleteFailed") }, { status: 500 });
   }
 }

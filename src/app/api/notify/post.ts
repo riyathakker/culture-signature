@@ -1,8 +1,9 @@
+import { EMAIL_RE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendWaitlistWelcome } from "@/lib/email";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { translate } from "@/lib/translate";
 
 export default async function handler(req: NextRequest) {
   try {
@@ -10,7 +11,7 @@ export default async function handler(req: NextRequest) {
     const value = typeof email === "string" ? email.trim().toLowerCase() : "";
 
     if (!EMAIL_RE.test(value)) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+      return NextResponse.json({ error: translate("common.invalidEmail") }, { status: 400 });
     }
 
     // Already subscribed → idempotent, don't re-send.
@@ -33,6 +34,6 @@ export default async function handler(req: NextRequest) {
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (e) {
     console.error("[/api/notify]", e);
-    return NextResponse.json({ error: "Failed to subscribe. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: translate("api.failedToSubscribePleaseTryAgain") }, { status: 500 });
   }
 }

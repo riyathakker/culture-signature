@@ -7,38 +7,289 @@ import {
   LinkedInIcon,
 } from "@/components/common/SocialIcons";
 import { ROUTES } from "./routes";
+import { translate } from "@/lib/translate";
+import { ChevronLeft, ClipboardList, CreditCard, Edit, FolderOpen, Home, LayoutDashboard, LayoutGrid, Package, PackageCheck, ShoppingBag, Sparkles, Star, Tag, Truck, User, Users } from "lucide-react";
+import { type MetadataRoute } from "next";
+import type { ShippingAddress } from "@/types";
+
+export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
+
+export const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
 export const socialLinks = [
   {
     icon: InstagramIcon,
     href: "https://www.instagram.com/culture_signature_jalpathakkar/",
-    label: "Instagram",
+    label: translate("social.instagram"),
   },
   {
     icon: WhatsappIcon,
-    href: "https://wa.me/917878904555?text=Hi%20Culture%20Signature%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.",
-    label: "Whatsapp",
+    href: `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=Hi%20Culture%20Signature%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.`,
+    label: translate("social.whatsapp"),
   },
   {
     icon: FacebookIcon,
     href: "https://www.facebook.com/culturesignaturejalpathakkar/",
-    label: "Facebook",
+    label: translate("social.facebook"),
   },
   {
     icon: PinterestIcon,
     href: "https://in.pinterest.com/culturesignature/",
-    label: "Pinterest",
+    label: translate("social.pinterest"),
   },
   {
     icon: LinkedInIcon,
     href: "https://in.linkedin.com/in/culture-signature-by-jalpa-thakkar-855302272",
-    label: "LinkedIn",
+    label: translate("social.linkedin"),
   },
 ];
 
 export const navigationLinks = [
-  { name: "Home", href: ROUTES.HOME },
-  { name: "New Arrivals", href: ROUTES.NEW_ARRIVALS },
-  { name: "Collections", href: ROUTES.COLLECTIONS },
-  { name: "Categories", href: ROUTES.CATEGORIES },
+  { name: translate("nav.links.home"), href: ROUTES.HOME },
+  { name: translate("nav.links.newArrivals"), href: ROUTES.NEW_ARRIVALS },
+  { name: translate("nav.links.collections"), href: ROUTES.COLLECTIONS },
+  { name: translate("common.categories"), href: ROUTES.CATEGORIES },
 ];
+
+// Short-lived cache of the per-user freshness check so we don't hit the DB on
+// every authenticated API request (a logged-in page load fires several). A
+// revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
+export const FRESHNESS_TTL_MS = 60 * 1000;
+
+/**
+ * Cached, read-only access to the public catalogue.
+ *
+ * Every public page (home, product, listings) reads through here, so a page
+ * view costs one cache lookup instead of several database round-trips to a
+ * remote Postgres. Entries live for CATALOG_REVALIDATE_SECONDS and are also
+ * purged immediately by `invalidateCatalog()`, which every write path
+ * (admin product/category edits, order placement and payment) calls.
+ */
+export const CATALOG_TAG = "catalog";
+
+export const CATALOG_REVALIDATE_SECONDS = 60;
+
+// Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
+export const NEW_ARRIVALS_LIMIT = 12;
+
+// Shared easing used across the home sections (Categories, Hero, Testimonials)
+// so every reveal in the app feels like it belongs to the same system.
+export const LUXURY_EASE = [0.25, 0.46, 0.45, 0.94] as const;
+
+export const MIN_PASSWORD_LENGTH = 8;
+
+export const MAX_PASSWORD_LENGTH = 15;
+
+export const SHOP_PAGE_SIZE = 12;
+
+export const COLLECTIONS_PAGE_SIZE = 16;
+
+// 2 satellites per side, per page.
+export const FEATURED_PAGE_SIZE = 4;
+
+export const FEATURED_DISPLAY_LIMIT = 25;
+
+export const DOUBLE_CLICK_WINDOW_MS = 280;
+
+// Cards slide in from the direction of travel and the previous page's cards
+// slide out the opposite way — same stagger on enter and exit so nothing pops.
+export const FEATURED_CARD_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -24 : 24 }),
+};
+
+export const DEFAULT_PRICE_MAX = 100000;
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const STOCK_NOTIFY_CHANGE_EVENT = "stock-notify-change";
+
+export const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+
+// --- WhatsApp fallback -------------------------------------------------------
+// If the Razorpay payment fails or is cancelled, we offer to place the order
+// as PENDING and continue the conversation (and payment) over WhatsApp
+// instead of losing the sale outright.
+
+export const HERO_IMAGE_POOL = [
+  "/hero/hero_image1.png",
+  "/hero/hero_image2.png",
+  "/hero/hero_image3.png",
+  "/hero/hero_image5.png",
+  "/hero/hero_image6.png",
+  "/hero/hero_image7.png",
+  "/hero/hero_image8.png",
+  "/hero/hero_image9.png",
+  "/hero/hero_image10.png",
+  "/hero/hero_image11.png",
+  "/hero/hero_image12.png",
+];
+
+export const HERO_FLOAT_COUNT = 4;
+
+export const HERO_SLOTS = [
+  { position: "top-2 left-0 sm:left-4 lg:left-16 xl:left-24 2xl:left-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "-rotate-6", sequence: 0 },
+  { position: "top-0 right-0 sm:right-4 lg:right-16 xl:right-24 2xl:right-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "rotate-6", sequence: 1 },
+  { position: "bottom-0 left-4 sm:left-12 lg:left-28 xl:left-40 2xl:left-60", size: "w-32 h-44 sm:w-40 sm:h-56 lg:w-48 lg:h-64 xl:w-56 xl:h-72 2xl:w-64 2xl:h-80", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
+  { position: "bottom-2 right-2 sm:right-16 lg:right-32 xl:right-44 2xl:right-64", size: "w-32 h-44 sm:w-36 sm:h-48 lg:w-44 lg:h-60 xl:w-52 xl:h-72 2xl:w-60 2xl:h-80", rotate: "-rotate-3", sequence: 2 },
+];
+
+export const PINCODE_STORAGE_KEY = "cs_last_pincode";
+
+export const WAITLIST_DISCOUNT_PERCENT = 10;
+
+export const COUPON_VALID_DAYS = 30;
+
+// Unambiguous alphabet (no O/0, I/1) for a readable, uppercase code.
+export const COUPON_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export const NETWORK_ERROR = translate("errors.network");
+
+export const OFFLINE_ERROR = translate("errors.offline");
+
+export const SESSION_EXPIRED = translate("errors.sessionExpired");
+
+export const SERVER_ERROR = translate("errors.server");
+
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
+
+export const STOCK_NOTIFY_BATCH_SIZE = 5;
+
+export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
+
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
+
+export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
+export const OTP_MAX_ATTEMPTS = 5;
+
+// Mirrors the display math in cartStore/CartSummary — this file is the
+// server-trusted source of truth; client numbers are never used to price an order.
+export const FREE_SHIPPING_THRESHOLD = 2000;
+
+export const SHIPPING_COST = 100;
+
+// Float rounding can differ by fractions of a rupee between the amount
+// charged by the payment gateway and the amount recomputed here.
+export const AMOUNT_TOLERANCE = 1;
+
+export const OFFLINE_TOAST_ID = "offline";
+
+export const WAITLIST_LAUNCH_ENDPOINT = "/api/admin/notify/launch";
+
+export const LOCATION_SELECT_CLASS =
+  "h-10 w-full rounded-md border border-muted-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 appearance-none";
+
+export const AUTH_PATHS = ["/login", "/signup"];
+
+export const PASSWORD_BAR_COLORS = ["bg-muted", "bg-destructive", "bg-amber-500", "bg-amber-400", "bg-success"];
+
+export const PWA_DISMISS_KEY = "pwa_install_dismissed";
+
+export const PWA_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+export const PWA_PATH_LABELS: { prefix: string; labelKey: string }[] = [
+  { prefix: "/account/orders", labelKey: "account.orders.heading" },
+  { prefix: "/account", labelKey: "common.myAccount" },
+  { prefix: "/new-arrivals", labelKey: "nav.links.newArrivals" },
+  { prefix: "/collections", labelKey: "nav.links.collections" },
+  { prefix: "/categories", labelKey: "common.categories" },
+  { prefix: "/bag", labelKey: "pwa.titles.bag" },
+  { prefix: "/product", labelKey: "pwa.titles.product" },
+  { prefix: "/wishlist", labelKey: "pwa.titles.wishlist" },
+  { prefix: "/about-us", labelKey: "about.breadcrumb" },
+  { prefix: "/contact-us", labelKey: "pwa.titles.contact" },
+  { prefix: "/faq", labelKey: "home.faq.breadcrumb" },
+];
+
+export const PWA_MAIN_TABS = [
+  { labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home },
+  { labelKey: "pwa.newIn", href: ROUTES.NEW_ARRIVALS, icon: Sparkles },
+  { labelKey: "nav.links.collections", href: ROUTES.COLLECTIONS, icon: LayoutGrid },
+  { labelKey: "nav.links.bag", href: ROUTES.SHOPPING_BAG, icon: ShoppingBag, showBadge: true },
+  { labelKey: "nav.account.label", href: ROUTES.ACCOUNT.DASHBOARD, icon: User, authRequired: true },
+
+];
+
+export const PWA_ACCOUNT_TABS = [
+  { labelKey: "common.back", href: ROUTES.HOME, icon: ChevronLeft, isBack: true },
+  { labelKey: "nav.account.label", href: ROUTES.ACCOUNT.DASHBOARD, icon: User },
+  { labelKey: "admin.sidebar.orders", href: ROUTES.ACCOUNT.ORDERS, icon: Package },
+];
+
+export const PWA_ADMIN_TABS = [
+  { labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home, isBack: true },
+  { labelKey: "common.products", href: ROUTES.ADMIN.PRODUCTS, icon: Package },
+  { labelKey: "admin.sidebar.discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
+  { labelKey: "admin.sidebar.orders", href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
+  { labelKey: "common.categories", href: ROUTES.ADMIN.CATEGORIES, icon: FolderOpen },
+  { labelKey: "admin.sidebar.content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
+  { labelKey: "admin.sidebar.customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
+  { labelKey: "common.reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
+  { labelKey: "admin.sidebar.overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
+];
+
+export const ACCOUNT_NAV_ITEMS = [
+  { id: "overview", labelKey: "common.myAccount", href: "/account", icon: User },
+  { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: ShoppingBag },
+];
+
+export const ACCOUNT_HOME_NAV_ITEM = { id: "home", labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home };
+
+export const ORDER_TRACKER_STEPS = [
+  { status: "PENDING",   labelKey: "account.orders.tracker.placed",    icon: ClipboardList },
+  { status: "PAID",      labelKey: "account.orders.tracker.paid",      icon: CreditCard },
+  { status: "SHIPPED",   labelKey: "account.orders.status.shipped",   icon: Truck },
+  { status: "DELIVERED", labelKey: "account.orders.status.delivered", icon: PackageCheck },
+];
+
+export const ORDER_STATUS_FLOW = ["PENDING", "PAID", "SHIPPED", "DELIVERED"];
+
+export const SITEMAP_STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  { path: "/", priority: 1, changeFrequency: "daily" },
+  { path: "/new-arrivals", priority: 0.9, changeFrequency: "daily" },
+  { path: "/collections", priority: 0.8, changeFrequency: "daily" },
+  { path: "/categories", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/contact-us", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/faq", priority: 0.4, changeFrequency: "monthly" },
+  { path: "/shipping", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/refund", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
+];
+
+export const CELEB_IMAGES = [
+  "/celebs/celeb-1.jpg",
+  "/celebs/celeb-2.jpg",
+  "/celebs/celeb-3.jpg",
+  "/celebs/celeb-4.jpg",
+  "/celebs/celeb-5.jpg",
+  "/celebs/celeb-6.jpg",
+  "/celebs/celeb-7.jpg",
+  "/celebs/celeb-8.jpg",
+];
+
+export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
+
+export const UPLOAD_MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
+
+// Same generic response whether or not the email is already registered, so the
+// endpoint can't be used to enumerate accounts.
+export const OTP_SEND_GENERIC_MESSAGE = "If the email is valid, a verification code has been sent.";
+
+export const OTP_RESEND_COOLDOWN_SECONDS = 30;
+
+export const ADMIN_INPUT_CLASS = "h-12 border-border/50";
+
+export const INITIAL_SHIPPING_ADDRESS: ShippingAddress = {
+  firstName: "",
+  lastName: "",
+  street: "",
+  city: "",
+  state: "",
+  zipCode: "",
+  country: "India",
+  phone: "",
+};

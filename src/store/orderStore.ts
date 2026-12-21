@@ -3,13 +3,13 @@ import { toast } from 'sonner';
 import { Order } from '@/types';
 import { OrderService } from '@/services/order';
 
+import { translate } from "@/lib/translate";
 interface OrderState {
   // Admin orders
   orders: Order[];
   totalOrders: number;
   isLoading: boolean;
   lastFetched: number | null;
-  setOrders: (orders: Order[]) => void;
   setLoading: (isLoading: boolean) => void;
   updateOrder: (order: Order) => void;
   fetchOrders: (force?: boolean, params?: { page?: number; limit?: number; query?: string; status?: string }) => Promise<void>;
@@ -30,7 +30,6 @@ export const useOrderStore = create<OrderState>((set, get) => ({
   totalOrders: 0,
   isLoading: false,
   lastFetched: null,
-  setOrders: (orders) => set({ orders, totalOrders: orders.length, lastFetched: Date.now() }),
   setLoading: (isLoading) => set({ isLoading }),
   updateOrder: (order) => set((state) => ({
     orders: state.orders.map((o) => (o.id === order.id ? order : o)),
@@ -70,10 +69,10 @@ export const useOrderStore = create<OrderState>((set, get) => ({
     try {
       const updatedOrder = await OrderService.updateStatus(orderId, status);
       get().updateOrder(updatedOrder);
-      toast.success(`Order ${status.toLowerCase()} successfully`);
+      toast.success(translate("admin.orders.statusUpdated", { status: status.toLowerCase() }));
     } catch (error) {
       console.error("Failed to update order status", error);
-      toast.error("Failed to update order status");
+      toast.error(translate("admin.orders.statusUpdateError"));
     }
   },
 

@@ -1,5 +1,7 @@
 "use client";
+import { nameToIsoCode } from "@/utils/helper";
 
+import { LOCATION_SELECT_CLASS } from "@/constants/constants";
 import { Country, State, City } from "country-state-city";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -27,16 +29,6 @@ interface LocationSelectorProps {
   /** Restrict the country dropdown to these country names. A single entry
    *  locks the country (disabled select). */
   allowedCountries?: string[];
-}
-
-const SELECT_CLASS =
-  "h-10 w-full rounded-md border border-muted-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 appearance-none";
-
-function nameToIsoCode(
-  list: { name: string; isoCode: string }[],
-  name: string
-) {
-  return list.find((i) => i.name === name)?.isoCode ?? "";
 }
 
 export function LocationSelector({
@@ -86,7 +78,7 @@ export function LocationSelector({
         <Label className={labelClassName}>{t("common.location.country")}</Label>
         <div className="relative">
           <select
-            className={SELECT_CLASS}
+            className={LOCATION_SELECT_CLASS}
             value={values.country}
             onChange={handleCountryChange}
             disabled={lockCountry}
@@ -109,7 +101,7 @@ export function LocationSelector({
             {allStates.length > 0 ? (
               <>
                 <select
-                  className={SELECT_CLASS}
+                  className={LOCATION_SELECT_CLASS}
                   value={values.state}
                   onChange={handleStateChange}
                   disabled={!countryIso}
@@ -138,7 +130,7 @@ export function LocationSelector({
           <Label className={labelClassName}>{t("common.location.city")}</Label>
           <div className="relative">
             <select
-              className={SELECT_CLASS}
+              className={LOCATION_SELECT_CLASS}
               value={values.city}
               onChange={handleCityChange}
               disabled={!stateIso}

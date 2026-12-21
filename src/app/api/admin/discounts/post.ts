@@ -2,11 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   const session = await auth();
 
   if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -14,7 +15,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const { code, type, value, usageLimit, expiryDate, status } = body;
 
     if (!code || !type || value === undefined) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.missingRequiredFields") }, { status: 400 });
     }
 
     // Check if code already exists
@@ -23,7 +24,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     });
 
     if (existing) {
-      return NextResponse.json({ error: "Coupon code already exists" }, { status: 400 });
+      return NextResponse.json({ error: translate("api.couponCodeAlreadyExists") }, { status: 400 });
     }
 
     const discount = await prisma.discount.create({
@@ -40,6 +41,6 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     return NextResponse.json(discount);
   } catch (error) {
     console.error("[DISCOUNTS_POST]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

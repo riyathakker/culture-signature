@@ -1,5 +1,5 @@
-export const MIN_PASSWORD_LENGTH = 8;
-export const MAX_PASSWORD_LENGTH = 15;
+import { MIN_PASSWORD_LENGTH } from "@/constants/constants";
+import { translate } from "@/lib/translate";
 
 export interface PasswordStrength {
   score: 0 | 1 | 2 | 3 | 4; // 0 empty, 1 weak … 4 strong
@@ -21,7 +21,7 @@ export function getPasswordStrength(pw: string): PasswordStrength {
   const meetsMinimum = pw.length >= MIN_PASSWORD_LENGTH;
   // Cap displayed score at 4; anything below the minimum length reads as weak.
   const score = (meetsMinimum ? Math.min(4, Math.max(1, points)) : 1) as PasswordStrength["score"];
-  const label = !meetsMinimum ? "Too short" : ["", "Weak", "Fair", "Good", "Strong"][score];
+  const label = !meetsMinimum ? translate("auth.passwordStrength.tooShort") : ["", translate("auth.passwordStrength.weak"), translate("auth.passwordStrength.fair"), translate("auth.passwordStrength.good"), translate("auth.passwordStrength.strong")][score];
 
   return { score, label, meetsMinimum };
 }

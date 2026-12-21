@@ -1,5 +1,6 @@
 import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { translate } from "@/lib/translate";
 
 export function NoImage({ className }: { className?: string }) {
   return (
@@ -10,7 +11,7 @@ export function NoImage({ className }: { className?: string }) {
       )}
     >
       <ImageOff className="w-6 h-6 opacity-50" />
-      <span className="text-[10px] uppercase tracking-widest">No image</span>
+      <span className="text-[10px] uppercase tracking-widest">{translate("common.noImage")}</span>
     </div>
   );
 }

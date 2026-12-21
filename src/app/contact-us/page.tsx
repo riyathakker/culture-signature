@@ -187,7 +187,7 @@ export default function ContactPage() {
 
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                  {t("contact.form.fullName")}
+                  {t("common.fullName")}
                 </label>
 
                 <Input
@@ -208,7 +208,7 @@ export default function ContactPage() {
 
               <div className="space-y-2">
                 <label htmlFor="contact-email" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                  {t("contact.form.email")}
+                  {t("common.emailAddress")}
                 </label>
 
                 <Input

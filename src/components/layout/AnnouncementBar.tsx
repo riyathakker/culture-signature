@@ -1,7 +1,9 @@
 "use client";
 
+import { translate } from "@/lib/translate";
+
 export function AnnouncementBar() {
-  const message = "Free Shipping on all orders over ₹2,000  •  New Collection Available Now  •  ";
+  const message = translate("announcement.message");
 
   return (
     <div className="bg-primary text-primary-foreground overflow-hidden">

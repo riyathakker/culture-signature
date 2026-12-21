@@ -2,7 +2,6 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useCheckoutStore } from "@/store/checkoutStore";
 import { useAddressStore } from "@/store/addressStore";
 import { useEffect } from "react";
@@ -119,7 +118,7 @@ export function ShippingForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
         <div className="space-y-2">
-          <Label htmlFor="first-name" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.firstName")}</Label>
+          <Label htmlFor="first-name" className="text-spaced-bold opacity-60">{t("common.firstName")}</Label>
           <Input
             id="first-name"
             placeholder={t("cart.checkout.shipping.placeholders.firstName")}
@@ -129,7 +128,7 @@ export function ShippingForm() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="last-name" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.lastName")}</Label>
+          <Label htmlFor="last-name" className="text-spaced-bold opacity-60">{t("common.lastName")}</Label>
           <Input
             id="last-name"
             placeholder={t("cart.checkout.shipping.placeholders.lastName")}
@@ -140,7 +139,7 @@ export function ShippingForm() {
         </div>
 
         <div className="md:col-span-2 space-y-2">
-          <Label htmlFor="address" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.streetAddress")}</Label>
+          <Label htmlFor="address" className="text-spaced-bold opacity-60">{t("common.streetAddress")}</Label>
           <Input
             id="address"
             placeholder={t("cart.checkout.shipping.placeholders.street")}

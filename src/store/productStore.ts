@@ -1,8 +1,9 @@
+import { SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
 import { Product } from "@/types";
 import { ProductService } from "@/services/product";
 
-export interface ShopFilters {
+interface ShopFilters {
   categoryIds?: string[];
   search?: string;
   minPrice?: number;
@@ -10,9 +11,8 @@ export interface ShopFilters {
   inStock?: boolean;
   hasDiscount?: boolean;
   sort?: string;
+  maxTotal?: number;
 }
-
-const SHOP_PAGE_SIZE = 12;
 
 let homeSectionsPromise: Promise<void> | null = null;
 
@@ -28,6 +28,7 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   if (filters.inStock) params.set("inStock", "true");
   if (filters.hasDiscount) params.set("hasDiscount", "true");
   if (filters.sort) params.set("sort", filters.sort);
+  if (filters.maxTotal) params.set("maxTotal", String(filters.maxTotal));
 
   const res = await fetch(`/api/products?${params.toString()}`);
   const data = await res.json();

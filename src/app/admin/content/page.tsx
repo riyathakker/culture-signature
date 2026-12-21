@@ -1,5 +1,6 @@
 "use client";
 
+import { ADMIN_INPUT_CLASS } from "@/constants/constants";
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -23,8 +24,6 @@ import { Exhibition } from "@/types";
 import { getExhibitionStatus, exhibitionMapsUrl, parsePlace } from "@/lib/exhibition";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
-
-const inputCls = "h-12 border-border/50";
 
 /** Label + control wrapper — keeps the dialog form markup flat and consistent. */
 function Field({ label, hint, className, children }: {
@@ -94,7 +93,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
       onOpenChange?.(false);
       router.refresh();
     } catch {
-      toast.error(t("admin.content.dialog.messages.error"));
+      toast.error(t("common.error"));
     } finally {
       setIsLoading(false);
     }
@@ -112,30 +111,30 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-2 max-h-[70vh] overflow-y-auto px-1">
           <Field label={t("admin.content.dialog.labels.title")}>
-            <Input placeholder={t("admin.content.dialog.placeholders.title")} {...register("title", { required: true })} className={inputCls} />
+            <Input placeholder={t("admin.content.dialog.placeholders.title")} {...register("title", { required: true })} className={ADMIN_INPUT_CLASS} />
           </Field>
 
-          <Field label={t("admin.content.dialog.labels.description")}>
+          <Field label={t("common.description")}>
             <Textarea placeholder={t("admin.content.dialog.placeholders.description")} {...register("description")} className="border-border/50 resize-none" rows={3} />
           </Field>
 
           <Field label={t("admin.content.dialog.labels.location")} hint={t("admin.content.dialog.labels.locationHint")}>
-            <Input placeholder={t("admin.content.dialog.placeholders.location")} {...register("location")} className={inputCls} />
+            <Input placeholder={t("admin.content.dialog.placeholders.location")} {...register("location")} className={ADMIN_INPUT_CLASS} />
           </Field>
 
           {/* Schedule — each row is one moment (its date + time) */}
           <div className="grid grid-cols-2 gap-4 pt-1 border-t border-border/30">
             <Field label={t("admin.content.dialog.labels.startDate")} className="pt-4">
-              <Input type="date" {...register("date", { required: true })} className={inputCls} />
+              <Input type="date" {...register("date", { required: true })} className={ADMIN_INPUT_CLASS} />
             </Field>
             <Field label={t("admin.content.dialog.labels.startTime")} className="pt-4">
-              <Input type="time" {...register("startTime")} className={inputCls} />
+              <Input type="time" {...register("startTime")} className={ADMIN_INPUT_CLASS} />
             </Field>
             <Field label={t("admin.content.dialog.labels.endDate")}>
-              <Input type="date" {...register("endDate")} className={inputCls} />
+              <Input type="date" {...register("endDate")} className={ADMIN_INPUT_CLASS} />
             </Field>
             <Field label={t("admin.content.dialog.labels.endTime")}>
-              <Input type="time" {...register("endTime")} className={inputCls} />
+              <Input type="time" {...register("endTime")} className={ADMIN_INPUT_CLASS} />
             </Field>
           </div>
 
@@ -145,7 +144,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
 
           <Button type="submit" disabled={isLoading} className="w-full h-14 uppercase tracking-[0.2em] text-[10px] font-bold mt-2">
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
-            {exhibition ? t("admin.content.dialog.buttons.save") : t("admin.content.dialog.buttons.add")}
+            {exhibition ? t("common.saveChanges") : t("admin.content.addButton")}
           </Button>
         </form>
       </DialogContent>
@@ -243,7 +242,7 @@ export default function ContentPage() {
                         className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-wider hover:underline"
                       >
                         <MapPin className="w-3 h-3" />
-                        {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || "View on map"}
+                        {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || t("admin.content.viewOnMap")}
                       </a>
                     )}
                     <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
@@ -284,8 +283,8 @@ export default function ContentPage() {
         title={t("admin.content.delete.title")}
         description={deleteTarget ? t("admin.content.delete.description").replace("{title}", deleteTarget.title) : ""}
         onConfirm={handleDelete}
-        cancelText={t("admin.content.delete.cancel")}
-        confirmText={t("admin.content.delete.confirm")}
+        cancelText={t("common.cancel")}
+        confirmText={t("common.delete")}
       />
     </div>
   );

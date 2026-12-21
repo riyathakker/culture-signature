@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export async function GET() {
   const session = await auth();
   if (!session?.user?.email) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -17,7 +18,7 @@ export async function GET() {
       },
     });
 
-    if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+    if (!user) return NextResponse.json({ error: translate("api.userNotFound") }, { status: 404 });
 
     return NextResponse.json({
       id: user.id,
@@ -30,6 +31,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("[ACCOUNT_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

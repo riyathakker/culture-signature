@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ImageCropModal } from "@/components/admin/ImageCropModal";
 import { optimizeImage } from "@/lib/imageUrl";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface ImageUploadProps {
   value: string[];
   onChange: (value: string[]) => void;
@@ -30,6 +31,7 @@ async function uploadBlob(blob: Blob, filename: string): Promise<string> {
 }
 
 export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, aspect = 1 }: ImageUploadProps) {
+  const { t } = useTranslation();
   const [isUploading, setIsUploading] = useState(false);
   // Files waiting to be cropped, one at a time, after a drop.
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
@@ -40,7 +42,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
       if (value.length + acceptedFiles.length > maxFiles) {
-        toast.error(`You can only upload up to ${maxFiles} images.`);
+        toast.error(t("common.maxImages", { count: maxFiles }));
         return;
       }
       setPendingFiles(acceptedFiles);
@@ -85,9 +87,9 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
       } else {
         onChange([...value, url]);
       }
-      toast.success("Image saved");
+      toast.success(t("common.imageSaved"));
     } catch {
-      toast.error("Failed to upload image");
+      toast.error(t("common.imageUploadFailed"));
     } finally {
       setIsUploading(false);
       if (editingIndex !== null) {
@@ -141,7 +143,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
               type="button"
               onClick={() => editImage(url, idx)}
               className="p-1 bg-background/80 rounded-full hover:bg-primary hover:text-primary-foreground"
-              aria-label="Crop image"
+              aria-label={t("common.cropImage")}
             >
               <Crop className="w-3 h-3" />
             </button>
@@ -149,7 +151,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
               type="button"
               onClick={() => removeImage(url)}
               className="p-1 bg-background/80 rounded-full hover:bg-destructive hover:text-white"
-              aria-label="Remove image"
+              aria-label={t("common.removeImage")}
             >
               <X className="w-3 h-3" />
             </button>
@@ -169,7 +171,7 @@ export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, as
             <Upload className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-muted-foreground group-hover:text-primary transition-colors`} />
           )}
           <span className="text-[8px] uppercase tracking-widest font-bold text-muted-foreground">
-            {isDragActive ? "Drop" : "Upload"}
+            {isDragActive ? t("common.drop") : t("common.upload")}
           </span>
         </div>
       )}

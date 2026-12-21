@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Heart, Eye, Star } from "lucide-react";
+import { Heart, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore, CartItem } from "@/store/cartStore";
 import { toast } from "sonner";
@@ -15,7 +15,7 @@ import { QuantitySelector } from "./QuantitySelector";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
-import { ColorVariant, Product } from "@/types";
+import { Product } from "@/types";
 import { optimizeImage } from "@/lib/imageUrl";
 
 interface ProductCardProps {
@@ -106,7 +106,7 @@ export function ProductCard({ product, variant = "default", hideActions = false,
           {isOutOfStock && (
             <div className="absolute inset-0 bg-background/20 backdrop-blur-[2px] z-20 flex items-center justify-center">
               <div className="bg-background/90 text-foreground px-6 py-3 text-[10px] uppercase tracking-[0.4em] font-bold border border-border shadow-2xl text-center whitespace-nowrap">
-                {t("shop.product.outOfStock")}
+                {t("common.outOfStock")}
               </div>
             </div>
           )}
@@ -119,6 +119,17 @@ export function ProductCard({ product, variant = "default", hideActions = false,
               </span>
             )}
           </div>
+
+          {variant === "wishlist" && (
+            <button
+              type="button"
+              onClick={toggleWishlist}
+              aria-label={isWishlisted ? t("shop.product.details.removeFromWishlist") : t("shop.product.details.addToWishlist")}
+              className="absolute top-3 right-3 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background hover:text-primary"
+            >
+              <Heart className={cn("h-4 w-4 transition-all", isWishlisted ? "fill-primary text-primary scale-110" : "text-foreground")} />
+            </button>
+          )}
 
           {!isOutOfStock && !isMobile && !hideActions && (
             <div className="absolute bottom-4 left-0 w-full px-4 translate-y-4 opacity-0 pointer-events-none group-hover:translate-y-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-500 z-20 flex gap-2">

@@ -24,9 +24,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const { allowed } = rateLimit(`login:${ip}:${email}`, 10, 15 * 60 * 1000);
         if (!allowed) return null;
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
-        });
+        // Exact match first; fall back to a case-insensitive one so "Name@x.com" still
+        // finds the account stored as "name@x.com" (signup lowercases emails).
+        const typedEmail = (credentials.email as string).trim();
+        const user =
+          (await prisma.user.findUnique({ where: { email: typedEmail } })) ??
+          (await prisma.user.findFirst({ where: { email: { equals: typedEmail, mode: "insensitive" } } }));
 
         if (!user || !user.password) return null;
 

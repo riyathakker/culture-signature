@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { useTranslation } from "@/context/TranslationContext";
 interface TablePaginationProps {
   currentPage: number;
   totalItems: number;
@@ -25,6 +26,7 @@ export function TablePagination({
   onPageChange,
   onPageSizeChange,
 }: TablePaginationProps) {
+  const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
   const startIdx = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
@@ -44,7 +46,7 @@ export function TablePagination({
         {/* Page size selector (optional) */}
         {onPageSizeChange && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground font-medium hidden sm:inline">Rows per page:</span>
+            <span className="text-xs text-muted-foreground font-medium hidden sm:inline">{t("common.rowsPerPage")}</span>
             <Select
               value={String(pageSize)}
               onValueChange={(val) => onPageSizeChange(Number(val))}

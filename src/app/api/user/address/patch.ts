@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
+import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   const userId = req.userId;
 
   if (!userId) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -29,9 +30,9 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     return NextResponse.json(address);
   } catch (error: any) {
     if (error?.code === "P2025") {
-      return NextResponse.json({ error: "Address not found" }, { status: 404 });
+      return NextResponse.json({ error: translate("api.addressNotFound") }, { status: 404 });
     }
     console.error("[ADDRESS_PATCH]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

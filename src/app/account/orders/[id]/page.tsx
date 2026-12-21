@@ -1,4 +1,5 @@
 "use client";
+import { orderStatusClass } from "@/utils/helper";
 
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -37,16 +38,9 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function statusClass(status: string) {
-  if (status === "DELIVERED") return "border-green-500 text-green-500 bg-green-500/5";
-  if (status === "PENDING") return "border-amber-500 text-amber-500 bg-amber-500/5";
-  if (status === "CANCELLED") return "border-destructive text-destructive bg-destructive/5";
-  return "border-primary text-primary bg-primary/5";
-}
-
 export default function OrderDetailPage() {
   const { id } = useParams();
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
   const { t } = useTranslation();
@@ -100,7 +94,7 @@ export default function OrderDetailPage() {
             <h2 className="text-3xl font-heading">{t("account.orders.orderDetails")}</h2>
             <p className="muted-italic">{t("account.orders.orderDetailsSubtitle")}</p>
           </div>
-          <Badge variant="outline" className={cn("text-sm font-bold uppercase tracking-widest px-4 py-2 w-fit", statusClass(order.status))}>
+          <Badge variant="outline" className={cn("text-sm font-bold uppercase tracking-widest px-4 py-2 w-fit", orderStatusClass(order.status, true))}>
             {t(`account.orders.status.${order.status.toLowerCase()}`)}
           </Badge>
         </div>
@@ -115,7 +109,7 @@ export default function OrderDetailPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-            <Hash className="w-3 h-3" /> {t("account.orders.orderId")}
+            <Hash className="w-3 h-3" /> {t("common.orderId")}
           </div>
           <p className="font-mono text-sm font-bold">#{(order.id as string).slice(-8).toUpperCase()}</p>
         </div>
@@ -129,7 +123,7 @@ export default function OrderDetailPage() {
         </div>
         <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-            <Package className="w-3 h-3" /> {t("account.orders.itemsLabel")}
+            <Package className="w-3 h-3" /> {t("common.items")}
           </div>
           <p className="text-sm font-medium">{order.items?.length || 0} {order.items?.length === 1 ? t("account.orders.itemSingular") : t("account.orders.itemPlural")}</p>
         </div>
@@ -191,28 +185,28 @@ export default function OrderDetailPage() {
           <h3 className="text-lg font-heading">{t("account.orders.priceBreakdown")}</h3>
           <div className="bg-secondary/20 rounded-sm p-6 border border-border/30 space-y-3">
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("account.orders.subtotal")}</span>
+              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("common.subtotal")}</span>
               <span>₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-sm text-primary">
                 <span className="uppercase tracking-widest text-[11px] font-bold">
-                  {t("account.orders.discount")} {(order as any).promoCode ? `(${(order as any).promoCode})` : ""}
+                  {t("common.discount")} {(order as any).promoCode ? `(${(order as any).promoCode})` : ""}
                 </span>
                 <span className="font-bold">-₹{discount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("account.orders.shipping")}</span>
+              <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("common.shipping")}</span>
               {shipping === 0 ? (
-                <span className="text-primary font-bold text-[11px] uppercase tracking-widest">{t("account.orders.shippingFree")}</span>
+                <span className="text-primary font-bold text-[11px] uppercase tracking-widest">{t("common.free")}</span>
               ) : (
                 <span>₹{shipping}</span>
               )}
             </div>
             <Separator className="bg-border/40" />
             <div className="flex justify-between font-heading text-lg text-primary">
-              <span>{t("account.orders.total")}</span>
+              <span>{t("common.total")}</span>
               <span>₹{order.totalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
             </div>
           </div>

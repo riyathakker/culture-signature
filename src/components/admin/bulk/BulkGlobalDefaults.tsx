@@ -62,7 +62,7 @@ export function BulkGlobalDefaults({
           />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-spaced-bold">{t("admin.products.bulk.labels.category")}</Label>
+          <Label className="text-spaced-bold">{t("common.category")}</Label>
           <Select
             value={globals.categoryId}
             onValueChange={(val) => val && setGlobals((g) => ({ ...g, categoryId: val }))}
@@ -106,7 +106,7 @@ export function BulkGlobalDefaults({
           />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-spaced-bold">{t("admin.products.bulk.labels.stock")}</Label>
+          <Label className="text-spaced-bold">{t("common.stock")}</Label>
           <Input
             type="number"
             placeholder={t("admin.products.bulk.placeholders.sameForAll")}

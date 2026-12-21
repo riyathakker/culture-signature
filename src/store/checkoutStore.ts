@@ -1,15 +1,6 @@
+import { INITIAL_SHIPPING_ADDRESS } from "@/constants/constants";
 import { create } from "zustand";
-
-interface ShippingAddress {
-  firstName: string;
-  lastName: string;
-  street: string;
-  city: string;
-  state: string;
-  zipCode: string;
-  country: string;
-  phone: string;
-}
+import type { ShippingAddress } from "@/types";
 
 interface CheckoutStore {
   shippingAddress: ShippingAddress;
@@ -17,22 +8,11 @@ interface CheckoutStore {
   resetCheckout: () => void;
 }
 
-const initialAddress: ShippingAddress = {
-  firstName: "",
-  lastName: "",
-  street: "",
-  city: "",
-  state: "",
-  zipCode: "",
-  country: "India",
-  phone: "",
-};
-
 export const useCheckoutStore = create<CheckoutStore>((set) => ({
-  shippingAddress: initialAddress,
+  shippingAddress: INITIAL_SHIPPING_ADDRESS,
   setShippingAddress: (address) =>
     set((state) => ({
       shippingAddress: { ...state.shippingAddress, ...address },
     })),
-  resetCheckout: () => set({ shippingAddress: initialAddress }),
+  resetCheckout: () => set({ shippingAddress: INITIAL_SHIPPING_ADDRESS }),
 }));

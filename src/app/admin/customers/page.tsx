@@ -15,7 +15,9 @@ import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 
+import { useTranslation } from "@/context/TranslationContext";
 export default function AdminCustomers() {
+  const { t } = useTranslation();
   const { customers, totalCustomers, isLoading, fetchCustomers } = useCustomerStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeRole, setActiveRole] = useState("");
@@ -45,7 +47,7 @@ export default function AdminCustomers() {
 
   const columns: Column<any>[] = [
     {
-      header: "Connoisseur",
+      header: t("admin.customers.connoisseur"),
       render: (customer) => (
         <div className="flex items-center gap-4 py-2">
           <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold text-xs">
@@ -59,7 +61,7 @@ export default function AdminCustomers() {
       ),
     },
     {
-      header: "Role",
+      header: t("admin.customers.role"),
       render: (customer) => (
         <Badge 
           variant="outline" 
@@ -73,7 +75,7 @@ export default function AdminCustomers() {
       ),
     },
     {
-      header: "Joined",
+      header: t("admin.customers.joined"),
       className: "text-muted-foreground text-xs",
       render: (customer) => format(new Date(customer.createdAt), "MMM dd, yyyy"),
     }
@@ -88,11 +90,11 @@ export default function AdminCustomers() {
         onSearchChange={setSearchQuery}
       >
         <AdminFilterDropdown 
-          label="Role"
+          label={t("admin.customers.role")}
           icon={Filter}
           options={[
-            { label: "Admin", value: "ADMIN" },
-            { label: "User", value: "USER" }
+            { label: t("common.admin"), value: "ADMIN" },
+            { label: t("common.user"), value: "USER" }
           ]}
           selectedValue={activeRole}
           onSelect={setActiveRole}
@@ -104,7 +106,7 @@ export default function AdminCustomers() {
         columns={columns}
         data={paginatedCustomers}
         isLoading={isLoading}
-        emptyMessage="No customers found matching your criteria."
+        emptyMessage={t("admin.customers.empty")}
         rowKey={(c) => c.id}
         mobileCard={(customer) => (
           <div className="bg-background border border-border/50 rounded-sm p-4 flex items-center gap-4">

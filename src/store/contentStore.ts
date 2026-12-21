@@ -1,15 +1,10 @@
 import { create } from "zustand";
-import { Exhibition, Product } from "@/types";
+import { Exhibition } from "@/types";
 import { API_ROUTES } from "@/constants/routes";
 
 interface ContentState {
-  // Public home content
-  limitedDrops: Product[];
   exhibitions: Exhibition[];
   isLoading: boolean;
-  lastFetched: number | null;
-
-  fetchContent: (force?: boolean) => Promise<void>;
 
   // Admin CRUD (exhibitions only)
   fetchExhibitions: () => Promise<void>;
@@ -19,29 +14,8 @@ interface ContentState {
 }
 
 export const useContentStore = create<ContentState>((set, get) => ({
-  limitedDrops: [],
   exhibitions: [],
   isLoading: false,
-  lastFetched: null,
-
-  fetchContent: async (force = false) => {
-    const { lastFetched, isLoading } = get();
-    if (!force && !isLoading && lastFetched && Date.now() - lastFetched < 300000) return;
-    set({ isLoading: true });
-    try {
-      const res = await fetch("/api/content");
-      if (!res.ok) throw new Error("Failed to fetch content");
-      const data = await res.json();
-      set({
-        limitedDrops: data.limitedDrops ?? [],
-        exhibitions: data.exhibitions ?? [],
-        isLoading: false,
-        lastFetched: Date.now(),
-      });
-    } catch {
-      set({ isLoading: false });
-    }
-  },
 
   fetchExhibitions: async () => {
     set({ isLoading: true });

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { timingSafeEqual } from "crypto";
 
+import { translate } from "@/lib/translate";
 function isAuthorized(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false; // fail closed if not configured
@@ -36,7 +37,7 @@ export async function GET(req: Request) {
     });
 
     // 2. Update discounts where usage limit has been reached
-    const expiredByUsage = await prisma.discount.updateMany({
+    await prisma.discount.updateMany({
       where: {
         status: "ACTIVE",
         usageLimit: {
@@ -83,6 +84,6 @@ export async function GET(req: Request) {
     });
   } catch (error) {
     console.error("[CRON_DISCOUNTS]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

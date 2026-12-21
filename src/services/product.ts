@@ -5,7 +5,7 @@ export class ProductService {
   static async getAllAdmin(params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }): Promise<Product[] | { items: Product[]; total: number }> {
     const queryParams = params ? new URLSearchParams(
       Object.entries(params)
-        .filter(([_, v]) => v !== undefined && v !== "")
+        .filter(([, v]) => v !== undefined && v !== "")
         .map(([k, v]) => [k, String(v)])
     ).toString() : "";
     return api<Product[] | { items: Product[]; total: number }>({

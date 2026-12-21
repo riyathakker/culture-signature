@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 
+import { translate } from "@/lib/translate";
 export default async function handler() {
   const session = await auth();
   if (!session || (session.user as { role?: string }).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
   try {
@@ -16,6 +17,6 @@ export default async function handler() {
     return NextResponse.json({ total, notified, pending: total - notified });
   } catch (e) {
     console.error("[/api/admin/notify/launch GET]", e);
-    return NextResponse.json({ error: "Failed to load waitlist stats." }, { status: 500 });
+    return NextResponse.json({ error: translate("api.failedToLoadWaitlistStats") }, { status: 500 });
   }
 }

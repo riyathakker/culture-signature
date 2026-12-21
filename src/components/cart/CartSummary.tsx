@@ -1,5 +1,7 @@
 "use client";
+import { loadRazorpayScript } from "@/utils/helper";
 
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -17,32 +19,6 @@ import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { optimizeImage } from "@/lib/imageUrl";
-
-const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
-
-// Inject the Razorpay checkout script once and resolve when it's ready.
-function loadRazorpayScript(): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (typeof window !== "undefined" && window.Razorpay) return resolve();
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${RAZORPAY_SCRIPT_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", () => resolve());
-      existing.addEventListener("error", () => reject(new Error("Failed to load payment gateway")));
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = RAZORPAY_SCRIPT_SRC;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load payment gateway"));
-    document.body.appendChild(script);
-  });
-}
-
-// --- WhatsApp fallback -------------------------------------------------------
-// If the Razorpay payment fails or is cancelled, we offer to place the order
-// as PENDING and continue the conversation (and payment) over WhatsApp
-// instead of losing the sale outright.
-const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -150,7 +126,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           order_id: razorpay_order_id,
           amount,
           currency,
-          name: "Culture Signature",
+          name: t("common.brandName"),
           description: t("cart.summary.title"),
           prefill: {
             name: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
@@ -193,6 +169,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      toast.success(t("cart.summary.messages.orderPlaced"));
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
     } catch (error: any) {
@@ -228,6 +205,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      toast.success(t("cart.summary.messages.orderPlaced"));
     } catch (error: any) {
       console.error("WhatsApp fallback error:", error);
       toast.error(error.message || t("cart.summary.messages.orderError"));
@@ -240,8 +218,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const discountValue = getDiscountAmount();
   const netAmount = subtotal - discountValue;
 
-  const shippingThreshold = 2000;
-  const shippingCost = (netAmount > 0 && netAmount >= shippingThreshold) ? 0 : 100;
+  const shippingCost = (netAmount > 0 && netAmount >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_COST;
 
   const total = netAmount + shippingCost;
 
@@ -296,9 +273,9 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         )}
 
         <div className="flex justify-between text-sm uppercase tracking-widest">
-          <span className="text-muted-foreground">{t("cart.summary.shipping")}</span>
+          <span className="text-muted-foreground">{t("common.shipping")}</span>
           {shippingCost === 0 ? (
-            <span className="text-primary font-bold">{t("cart.summary.shippingComplimentary")}</span>
+            <span className="text-primary font-bold">{t("common.free")}</span>
           ) : (
             <span className="font-medium">₹{shippingCost.toLocaleString()}</span>
           )}
@@ -330,7 +307,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 variant="outline"
                 className="h-11 px-6 uppercase tracking-widest text-[10px] border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground transition-all duration-500"
               >
-                {t("cart.summary.remove")}
+                {t("common.remove")}
               </Button>
             ) : (
               <Button
@@ -339,7 +316,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 variant="outline"
                 className="h-11 px-6 uppercase tracking-widest text-[10px] border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500"
               >
-                {isApplying ? <Loader2 className="w-3 h-3 animate-spin" /> : t("cart.summary.apply")}
+                {isApplying ? <Loader2 className="w-3 h-3 animate-spin" /> : t("common.apply")}
               </Button>
             )}
           </div>
@@ -378,7 +355,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         {!isAdmin && (
           <p className="text-[10px] text-center text-muted-foreground uppercase tracking-widest leading-relaxed mt-2 px-4">
             {variant === "cart"
-              ? t("cart.summary.footerNote", { threshold: shippingThreshold.toLocaleString() })
+              ? t("cart.summary.footerNote", { threshold: FREE_SHIPPING_THRESHOLD.toLocaleString() })
               : t("cart.summary.footerNoteCheckout")}
           </p>
         )}
@@ -441,7 +418,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         title={t("cart.summary.whatsappFallback.title")}
         description={t("cart.summary.whatsappFallback.description")}
         confirmText={t("cart.summary.whatsappFallback.confirm")}
-        cancelText={t("cart.summary.whatsappFallback.cancel")}
+        cancelText={t("common.tryAgain")}
         isLoading={isWhatsAppFallbackLoading}
       />
     </div>

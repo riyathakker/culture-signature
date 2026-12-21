@@ -3,10 +3,8 @@ import prisma from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { getHomeSections, getShopPage } from "@/lib/catalog";
 
+import { translate } from "@/lib/translate";
 const toNumberOrNull = (v: string | null) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
-
-// Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
-const NEW_ARRIVALS_LIMIT = 12;
 
 export default async function handler(req: NextRequest & { userEmail?: string }) {
   const { searchParams } = new URL(req.url);
@@ -67,11 +65,12 @@ export default async function handler(req: NextRequest & { userEmail?: string })
       inStock: searchParams.get("inStock") === "true",
       hasDiscount: searchParams.get("hasDiscount") === "true",
       sort: searchParams.get("sort") || "newest",
+      maxTotal: toNumberOrNull(searchParams.get("maxTotal")),
     });
 
     return NextResponse.json(result);
   } catch (error) {
     console.error("[PRODUCTS_GET]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: translate("api.internalServerError") }, { status: 500 });
   }
 }

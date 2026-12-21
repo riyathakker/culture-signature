@@ -1,28 +1,10 @@
 "use client";
+import { getDeliveryDays, addBusinessDays } from "@/utils/helper";
 
+import { PINCODE_STORAGE_KEY } from "@/constants/constants";
 import { useState, useRef } from "react";
 import { MapPin, ChevronDown, ChevronUp, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { useTranslation } from "@/context/TranslationContext";
-
-const PINCODE_KEY = "cs_last_pincode";
-
-function getDeliveryDays(pin: string): number {
-  const first = parseInt(pin[0], 10);
-  // Metro zones (1,2,4,6) → faster; remote (7,8,9) → slower
-  if ([1, 2, 4, 6].includes(first)) return 3;
-  if ([3, 5].includes(first)) return 4;
-  return 6;
-}
-
-function addBusinessDays(days: number): string {
-  const d = new Date();
-  let added = 0;
-  while (added < days) {
-    d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) added++;
-  }
-  return d.toLocaleDateString("en-IN", { weekday: "short", month: "short", day: "numeric" });
-}
 
 type Status = "idle" | "loading" | "ok" | "error";
 
@@ -36,7 +18,7 @@ export function PincodeChecker() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState(() =>
-    typeof window !== "undefined" ? localStorage.getItem(PINCODE_KEY) ?? "" : ""
+    typeof window !== "undefined" ? localStorage.getItem(PINCODE_STORAGE_KEY) ?? "" : ""
   );
   const [status, setStatus] = useState<Status>("idle");
   const [result, setResult] = useState<Result | null>(null);
@@ -63,7 +45,7 @@ export function PincodeChecker() {
       const by = addBusinessDays(days);
       setResult({ pin, days, by });
       setStatus("ok");
-      localStorage.setItem(PINCODE_KEY, pin);
+      localStorage.setItem(PINCODE_STORAGE_KEY, pin);
     }, 600);
   };
 
