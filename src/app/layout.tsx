@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/constants/constants";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -33,8 +34,6 @@ export const viewport: Viewport = {
   // pinch-zoom).
   viewportFit: "cover",
 };
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

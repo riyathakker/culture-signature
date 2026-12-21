@@ -1,4 +1,5 @@
-import { ApiError, NETWORK_ERROR, SERVER_ERROR, SESSION_EXPIRED } from "@/lib/errors";
+import { NETWORK_ERROR, SERVER_ERROR, SESSION_EXPIRED } from "@/constants/constants";
+import { ApiError } from "@/lib/errors";
 import { handleSessionExpired } from "@/lib/sessionExpiry";
 
 import { translate } from "@/lib/translate";

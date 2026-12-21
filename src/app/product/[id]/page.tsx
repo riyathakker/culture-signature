@@ -1,9 +1,9 @@
+import { SITE_URL } from "@/constants/constants";
 import type { Metadata } from "next";
 import { getProductById, getRelatedProducts } from "@/lib/catalog";
 import { ProductPageClient } from "./ProductPageClient";
 
 import { translate } from "@/lib/translate";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
 
 export async function generateMetadata({
   params,

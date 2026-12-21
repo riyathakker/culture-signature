@@ -1,5 +1,7 @@
 "use client";
+import { shuffle } from "@/utils/helper";
 
+import { HERO_FLOAT_COUNT, HERO_IMAGE_POOL, HERO_SLOTS } from "@/constants/constants";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,46 +12,14 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
-const HERO_IMAGE_POOL = [
-  "/hero/hero_image1.png",
-  "/hero/hero_image2.png",
-  "/hero/hero_image3.png",
-  "/hero/hero_image5.png",
-  "/hero/hero_image6.png",
-  "/hero/hero_image7.png",
-  "/hero/hero_image8.png",
-  "/hero/hero_image9.png",
-  "/hero/hero_image10.png",
-  "/hero/hero_image11.png",
-  "/hero/hero_image12.png",
-];
-
-const FLOAT_COUNT = 4;
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-const SLOTS = [
-  { position: "top-2 left-0 sm:left-4 lg:left-16 xl:left-24 2xl:left-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "-rotate-6", sequence: 0 },
-  { position: "top-0 right-0 sm:right-4 lg:right-16 xl:right-24 2xl:right-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "rotate-6", sequence: 1 },
-  { position: "bottom-0 left-4 sm:left-12 lg:left-28 xl:left-40 2xl:left-60", size: "w-32 h-44 sm:w-40 sm:h-56 lg:w-48 lg:h-64 xl:w-56 xl:h-72 2xl:w-64 2xl:h-80", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
-  { position: "bottom-2 right-2 sm:right-16 lg:right-32 xl:right-44 2xl:right-64", size: "w-32 h-44 sm:w-36 sm:h-48 lg:w-44 lg:h-60 xl:w-52 xl:h-72 2xl:w-60 2xl:h-80", rotate: "-rotate-3", sequence: 2 },
-];
-
 export function HeroSection() {
   const { t } = useTranslation();
-  const [images, setImages] = useState(() => HERO_IMAGE_POOL.slice(0, FLOAT_COUNT));
+  const [images, setImages] = useState(() => HERO_IMAGE_POOL.slice(0, HERO_FLOAT_COUNT));
 
   useEffect(() => {
     let cancelled = false;
     Promise.resolve().then(() => {
-      if (!cancelled) setImages(shuffle(HERO_IMAGE_POOL).slice(0, FLOAT_COUNT));
+      if (!cancelled) setImages(shuffle(HERO_IMAGE_POOL).slice(0, HERO_FLOAT_COUNT));
     });
     return () => { cancelled = true; };
   }, []);
@@ -63,7 +33,7 @@ export function HeroSection() {
       />
       <div className="relative flex h-[calc(100vh-100px)] items-center justify-center md:h-[calc(100vh-115px)]">
         {images.map((src, i) => {
-          const slot = SLOTS[i];
+          const slot = HERO_SLOTS[i];
           return (
             <motion.div
               key={src}

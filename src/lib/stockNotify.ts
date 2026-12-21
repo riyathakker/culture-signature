@@ -1,10 +1,6 @@
+import { SITE_URL, STOCK_NOTIFY_BATCH_SIZE } from "@/constants/constants";
 import prisma from "@/lib/prisma";
 import { sendBackInStock } from "@/lib/email";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
-const SEND_BATCH_SIZE = 5;
-
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Email everyone waiting on a product that has just come back in stock.
@@ -30,9 +26,9 @@ export async function notifyBackInStock(productId: string) {
     const productUrl = `${SITE_URL}/product/${product.id}`;
     const price = product.price - (product.discount || 0);
 
-    for (let i = 0; i < waiting.length; i += SEND_BATCH_SIZE) {
+    for (let i = 0; i < waiting.length; i += STOCK_NOTIFY_BATCH_SIZE) {
       await Promise.all(
-        waiting.slice(i, i + SEND_BATCH_SIZE).map(async (n) => {
+        waiting.slice(i, i + STOCK_NOTIFY_BATCH_SIZE).map(async (n) => {
           const claimed = await prisma.stockNotification.updateMany({
             where: { id: n.id, notifiedAt: null },
             data: { notifiedAt: new Date() },

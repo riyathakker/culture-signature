@@ -1,6 +1,6 @@
+import { SESSION_EXPIRED } from "@/constants/constants";
 import { signOut } from "next-auth/react";
 import { toast } from "sonner";
-import { SESSION_EXPIRED } from "@/lib/errors";
 
 let handling = false;
 

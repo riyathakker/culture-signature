@@ -1,4 +1,5 @@
 "use client";
+import { orderStatusClass } from "@/utils/helper";
 
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -35,13 +36,6 @@ function StarRow({ rating }: { rating: number }) {
       <span className="ml-1 text-[11px] font-bold text-primary tabular-nums">{rating.toFixed(1)}</span>
     </div>
   );
-}
-
-function statusClass(status: string) {
-  if (status === "DELIVERED") return "border-green-500 text-green-500 bg-green-500/5";
-  if (status === "PENDING") return "border-amber-500 text-amber-500 bg-amber-500/5";
-  if (status === "CANCELLED") return "border-destructive text-destructive bg-destructive/5";
-  return "border-primary text-primary bg-primary/5";
 }
 
 export default function OrderDetailPage() {
@@ -100,7 +94,7 @@ export default function OrderDetailPage() {
             <h2 className="text-3xl font-heading">{t("account.orders.orderDetails")}</h2>
             <p className="muted-italic">{t("account.orders.orderDetailsSubtitle")}</p>
           </div>
-          <Badge variant="outline" className={cn("text-sm font-bold uppercase tracking-widest px-4 py-2 w-fit", statusClass(order.status))}>
+          <Badge variant="outline" className={cn("text-sm font-bold uppercase tracking-widest px-4 py-2 w-fit", orderStatusClass(order.status, true))}>
             {t(`account.orders.status.${order.status.toLowerCase()}`)}
           </Badge>
         </div>

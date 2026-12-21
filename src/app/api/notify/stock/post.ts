@@ -1,7 +1,7 @@
+import { EMAIL_RE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
-import { EMAIL_RE } from "@/lib/stockNotify";
 
 import { translate } from "@/lib/translate";
 /**

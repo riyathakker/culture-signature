@@ -1,5 +1,7 @@
 "use client";
+import { loadRazorpayScript } from "@/utils/helper";
 
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -17,32 +19,6 @@ import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { optimizeImage } from "@/lib/imageUrl";
-
-const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
-
-// Inject the Razorpay checkout script once and resolve when it's ready.
-function loadRazorpayScript(): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (typeof window !== "undefined" && window.Razorpay) return resolve();
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${RAZORPAY_SCRIPT_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", () => resolve());
-      existing.addEventListener("error", () => reject(new Error("Failed to load payment gateway")));
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = RAZORPAY_SCRIPT_SRC;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load payment gateway"));
-    document.body.appendChild(script);
-  });
-}
-
-// --- WhatsApp fallback -------------------------------------------------------
-// If the Razorpay payment fails or is cancelled, we offer to place the order
-// as PENDING and continue the conversation (and payment) over WhatsApp
-// instead of losing the sale outright.
-const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -242,8 +218,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const discountValue = getDiscountAmount();
   const netAmount = subtotal - discountValue;
 
-  const shippingThreshold = 2000;
-  const shippingCost = (netAmount > 0 && netAmount >= shippingThreshold) ? 0 : 100;
+  const shippingCost = (netAmount > 0 && netAmount >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_COST;
 
   const total = netAmount + shippingCost;
 
@@ -380,7 +355,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         {!isAdmin && (
           <p className="text-[10px] text-center text-muted-foreground uppercase tracking-widest leading-relaxed mt-2 px-4">
             {variant === "cart"
-              ? t("cart.summary.footerNote", { threshold: shippingThreshold.toLocaleString() })
+              ? t("cart.summary.footerNote", { threshold: FREE_SHIPPING_THRESHOLD.toLocaleString() })
               : t("cart.summary.footerNoteCheckout")}
           </p>
         )}

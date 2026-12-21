@@ -1,4 +1,5 @@
 "use client";
+import { orderStatusClass } from "@/utils/helper";
 
 import { useState } from "react";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -11,13 +12,6 @@ import { ImageLightbox } from "@/components/common/ImageLightbox";
 import Link from "next/link";
 import { useTranslation } from "@/context/TranslationContext";
 import { optimizeImage } from "@/lib/imageUrl";
-
-function statusClass(status: string) {
-  if (status === "DELIVERED") return "border-green-500 text-green-500";
-  if (status === "PENDING") return "border-amber-500 text-amber-500";
-  if (status === "CANCELLED") return "border-destructive text-destructive";
-  return "border-primary text-primary";
-}
 
 function OrderItems({ order }: { order: any }) {
   const { t } = useTranslation();
@@ -68,7 +62,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
             <Link href={href} className="text-xs font-bold font-mono hover:text-primary transition-colors">
               #{order.id.slice(-8).toUpperCase()}
             </Link>
-            <Badge variant="outline" className={cn("text-[9px] font-bold uppercase tracking-widest h-5", statusClass(order.status))}>
+            <Badge variant="outline" className={cn("text-[9px] font-bold uppercase tracking-widest h-5", orderStatusClass(order.status))}>
               {t(`account.orders.status.${order.status.toLowerCase()}`)}
             </Badge>
           </div>
@@ -140,7 +134,7 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
           {new Date(order.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
         </TableCell>
         <TableCell>
-          <Badge variant="outline" className={statusClass(order.status)}>{t(`account.orders.status.${order.status.toLowerCase()}`)}</Badge>
+          <Badge variant="outline" className={orderStatusClass(order.status)}>{t(`account.orders.status.${order.status.toLowerCase()}`)}</Badge>
         </TableCell>
         <TableCell className="text-right font-medium">₹{order.totalPrice.toLocaleString()}</TableCell>
         <TableCell className="text-right">

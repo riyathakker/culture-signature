@@ -1,20 +1,10 @@
 "use client";
 
+import { CELEB_IMAGES } from "@/constants/constants";
 import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useTranslation } from "@/context/TranslationContext";
-
-const DEFAULT_IMAGES = [
-  "/celebs/celeb-1.jpg",
-  "/celebs/celeb-2.jpg",
-  "/celebs/celeb-3.jpg",
-  "/celebs/celeb-4.jpg",
-  "/celebs/celeb-5.jpg",
-  "/celebs/celeb-6.jpg",
-  "/celebs/celeb-7.jpg",
-  "/celebs/celeb-8.jpg",
-];
 
 // Manual drag + JS auto-scroll — used on every screen size, not just PWA.
 
@@ -120,7 +110,7 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
 export function CelebSpotting() {
   const { t } = useTranslation();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const images = DEFAULT_IMAGES;
+  const images = CELEB_IMAGES;
 
   return (
     <>

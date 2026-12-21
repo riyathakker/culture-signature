@@ -1,16 +1,11 @@
+import { AMOUNT_TOLERANCE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { invalidateCatalog } from "@/lib/catalog";
 import { sendOrderConfirmation } from "@/lib/email";
 import { PaymentService } from "@/services/payment.service";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
-import {
-  resolveOrderLines,
-  isDiscountUsable,
-  computeOrderTotals,
-  AMOUNT_TOLERANCE,
-  type RequestedItem,
-} from "@/lib/orderPricing";
+import { resolveOrderLines, isDiscountUsable, computeOrderTotals, type RequestedItem } from "@/lib/orderPricing";
 
 import { translate } from "@/lib/translate";
 // If a logged-in customer has no saved addresses yet, save the address they

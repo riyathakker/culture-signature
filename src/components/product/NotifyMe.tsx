@@ -1,5 +1,6 @@
 "use client";
 
+import { EMAIL_RE, STOCK_NOTIFY_CHANGE_EVENT } from "@/constants/constants";
 import { useState, useSyncExternalStore } from "react";
 import { Bell, BellRing } from "lucide-react";
 import { toast } from "sonner";
@@ -9,16 +10,14 @@ import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/context/TranslationContext";
 import { NotifyService } from "@/services/notify";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const storageKey = (productId: string) => `stock_notify_${productId}`;
-const CHANGE_EVENT = "stock-notify-change";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE_EVENT, onChange);
+  window.addEventListener(STOCK_NOTIFY_CHANGE_EVENT, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener(STOCK_NOTIFY_CHANGE_EVENT, onChange);
   };
 }
 
@@ -57,7 +56,7 @@ export function NotifyMe({ productId }: { productId: string }) {
         return;
       }
       localStorage.setItem(storageKey(productId), target);
-      window.dispatchEvent(new Event(CHANGE_EVENT));
+      window.dispatchEvent(new Event(STOCK_NOTIFY_CHANGE_EVENT));
       toast.success(t("shop.product.details.notify.success"));
     } catch (error) {
       toast.error(error instanceof Error && error.message ? error.message : t("shop.product.details.notify.error"));

@@ -1,9 +1,9 @@
+import { EMAIL_RE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendWaitlistWelcome } from "@/lib/email";
 
 import { translate } from "@/lib/translate";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req: NextRequest) {
   try {

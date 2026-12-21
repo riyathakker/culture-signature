@@ -1,6 +1,5 @@
+import { SITE_URL } from "@/constants/constants";
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {

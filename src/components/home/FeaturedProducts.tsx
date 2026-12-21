@@ -1,5 +1,6 @@
 "use client";
 
+import { DOUBLE_CLICK_WINDOW_MS, FEATURED_CARD_VARIANTS, FEATURED_DISPLAY_LIMIT, FEATURED_PAGE_SIZE } from "@/constants/constants";
 import { useEffect, useRef, useState } from "react";
 
 import Link from "next/link";
@@ -18,20 +19,6 @@ import { optimizeImage } from "@/lib/imageUrl";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 import type { Product } from "@/types";
 import { toast } from "sonner";
-
-const DISPLAY_LIMIT = 25;
-// 2 satellites per side, per page.
-const PAGE_SIZE = 4;
-
-const DOUBLE_CLICK_WINDOW_MS = 280;
-
-// Cards slide in from the direction of travel and the previous page's cards
-// slide out the opposite way — same stagger on enter and exit so nothing pops.
-const cardVariants = {
-  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
-  center: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -24 : 24 }),
-};
 
 function MiniProductCard({
   product,
@@ -175,13 +162,13 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
     return null;
   }
 
-  const products = featuredProducts.slice(0, DISPLAY_LIMIT);
+  const products = featuredProducts.slice(0, FEATURED_DISPLAY_LIMIT);
   const hero = products.find((p) => p.id === selectedId) ?? products[0];
   const satellites = products.filter((p) => p.id !== hero?.id);
 
-  const totalPages = Math.max(1, Math.ceil(satellites.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(satellites.length / FEATURED_PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
-  const pageItems = satellites.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const pageItems = satellites.slice(safePage * FEATURED_PAGE_SIZE, safePage * FEATURED_PAGE_SIZE + FEATURED_PAGE_SIZE);
   const satelliteLeft = pageItems.slice(0, 2);
   const satelliteRight = pageItems.slice(2, 4);
 
@@ -320,7 +307,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
                         key={product.id}
                         className="shrink-0"
                         custom={direction}
-                        variants={cardVariants}
+                        variants={FEATURED_CARD_VARIANTS}
                         initial="enter"
                         animate="center"
                         exit="exit"
@@ -342,7 +329,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
                         key={product.id}
                         className="shrink-0"
                         custom={direction}
-                        variants={cardVariants}
+                        variants={FEATURED_CARD_VARIANTS}
                         initial="enter"
                         animate="center"
                         exit="exit"

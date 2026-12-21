@@ -1,49 +1,13 @@
 "use client";
 
+import { PWA_ACCOUNT_TABS, PWA_ADMIN_TABS, PWA_MAIN_TABS } from "@/constants/constants";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  Home, Sparkles, LayoutGrid, ShoppingBag, User,
-  Package, ChevronLeft,
-  LayoutDashboard,
-  Users,
-  Tag,
-  Star,
-  Edit,
-  FolderOpen,
-} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
 import { useSession } from "next-auth/react";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
-
-const mainTabs = [
-  { labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home },
-  { labelKey: "pwa.newIn", href: ROUTES.NEW_ARRIVALS, icon: Sparkles },
-  { labelKey: "nav.links.collections", href: ROUTES.COLLECTIONS, icon: LayoutGrid },
-  { labelKey: "nav.links.bag", href: ROUTES.SHOPPING_BAG, icon: ShoppingBag, showBadge: true },
-  { labelKey: "nav.account.label", href: ROUTES.ACCOUNT.DASHBOARD, icon: User, authRequired: true },
-
-];
-
-const accountTabs = [
-  { labelKey: "common.back", href: ROUTES.HOME, icon: ChevronLeft, isBack: true },
-  { labelKey: "nav.account.label", href: ROUTES.ACCOUNT.DASHBOARD, icon: User },
-  { labelKey: "admin.sidebar.orders", href: ROUTES.ACCOUNT.ORDERS, icon: Package },
-];
-
-const adminTabs = [
-  { labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home, isBack: true },
-  { labelKey: "common.products", href: ROUTES.ADMIN.PRODUCTS, icon: Package },
-  { labelKey: "admin.sidebar.discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
-  { labelKey: "admin.sidebar.orders", href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
-  { labelKey: "common.categories", href: ROUTES.ADMIN.CATEGORIES, icon: FolderOpen },
-  { labelKey: "admin.sidebar.content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
-  { labelKey: "admin.sidebar.customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
-  { labelKey: "common.reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
-  { labelKey: "admin.sidebar.overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
-]
 
 interface NavTabProps {
   label: string;
@@ -106,11 +70,11 @@ export function PWABottomNav() {
   const isOnAdmin = pathname.startsWith("/admin");
 
   // Bag tab only for signed-in shoppers — hidden for guests and admins.
-  const visibleMainTabs = mainTabs.filter((tab) =>
+  const visibleMainTabs = PWA_MAIN_TABS.filter((tab) =>
     tab.labelKey === "nav.links.bag" ? isLoggedIn && !isAdmin : true
   );
 
-  const tabs = (isAdmin && isOnAdmin) ? adminTabs : (isLoggedIn && isOnAccount) ? accountTabs : visibleMainTabs;
+  const tabs = (isAdmin && isOnAdmin) ? PWA_ADMIN_TABS : (isLoggedIn && isOnAccount) ? PWA_ACCOUNT_TABS : visibleMainTabs;
 
   return (
     <nav

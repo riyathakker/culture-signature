@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/utils/helper";
 
 import {
   Filter,
@@ -77,14 +78,6 @@ export default function AdminOrders() {
       status: activeStatus,
     });
   }, [currentPage, pageSize, debouncedQuery, activeStatus, fetchOrders]);
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
 
   const columns: Column<any>[] = [
     {

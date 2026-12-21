@@ -1,8 +1,9 @@
+import { WAITLIST_DISCOUNT_PERCENT } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { sendLaunchAnnouncement } from "@/lib/email";
-import { ensureWaitlistCoupon, WAITLIST_DISCOUNT_PERCENT } from "@/lib/waitlistCoupon";
+import { ensureWaitlistCoupon } from "@/lib/waitlistCoupon";
 
 import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest) {

@@ -1,12 +1,9 @@
+import { FRESHNESS_TTL_MS } from "@/constants/constants";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { translate } from "@/lib/translate";
-// Short-lived cache of the per-user freshness check so we don't hit the DB on
-// every authenticated API request (a logged-in page load fires several). A
-// revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
-const FRESHNESS_TTL_MS = 60 * 1000;
 const freshnessCache = new Map<string, { ok: boolean; role: string | null; checkedAt: number }>();
 
 async function isSessionFresh(userId: string, sessionRole: string | undefined): Promise<boolean> {

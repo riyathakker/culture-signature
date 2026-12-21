@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import { en, Translations } from "../locales/en";
 import { translate } from "@/lib/translate";
 
 type Locale = "en"; // Add more as needed
@@ -13,10 +12,6 @@ interface TranslationContextType {
 }
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
-
-const translations: Record<Locale, Translations> = {
-  en,
-};
 
 export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocale] = useState<Locale>("en");

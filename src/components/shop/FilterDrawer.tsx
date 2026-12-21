@@ -1,4 +1,5 @@
 "use client";
+import { DEFAULT_PRICE_MAX } from "@/constants/constants";
 
 import { useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
@@ -33,7 +34,7 @@ export function FilterDrawer(props: FilterDrawerProps) {
     (props.activeCategoryIds?.length ?? 0) +
     (props.inStockOnly ? 1 : 0) +
     (props.hasDiscountOnly ? 1 : 0) +
-    ((props.priceRange?.[0] ?? 0) > 0 || (props.priceRange?.[1] ?? props.maxPrice ?? 100000) < (props.maxPrice ?? 100000) ? 1 : 0);
+    ((props.priceRange?.[0] ?? 0) > 0 || (props.priceRange?.[1] ?? props.maxPrice ?? DEFAULT_PRICE_MAX) < (props.maxPrice ?? DEFAULT_PRICE_MAX) ? 1 : 0);
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { WAITLIST_LAUNCH_ENDPOINT } from "@/constants/constants";
 import { useCallback, useEffect, useState } from "react";
 import { Send, Users, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,8 +10,6 @@ import { toast } from "sonner";
 import { useTranslation } from "@/context/TranslationContext";
 type Stats = { total: number; notified: number; pending: number };
 
-const ENDPOINT = "/api/admin/notify/launch";
-
 export function WaitlistLaunch() {
   const { t } = useTranslation();
   const [stats, setStats] = useState<Stats | null>(null);
@@ -19,7 +18,7 @@ export function WaitlistLaunch() {
 
   const loadStats = useCallback(async () => {
     try {
-      const res = await fetch(ENDPOINT);
+      const res = await fetch(WAITLIST_LAUNCH_ENDPOINT);
       if (res.ok) setStats(await res.json());
     } catch {
       /* stats are non-critical on the overview — stay silent */
@@ -35,7 +34,7 @@ export function WaitlistLaunch() {
     setConfirmOpen(false);
     setSending(true);
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      const res = await fetch(WAITLIST_LAUNCH_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t("admin.waitlist.sendFailed"));
       toast.success(

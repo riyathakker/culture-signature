@@ -1,3 +1,4 @@
+import { UPLOAD_ALLOWED_TYPES, UPLOAD_MAX_FILE_BYTES } from "@/constants/constants";
 import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
 import crypto from "crypto";
@@ -6,9 +7,6 @@ import { auth } from "@/auth";
 import { translate } from "@/lib/translate";
 // Simple in-memory cache for upload deduplication
 const uploadCache = new Map<string, string>();
-
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
-const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
 
 export async function POST(req: Request) {
   const session = await auth();
@@ -24,11 +22,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: translate("api.noFileUploaded") }, { status: 400 });
     }
 
-    if (!ALLOWED_TYPES.has(file.type)) {
+    if (!UPLOAD_ALLOWED_TYPES.has(file.type)) {
       return NextResponse.json({ error: translate("api.onlyJpegPngWebpGifOr") }, { status: 400 });
     }
 
-    if (file.size > MAX_FILE_BYTES) {
+    if (file.size > UPLOAD_MAX_FILE_BYTES) {
       return NextResponse.json({ error: translate("api.fileExceedsThe8mbSizeLimit") }, { status: 400 });
     }
 

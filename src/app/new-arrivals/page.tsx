@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_PRICE_MAX, NEW_ARRIVALS_LIMIT, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
@@ -12,10 +13,6 @@ import { useProductStore } from "@/store/productStore";
 import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { useTranslation } from "@/context/TranslationContext";
-
-const DEFAULT_PRICE_MAX = 100000;
-const PAGE_SIZE = 12;
-const MAX_NEW_ARRIVALS = 12;
 
 export default function NewArrivalsPage() {
   const { t } = useTranslation();
@@ -50,13 +47,13 @@ export default function NewArrivalsPage() {
     inStock: inStockOnly,
     hasDiscount: hasDiscountOnly,
     sort: sortBy,
-    maxTotal: MAX_NEW_ARRIVALS,
+    maxTotal: NEW_ARRIVALS_LIMIT,
   };
 
   // Reload page 1 whenever the filters change (and on first mount).
   const filtersKey = JSON.stringify(filters);
   useEffect(() => {
-    loadShopProducts(JSON.parse(filtersKey), PAGE_SIZE);
+    loadShopProducts(JSON.parse(filtersKey), SHOP_PAGE_SIZE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtersKey]);
 
@@ -139,7 +136,7 @@ export default function NewArrivalsPage() {
             <ShopLoadMore
               shown={shopProducts.length}
               total={shopTotal}
-              pageSize={PAGE_SIZE}
+              pageSize={SHOP_PAGE_SIZE}
               hasMore={shopHasMore}
               loading={shopLoadingMore}
               onLoadMore={loadMoreShopProducts}

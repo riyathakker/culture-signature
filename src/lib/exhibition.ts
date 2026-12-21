@@ -1,10 +1,5 @@
+import { startOfDay } from "@/utils/helper";
 import type { ExhibitionStatus } from "@/types";
-
-const startOfDay = (d: string | Date) => {
-  const x = new Date(d);
-  x.setHours(0, 0, 0, 0);
-  return x.getTime();
-};
 
 export function parsePlace(location?: string | null): { name?: string; city?: string } {
   const raw = (location ?? "").trim();

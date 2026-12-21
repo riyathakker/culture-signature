@@ -1,17 +1,9 @@
 "use client";
 
-import { ClipboardList, CreditCard, Truck, PackageCheck, XCircle } from "lucide-react";
+import { ORDER_STATUS_FLOW, ORDER_TRACKER_STEPS } from "@/constants/constants";
+import { XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
-
-const STEPS = [
-  { status: "PENDING",   labelKey: "account.orders.tracker.placed",    icon: ClipboardList },
-  { status: "PAID",      labelKey: "account.orders.tracker.paid",      icon: CreditCard },
-  { status: "SHIPPED",   labelKey: "account.orders.status.shipped",   icon: Truck },
-  { status: "DELIVERED", labelKey: "account.orders.status.delivered", icon: PackageCheck },
-];
-
-const ORDER = ["PENDING", "PAID", "SHIPPED", "DELIVERED"];
 
 interface Props {
   status: string;
@@ -34,7 +26,7 @@ export function OrderTracker({ status, createdAt }: Props) {
     );
   }
 
-  const activeIdx = ORDER.indexOf(status);
+  const activeIdx = ORDER_STATUS_FLOW.indexOf(status);
 
   return (
     <div className="py-5 px-1">
@@ -43,16 +35,16 @@ export function OrderTracker({ status, createdAt }: Props) {
         <div className="absolute top-[18px] left-0 right-0 h-[2px] bg-border/40 -z-0" />
         <div
           className="absolute top-[18px] left-0 h-[2px] bg-primary transition-all duration-700 -z-0"
-          style={{ width: activeIdx === 0 ? "0%" : `${(activeIdx / (STEPS.length - 1)) * 100}%` }}
+          style={{ width: activeIdx === 0 ? "0%" : `${(activeIdx / (ORDER_TRACKER_STEPS.length - 1)) * 100}%` }}
         />
 
-        {STEPS.map((step, i) => {
+        {ORDER_TRACKER_STEPS.map((step, i) => {
           const done = i < activeIdx;
           const active = i === activeIdx;
           const Icon = step.icon;
 
           return (
-            <div key={step.status} className="flex flex-col items-center gap-2 z-10" style={{ width: `${100 / STEPS.length}%` }}>
+            <div key={step.status} className="flex flex-col items-center gap-2 z-10" style={{ width: `${100 / ORDER_TRACKER_STEPS.length}%` }}>
               {/* Circle */}
               <div className={cn(
                 "w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-500",

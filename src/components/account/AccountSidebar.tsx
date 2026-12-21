@@ -1,27 +1,15 @@
 "use client";
 
+import { ACCOUNT_HOME_NAV_ITEM, ACCOUNT_NAV_ITEMS } from "@/constants/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import {
-  User,
-  ShoppingBag,
-  LogOut,
-  ChevronRight,
-  Home
-} from "lucide-react";
+import { LogOut, ChevronRight } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import { useState } from "react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
-
-const navItems = [
-  { id: "overview", labelKey: "common.myAccount", href: "/account", icon: User },
-  { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: ShoppingBag },
-];
-
-const homeNavItem = { id: "home", labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home };
 
 export function AccountSidebar() {
   const { data: session } = useSession();
@@ -33,8 +21,8 @@ export function AccountSidebar() {
   // Admins only get the merged Account page (profile + danger zone) — orders
   // are a shopper-only concept.
   const filteredNavItems = isAdmin
-    ? [...navItems.filter((item) => item.id === "overview"), homeNavItem]
-    : navItems;
+    ? [...ACCOUNT_NAV_ITEMS.filter((item) => item.id === "overview"), ACCOUNT_HOME_NAV_ITEM]
+    : ACCOUNT_NAV_ITEMS;
 
   return (
     <aside className="w-full lg:w-64 space-y-8 [@media(display-mode:standalone)]:hidden">

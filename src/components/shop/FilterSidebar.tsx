@@ -1,4 +1,5 @@
 "use client";
+import { DEFAULT_PRICE_MAX } from "@/constants/constants";
 
 import { Slider } from "@/components/ui/slider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -30,9 +31,9 @@ export function FilterSidebar({
   onInStockChange,
   hasDiscountOnly = false,
   onHasDiscountChange,
-  priceRange = [0, 100000],
+  priceRange = [0, DEFAULT_PRICE_MAX],
   onPriceChange,
-  maxPrice = 100000,
+  maxPrice = DEFAULT_PRICE_MAX,
   filteredCount,
   onApply,
 }: FilterSidebarProps) {

@@ -1,11 +1,6 @@
-import { translate } from "@/lib/translate";
+import { NETWORK_ERROR } from "@/constants/constants";
 
 /** User-facing messages and helpers shared by every client-side request path. */
-
-export const NETWORK_ERROR = translate("errors.network");
-export const OFFLINE_ERROR = translate("errors.offline");
-export const SESSION_EXPIRED = translate("errors.sessionExpired");
-export const SERVER_ERROR = translate("errors.server");
 
 /** An error from our own API, carrying the HTTP status (0 = the request never reached the server). */
 export class ApiError extends Error {

@@ -155,3 +155,14 @@ export interface AdminOverview {
   recentOrders: Order[];
   lowStockProducts: Product[];
 }
+
+export interface ShippingAddress {
+  firstName: string;
+  lastName: string;
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
+  phone: string;
+}

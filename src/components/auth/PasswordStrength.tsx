@@ -1,9 +1,8 @@
 "use client";
 
-import { getPasswordStrength, MIN_PASSWORD_LENGTH } from "@/lib/passwordStrength";
+import { MIN_PASSWORD_LENGTH, PASSWORD_BAR_COLORS } from "@/constants/constants";
+import { getPasswordStrength } from "@/lib/passwordStrength";
 import { cn } from "@/lib/utils";
-
-const BAR_COLORS = ["bg-muted", "bg-destructive", "bg-amber-500", "bg-amber-400", "bg-success"];
 
 export function PasswordStrength({ password }: { password: string }) {
   const { score, label, meetsMinimum } = getPasswordStrength(password);
@@ -16,7 +15,7 @@ export function PasswordStrength({ password }: { password: string }) {
             key={i}
             className={cn(
               "h-1 flex-1 rounded-full transition-colors duration-300",
-              i <= score ? BAR_COLORS[score] : "bg-muted"
+              i <= score ? PASSWORD_BAR_COLORS[score] : "bg-muted"
             )}
           />
         ))}

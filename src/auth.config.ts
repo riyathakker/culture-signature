@@ -1,3 +1,4 @@
+import { SESSION_MAX_AGE_SECONDS } from "@/constants/constants";
 import type { NextAuthConfig } from "next-auth";
 
 
@@ -7,7 +8,7 @@ export const authConfig = {
   // valid — the API layer (nextApiHandler) re-validates role/isDeleted
   // against the DB on every request, but this bounds the page-level
   // middleware's exposure window too.
-  session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
+  session: { strategy: "jwt", maxAge: SESSION_MAX_AGE_SECONDS },
   providers: [],
   pages: {
     signIn: "/",

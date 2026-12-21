@@ -1,20 +1,17 @@
 "use client";
 
+import { EMAIL_RE, MIN_PASSWORD_LENGTH, OTP_RESEND_COOLDOWN_SECONDS, SERVER_ERROR } from "@/constants/constants";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import { useTranslation } from "@/context/TranslationContext";
 import { useCountdown } from "@/hooks/useCountdown";
-import { MIN_PASSWORD_LENGTH } from "@/lib/passwordStrength";
-import { ApiError, SERVER_ERROR, getErrorMessage } from "@/lib/errors";
+import { ApiError, getErrorMessage } from "@/lib/errors";
 import { postJson } from "@/lib/http";
 
 export type AuthView = "login" | "signup" | "forgot-password";
 type AuthField = "name" | "email" | "password" | "code";
 type AuthErrors = Partial<Record<AuthField, string>>;
-
-const RESEND_COOLDOWN = 30;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Which field a server validation message is about, so it can be shown under that field. */
 function fieldForMessage(message: string): AuthField | null {
@@ -96,7 +93,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed }: UseAuthForm
       showRejection(status, data.error || t("common.error"), "email");
       return false;
     }
-    startResend(RESEND_COOLDOWN);
+    startResend(OTP_RESEND_COOLDOWN_SECONDS);
     return true;
   };
 

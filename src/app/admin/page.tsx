@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/utils/helper";
 
 import { StatCard } from "@/components/admin/StatCard";
 import {
@@ -33,14 +34,6 @@ export default function AdminOverview() {
   useEffect(() => {
     fetchOverview();
   }, []);
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
 
   if (isLoading && !data) {
     return (

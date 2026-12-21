@@ -1,3 +1,4 @@
+import { SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
 import { Product } from "@/types";
 import { ProductService } from "@/services/product";
@@ -12,8 +13,6 @@ interface ShopFilters {
   sort?: string;
   maxTotal?: number;
 }
-
-const SHOP_PAGE_SIZE = 12;
 
 let homeSectionsPromise: Promise<void> | null = null;
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { PWA_PATH_LABELS } from "@/constants/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
@@ -10,20 +11,6 @@ import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useTranslation } from "@/context/TranslationContext";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { usePWA } from "@/hooks/usePWA";
-
-const PATH_LABELS: { prefix: string; labelKey: string }[] = [
-  { prefix: "/account/orders", labelKey: "account.orders.heading" },
-  { prefix: "/account", labelKey: "common.myAccount" },
-  { prefix: "/new-arrivals", labelKey: "nav.links.newArrivals" },
-  { prefix: "/collections", labelKey: "nav.links.collections" },
-  { prefix: "/categories", labelKey: "common.categories" },
-  { prefix: "/bag", labelKey: "pwa.titles.bag" },
-  { prefix: "/product", labelKey: "pwa.titles.product" },
-  { prefix: "/wishlist", labelKey: "pwa.titles.wishlist" },
-  { prefix: "/about-us", labelKey: "about.breadcrumb" },
-  { prefix: "/contact-us", labelKey: "pwa.titles.contact" },
-  { prefix: "/faq", labelKey: "home.faq.breadcrumb" },
-];
 
 export function PWAPageHeader() {
   const { data: session } = useSession();
@@ -40,7 +27,7 @@ export function PWAPageHeader() {
 
   const isPWA = usePWA();
   const subtitle =
-    (() => { const match = PATH_LABELS.find((p) => pathname.startsWith(p.prefix)); return match ? t(match.labelKey) : ""; })();
+    (() => { const match = PWA_PATH_LABELS.find((p) => pathname.startsWith(p.prefix)); return match ? t(match.labelKey) : ""; })();
 
   return (
     <>

@@ -1,13 +1,11 @@
+import { OTP_SEND_GENERIC_MESSAGE, OTP_TTL_MS } from "@/constants/constants";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendOtpEmail } from "@/lib/email";
-import { generateOtp, hashOtp, OTP_TTL_MS } from "@/lib/otp";
+import { generateOtp, hashOtp } from "@/lib/otp";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 import { translate } from "@/lib/translate";
-// Same generic response whether or not the email is already registered, so the
-// endpoint can't be used to enumerate accounts.
-const GENERIC = "If the email is valid, a verification code has been sent.";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -30,7 +28,7 @@ export async function POST(req: Request) {
     // Don't issue codes for emails that already have an account.
     const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
     if (existing) {
-      return NextResponse.json({ message: GENERIC });
+      return NextResponse.json({ message: OTP_SEND_GENERIC_MESSAGE });
     }
 
     const code = generateOtp();
@@ -51,7 +49,7 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({ message: GENERIC });
+    return NextResponse.json({ message: OTP_SEND_GENERIC_MESSAGE });
   } catch (error) {
     console.error("[OTP_SEND]", error);
     return NextResponse.json({ error: translate("api.failedToSendVerificationCode") }, { status: 500 });

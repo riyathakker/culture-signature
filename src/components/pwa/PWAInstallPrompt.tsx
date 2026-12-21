@@ -1,12 +1,11 @@
 "use client";
 
+import { PWA_DISMISS_KEY, PWA_DISMISS_TTL_MS } from "@/constants/constants";
 import { useEffect, useState } from "react";
 import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { useTranslation } from "@/context/TranslationContext";
-const DISMISS_KEY = "pwa_install_dismissed";
-const DISMISS_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export function PWAInstallPrompt() {
   const { t } = useTranslation();
@@ -17,8 +16,8 @@ export function PWAInstallPrompt() {
     // Already installed as PWA — hide
     if (window.matchMedia("(display-mode: standalone)").matches) return;
 
-    const dismissed = localStorage.getItem(DISMISS_KEY);
-    if (dismissed && Date.now() - Number(dismissed) < DISMISS_TTL) return;
+    const dismissed = localStorage.getItem(PWA_DISMISS_KEY);
+    if (dismissed && Date.now() - Number(dismissed) < PWA_DISMISS_TTL_MS) return;
 
     const handler = (e: Event) => {
       e.preventDefault();
@@ -41,7 +40,7 @@ export function PWAInstallPrompt() {
 
   const handleDismiss = () => {
     setVisible(false);
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    localStorage.setItem(PWA_DISMISS_KEY, String(Date.now()));
   };
 
   return (
