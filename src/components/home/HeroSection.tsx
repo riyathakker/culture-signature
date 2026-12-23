@@ -52,7 +52,7 @@ export function HeroSection() {
                 src={src}
                 alt=""
                 fill
-                sizes="(min-width:1536px) 288px, (min-width:1280px) 240px, 180px"
+                sizes="220px"
                 className="object-cover"
               />
             </motion.div>
