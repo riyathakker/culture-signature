@@ -67,7 +67,7 @@ export default function BagPage() {
                 <Heart className="w-4 h-4" /> {t("cart.page.moveToWishlist")}
               </Button>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col gap-4">
               {items.map((item) => (
                 <CartItem key={cartLineKey(item.id, item.color)} item={item} variant="page" />
               ))}
