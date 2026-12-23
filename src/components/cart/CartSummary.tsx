@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore, cartLineKey } from "@/store/cartStore";
 import { useCheckoutStore } from "@/store/checkoutStore";
-import { useAuthStore } from "@/store/authStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ShieldCheck, Lock, ArrowRight, X, Loader2, ChevronDown, TicketPercent } from "lucide-react";
 import Link from "next/link";
@@ -29,7 +28,6 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const { t } = useTranslation();
   const { items, appliedPromo, setAppliedPromo, getDiscountAmount, clearCart } = useCartStore();
   const { shippingAddress, resetCheckout } = useCheckoutStore();
-  const { openModal } = useAuthStore();
   const router = useRouter();
   const [promoCode, setPromoCode] = useState("");
   const [isApplying, setIsApplying] = useState(false);
@@ -349,7 +347,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               </Link>
             ) : (
               <Button
-                onClick={() => openModal("/bag/checkout")}
+                onClick={() => router.push(`${ROUTES.AUTH.LOGIN}?callbackUrl=${encodeURIComponent("/bag/checkout")}`)}
                 className="w-full h-12 uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20"
               >
                 {t("cart.summary.signInToCheckout")} <ArrowRight className="ml-2 w-4 h-4" />
