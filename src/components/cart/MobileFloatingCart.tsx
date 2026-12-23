@@ -24,7 +24,7 @@ export function MobileFloatingCart() {
     const handleScroll = () => {
       setIsBackToTopVisible(window.pageYOffset > 400);
 
-      // The footer is the same dark maroon as this button — once it's in
+      // The footer is the same dark maroon as this button - once it's in
       // view, switch to a light tint so it stays visible.
       const footer = document.querySelector("footer");
       setIsOverFooter(footer ? footer.getBoundingClientRect().top < window.innerHeight : false);

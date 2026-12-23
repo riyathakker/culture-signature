@@ -58,6 +58,11 @@ export const navigationLinks = [
 // revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
 export const FRESHNESS_TTL_MS = 60 * 1000;
 
+// Global per-IP API limits, enforced in apiHandler (fixed window).
+export const API_RATE_WINDOW_MS = 60 * 1000;
+export const API_RATE_LIMIT_READ = 120; // GET/HEAD per window
+export const API_RATE_LIMIT_WRITE = 30; // POST/PUT/PATCH/DELETE per window
+
 /**
  * Cached, read-only access to the public catalogue.
  *
@@ -94,7 +99,7 @@ export const FEATURED_DISPLAY_LIMIT = 25;
 export const DOUBLE_CLICK_WINDOW_MS = 280;
 
 // Cards slide in from the direction of travel and the previous page's cards
-// slide out the opposite way — same stagger on enter and exit so nothing pops.
+// slide out the opposite way - same stagger on enter and exit so nothing pops.
 export const FEATURED_CARD_VARIANTS = {
   enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
   center: { opacity: 1, x: 0 },
@@ -171,7 +176,7 @@ export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export const OTP_MAX_ATTEMPTS = 5;
 
-// Mirrors the display math in cartStore/CartSummary — this file is the
+// Mirrors the display math in cartStore/CartSummary - this file is the
 // server-trusted source of truth; client numbers are never used to price an order.
 export const FREE_SHIPPING_THRESHOLD = 2000;
 

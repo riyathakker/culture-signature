@@ -130,7 +130,7 @@ export function LocationSelector({
           {errors?.state && <p className="text-xs text-destructive">{errors.state}</p>}
         </div>
 
-        {/* City — always a dropdown; disabled until a state is chosen. */}
+        {/* City - always a dropdown; disabled until a state is chosen. */}
         <div className="space-y-2">
           <Label className={labelClassName}>{t("common.location.city")}</Label>
           <div className="relative">

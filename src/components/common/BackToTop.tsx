@@ -20,7 +20,7 @@ export function BackToTop() {
       // Show button when page is scrolled down more than 400px
       setIsVisible(window.pageYOffset > 400);
 
-      // The footer is the same dark maroon as the button — once it's in
+      // The footer is the same dark maroon as the button - once it's in
       // view, switch the button to a light tint so it stays visible.
       const footer = document.querySelector("footer");
       setIsOverFooter(footer ? footer.getBoundingClientRect().top < window.innerHeight : false);

@@ -27,13 +27,13 @@ interface UseAuthFormOptions {
   view: AuthView;
   /** Runs after a successful sign-in (and after signup's automatic sign-in). */
   onSignedIn: () => Promise<void> | void;
-  /** Signup worked but the automatic sign-in didn't — send the user to the login form. */
+  /** Signup worked but the automatic sign-in didn't - send the user to the login form. */
   onAutoLoginFailed: () => void;
   /** The one-time token from the reset email; only used by the "reset-password" view. */
   resetToken?: string | null;
   /** Which surface this form is on, so the reset email links back to the same one. */
   source?: "dialog" | "page";
-  /** The password was changed — send the user to the sign-in form. */
+  /** The password was changed - send the user to the sign-in form. */
   onPasswordReset?: () => void;
 }
 

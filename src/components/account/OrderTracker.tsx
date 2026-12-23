@@ -31,7 +31,7 @@ export function OrderTracker({ status, createdAt }: Props) {
   return (
     <div className="py-5 px-1">
       <div className="relative flex items-start justify-between">
-        {/* Progress line — sits behind the step circles */}
+        {/* Progress line - sits behind the step circles */}
         <div className="absolute top-[18px] left-0 right-0 h-[2px] bg-border/40 -z-0" />
         <div
           className="absolute top-[18px] left-0 h-[2px] bg-primary transition-all duration-700 -z-0"

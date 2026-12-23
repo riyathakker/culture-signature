@@ -13,7 +13,7 @@ export function PWAInstallPrompt() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Already installed as PWA — hide
+    // Already installed as PWA - hide
     if (window.matchMedia("(display-mode: standalone)").matches) return;
 
     const dismissed = localStorage.getItem(PWA_DISMISS_KEY);

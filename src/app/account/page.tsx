@@ -145,7 +145,7 @@ export default function AccountPage() {
           <div className="grid-split text-sm">
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("common.fullName")}</p>
-              <p>{session?.user?.name || "—"}</p>
+              <p>{session?.user?.name || "-"}</p>
             </div>
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("common.emailAddress")}</p>
@@ -153,7 +153,7 @@ export default function AccountPage() {
             </div>
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("account.settings.mobileNumber")}</p>
-              <p>{(session?.user as any)?.mobileNo || "—"}</p>
+              <p>{(session?.user as any)?.mobileNo || "-"}</p>
             </div>
           </div>
         )}

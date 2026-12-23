@@ -66,7 +66,7 @@ export function ShareDialog({ open, onOpenChange, productName, productImage }: S
       label: t("social.whatsapp"),
       icon: WhatsAppIcon,
       color: "hover:bg-[#25D366]/10 hover:text-[#25D366] hover:border-[#25D366]/30",
-      href: `https://wa.me/?text=${encodeURIComponent(`${text} — ${url}`)}`,
+      href: `https://wa.me/?text=${encodeURIComponent(`${text} - ${url}`)}`,
     },
     {
       label: "X",

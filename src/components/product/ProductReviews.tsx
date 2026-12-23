@@ -81,7 +81,7 @@ export function ProductReviews({ productName = "this product" }: ProductReviewsP
         : 0,
   }));
 
-  // Hide the whole section while loading and when the product has no reviews —
+  // Hide the whole section while loading and when the product has no reviews -
   // the Customer Reviews block only renders once there is at least one review.
   if (isLoading) return null;
   if (reviews.length === 0) return null;

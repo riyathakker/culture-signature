@@ -70,7 +70,7 @@ export async function POST(req: Request) {
       },
     });
 
-    // Code consumed — remove it so it can't be reused.
+    // Code consumed - remove it so it can't be reused.
     await prisma.emailOtp.delete({ where: { email: normalizedEmail } }).catch(() => {});
 
     return NextResponse.json(

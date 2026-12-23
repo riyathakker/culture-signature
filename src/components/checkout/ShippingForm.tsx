@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import dynamic from "next/dynamic";
 
-// The location picker pulls in the (large) country-state-city dataset — load it
+// The location picker pulls in the (large) country-state-city dataset - load it
 // lazily so it never blocks the rest of the checkout form from rendering.
 const LocationSelector = dynamic(
   () => import("@/components/common/LocationSelector").then((m) => m.LocationSelector),

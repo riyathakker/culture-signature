@@ -43,7 +43,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
     await get().fetchWishlist(true);
   },
 
-  // Local-only clear (used on logout) — never touches the server wishlist.
+  // Local-only clear (used on logout) - never touches the server wishlist.
   clearLocalWishlist: () => set({ items: [] }),
 
   fetchWishlist: async (force = false) => {

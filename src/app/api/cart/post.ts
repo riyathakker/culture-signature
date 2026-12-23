@@ -38,7 +38,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   });
 
   // Cap the resulting quantity to available stock instead of rejecting, so the
-  // cart can never exceed stock — e.g. a stale guest cart (saved with an older,
+  // cart can never exceed stock - e.g. a stale guest cart (saved with an older,
   // higher stock figure) replayed on login is clamped rather than dropped.
   const desiredQuantity = (existingCartItem?.quantity || 0) + (quantity || 1);
   const newQuantity = Math.min(desiredQuantity, stock);

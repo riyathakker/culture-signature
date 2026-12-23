@@ -66,7 +66,7 @@ export function PincodeChecker() {
           <span className="text-xs uppercase tracking-widest font-bold">{t("shop.product.details.pincode.check")}</span>
           {result && status === "ok" && !open && (
             <span className="text-[10px] text-muted-foreground font-normal normal-case tracking-normal">
-              — {t("shop.product.details.pincode.summary", { pin: result.pin, date: result.by })}
+              - {t("shop.product.details.pincode.summary", { pin: result.pin, date: result.by })}
             </span>
           )}
         </div>
@@ -114,7 +114,7 @@ export function PincodeChecker() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-green-600 flex-shrink-0 mt-0.5" />
                 <p>
                   <span className="text-green-700 font-bold">{t("shop.product.details.pincode.available")}</span>
-                  {" — "}{t("shop.product.details.pincode.estimatedBy")}{" "}
+                  {" - "}{t("shop.product.details.pincode.estimatedBy")}{" "}
                   <span className="font-bold">{result.by}</span>
                   <span className="text-muted-foreground"> {t("shop.product.details.pincode.businessDays", { count: result.days })}</span>
                 </p>

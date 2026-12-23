@@ -62,7 +62,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     await get().fetchCart(true);
   },
 
-  // Local-only clear (used on logout) — never touches the server cart.
+  // Local-only clear (used on logout) - never touches the server cart.
   clearLocalCart: () => set({ items: [], appliedPromo: null }),
 
   fetchCart: async (force = false) => {

@@ -177,7 +177,7 @@ export function BulkProductRow({
               </p>
             </div>
 
-            {/* Colors section — tabs, one editor visible at a time */}
+            {/* Colors section - tabs, one editor visible at a time */}
             <div className="px-4 pb-4 space-y-3 border-t border-inherit pt-4">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <Switch

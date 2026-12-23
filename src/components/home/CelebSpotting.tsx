@@ -6,7 +6,7 @@ import Image from "next/image";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { useTranslation } from "@/context/TranslationContext";
 
-// Manual drag + JS auto-scroll — used on every screen size, not just PWA.
+// Manual drag + JS auto-scroll - used on every screen size, not just PWA.
 
 function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string) => void }) {
   const { t } = useTranslation();

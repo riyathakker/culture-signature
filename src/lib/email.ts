@@ -15,7 +15,7 @@ type SendArgs = {
 // Returns true only if the email was actually accepted by the provider.
 async function send({ to, subject, html }: SendArgs): Promise<boolean> {
   if (!resend) {
-    console.warn(`[email] RESEND_API_KEY not set — skipping email "${subject}"`);
+    console.warn(`[email] RESEND_API_KEY not set - skipping email "${subject}"`);
     return false;
   }
   try {
@@ -220,7 +220,7 @@ const TIMELINE = ["Ordered", "Paid", "Shipped", "Delivered"];
 const STATUS_STEP: Record<string, number> = { PENDING: 0, PAID: 1, SHIPPED: 2, DELIVERED: 3 };
 const STATUS_NOTE: Record<string, string> = {
   PENDING: "We've received your order and will confirm payment shortly.",
-  PAID: "Payment received — we're preparing your order.",
+  PAID: "Payment received - we're preparing your order.",
   SHIPPED: "Your parcel is on its way to you.",
   DELIVERED: "Your order has been delivered. We hope you love it!",
   CANCELLED: "Your order has been cancelled. If you didn't ask for this, or paid already, please get in touch and we'll sort it out.",
@@ -310,7 +310,7 @@ type InquiryLike = {
 export async function sendContactInquiry(inquiry: InquiryLike) {
   await send({
     to: ADMIN_EMAIL,
-    subject: `New enquiry${inquiry.subject ? `: ${inquiry.subject}` : ""} — from ${inquiry.name}`,
+    subject: `New enquiry${inquiry.subject ? `: ${inquiry.subject}` : ""} - from ${inquiry.name}`,
     html: layout(
       "New contact enquiry",
       `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:${C.text};">

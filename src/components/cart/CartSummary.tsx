@@ -74,7 +74,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
   const buildWhatsAppOrderMessage = () => {
     const lines = items.map((item, idx) =>
-      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} — ₹${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
     );
     return [
       "Hi Culture Signature! ✨ I'd like to place the following order:",

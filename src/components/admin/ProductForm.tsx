@@ -266,7 +266,7 @@ export function ProductForm({ productId }: ProductFormProps) {
               <p className="text-xs text-muted-foreground italic">{t("admin.products.colors.enableHint")}</p>
             ) : (
             <>
-            {/* Tabs — one per color, plus an add button */}
+            {/* Tabs - one per color, plus an add button */}
             <div className="flex items-center gap-2 flex-wrap">
               {formData.colors.map((color, i) => {
                 const isActive = i === Math.min(activeColorIdx, formData.colors.length - 1);

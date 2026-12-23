@@ -36,7 +36,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       return NextResponse.json({ error: translate("api.productNotFound2") }, { status: 404 });
     }
 
-    // Already available — no need to wait; let the page tell the shopper.
+    // Already available - no need to wait; let the page tell the shopper.
     if (product.stock > 0) {
       return NextResponse.json({ ok: true, inStock: true }, { status: 200 });
     }

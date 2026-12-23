@@ -11,7 +11,7 @@ export function invalidateCatalog() {
   try {
     revalidateTag(CATALOG_TAG, { expire: 0 });
   } catch (error) {
-    // Never fail a write because the cache purge failed — entries still expire on their own.
+    // Never fail a write because the cache purge failed - entries still expire on their own.
     console.error("[CATALOG_INVALIDATE]", error);
   }
 }

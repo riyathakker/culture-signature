@@ -40,7 +40,7 @@ export function FilterSidebar({
   const { t } = useTranslation();
   const { categories, fetchCategories } = useCategoryStore();
 
-  // Draft state — user edits these; only flushed to parent on Apply
+  // Draft state - user edits these; only flushed to parent on Apply
   const [draftCategoryIds, setDraftCategoryIds] = useState<string[]>(activeCategoryIds);
   const [draftInStock, setDraftInStock] = useState(inStockOnly);
   const [draftDiscount, setDraftDiscount] = useState(hasDiscountOnly);

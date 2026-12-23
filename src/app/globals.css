@@ -185,16 +185,16 @@
   }
 }
 
-/* PWA app (standalone) only — these app-like transforms must NOT apply to the
+/* PWA app (standalone) only - these app-like transforms must NOT apply to the
    mobile web browser, which renders the standard responsive web layout. */
 @media (display-mode: standalone) and (max-width: 1023px) {
-  /* PWA section padding — compact */
+  /* PWA section padding - compact */
   .pwa-section {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
   }
 
-  /* CelebSpotting — smaller images in PWA */
+  /* CelebSpotting - smaller images in PWA */
   .pwa-celeb-card {
     width: 140px !important;
     height: 210px !important;

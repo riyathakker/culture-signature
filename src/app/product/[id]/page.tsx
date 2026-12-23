@@ -20,7 +20,7 @@ export async function generateMetadata({
   const title = product.name; // root layout adds " | Culture Signature"
   const description =
     product.description?.slice(0, 160) ||
-    `Shop ${product.name} from Culture Signature — luxury jewellery.`;
+    `Shop ${product.name} from Culture Signature - luxury jewellery.`;
   const url = `${SITE_URL}/product/${product.id}`;
   const images = product.images?.length ? product.images : undefined;
 

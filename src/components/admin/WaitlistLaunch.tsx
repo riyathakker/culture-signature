@@ -21,7 +21,7 @@ export function WaitlistLaunch() {
       const res = await fetch(WAITLIST_LAUNCH_ENDPOINT);
       if (res.ok) setStats(await res.json());
     } catch {
-      /* stats are non-critical on the overview — stay silent */
+      /* stats are non-critical on the overview - stay silent */
     }
   }, []);
 
