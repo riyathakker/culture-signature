@@ -68,3 +68,10 @@ All user-visible strings go through `useTranslation()` → `t("dot.separated.key
 
 ### Admin panel
 Lives at `/admin/*`. Has its own sidebar layout and is completely hidden from the PWA bottom nav. Admin users see a stripped-down storefront (no cart/wishlist/bag tab).
+
+## Rules (always follow)
+
+- **Commits:** keep messages short (one concise line). Never add `Co-Authored-By` or any other attribution/co-author text, in commits or PR descriptions.
+- **Comments:** no long or unnecessary comments, and no line-by-line commentary. Comment only when the "why" is non-obvious, in one short line.
+- **Dead code:** remove unused code, imports, variables, and commented-out blocks whenever you touch a file.
+- **Static text:** put every user-visible static string in `src/locales/en.ts` and read it via `t("dot.separated.key")`. No hardcoded text in components.
