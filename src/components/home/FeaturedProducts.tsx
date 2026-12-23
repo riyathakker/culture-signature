@@ -201,12 +201,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
   };
 
   return (
-    <section className="relative pb-6 md:pb-8 pwa-section bg-background">
-      {/* Melts this section's background into the one below instead of a hard cut. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-b from-transparent to-section-tint"
-      />
+    <section className="relative pb-6 md:pb-8 pwa-section section-tint">
       <Container>
         <div className="section-card bg-primary text-primary-foreground relative overflow-hidden">
           {isLoading ? (

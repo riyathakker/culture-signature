@@ -105,7 +105,6 @@ function Scroller({ images, onSelect }: { images: string[]; onSelect: (s: string
   );
 }
 
-// ── Root export ───────────────────────────────────────────────────────────────
 
 export function CelebSpotting() {
   const { t } = useTranslation();
@@ -114,7 +113,7 @@ export function CelebSpotting() {
 
   return (
     <>
-      <section className="section-tint pwa-section overflow-hidden">
+      <section className="relative bg-background pwa-section overflow-hidden py-6 md:py-8">
         <SectionTitle
           title={t("home.celebSpotting.title")}
           subtitle={t("home.celebSpotting.subtitle")}
@@ -122,6 +121,10 @@ export function CelebSpotting() {
         />
 
         <Scroller images={images} onSelect={setSelectedImage} />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-14 bg-gradient-to-b from-transparent to-section-tint"
+        />
       </section>
 
       {selectedImage && (

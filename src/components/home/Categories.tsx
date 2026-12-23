@@ -81,7 +81,7 @@ export function Categories({ initialCategories }: { initialCategories?: Category
   }
 
   return (
-    <section className="section-tint pwa-section pt-18 md:pt-26">
+    <section className="section-tint pwa-section pt-4 md:pt-6">
       <Container>
         <div className="section-card bg-background overflow-hidden">
           <div className="flex flex-col items-center md:flex-row md:items-center gap-4 lg:gap-8">
