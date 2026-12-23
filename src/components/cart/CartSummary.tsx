@@ -290,7 +290,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       {/* Coupon Section - Cart and Checkout */}
       {(variant === "cart" || (variant === "checkout" && !appliedPromo)) && (
-        <div className="rounded-lg bg-section-tint border-t border-border/20">
+        <div className="rounded-lg bg-section-tint border-t border-border/20 mb-3! md:mb-4!">
           <button
             type="button"
             onClick={() => setPromoOpen((o) => !o)}
@@ -360,7 +360,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               className="w-full h-12 uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20"
             >
               {isFinalizing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-              {t("cart.summary.finalizeAcquisition")} <ArrowRight className="ml-2 w-4 h-4" />
+              {t("cart.summary.finalizeAcquisition")} <span aria-hidden className="mx-2">•</span> ₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           )
         )}

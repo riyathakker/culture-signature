@@ -654,7 +654,7 @@ export const en = {
           firstName: "John",
           lastName: "Doe",
           street: "123 Luxury Lane",
-          phone: "+91 9876543210",
+          phone: "9876543210",
         },
         validation: {
           firstName: "First name is required",
@@ -784,9 +784,8 @@ export const en = {
       shipping: {
         title: "Shipping Information",
         useSavedAddress: "Use Saved Address",
-        curatedAddresses: "Your Curated Addresses",
         default: "DEFAULT",
-        phone: "Phone Number (For Delivery Updates)",
+        phone: "Phone Number",
         placeholders: {
           firstName: "Riya",
           lastName: "Sharma",
@@ -803,7 +802,6 @@ export const en = {
         continueExploring: "Continue Exploring",
         breadcrumb: "Success",
       },
-      returnToBag: "Return to Bag",
       title: "Checkout",
     },
     stockLimit: "Only {count} {items} available in stock.",
