@@ -112,7 +112,7 @@ export default function AdminReviews() {
           ) : (
             <div className="w-9 h-9 rounded-sm bg-secondary/30 shrink-0" />
           )}
-          <span className="text-xs font-medium truncate max-w-[140px]">{r.product?.name || "—"}</span>
+          <span className="text-xs font-medium truncate max-w-[140px]">{r.product?.name || "-"}</span>
         </div>
       ),
     },
@@ -173,7 +173,7 @@ export default function AdminReviews() {
 
   const avgRating = reviews.length
     ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
-    : "—";
+    : "-";
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
@@ -219,7 +219,7 @@ export default function AdminReviews() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate">{r.product?.name || "—"}</p>
+                  <p className="text-xs font-semibold truncate">{r.product?.name || "-"}</p>
                   <p className="text-[10px] text-muted-foreground">{r.user?.name || t("common.anonymous")}</p>
                 </div>
               </div>

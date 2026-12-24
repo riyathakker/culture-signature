@@ -33,7 +33,7 @@ export class PaymentService {
    * Verifies a completed Razorpay checkout. First checks the HMAC signature
    * the client received (proves authenticity), then fetches the payment
    * server-side to confirm it was actually captured and to read the
-   * authoritative amount — never trust client-sent amount/status.
+   * authoritative amount - never trust client-sent amount/status.
    */
   static async verifyPayment(params: {
     orderId: string;

@@ -231,7 +231,7 @@ export const en = {
       confirmDescription: "This emails the launch announcement with a personal 10% coupon to {count} {subscribers} who haven't been notified yet. This cannot be undone.",
       confirmButton: "Send now",
       sent: "Launch email sent to {count} {subscribers}.",
-      someFailed: "{count} failed — try again to retry.",
+      someFailed: "{count} failed - try again to retry.",
       sendFailed: "Failed to send.",
       sendError: "Failed to send launch emails.",
     },
@@ -356,7 +356,7 @@ export const en = {
     },
     content: {
       addButton: "Add Exhibition",
-      empty: "No exhibitions yet — add your first event",
+      empty: "No exhibitions yet - add your first event",
       messages: {
         deleted: "Exhibition deleted",
         deleteError: "Failed to delete",
@@ -376,7 +376,7 @@ export const en = {
           images: "Images",
         },
         placeholders: {
-          title: "e.g., Summer Lookbook Shoot — Jaipur",
+          title: "e.g., Summer Lookbook Shoot - Jaipur",
           description: "Tell people about this event...",
           location: "Paste a Google Maps link",
         },
@@ -453,7 +453,7 @@ export const en = {
         plural: "colors",
         defaultName: "Color {n}",
         empty: "No color variants added. Click \"Add\" to create one with its own images. Price is shared across all colors.",
-        pick: "Pick color — name auto-fills",
+        pick: "Pick color - name auto-fills",
         second: "Second color",
         removeSecond: "Remove second color",
         addSecond: "Add a second color (two-tone)",
@@ -472,7 +472,7 @@ export const en = {
           categoryRequired: "Category *",
           priceRequired: "Price (₹) *",
           discountShort: "Disc (₹)",
-          poolImageAssign: "Click to assign — max 4 per product",
+          poolImageAssign: "Click to assign - max 4 per product",
         },
         placeholders: {
           sameForAll: "Same for all",
@@ -486,7 +486,7 @@ export const en = {
           description: "Upload all your product images here at once, then assign them to individual products below.",
           dropzoneActive: "Drop images here",
           dropzoneInactive: "Click or drag to upload multiple images",
-          dropzoneNote: "JPEG, PNG, WebP — no limit",
+          dropzoneNote: "JPEG, PNG, WebP - no limit",
           tabPool: "From Pool",
           tabDirect: "Upload Direct",
           emptyPool: "No images in pool yet. Upload images to the pool above, then select them here.",
@@ -654,7 +654,7 @@ export const en = {
           firstName: "John",
           lastName: "Doe",
           street: "123 Luxury Lane",
-          phone: "+91 9876543210",
+          phone: "9876543210",
         },
         validation: {
           firstName: "First name is required",
@@ -734,7 +734,7 @@ export const en = {
       emptyDescription: "Discover our latest collections and find the piece that speaks to your legacy.",
       browseCollection: "Browse Collection",
       continueShopping: "Continue Shopping",
-      moveToWishlist: "Move all to Wishlist",
+      moveToWishlist: "Move all",
     },
     summary: {
       signInToCheckout: "Sign In to Checkout",
@@ -747,10 +747,13 @@ export const en = {
       title: "Order Summary",
       reviewTitle: "Order Review",
       qty: "Qty: {count}",
-      subtotal: "Value (incl. GST)",
+      subtotal: "Subtotal",
       total: "Total Amount",
       finalTotal: "Final Total",
       promotionalCode: "Promotional Discount",
+      secureCheckout: "Secure checkout",
+      addPromoCode: "Add a promo code",
+      inclusiveOfTaxes: "Inclusive of all taxes",
       codePlaceholder: "ENTER CODE",
       proceedToCheckout: "Proceed to Checkout",
       finalizeAcquisition: "Place Order",
@@ -781,9 +784,8 @@ export const en = {
       shipping: {
         title: "Shipping Information",
         useSavedAddress: "Use Saved Address",
-        curatedAddresses: "Your Curated Addresses",
         default: "DEFAULT",
-        phone: "Phone Number (For Delivery Updates)",
+        phone: "Phone Number",
         placeholders: {
           firstName: "Riya",
           lastName: "Sharma",
@@ -800,7 +802,6 @@ export const en = {
         continueExploring: "Continue Exploring",
         breadcrumb: "Success",
       },
-      returnToBag: "Return to Bag",
       title: "Checkout",
     },
     stockLimit: "Only {count} {items} available in stock.",
@@ -850,7 +851,7 @@ export const en = {
     celebSpotting: {
       title: "Celeb Spotting",
       subtitle: "Spotted in Culture Signature",
-      fullscreenAlt: "Fullscreen view"
+      viewOnInstagram: "View on Instagram"
     },
     faq: {
       title: "Common Inquiries",
@@ -931,7 +932,7 @@ export const en = {
           notifyMe: "Notify me when available",
           sending: "Saving…",
           emailPlaceholder: "Your email address",
-          nowAvailable: "Good news — this piece is available again. Refresh the page to order it.",
+          nowAvailable: "Good news - this piece is available again. Refresh the page to order it.",
           confirmation: "We'll email {email} as soon as it's back in stock.",
           error: "Could not save your request. Please try again.",
         },
@@ -1176,12 +1177,12 @@ export const en = {
     refund: {
       breadcrumb: "Return & Refund Policy",
       title: "Return & Refund",
-      subtitle: "Every piece is inspected before it leaves us — here's what happens if something isn't right.",
+      subtitle: "Every piece is inspected before it leaves us - here's what happens if something isn't right.",
       sections: {
         commitment: { title: "1. Our Policy", content: "At Culture Signature, all sales are final. We do not offer returns, refunds, or exchanges for change of mind, sizing preferences, or general dissatisfaction. Each piece is quality-checked before dispatch. The only exception is outlined below." },
         eligibility: { title: "2. Eligibility for Exchange", intro: "An exchange is offered only if your order arrives damaged, defective, or with an item missing - due to an error on our part. To qualify:", items: ["You must report the issue within 48 hours of delivery, along with photos or a video of the item received.", "The item must be unused, unworn, and in its original packaging with all tags intact.", "The issue must be a manufacturing or dispatch error on our part, not damage occurring after delivery."] },
         nonReturnable: { title: "3. What We Offer", content: "If your claim is approved, we will exchange the item for the same product in the same design. We do not offer refunds, store credit, or exchanges for a different product. Custom-designed pieces and personalized engravings are not eligible for exchange under any circumstance." },
-        process: { title: "4. Exchange Process", intro: "Once you report an issue with supporting evidence:", items: ["Our team will review the claim within 2-3 business days.", "If approved, we will arrange pickup of the item and dispatch its replacement at no extra cost.", "If the claim is not approved - for example, damage after delivery, normal wear, or a change of mind — the order will not be eligible for exchange."] },
+        process: { title: "4. Exchange Process", intro: "Once you report an issue with supporting evidence:", items: ["Our team will review the claim within 2-3 business days.", "If approved, we will arrange pickup of the item and dispatch its replacement at no extra cost.", "If the claim is not approved - for example, damage after delivery, normal wear, or a change of mind - the order will not be eligible for exchange."] },
       }
     },
     privacy: {
@@ -1245,24 +1246,24 @@ export const en = {
   seo: {
     home: {
       title: "Culture Signature by Jalpa Thakkar | Celebrating Heritage & Rarity",
-      description: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery and timeless elegance.",
+      description: "Culture Signature by Jalpa Thakkar - handcrafted antique jewellery and timeless elegance.",
     },
-    openGraphDescription: "Culture Signature by Jalpa Thakkar — handcrafted antique jewellery, timeless elegance.",
+    openGraphDescription: "Culture Signature by Jalpa Thakkar - handcrafted antique jewellery, timeless elegance.",
     descriptions: {
-      collections: "Browse the full Culture Signature collection — antique-inspired jewellery by Jalpa Thakkar. Filter by category, price and availability.",
-      categories: "Explore Culture Signature jewellery by category — necklaces, earrings, bangles and more, each piece designed by Jalpa Thakkar.",
-      newArrivals: "See the newest jewellery from Culture Signature by Jalpa Thakkar — fresh arrivals added to the collection.",
-      aboutUs: "The story behind Culture Signature — Jalpa Thakkar's vision of celebrating heritage and rarity through antique-inspired jewellery.",
+      collections: "Browse the full Culture Signature collection - antique-inspired jewellery by Jalpa Thakkar. Filter by category, price and availability.",
+      categories: "Explore Culture Signature jewellery by category - necklaces, earrings, bangles and more, each piece designed by Jalpa Thakkar.",
+      newArrivals: "See the newest jewellery from Culture Signature by Jalpa Thakkar - fresh arrivals added to the collection.",
+      aboutUs: "The story behind Culture Signature - Jalpa Thakkar's vision of celebrating heritage and rarity through antique-inspired jewellery.",
       contactUs: "Get in touch with Culture Signature for questions about orders, jewellery or custom requests. We're happy to help.",
-      faq: "Answers to common questions about Culture Signature jewellery — orders, shipping, returns, care and payments.",
+      faq: "Answers to common questions about Culture Signature jewellery - orders, shipping, returns, care and payments.",
       privacy: "How Culture Signature collects, uses and protects your personal information when you shop with us.",
       refund: "Culture Signature's return and refund policy: eligibility, how to request a return and how refunds are processed.",
-      shipping: "Shipping information for Culture Signature orders — delivery timelines, charges and order tracking.",
+      shipping: "Shipping information for Culture Signature orders - delivery timelines, charges and order tracking.",
       terms: "The terms and conditions for shopping at Culture Signature by Jalpa Thakkar, including orders, pricing and use of the site.",
       search: "Search the Culture Signature catalogue for jewellery by name, category or description.",
       login: "Sign in to your Culture Signature account to view orders, manage your wishlist and check out faster.",
       signup: "Create a Culture Signature account to save your wishlist, track orders and check out faster.",
-      category: "Shop {name} from Culture Signature by Jalpa Thakkar — antique-inspired jewellery, designed with heritage in mind.",
+      category: "Shop {name} from Culture Signature by Jalpa Thakkar - antique-inspired jewellery, designed with heritage in mind.",
     },
     productNotFound: "Product Not Found",
     notFound: {

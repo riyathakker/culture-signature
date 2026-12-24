@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import dynamic from "next/dynamic";
 
-// The location picker pulls in the (large) country-state-city dataset — load it
+// The location picker pulls in the (large) country-state-city dataset - load it
 // lazily so it never blocks the rest of the checkout form from rendering.
 const LocationSelector = dynamic(
   () => import("@/components/common/LocationSelector").then((m) => m.LocationSelector),
@@ -78,11 +78,7 @@ export function ShippingForm() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-1">
-        <div className="space-y-2">
-          <h3 className="text-2xl font-heading">{t("cart.checkout.shipping.title")}</h3>
-        </div>
-
+      <div className="flex flex-col md:flex-row md:items-end justify-end gap-4 mb-1 empty:hidden">
         {savedAddresses.length > 0 && (
           <DropdownMenu>
             <DropdownMenuTrigger>
@@ -92,7 +88,6 @@ export function ShippingForm() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72 bg-background border border-border/50 shadow-luxury p-2 z-[100]">
-              <p className="text-[9px] uppercase tracking-widest font-bold text-muted-foreground px-2 py-1.5 border-b border-border/50 mb-1">{t("cart.checkout.shipping.curatedAddresses")}</p>
               {savedAddresses.map((addr) => (
                 <DropdownMenuItem
                   key={addr.id}
@@ -103,7 +98,6 @@ export function ShippingForm() {
                   className="flex flex-col items-start gap-1 p-3 cursor-pointer hover:bg-secondary/50 rounded-sm focus:bg-secondary/50 outline-none"
                 >
                   <div className="flex items-center gap-2">
-                    <User className="w-3 h-3 opacity-40" />
                     <p className="text-[10px] font-bold uppercase tracking-wider">{addr.firstName} {addr.lastName}</p>
                   </div>
                   <p className="text-[10px] text-primary font-medium">{addr.street}</p>
@@ -117,25 +111,27 @@ export function ShippingForm() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-        <div className="space-y-2">
-          <Label htmlFor="first-name" className="text-spaced-bold opacity-60">{t("common.firstName")}</Label>
-          <Input
-            id="first-name"
-            placeholder={t("cart.checkout.shipping.placeholders.firstName")}
-            value={shippingAddress.firstName || ""}
-            onChange={handleChange}
-            className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="last-name" className="text-spaced-bold opacity-60">{t("common.lastName")}</Label>
-          <Input
-            id="last-name"
-            placeholder={t("cart.checkout.shipping.placeholders.lastName")}
-            value={shippingAddress.lastName || ""}
-            onChange={handleChange}
-            className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
-          />
+        <div className="md:col-span-2 grid grid-cols-2 gap-4 md:gap-6">
+          <div className="space-y-2">
+            <Label htmlFor="first-name" className="text-spaced-bold opacity-60">{t("common.firstName")}</Label>
+            <Input
+              id="first-name"
+              placeholder={t("cart.checkout.shipping.placeholders.firstName")}
+              value={shippingAddress.firstName || ""}
+              onChange={handleChange}
+              className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="last-name" className="text-spaced-bold opacity-60">{t("common.lastName")}</Label>
+            <Input
+              id="last-name"
+              placeholder={t("cart.checkout.shipping.placeholders.lastName")}
+              value={shippingAddress.lastName || ""}
+              onChange={handleChange}
+              className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
+            />
+          </div>
         </div>
 
         <div className="md:col-span-2 space-y-2">
@@ -160,18 +156,26 @@ export function ShippingForm() {
             onChange={(field, value) => setShippingAddress({ [field]: value })}
             labelClassName="text-spaced-bold opacity-60"
             allowedCountries={["India"]}
+            hideCountry // country field hidden for now; fixed to India
           />
         </div>
 
         <div className="md:col-span-2 space-y-2">
           <Label htmlFor="phone" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.phone")}</Label>
-          <Input
-            id="phone"
-            placeholder={t("cart.checkout.shipping.placeholders.phone")}
-            value={shippingAddress.phone || ""}
-            onChange={handleChange}
-            className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
-          />
+          <div className="flex h-12 items-center rounded-md border border-muted-foreground/30 bg-transparent focus-within:ring-2 focus-within:ring-primary">
+            <span className="px-4 text-sm font-medium text-muted-foreground select-none">+91</span>
+            <span aria-hidden className="h-6 w-px bg-muted-foreground/30" />
+            <input
+              id="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              placeholder={t("cart.checkout.shipping.placeholders.phone")}
+              value={(shippingAddress.phone || "").replace(/^\+91[\s-]*/, "")}
+              onChange={(e) => setShippingAddress({ phone: e.target.value.replace(/\D/g, "").slice(0, 10) })}
+              className="h-full flex-1 min-w-0 bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground/60"
+            />
+          </div>
         </div>
       </div>
     </div>

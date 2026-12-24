@@ -4,7 +4,7 @@ import path from "path";
 
 // Default share preview (WhatsApp, Instagram, iMessage, X…). Next.js attaches it as
 // og:image / twitter:image on every page that doesn't set its own (product pages use the product photo).
-export const alt = "Culture Signature by Jalpa Thakkar — luxury jewellery";
+export const alt = "Culture Signature by Jalpa Thakkar - luxury jewellery";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -35,7 +35,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   useEffect(() => {
     if (!open) return;
     const trimmed = query.trim();
-    // Nothing to fetch — the render below already hides stale results
+    // Nothing to fetch - the render below already hides stale results
     // whenever `trimmed` is empty, so no state reset is needed here.
     if (!trimmed) return;
 

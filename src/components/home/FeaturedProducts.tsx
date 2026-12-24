@@ -56,7 +56,7 @@ function MiniProductCard({
   };
 
   return (
-    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col ${className ?? ""}`}>
+    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col h-full ${className ?? ""}`}>
       <a href={`/product/${product.id}`} onClick={handleClick} className="block cursor-pointer">
         <div className="relative aspect-square rounded-lg overflow-hidden bg-secondary/30 mb-2">
           {product.images?.[0] ? (
@@ -72,7 +72,7 @@ function MiniProductCard({
           )}
         </div>
         <p className="text-sm md:text-base font-bold">₹{finalPrice.toLocaleString()}</p>
-        <p className="text-xs text-muted-foreground truncate mb-2">{product.name}</p>
+        <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{product.name}</p>
       </a>
       <div className="mt-auto flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
         {discountPercentage ? <span className="text-[10px] font-bold uppercase tracking-wide text-primary whitespace-nowrap text-center sm:text-left">
@@ -201,12 +201,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
   };
 
   return (
-    <section className="relative pb-6 md:pb-8 pwa-section bg-background">
-      {/* Melts this section's background into the one below instead of a hard cut. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-b from-transparent to-section-tint"
-      />
+    <section className="relative pb-6 md:pb-8 pwa-section section-tint">
       <Container>
         <div className="section-card bg-primary text-primary-foreground relative overflow-hidden">
           {isLoading ? (
@@ -283,15 +278,15 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
 
           {isLoading ? (
             <div className="hidden sm:block relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
-              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
-                <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
+              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-stretch gap-1 sm:gap-2">
+                <div className="flex items-stretch justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
                   <MiniProductCardSkeleton />
                   <MiniProductCardSkeleton className="hidden xl:block" />
                 </div>
 
                 <div className="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px]" />
 
-                <div className="flex items-end justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
+                <div className="flex items-stretch justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
                   <MiniProductCardSkeleton />
                   <MiniProductCardSkeleton className="hidden xl:block" />
                 </div>
@@ -299,13 +294,13 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
             </div>
           ) : (
             <div className="hidden sm:block relative z-10 h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px]">
-              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-end gap-1 sm:gap-2">
-                <div className="flex items-end justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
+              <div className="absolute inset-x-0 bottom-8 sm:bottom-10 grid grid-cols-[1fr_auto_1fr] items-stretch gap-1 sm:gap-2">
+                <div className="flex items-stretch justify-end gap-2 sm:gap-3 overflow-hidden mr-4 sm:mr-8 md:mr-12">
                   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                     {satelliteLeft.map((product, i) => (
                       <motion.div
                         key={product.id}
-                        className="shrink-0"
+                        className="shrink-0 flex"
                         custom={direction}
                         variants={FEATURED_CARD_VARIANTS}
                         initial="enter"
@@ -322,12 +317,12 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
                 {/* Spacer matching the hero's width so the side cards never sit under it. */}
                 <div className="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] xl:w-[340px]" />
 
-                <div className="flex items-end justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
+                <div className="flex items-stretch justify-start gap-2 sm:gap-3 overflow-hidden ml-4 sm:ml-8 md:ml-12">
                   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                     {satelliteRight.map((product, i) => (
                       <motion.div
                         key={product.id}
-                        className="shrink-0"
+                        className="shrink-0 flex"
                         custom={direction}
                         variants={FEATURED_CARD_VARIANTS}
                         initial="enter"

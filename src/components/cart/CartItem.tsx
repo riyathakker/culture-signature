@@ -21,7 +21,7 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
   return (
     <div className={cn(
       "flex gap-4 py-4",
-      variant === "page" ? "md:gap-8 border-b last:border-0" : "border-b border-border/50 last:border-0"
+      variant === "page" ? "p-4 md:p-6 md:gap-8 rounded-xl border border-border/60 bg-card" : "border-b border-border/50 last:border-0"
     )}>
       <div className={cn(
         "bg-secondary/30 rounded-sm overflow-hidden flex-shrink-0 relative",
@@ -74,19 +74,8 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between mt-4">
-          <QuantitySelector
-            quantity={item.quantity}
-            onUpdate={(newQty) => {
-              if (newQty === 0) {
-                removeItem(item.id, item.color);
-              } else {
-                updateQuantity(item.id, newQty, item.color);
-              }
-            }}
-            size="sm"
-          />
-          <div className="text-right">
+        <div className="flex flex-col gap-3 mt-4">
+          <div>
             <p className={cn(
               "font-medium",
               variant === "page" ? "text-lg" : "text-sm"
@@ -99,6 +88,18 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
               </p>
             )}
           </div>
+          <QuantitySelector
+            quantity={item.quantity}
+            onUpdate={(newQty) => {
+              if (newQty === 0) {
+                removeItem(item.id, item.color);
+              } else {
+                updateQuantity(item.id, newQty, item.color);
+              }
+            }}
+            size="sm"
+            className="self-start"
+          />
         </div>
       </div>
     </div>

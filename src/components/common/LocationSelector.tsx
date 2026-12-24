@@ -29,6 +29,8 @@ interface LocationSelectorProps {
   /** Restrict the country dropdown to these country names. A single entry
    *  locks the country (disabled select). */
   allowedCountries?: string[];
+  /** Hides the country field (the value is still kept by the parent). */
+  hideCountry?: boolean;
 }
 
 export function LocationSelector({
@@ -37,6 +39,7 @@ export function LocationSelector({
   errors,
   labelClassName = "text-xs font-bold uppercase tracking-widest",
   allowedCountries,
+  hideCountry = false,
 }: LocationSelectorProps) {
   const { t } = useTranslation();
   const allCountries = Country.getAllCountries();
@@ -74,24 +77,26 @@ export function LocationSelector({
   return (
     <div className="space-y-4">
       {/* Country */}
-      <div className="space-y-2">
-        <Label className={labelClassName}>{t("common.location.country")}</Label>
-        <div className="relative">
-          <select
-            className={LOCATION_SELECT_CLASS}
-            value={values.country}
-            onChange={handleCountryChange}
-            disabled={lockCountry}
-          >
-            {!lockCountry && <option value="">{t("common.location.selectCountry")}</option>}
-            {countryOptions.map((c) => (
-              <option key={c.isoCode} value={c.name}>{c.name}</option>
-            ))}
-          </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">▾</span>
+      {!hideCountry && (
+        <div className="space-y-2">
+          <Label className={labelClassName}>{t("common.location.country")}</Label>
+          <div className="relative">
+            <select
+              className={LOCATION_SELECT_CLASS}
+              value={values.country}
+              onChange={handleCountryChange}
+              disabled={lockCountry}
+            >
+              {!lockCountry && <option value="">{t("common.location.selectCountry")}</option>}
+              {countryOptions.map((c) => (
+                <option key={c.isoCode} value={c.name}>{c.name}</option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">▾</span>
+          </div>
+          {errors?.country && <p className="text-xs text-destructive">{errors.country}</p>}
         </div>
-        {errors?.country && <p className="text-xs text-destructive">{errors.country}</p>}
-      </div>
+      )}
 
       {/* State */}
       <div className="grid grid-cols-2 gap-4">
@@ -118,14 +123,14 @@ export function LocationSelector({
                 placeholder={t("common.location.enterState")}
                 value={values.state}
                 onChange={(e) => onChange("state", e.target.value)}
-                className="border-muted-foreground/20"
+                className="h-10 border-muted-foreground/20"
               />
             )}
           </div>
           {errors?.state && <p className="text-xs text-destructive">{errors.state}</p>}
         </div>
 
-        {/* City — always a dropdown; disabled until a state is chosen. */}
+        {/* City - always a dropdown; disabled until a state is chosen. */}
         <div className="space-y-2">
           <Label className={labelClassName}>{t("common.location.city")}</Label>
           <div className="relative">
@@ -155,7 +160,7 @@ export function LocationSelector({
           placeholder={t("common.location.enterZip")}
           value={values.zipCode}
           onChange={(e) => onChange("zipCode", e.target.value)}
-          className="border-muted-foreground/20"
+          className="h-10 border-muted-foreground/20"
         />
         {errors?.zipCode && <p className="text-xs text-destructive">{errors.zipCode}</p>}
       </div>

@@ -22,9 +22,6 @@ export function ProductPageClient({
   const from = searchParams.get("from");
   const { t } = useTranslation();
 
-  // The server component already fetched this product, so shape it into the
-  // view model and render immediately — no client refetch, no loading spinner
-  // on the critical path.
   const shaped = useMemo(() => {
     const data = initialProduct;
     if (!data) return null;
@@ -52,8 +49,6 @@ export function ProductPageClient({
 
   const product = shaped?.product ?? null;
   const [galleryImages, setGalleryImages] = useState<string[]>(shaped?.images ?? []);
-  // Related products are fetched on the server with the page, so they render
-  // with the first paint instead of popping in after a client request.
   const relatedProducts = initialRelated;
 
   // Reset the gallery when navigating to another product.

@@ -13,7 +13,7 @@ import { PasswordStrength } from "./PasswordStrength";
 
 interface ResetPasswordFormProps {
   form: ReturnType<typeof useAuthForm>;
-  /** The link was bad/expired — let the user ask for another. */
+  /** The link was bad/expired - let the user ask for another. */
   onRequestNewLink: () => void;
 }
 

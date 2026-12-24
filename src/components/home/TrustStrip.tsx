@@ -16,7 +16,7 @@ export function TrustStrip() {
   ];
 
   return (
-    <section className="pwa-hide section-tint py-0">
+    <section className="pwa-hide section-tint py-0 pt-27">
       <Container>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {items.map(({ icon: Icon, title, desc }, i) => (

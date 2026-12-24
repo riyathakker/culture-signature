@@ -77,7 +77,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                 alt=""
                 loading="lazy"
                 // A cached image can finish loading before this handler is
-                // attached, in which case `onLoad` never fires — catch that
+                // attached, in which case `onLoad` never fires - catch that
                 // on mount via `complete` so the skeleton doesn't get stuck.
                 ref={(el) => { if (el?.complete) markLoaded(i); }}
                 onLoad={() => markLoaded(i)}
@@ -91,7 +91,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         </div>
       )}
 
-      {/* Main image — mobile: swipe through all photos */}
+      {/* Main image - mobile: swipe through all photos */}
       <div className="md:hidden relative w-full">
         <div
           ref={scrollerRef}
@@ -129,7 +129,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         )}
       </div>
 
-      {/* Main image — desktop */}
+      {/* Main image - desktop */}
       <div className="hidden md:block relative aspect-square w-full md:w-[500px] shrink-0 bg-secondary/30 rounded-sm overflow-hidden group">
         {!loadedIndices.has(activeIndex) && <Skeleton className="absolute inset-0 rounded-none" />}
         <AnimatePresence mode="wait">

@@ -5,7 +5,7 @@ import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface RevealItemProps extends HTMLMotionProps<"div"> {
-  /** Position in the grid/list — drives the staggered delay. */
+  /** Position in the grid/list - drives the staggered delay. */
   index?: number;
   /** Per-item stagger step in seconds. */
   step?: number;

@@ -7,9 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore, cartLineKey } from "@/store/cartStore";
 import { useCheckoutStore } from "@/store/checkoutStore";
-import { useAuthStore } from "@/store/authStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
-import { Truck, ShieldCheck, ArrowRight, X, Loader2 } from "lucide-react";
+import { ShieldCheck, Lock, ArrowRight, X, Loader2, ChevronDown, TicketPercent } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -18,6 +17,7 @@ import { redirect, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
+import { cn } from "@/lib/utils";
 import { optimizeImage } from "@/lib/imageUrl";
 
 interface OrderSummaryProps {
@@ -28,16 +28,15 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const { t } = useTranslation();
   const { items, appliedPromo, setAppliedPromo, getDiscountAmount, clearCart } = useCartStore();
   const { shippingAddress, resetCheckout } = useCheckoutStore();
-  const { openModal } = useAuthStore();
   const router = useRouter();
   const [promoCode, setPromoCode] = useState("");
   const [isApplying, setIsApplying] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
   const [isFinalizing, setIsFinalizing] = useState(false);
   const [processingStage, setProcessingStage] = useState<"verifying" | "recording" | null>(null);
   const [showWhatsAppFallback, setShowWhatsAppFallback] = useState(false);
   const [isWhatsAppFallbackLoading, setIsWhatsAppFallbackLoading] = useState(false);
   const { data: session } = useSession();
-  const isAdmin = session?.user && (session.user as any).role === "ADMIN";
 
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
@@ -75,7 +74,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
   const buildWhatsAppOrderMessage = () => {
     const lines = items.map((item, idx) =>
-      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} — ₹${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
     );
     return [
       "Hi Culture Signature! ✨ I'd like to place the following order:",
@@ -223,7 +222,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const total = netAmount + shippingCost;
 
   return (
-    <div className="bg-secondary/30 p-6 md:p-8 rounded-lg space-y-6 md:space-y-8 sticky top-32 border border-border/10 shadow-luxury">
+    <div className="bg-secondary/30 p-6 md:p-8 rounded-xl space-y-6 md:space-y-8 sticky top-32 border border-border/10 shadow-luxury">
       <h3 className="text-2xl font-heading">
         {variant === "checkout" ? t("cart.summary.reviewTitle") : t("cart.summary.title")}
       </h3>
@@ -286,26 +285,39 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           <span>{variant === "checkout" ? t("cart.summary.finalTotal") : t("cart.summary.total")}</span>
           <span>₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
+        <p className="-mt-2 text-[10px] text-muted-foreground tracking-wide">{t("cart.summary.inclusiveOfTaxes")}</p>
       </div>
 
       {/* Coupon Section - Cart and Checkout */}
       {(variant === "cart" || (variant === "checkout" && !appliedPromo)) && (
-        <div className="space-y-3 pt-4 border-t border-border/20">
-          <p className="text-spaced-bold text-muted-foreground">{t("cart.summary.promotionalCode")}</p>
-          <div className="flex gap-2">
+        <div className="rounded-lg bg-section-tint border-t border-border/20 mb-3! md:mb-4!">
+          <button
+            type="button"
+            onClick={() => setPromoOpen((o) => !o)}
+            aria-expanded={promoOpen}
+            className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-spaced-bold text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <span className="flex items-center gap-2">
+              <TicketPercent className="w-4 h-4 text-primary" />
+              {t("cart.summary.addPromoCode")}
+            </span>
+            <ChevronDown className={cn("w-4 h-4 transition-transform", promoOpen && "rotate-180")} />
+          </button>
+          {promoOpen && (
+          <div className="flex items-center gap-2 px-4 pb-4">
             <Input
               placeholder={t("cart.summary.codePlaceholder")}
               value={appliedPromo ? appliedPromo.code : promoCode}
               onChange={(e) => !appliedPromo && setPromoCode(e.target.value.toUpperCase())}
               disabled={!!appliedPromo}
-              className="h-11 text-xs tracking-widest bg-background border-none shadow-inner uppercase disabled:opacity-70 disabled:cursor-not-allowed"
+              className="h-9 text-xs tracking-widest bg-background border-none shadow-inner uppercase disabled:opacity-70 disabled:cursor-not-allowed"
               onKeyDown={(e) => !appliedPromo && e.key === "Enter" && handleApplyPromo()}
             />
             {appliedPromo ? (
               <Button
                 onClick={removePromo}
                 variant="outline"
-                className="h-11 px-6 uppercase tracking-widest text-[10px] border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground transition-all duration-500"
+                className="h-8 px-3 uppercase tracking-widest text-[10px] border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground transition-all duration-500"
               >
                 {t("common.remove")}
               </Button>
@@ -314,12 +326,13 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 onClick={handleApplyPromo}
                 disabled={isApplying}
                 variant="outline"
-                className="h-11 px-6 uppercase tracking-widest text-[10px] border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500"
+                className="h-8 px-3 uppercase tracking-widest text-[10px] border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500"
               >
                 {isApplying ? <Loader2 className="w-3 h-3 animate-spin" /> : t("common.apply")}
               </Button>
             )}
           </div>
+          )}
         </div>
       )}
 
@@ -334,7 +347,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               </Link>
             ) : (
               <Button
-                onClick={() => openModal("/bag/checkout")}
+                onClick={() => router.push(`${ROUTES.AUTH.LOGIN}?callbackUrl=${encodeURIComponent("/bag/checkout")}`)}
                 className="w-full h-12 uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20"
               >
                 {t("cart.summary.signInToCheckout")} <ArrowRight className="ml-2 w-4 h-4" />
@@ -347,30 +360,15 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               className="w-full h-12 uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20"
             >
               {isFinalizing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-              {t("cart.summary.finalizeAcquisition")} <ArrowRight className="ml-2 w-4 h-4" />
+              {t("cart.summary.finalizeAcquisition")} <span aria-hidden className="mx-2">•</span> ₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           )
         )}
 
-        {!isAdmin && (
-          <p className="text-[10px] text-center text-muted-foreground uppercase tracking-widest leading-relaxed mt-2 px-4">
-            {variant === "cart"
-              ? t("cart.summary.footerNote", { threshold: FREE_SHIPPING_THRESHOLD.toLocaleString() })
-              : t("cart.summary.footerNoteCheckout")}
-          </p>
-        )}
-      </div>
-
-      {/* Trust Badges */}
-      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border/50">
-        <div className="flex items-center gap-2 text-[9px] uppercase tracking-widest font-bold text-muted-foreground">
-          <Truck className="w-4 h-4 text-primary opacity-60" />
-          <span>{t("cart.summary.badges.expressDelivery").split(' ').slice(0, 2).join(' ')} <br /> {t("cart.summary.badges.expressDelivery").split(' ').slice(2).join(' ')}</span>
-        </div>
-        <div className="flex items-center gap-2 text-[9px] uppercase tracking-widest font-bold text-muted-foreground">
-          <ShieldCheck className="w-4 h-4 text-primary opacity-60" />
-          <span>{t("cart.summary.badges.securePayment").split(' ').slice(0, 1).join(' ')} <br /> {t("cart.summary.badges.securePayment").split(' ').slice(1).join(' ')}</span>
-        </div>
+        <p className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground uppercase tracking-widest">
+          <Lock className="w-3 h-3" />
+          {t("cart.summary.secureCheckout")}
+        </p>
       </div>
 
       {/* Full-screen processing overlay */}

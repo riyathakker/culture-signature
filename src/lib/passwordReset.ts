@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "crypto";
 import { SITE_URL } from "@/constants/constants";
 
-/** 256 bits of randomness — unguessable, so the link itself is the proof of inbox access. */
+/** 256 bits of randomness - unguessable, so the link itself is the proof of inbox access. */
 export function generateResetToken(): string {
   return randomBytes(32).toString("base64url");
 }

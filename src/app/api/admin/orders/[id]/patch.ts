@@ -84,7 +84,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
           include,
         });
       });
-      // Stock just changed — purge cached catalogue reads.
+      // Stock just changed - purge cached catalogue reads.
       invalidateCatalog();
     } else {
       const updateData: any = { status };

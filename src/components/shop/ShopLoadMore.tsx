@@ -16,7 +16,7 @@ interface ShopLoadMoreProps {
 export function ShopLoadMore({ shown, total, pageSize, hasMore, loading, onLoadMore }: ShopLoadMoreProps) {
   const { t } = useTranslation();
 
-  // Everything fits on the first page — no need for a footer.
+  // Everything fits on the first page - no need for a footer.
   if (!hasMore && total <= pageSize) return null;
 
   const message = hasMore

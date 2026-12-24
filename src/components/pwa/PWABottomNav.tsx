@@ -69,7 +69,7 @@ export function PWABottomNav() {
   const isOnAccount = pathname.startsWith("/account");
   const isOnAdmin = pathname.startsWith("/admin");
 
-  // Bag tab only for signed-in shoppers — hidden for guests and admins.
+  // Bag tab only for signed-in shoppers - hidden for guests and admins.
   const visibleMainTabs = PWA_MAIN_TABS.filter((tab) =>
     tab.labelKey === "nav.links.bag" ? isLoggedIn && !isAdmin : true
   );

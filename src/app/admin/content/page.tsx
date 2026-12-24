@@ -25,7 +25,7 @@ import { getExhibitionStatus, exhibitionMapsUrl, parsePlace } from "@/lib/exhibi
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
 
-/** Label + control wrapper — keeps the dialog form markup flat and consistent. */
+/** Label + control wrapper - keeps the dialog form markup flat and consistent. */
 function Field({ label, hint, className, children }: {
   label: string; hint?: string; className?: string; children: ReactNode;
 }) {
@@ -122,7 +122,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
             <Input placeholder={t("admin.content.dialog.placeholders.location")} {...register("location")} className={ADMIN_INPUT_CLASS} />
           </Field>
 
-          {/* Schedule — each row is one moment (its date + time) */}
+          {/* Schedule - each row is one moment (its date + time) */}
           <div className="grid grid-cols-2 gap-4 pt-1 border-t border-border/30">
             <Field label={t("admin.content.dialog.labels.startDate")} className="pt-4">
               <Input type="date" {...register("date", { required: true })} className={ADMIN_INPUT_CLASS} />
@@ -247,12 +247,12 @@ export default function ContentPage() {
                     )}
                     <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
                       {format(new Date(ex.date), "dd MMM yyyy")}
-                      {ex.endDate && ` — ${format(new Date(ex.endDate), "dd MMM yyyy")}`}
+                      {ex.endDate && ` - ${format(new Date(ex.endDate), "dd MMM yyyy")}`}
                     </span>
                     {(ex.startTime || ex.endTime) && (
                       <span className="text-[10px] text-muted-foreground flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {ex.startTime}{ex.endTime && ` — ${ex.endTime}`}
+                        {ex.startTime}{ex.endTime && ` - ${ex.endTime}`}
                       </span>
                     )}
                   </div>

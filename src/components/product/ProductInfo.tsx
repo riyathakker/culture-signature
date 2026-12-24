@@ -44,7 +44,6 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const isAdmin = session?.user && (session.user as any).role === "ADMIN";
   const { addItem, items, updateQuantity, removeItem } = useCartStore();
 
-  // Price and stock are product-level; only the image is color-specific.
   const activeColorName = activeColor?.name || "";
   const variant = resolveVariant(product, activeColorName);
   const effBasePrice = variant.basePrice;
@@ -97,7 +96,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-luxury italic opacity-60 uppercase">{product.category || t("common.collection")}</p>
+          <h1 className="text-2xl lg:text-3xl font-heading tracking-tight text-primary">{product.name}</h1>
           <div className="flex items-center gap-2">
             {!isAdmin && (
               <Button
@@ -121,7 +120,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
             </Button>
           </div>
         </div>
-        <h1 className="text-2xl lg:text-3xl font-heading tracking-tight">{product.name}</h1>
+        
       </div>
 
       <div className="flex items-center gap-3">
@@ -155,7 +154,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
                 <button
                   key={i}
                   type="button"
-                  title={soldOut ? `${c.name} — ${t("shop.product.details.soldOut")}` : c.name}
+                  title={soldOut ? `${c.name} - ${t("shop.product.details.soldOut")}` : c.name}
                   onClick={() => {
                     setActiveColor(c);
                     onColorChange?.(c.images ?? []);

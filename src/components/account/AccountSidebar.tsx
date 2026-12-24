@@ -18,7 +18,7 @@ export function AccountSidebar() {
   const pathname = usePathname();
   const [isSignOutDialogOpen, setIsSignOutDialogOpen] = useState(false);
 
-  // Admins only get the merged Account page (profile + danger zone) — orders
+  // Admins only get the merged Account page (profile + danger zone) - orders
   // are a shopper-only concept.
   const filteredNavItems = isAdmin
     ? [...ACCOUNT_NAV_ITEMS.filter((item) => item.id === "overview"), ACCOUNT_HOME_NAV_ITEM]
@@ -72,7 +72,7 @@ export function AccountSidebar() {
         variant="destructive"
       />
 
-      {/* Mobile Tab Nav — hidden in PWA mode (bottom tabs handle navigation) */}
+      {/* Mobile Tab Nav - hidden in PWA mode (bottom tabs handle navigation) */}
       <div className="lg:hidden pwa-hide">
         <div className="flex items-stretch gap-1 rounded-full border border-border bg-secondary/20 p-1">
           {filteredNavItems.map((item) => {

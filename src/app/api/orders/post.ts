@@ -125,7 +125,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
     }
 
     // Server-side truth: verify the Razorpay signature and confirm the payment
-    // was captured — never trust a client-asserted paymentId/status. Any
+    // was captured - never trust a client-asserted paymentId/status. Any
     // failure here (bad signature, uncaptured payment, forged ids, API error)
     // is treated the same: reject.
     let verification: Awaited<ReturnType<typeof PaymentService.verifyPayment>>;
@@ -171,7 +171,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
     const totals = computeOrderTotals(lines, discountUsable);
 
     // Cross-check what was actually charged via Razorpay against the
-    // server-recomputed total — catches any tampering upstream of this call.
+    // server-recomputed total - catches any tampering upstream of this call.
     if (
       typeof verification.amountPaid !== "number" ||
       Math.abs(verification.amountPaid - totals.total) > AMOUNT_TOLERANCE
@@ -181,7 +181,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
     }
 
     // Precompute stock mutations OUTSIDE the transaction (using the products
-    // already fetched above) so the transaction only issues writes — no reads.
+    // already fetched above) so the transaction only issues writes - no reads.
     // This keeps the interactive transaction well under its time budget.
     const stockOps = lines.map((line) => {
       if (line.color) {
@@ -250,10 +250,10 @@ export default async function handler(req: NextRequest & { userId?: string; user
       return newOrder.id;
     }, { timeout: 20000 });
 
-    // Stock just changed — purge cached catalogue reads so listings reflect it immediately.
+    // Stock just changed - purge cached catalogue reads so listings reflect it immediately.
     invalidateCatalog();
 
-    // Read the full order back after the transaction commits — heavy includes
+    // Read the full order back after the transaction commits - heavy includes
     // don't belong inside the write transaction.
     const order = await prisma.order.findUnique({
       where: { id: newOrderId },

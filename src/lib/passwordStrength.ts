@@ -7,7 +7,7 @@ export interface PasswordStrength {
   meetsMinimum: boolean;
 }
 
-// Lightweight heuristic — no dependency. Rewards length + variety.
+// Lightweight heuristic - no dependency. Rewards length + variety.
 export function getPasswordStrength(pw: string): PasswordStrength {
   if (!pw) return { score: 0, label: "", meetsMinimum: false };
 

@@ -1,6 +1,7 @@
-import { FRESHNESS_TTL_MS } from "@/constants/constants";
+import { FRESHNESS_TTL_MS, API_RATE_WINDOW_MS, API_RATE_LIMIT_READ, API_RATE_LIMIT_WRITE } from "@/constants/constants";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { translate } from "@/lib/translate";
@@ -24,6 +25,17 @@ async function isSessionFresh(userId: string, sessionRole: string | undefined): 
 export default function apiHandler(handler: (req: NextRequest & { userEmail?: string; userId?: string }, context?: any) => Promise<NextResponse>) {
   return async (req: NextRequest, context?: any) => {
     try {
+      // Throttle before any auth/DB work so abusive clients and bots are cheap to reject.
+      const isRead = req.method === "GET" || req.method === "HEAD";
+      const limit = isRead ? API_RATE_LIMIT_READ : API_RATE_LIMIT_WRITE;
+      const { allowed, resetAt } = rateLimit(`api:${isRead ? "r" : "w"}:${getClientIp(req)}`, limit, API_RATE_WINDOW_MS);
+      if (!allowed) {
+        return NextResponse.json(
+          { success: false, error: translate("api.tooManyRequestsPleaseTryAgain") },
+          { status: 429, headers: { "Retry-After": String(Math.max(1, Math.ceil((resetAt - Date.now()) / 1000))) } }
+        );
+      }
+
       const session = await auth();
       const extendedReq = req as NextRequest & { userEmail?: string; userId?: string };
 

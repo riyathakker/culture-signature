@@ -22,7 +22,7 @@ interface ProductCardProps {
   product: Product;
   variant?: "default" | "wishlist";
   hideActions?: boolean;
-  /** Card sits on a dark (e.g. primary-colored) background — swap text colors that would otherwise vanish. */
+  /** Card sits on a dark (e.g. primary-colored) background - swap text colors that would otherwise vanish. */
   onDark?: boolean;
 }
 
@@ -180,7 +180,7 @@ export function ProductCard({ product, variant = "default", hideActions = false,
             </div>
           )}
 
-          {/* Image — always links to product detail page */}
+          {/* Image - always links to product detail page */}
           <div className={cn(
             "w-full h-full relative overflow-hidden transition-opacity duration-500",
             isOutOfStock ? "opacity-40" : "opacity-100"

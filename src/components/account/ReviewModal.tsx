@@ -33,13 +33,13 @@ function StarPicker({ value, onChange }: { value: number; onChange: (v: number) 
         const halfFilled = !fullFilled && display >= star - 0.5;
         return (
           <span key={star} className="relative w-9 h-9 cursor-pointer">
-            {/* left half — sets n-0.5 */}
+            {/* left half - sets n-0.5 */}
             <span
               className="absolute inset-0 w-1/2 z-10"
               onMouseEnter={() => setHovered(star - 0.5)}
               onClick={() => onChange(star - 0.5)}
             />
-            {/* right half — sets n */}
+            {/* right half - sets n */}
             <span
               className="absolute inset-0 left-1/2 w-1/2 z-10"
               onMouseEnter={() => setHovered(star)}

@@ -58,6 +58,11 @@ export const navigationLinks = [
 // revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
 export const FRESHNESS_TTL_MS = 60 * 1000;
 
+// Global per-IP API limits, enforced in apiHandler (fixed window).
+export const API_RATE_WINDOW_MS = 60 * 1000;
+export const API_RATE_LIMIT_READ = 120; // GET/HEAD per window
+export const API_RATE_LIMIT_WRITE = 30; // POST/PUT/PATCH/DELETE per window
+
 /**
  * Cached, read-only access to the public catalogue.
  *
@@ -94,7 +99,7 @@ export const FEATURED_DISPLAY_LIMIT = 25;
 export const DOUBLE_CLICK_WINDOW_MS = 280;
 
 // Cards slide in from the direction of travel and the previous page's cards
-// slide out the opposite way — same stagger on enter and exit so nothing pops.
+// slide out the opposite way - same stagger on enter and exit so nothing pops.
 export const FEATURED_CARD_VARIANTS = {
   enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
   center: { opacity: 1, x: 0 },
@@ -133,10 +138,10 @@ export const HERO_IMAGE_POOL = [
 export const HERO_FLOAT_COUNT = 4;
 
 export const HERO_SLOTS = [
-  { position: "top-2 left-0 sm:left-4 lg:left-16 xl:left-24 2xl:left-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "-rotate-6", sequence: 0 },
-  { position: "top-0 right-0 sm:right-4 lg:right-16 xl:right-24 2xl:right-40", size: "w-28 h-36 sm:w-44 sm:h-60 lg:w-52 lg:h-72 xl:w-60 xl:h-80 2xl:w-72 2xl:h-96", rotate: "rotate-6", sequence: 1 },
-  { position: "bottom-0 left-4 sm:left-12 lg:left-28 xl:left-40 2xl:left-60", size: "w-32 h-44 sm:w-40 sm:h-56 lg:w-48 lg:h-64 xl:w-56 xl:h-72 2xl:w-64 2xl:h-80", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
-  { position: "bottom-2 right-2 sm:right-16 lg:right-32 xl:right-44 2xl:right-64", size: "w-32 h-44 sm:w-36 sm:h-48 lg:w-44 lg:h-60 xl:w-52 xl:h-72 2xl:w-60 2xl:h-80", rotate: "-rotate-3", sequence: 2 },
+  { position: "top-2 left-0 sm:left-4 lg:left-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "-rotate-6", sequence: 0 },
+  { position: "top-0 right-0 sm:right-4 lg:right-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "rotate-6", sequence: 1 },
+  { position: "bottom-0 left-6 sm:left-12 lg:left-28", size: "w-24 h-32 sm:w-32 sm:h-44 lg:w-40 lg:h-52", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
+  { position: "bottom-2 right-2 sm:right-16 lg:right-32", size: "w-24 h-32 sm:w-28 sm:h-36 lg:w-36 lg:h-48", rotate: "-rotate-3", sequence: 2 },
 ];
 
 export const PINCODE_STORAGE_KEY = "cs_last_pincode";
@@ -171,7 +176,7 @@ export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export const OTP_MAX_ATTEMPTS = 5;
 
-// Mirrors the display math in cartStore/CartSummary — this file is the
+// Mirrors the display math in cartStore/CartSummary - this file is the
 // server-trusted source of truth; client numbers are never used to price an order.
 export const FREE_SHIPPING_THRESHOLD = 2000;
 
@@ -267,21 +272,23 @@ export const SITEMAP_STATIC_ROUTES: { path: string; priority: number; changeFreq
   { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
 ];
 
-export const CELEB_IMAGES = [
-  "/celebs/celeb-1.jpg",
-  "/celebs/celeb-2.jpg",
-  "/celebs/celeb-3.jpg",
-  "/celebs/celeb-4.jpg",
-  "/celebs/celeb-5.jpg",
-  "/celebs/celeb-6.jpg",
-  "/celebs/celeb-7.jpg",
-  "/celebs/celeb-8.jpg",
-  "/celebs/celeb-9.jpg",
-  "/celebs/celeb-10.jpg",
-  "/celebs/celeb-11.jpg",
-  "/celebs/celeb-12.jpg",
-  "/celebs/celeb-13.jpg",
-  "/celebs/celeb-14.jpg",
+export type CelebImage = { src: string; name: string; instagram: string };
+
+export const CELEB_IMAGES: CelebImage[] = [
+  { src: "/celebs/celeb-1.jpg", name: "Geeta Ben Rabari", instagram: "https://www.instagram.com/geetabenrabariofficial/" },
+  { src: "/celebs/celeb-2.jpg", name: "Rishab Rikhiram Sharma", instagram: "https://www.instagram.com/rishabsmusic/" },
+  { src: "/celebs/celeb-3.jpg", name: "Rashmika Mandanna", instagram: "https://www.instagram.com/rashmika_mandanna/" },
+  { src: "/celebs/celeb-4.jpg", name: "Roppal Shah", instagram: "https://www.instagram.com/roopalshahshah/" },
+  { src: "/celebs/celeb-5.jpg", name: "Geeta Kapoor", instagram: "https://www.instagram.com/geeta_kapurofficial/" },
+  { src: "/celebs/celeb-7.jpg", name: "Alpa Patel", instagram: "https://www.instagram.com/alpapatel.official/" },
+  { src: "/celebs/celeb-8.jpg", name: "Sunny Leone", instagram: "https://www.instagram.com/sunnyleone/" },
+  { src: "/celebs/celeb-9.jpg", name: "Jigardan Gadhavi", instagram: "https://www.instagram.com/jigrra/" },
+  { src: "/celebs/celeb-10.jpg", name: "Kinjal Dave", instagram: "https://www.instagram.com/thekinjaldave/" },
+  { src: "/celebs/celeb-11.jpg", name: "Vivek Sanchla", instagram: "https://www.instagram.com/vivek.sanchla/" },
+  { src: "/celebs/celeb-12.jpg", name: "Dhara Shah", instagram: "https://www.instagram.com/dharashah.official/" },
+  { src: "/celebs/celeb-13.jpg", name: "Pooja Kalyani", instagram: "https://www.instagram.com/poojakalyani_official/" },
+  { src: "/celebs/celeb-14.jpg", name: "Urvashi Radadiya", instagram: "https://www.instagram.com/urvashiradadiya_official" },
+  { src: "/celebs/celeb-15.jpg", name: "Aditya Gadhvi", instagram: "https://www.instagram.com/adityagadhviofficial/" },
 ];
 
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);

@@ -31,18 +31,18 @@ export default async function HomePage() {
   return (
     <div className="bg-background min-h-screen pwa-page-home">
       <PWAHomeHeader />
-      <HeroSection />
-      <Categories initialCategories={data?.categories} />
-      <div className="bg-section-tint">
-        <NewArrivals initialProducts={data?.newArrivals} />
-      </div>
-      <FeaturedProducts initialProducts={data?.featured} />
-
-      <CelebSpotting />
-      <TrustStrip />
-
-      {/* <ExhibitionsSection /> */}
-      <FAQ />
+      <main>
+        <HeroSection />
+        <TrustStrip />
+        <Categories initialCategories={data?.categories} />
+        <div className="bg-section-tint">
+          <NewArrivals initialProducts={data?.newArrivals} />
+        </div>
+        <CelebSpotting />
+        <FeaturedProducts initialProducts={data?.featured} />
+        {/* <OurStory /> */}
+        <FAQ />
+      </main>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 // In-memory sliding-window-ish (fixed window) rate limiter, keyed by an
 // arbitrary string (usually IP, or IP+identifier for login/signup abuse).
 // This process holds the counters, so it only protects a single Node
-// instance — fine for this app's single-server deployment, but if it's ever
+// instance - fine for this app's single-server deployment, but if it's ever
 // moved behind multiple serverless/edge instances, swap this for a shared
 // store (e.g. Upstash Redis) so limits are enforced across instances.
 
