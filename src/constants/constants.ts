@@ -272,21 +272,22 @@ export const SITEMAP_STATIC_ROUTES: { path: string; priority: number; changeFreq
   { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
 ];
 
-export const CELEB_IMAGES = [
-  "/celebs/celeb-1.jpg",
-  "/celebs/celeb-2.jpg",
-  "/celebs/celeb-3.jpg",
-  "/celebs/celeb-4.jpg",
-  "/celebs/celeb-5.jpg",
-  "/celebs/celeb-6.jpg",
-  "/celebs/celeb-7.jpg",
-  "/celebs/celeb-8.jpg",
-  "/celebs/celeb-9.jpg",
-  "/celebs/celeb-10.jpg",
-  "/celebs/celeb-11.jpg",
-  "/celebs/celeb-12.jpg",
-  "/celebs/celeb-13.jpg",
-  "/celebs/celeb-14.jpg",
+export type CelebImage = { src: string; name: string; instagram: string };
+
+export const CELEB_IMAGES: CelebImage[] = [
+  { src: "/celebs/celeb-1.jpg", name: "Geeta Ben Rabari", instagram: "https://www.instagram.com/geetabenrabariofficial/" },
+  { src: "/celebs/celeb-2.jpg", name: "Rishab Rikhiram Sharma", instagram: "https://www.instagram.com/rishabsmusic/" },
+  { src: "/celebs/celeb-3.jpg", name: "Rashmika Mandanna", instagram: "https://www.instagram.com/rashmika_mandanna/" },
+  { src: "/celebs/celeb-4.jpg", name: "Roppal Shah", instagram: "https://www.instagram.com/roopalshahshah/" },
+  { src: "/celebs/celeb-5.jpg", name: "Geeta Kapoor", instagram: "https://www.instagram.com/geeta_kapurofficial/" },
+  { src: "/celebs/celeb-7.jpg", name: "Alpa Patel", instagram: "https://www.instagram.com/alpapatel.official/" },
+  { src: "/celebs/celeb-8.jpg", name: "Sunny Leone", instagram: "https://www.instagram.com/sunnyleone/" },
+  { src: "/celebs/celeb-9.jpg", name: "Jigardan Gadhavi", instagram: "https://www.instagram.com/jigrra/" },
+  { src: "/celebs/celeb-10.jpg", name: "Kinjal Dave", instagram: "https://www.instagram.com/thekinjaldave/" },
+  { src: "/celebs/celeb-11.jpg", name: "Vivek Sanchla", instagram: "https://www.instagram.com/vivek.sanchla/" },
+  { src: "/celebs/celeb-12.jpg", name: "Dhara Shah", instagram: "https://www.instagram.com/dharashah.official/" },
+  { src: "/celebs/celeb-13.jpg", name: "Pooja Kalyani", instagram: "https://www.instagram.com/poojakalyani_official/" },
+  { src: "/celebs/celeb-14.jpg", name: "Urvashi Radadiya", instagram: "https://www.instagram.com/urvashiradadiya_official" },
 ];
 
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);

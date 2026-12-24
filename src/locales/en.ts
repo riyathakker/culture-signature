@@ -851,7 +851,7 @@ export const en = {
     celebSpotting: {
       title: "Celeb Spotting",
       subtitle: "Spotted in Culture Signature",
-      fullscreenAlt: "Fullscreen view"
+      viewOnInstagram: "View on Instagram"
     },
     faq: {
       title: "Common Inquiries",
