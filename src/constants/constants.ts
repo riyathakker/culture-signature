@@ -288,6 +288,7 @@ export const CELEB_IMAGES: CelebImage[] = [
   { src: "/celebs/celeb-12.jpg", name: "Dhara Shah", instagram: "https://www.instagram.com/dharashah.official/" },
   { src: "/celebs/celeb-13.jpg", name: "Pooja Kalyani", instagram: "https://www.instagram.com/poojakalyani_official/" },
   { src: "/celebs/celeb-14.jpg", name: "Urvashi Radadiya", instagram: "https://www.instagram.com/urvashiradadiya_official" },
+  { src: "/celebs/celeb-15.jpg", name: "Aditya Gadhvi", instagram: "https://www.instagram.com/adityagadhviofficial/" },
 ];
 
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
