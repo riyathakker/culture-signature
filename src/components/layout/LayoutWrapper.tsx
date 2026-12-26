@@ -27,6 +27,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const prevStatus = useRef(status);
 
   useEffect(() => {
+    useCartStore.persist.rehydrate();
+    useWishlistStore.persist.rehydrate();
+  }, []);
+
+  useEffect(() => {
     if (isAdminPanel) return;
 
     setIsAuthenticated(status === "authenticated");

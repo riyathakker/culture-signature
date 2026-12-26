@@ -189,6 +189,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
   },
 }), {
   name: "cs-cart",
+  skipHydration: true, // rehydrated after mount so the first client render matches the server HTML
   storage: createJSONStorage(() => localStorage),
   // Persist only the cart contents; auth/loading are runtime-only.
   partialize: (state) => ({ items: state.items, appliedPromo: state.appliedPromo }),
