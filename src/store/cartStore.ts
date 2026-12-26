@@ -15,6 +15,7 @@ export type CartItem = {
   stock: number;
   color?: string;
   colorHex?: string;
+  description?: string;
 };
 
 /** Stable per-line identity: a product may appear once per selected color. */

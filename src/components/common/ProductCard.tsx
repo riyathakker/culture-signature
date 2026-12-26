@@ -69,6 +69,7 @@ export function ProductCard({ product, variant = "default", hideActions = false,
     const item: CartItem = {
       id: product.id,
       name: product.name,
+      description: product.description || "",
       price: effBasePrice - (product.discount || 0),
       quantity: 1,
       image: displayImage || "",

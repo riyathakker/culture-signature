@@ -73,6 +73,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const buildCartItem = (): CartItem => ({
     id: product.id,
     name: product.name,
+    description: product.description || "",
     price: effNetPrice,
     quantity: 1,
     image: effImage,

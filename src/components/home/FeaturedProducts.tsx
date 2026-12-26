@@ -190,6 +190,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
     const item: CartItem = {
       id: hero.id,
       name: hero.name,
+      description: hero.description || "",
       price: heroFinalPrice,
       quantity: 1,
       image: hero.images?.[0] || "",
