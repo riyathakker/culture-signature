@@ -5,25 +5,25 @@ import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
 import { ShopControls } from "@/components/shop/ShopControls";
 import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
-import { useState, useEffect } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { useParams } from "next/navigation";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { ROUTES } from "@/constants/routes";
 import { useCategoryStore } from "@/store/categoryStore";
 import type { ShopSeed } from "@/store/productStore";
 import { useShopListing } from "@/hooks/useShopListing";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { SHOP_PAGE_SIZE } from "@/constants/constants";
+import { DEFAULT_PRICE_MAX, SHOP_PAGE_SIZE } from "@/constants/constants";
+import { useShopUrlState, useShopScrollRestore } from "@/hooks/useShopUrlState";
 import { useTranslation } from "@/context/TranslationContext";
 
 export function CategoryPageClient({ initial, categoryName }: { initial: ShopSeed | null; categoryName?: string }) {
   const { id } = useParams();
   const { t } = useTranslation();
   const { categories, fetchCategories } = useCategoryStore();
-  const [sortBy, setSortBy] = useState("newest");
-  const searchParams = useSearchParams();
-  const minPrice = Number(searchParams.get("minPrice")) || 0;
-  const maxPrice = Number(searchParams.get("maxPrice")) || undefined;
+  const { sortBy, setSortBy, priceRange } = useShopUrlState(false);
+  const minPrice = priceRange[0];
+  const maxPrice = priceRange[1] < DEFAULT_PRICE_MAX ? priceRange[1] : undefined;
 
   useEffect(() => { fetchCategories(); }, [fetchCategories]);
   const category = categories.find((c) => c.id === id) ?? null;
@@ -40,6 +40,7 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
   // Reload page 1 whenever the category, sort, or price range changes.
   const { shopProducts, shopTotal, shopHasMore, shopLoading, shopLoadingMore, loadMoreShopProducts } =
     useShopListing(initial, filters, SHOP_PAGE_SIZE);
+  useShopScrollRestore(!shopLoading && shopProducts.length > 0);
 
   // Infinite scroll: load the next page when the sentinel nears the viewport.
   const sentinelRef = useInfiniteScroll(shopHasMore, shopProducts.length, loadMoreShopProducts);

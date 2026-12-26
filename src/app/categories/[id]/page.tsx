@@ -1,23 +1,19 @@
 import { SHOP_PAGE_SIZE } from "@/constants/constants";
 import { getShopPage } from "@/lib/catalog";
 import prisma from "@/lib/prisma";
+import { queryFromSearchParams } from "@/lib/shopQuery";
 import type { ShopSeed } from "@/store/productStore";
 import { CategoryPageClient } from "./CategoryPageClient";
-
-const toPrice = (v: string | string[] | undefined) => {
-  const n = Number(Array.isArray(v) ? v[0] : v);
-  return Number.isFinite(n) && n > 0 ? n : null;
-};
 
 export default async function CategoryPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ minPrice?: string; maxPrice?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { id } = await params;
-  const sp = await searchParams;
+  const q = queryFromSearchParams(await searchParams);
 
   // Fetched on the server so the product grid is in the HTML crawlers receive.
   let initial: ShopSeed | null = null;
@@ -28,11 +24,11 @@ export default async function CategoryPage({
         page: 1,
         pageSize: SHOP_PAGE_SIZE,
         categoryIds: [id],
-        minPrice: toPrice(sp.minPrice),
-        maxPrice: toPrice(sp.maxPrice),
+        minPrice: q.minPrice,
+        maxPrice: q.maxPrice,
         inStock: false,
         hasDiscount: false,
-        sort: "newest",
+        sort: q.sort,
       }),
       prisma.category.findFirst({ where: { id, isDeleted: false }, select: { name: true } }),
     ]);

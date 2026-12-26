@@ -7,7 +7,7 @@ import { FilterDrawer } from "@/components/shop/FilterDrawer";
 import { ActiveFilterChips } from "@/components/shop/ActiveFilterChips";
 import { ShopControls } from "@/components/shop/ShopControls";
 import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
-import { useState } from "react";
+import { useShopUrlState, useShopScrollRestore } from "@/hooks/useShopUrlState";
 import { useProductStore, type ShopSeed } from "@/store/productStore";
 import { useShopListing } from "@/hooks/useShopListing";
 import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
@@ -20,11 +20,13 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
 
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("search") ?? "";
-  const [activeCategoryIds, setActiveCategoryIds] = useState<string[]>([]);
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [hasDiscountOnly, setHasDiscountOnly] = useState(false);
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, DEFAULT_PRICE_MAX]);
-  const [sortBy, setSortBy] = useState("newest");
+  const {
+    activeCategoryIds, setActiveCategoryIds,
+    inStockOnly, setInStockOnly,
+    hasDiscountOnly, setHasDiscountOnly,
+    priceRange, setPriceRange,
+    sortBy, setSortBy,
+  } = useShopUrlState();
 
   // Price ceiling comes from the server (max price across the catalogue).
   const storePriceMax = useProductStore((s) => s.shopPriceMax);
@@ -49,6 +51,7 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
   // key keeps this from firing on every render.
   const { shopProducts, shopTotal, shopHasMore, shopLoading, shopLoadingMore, loadMoreShopProducts } =
     useShopListing(initial, filters, COLLECTIONS_PAGE_SIZE);
+  useShopScrollRestore(!shopLoading && shopProducts.length > 0);
 
   const sharedFilterProps = {
     showCategories: true,
