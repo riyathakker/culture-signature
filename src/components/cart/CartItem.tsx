@@ -55,6 +55,7 @@ function CartPageRow({ item, onMoveToWishlist, compact }: { item: CartItemType; 
       quantity={item.quantity}
       onUpdate={(newQty) => (newQty === 0 ? removeItem(item.id, item.color) : updateQuantity(item.id, newQty, item.color))}
       size="sm"
+      max={item.stock}
     />
   );
 
