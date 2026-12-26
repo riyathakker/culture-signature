@@ -5,8 +5,8 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { resumeTracking, stopTracking } from "@/lib/analytics";
 
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const CLARITY_ID = process.env.CLARITY_ID;
+const GA_ID = process.env.GA_ID;
 
 const subscribe = () => () => {};
 const isRemoteHost = () => !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
