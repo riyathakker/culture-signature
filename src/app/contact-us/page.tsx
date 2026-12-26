@@ -19,6 +19,8 @@ import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
   CONTACT_MESSAGE_MAX_LENGTH,
   CONTACT_NAME_MAX_LENGTH,
   CONTACT_SUBJECT_MAX_LENGTH,
@@ -76,18 +78,18 @@ export default function ContactPage() {
       icon: Phone,
       title: t("contact.channels.call"),
       content: (
-        <p className="text-sm text-muted-foreground">
-          +91 78789 04555
-        </p>
+        <a href={`tel:${CONTACT_PHONE}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+          {CONTACT_PHONE_DISPLAY}
+        </a>
       ),
     },
     {
       icon: Mail,
       title: t("contact.channels.email"),
       content: (
-        <p className="text-sm text-muted-foreground break-all">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted-foreground break-all hover:text-primary transition-colors">
           {CONTACT_EMAIL}
-        </p>
+        </a>
       ),
     },
     {

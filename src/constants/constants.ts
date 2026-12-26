@@ -180,6 +180,8 @@ export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
 
+export const CONTACT_PHONE = "+917878904555";
+export const CONTACT_PHONE_DISPLAY = "+91 78789 04555";
 export const CONTACT_EMAIL = "contact@culturesignatureindia.com";
 
 /** Shown in email footers as "write to …"; the line is left out when unset. */
