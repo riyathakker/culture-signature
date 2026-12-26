@@ -832,7 +832,7 @@ export const en = {
     trust: {
       delivery: {
         title: "Fast Delivery",
-        desc: "Free shipping over ₹2,000 · 4–8 working days"
+        desc: "Free shipping over ₹2,000 · 4–8 business days"
       },
       quality: {
         title: "Quality Assured",
@@ -1177,7 +1177,7 @@ export const en = {
       title: "Shipping Policy",
       subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
       sections: {
-        processing: { title: "1. Processing Times", content: "As our pieces are often finished to order, please allow 4-8 business days for processing. Custom masterpieces may require extended timeframes, which will be communicated through email." },
+        processing: { title: "1. Delivery Times", content: "Please allow 4-8 business days for delivery. As our pieces are often finished to order, this includes processing and transit. Custom masterpieces may require extended timeframes, which will be communicated through email." },
         methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", domesticRate: "₹100 · Free on orders ₹2,000+", international: "International", internationalCourier: "DHL/FedEx Priority" } },
         signature: { title: "3. Signature Requirement", content: "To ensure the security of your high-value purchase, all Culture Signature shipments require an adult signature upon delivery. We do not ship to P.O. boxes." },
         customs: { title: "4. International Customs", content: "For international orders, the recipient is responsible for any local customs duties or import taxes. These are not included in the shipping rate and will be collected by the courier at the time of delivery." }
