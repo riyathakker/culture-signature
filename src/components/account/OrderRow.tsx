@@ -69,34 +69,24 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
 
           {/* Product image strip */}
           {order.items?.length > 0 && (
-            <div className="flex items-center gap-3">
-              <div className="flex -space-x-2.5">
-                {order.items.slice(0, 4).map((item: any) => (
-                  <div key={item.id} className="relative w-10 h-10 rounded-full ring-2 ring-background overflow-hidden bg-secondary/40 shrink-0">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex gap-2">
+                {order.items.slice(0, 3).map((item: any) => (
+                  <div key={item.id} className="relative w-10 h-10 rounded-sm overflow-hidden bg-secondary/40 shrink-0">
                     {item.product?.images?.[0] && (
                       <img src={optimizeImage(item.product.images[0], 80)} alt={item.product.name} loading="lazy" className="w-full h-full object-cover" />
                     )}
                   </div>
                 ))}
-                {order.items.length > 4 && (
-                  <div className="w-10 h-10 rounded-full ring-2 ring-background bg-secondary flex items-center justify-center shrink-0">
-                    <span className="text-[10px] font-bold">+{order.items.length - 4}</span>
+                {order.items.length > 3 && (
+                  <div className="w-10 h-10 rounded-sm bg-secondary flex items-center justify-center shrink-0">
+                    <span className="text-[10px] font-bold">+{order.items.length - 3}</span>
                   </div>
                 )}
               </div>
-              <span className="text-[10px] text-muted-foreground">
-                {order.items.length} {order.items.length === 1 ? t("account.orders.itemSingular") : t("account.orders.itemPlural")}
-              </span>
+              <span className="font-bold text-sm">₹{order.totalPrice.toLocaleString()}</span>
             </div>
           )}
-
-          {/* Date + price */}
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-muted-foreground">
-              {new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-            </span>
-            <span className="font-bold text-sm">₹{order.totalPrice.toLocaleString()}</span>
-          </div>
 
           {/* Actions row */}
           <div className="flex gap-2">
