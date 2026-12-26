@@ -22,7 +22,6 @@ import { Providers } from "@/components/Providers";
 import { ConditionalShell } from "@/components/layout/ConditionalShell";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
 import { BackToTop } from "@/components/common/BackToTop";
-import { PWAInstallPrompt } from "@/components/pwa/PWAInstallPrompt";
 import NextTopLoader from "nextjs-toploader";
 import { auth } from "@/auth";
 
@@ -41,7 +40,8 @@ export const metadata: Metadata = {
   description: translate("seo.home.description"),
   // "./" resolves against metadataBase to each page's own URL, so every page gets its own canonical.
   alternates: { canonical: "./" },
-  //  manifest: "/manifest.json", //restore when lauch
+  // PWA stays off until launch; set NEXT_PUBLIC_PWA=1 to test it locally.
+  manifest: process.env.NEXT_PUBLIC_PWA === "1" ? "/manifest.json" : undefined,
 
   appleWebApp: {
     capable: true,
@@ -86,7 +86,6 @@ export default async function RootLayout({
             </LayoutWrapper>
           </ConditionalShell>
           <BackToTop />
-          <PWAInstallPrompt />
         </Providers>
       </body>
     </html>

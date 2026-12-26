@@ -723,10 +723,13 @@ export const en = {
     menu: "Menu",
   },
   cart: {
-    goToBag: "Go to shopping bag",
     item: {
       noImage: "No Image",
       each: "each",
+    },
+    drawer: {
+      title: "Your Bag ({count})",
+      checkout: "Checkout",
     },
     page: {
       title: "Shopping Bag",
@@ -814,7 +817,7 @@ export const en = {
       signatureLine1: "Culture is our",
       signatureLine2: "Signature",
       title2: "Worn for Generations.",
-      cta: "Explore the Collection",
+      cta: "Explor Collection",
       ctaSecondary: "Our Story"
     },
     categories: {
@@ -1239,6 +1242,8 @@ export const en = {
     },
     installTitle: "Add to Home Screen",
     installDescription: "Install Culture Signature for the best experience",
+    iosInstructions: "Share > Add to Home Screen",
+    firefoxInstructions: "Open the browser menu, then tap \"Install\"",
   },
   announcement: {
     message: "Free Shipping on all orders over ₹2,000  •  New Collection Available Now  •  ",

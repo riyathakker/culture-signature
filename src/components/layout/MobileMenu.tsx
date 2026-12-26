@@ -126,17 +126,17 @@ export function MobileMenu() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={
-            <IconButton icon={Menu} variant="secondary" className="lg:hidden" aria-label={t("nav.menu")} />
+            <IconButton icon={Menu} className="ml-2 lg:hidden" aria-label={t("nav.menu")} />
           }
         />
         <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0">
-          <SheetHeader className="px-6 py-4 border-b">
-            <SheetTitle className="font-heading text-xl tracking-tighter uppercase">
-              {t("common.brandName")}
+          <SheetHeader className="px-6 pt-4 pb-2">
+            <SheetTitle className="font-heading text-xl leading-7 tracking-tighter text-primary uppercase">
+              <Link href={ROUTES.HOME} onClick={closeAndNavigate}>{t("common.brandName")}</Link>
             </SheetTitle>
           </SheetHeader>
 
-          <div className="px-6 py-3 border-b">
+          <div className="px-6">
             <button
               type="button"
               onClick={() => {
@@ -150,8 +150,8 @@ export function MobileMenu() {
             </button>
           </div>
 
-          <div className="px-6 py-2 overflow-y-auto flex-1 min-h-0">
-            <nav>
+          <div className="px-6 pb-2 overflow-y-auto flex-1 min-h-0">
+            <nav className="-mt-2">
               {navigationLinks.map((item) => {
                 if (item.name === "Categories") {
                   return (
