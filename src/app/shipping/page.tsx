@@ -41,7 +41,7 @@ export default function ShippingPage() {
                     <tr>
                       <td className="px-6 py-4">{t("legal.shipping.sections.methods.table.domestic")}</td>
                       <td className="px-6 py-4 text-muted-foreground">{t("legal.shipping.sections.methods.table.domesticCourier")}</td>
-                      <td className="px-6 py-4 text-right">{t("legal.shipping.sections.methods.table.complimentary")}</td>
+                      <td className="px-6 py-4 text-right">{t("legal.shipping.sections.methods.table.domesticRate")}</td>
                     </tr>
                     <tr>
                       <td className="px-6 py-4">{t("legal.shipping.sections.methods.table.international")}</td>
