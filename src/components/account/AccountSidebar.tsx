@@ -28,7 +28,7 @@ export function AccountSidebar() {
     <aside className="w-full lg:w-64 space-y-8 [@media(display-mode:standalone)]:hidden">
       <div className="hidden lg:block space-y-1">
         {filteredNavItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = pathname === item.href || (item.href !== ROUTES.ACCOUNT.DASHBOARD && pathname.startsWith(`${item.href}/`));
           return (
             <Link
               key={item.href}
@@ -74,15 +74,15 @@ export function AccountSidebar() {
 
       {/* Mobile Tab Nav - hidden in PWA mode (bottom tabs handle navigation) */}
       <div className="lg:hidden pwa-hide">
-        <div className="flex items-stretch gap-1 rounded-full border border-border bg-secondary/20 p-1">
+        <div className="flex items-stretch gap-1 rounded-lg border border-border/40 bg-primary/10 p-1">
           {filteredNavItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = pathname === item.href || (item.href !== ROUTES.ACCOUNT.DASHBOARD && pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex-1 flex items-center justify-center text-center px-1.5 py-2.5 rounded-full transition-all",
+                  "flex-1 flex items-center justify-center text-center px-1.5 py-2.5 rounded-lg transition-all",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground active:bg-secondary/60"
