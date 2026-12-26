@@ -97,12 +97,6 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
     }),
   };
 
-  if (q.minPrice !== null || q.maxPrice !== null) {
-    where.price = {
-      ...(q.minPrice !== null ? { gte: q.minPrice } : {}),
-      ...(q.maxPrice !== null ? { lte: q.maxPrice } : {}),
-    };
-  }
   if (q.inStock) where.stock = { gt: 0 };
   if (q.hasDiscount) where.discount = { gt: 0 };
 
@@ -116,29 +110,47 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
     where.id = { in: newest.map((p) => p.id) };
   }
 
+  const sellingPrice = (p: { price: number; discount: number }) => p.price - (p.discount || 0);
+  const sortsByPrice = q.sort === "price-low" || q.sort === "price-high";
+  const filtersByPrice = q.minPrice !== null || q.maxPrice !== null;
+
   const orderBy: Prisma.ProductOrderByWithRelationInput =
-    q.sort === "price-low"
-      ? { price: "asc" }
-      : q.sort === "price-high"
-      ? { price: "desc" }
-      : q.sort === "popularity"
-      ? { reviews: { _count: "desc" } }
-      : { createdAt: "desc" };
+    q.sort === "popularity" ? { reviews: { _count: "desc" } } : { createdAt: "desc" };
 
   const skip = (q.page - 1) * q.pageSize;
 
-  // Page query, matching-count and the global price ceiling (price slider) together.
-  const [items, total, priceAgg] = await Promise.all([
-    prisma.product.findMany({
+  // Selling price (price - discount) is computed, so Prisma can't filter or sort on it.
+  const pricedPage = async () => {
+    const rows = await prisma.product.findMany({
       where,
-      include: { category: true },
-      orderBy,
-      skip,
-      take: q.pageSize,
-    }),
-    prisma.product.count({ where }),
-    prisma.product.aggregate({ where: { isDeleted: false }, _max: { price: true } }),
+      select: { id: true, price: true, discount: true },
+      orderBy: { createdAt: "desc" },
+    });
+    const inRange = rows.filter((r) => {
+      const sp = sellingPrice(r);
+      return (q.minPrice === null || sp >= q.minPrice) && (q.maxPrice === null || sp <= q.maxPrice);
+    });
+    if (sortsByPrice) {
+      const dir = q.sort === "price-low" ? 1 : -1;
+      inRange.sort((x, y) => (sellingPrice(x) - sellingPrice(y)) * dir);
+    }
+    const ids = inRange.slice(skip, skip + q.pageSize).map((r) => r.id);
+    const found = await prisma.product.findMany({ where: { id: { in: ids } }, include: { category: true } });
+    const byId = new Map(found.map((p) => [p.id, p]));
+    return { items: ids.map((id) => byId.get(id)!).filter(Boolean), total: inRange.length };
+  };
+
+  // Page, matching count and the global selling-price ceiling (price slider) together.
+  const [{ items, total }, priceRows] = await Promise.all([
+    filtersByPrice || sortsByPrice
+      ? pricedPage()
+      : Promise.all([
+          prisma.product.findMany({ where, include: { category: true }, orderBy, skip, take: q.pageSize }),
+          prisma.product.count({ where }),
+        ]).then(([items, total]) => ({ items, total })),
+    prisma.product.findMany({ where: { isDeleted: false }, select: { price: true, discount: true } }),
   ]);
+  const priceMax = priceRows.reduce((max, r) => Math.max(max, sellingPrice(r)), 0);
 
   return {
     items,
@@ -146,7 +158,7 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
     page: q.page,
     pageSize: q.pageSize,
     hasMore: skip + items.length < total,
-    priceMax: priceAgg._max.price ?? 0,
+    priceMax,
   };
 }
 
