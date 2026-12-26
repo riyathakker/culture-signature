@@ -80,7 +80,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative z-10 -my-[0.12em] whitespace-nowrap px-6 font-heading text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] tracking-tighter text-foreground"
+            className="relative z-10 mt-1 mb-3 whitespace-nowrap px-6 font-heading text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] tracking-tighter text-foreground"
           >
             <span className="italic">{t("home.hero.title2")}</span>
           </motion.h1>

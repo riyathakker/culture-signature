@@ -814,7 +814,7 @@ export const en = {
       signatureLine1: "Culture is our",
       signatureLine2: "Signature",
       title2: "Worn for Generations.",
-      cta: "Explore the Collection",
+      cta: "Explor Collection",
       ctaSecondary: "Our Story"
     },
     categories: {
