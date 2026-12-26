@@ -40,6 +40,11 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   };
 }
 
+/** Number of products matching `filters`, without touching the listing state. */
+export async function countShopProducts(filters: ShopFilters) {
+  return (await fetchShopPage(filters, 1, 1)).total;
+}
+
 /** First page of a listing, rendered on the server. */
 export interface ShopSeed {
   items: Product[];

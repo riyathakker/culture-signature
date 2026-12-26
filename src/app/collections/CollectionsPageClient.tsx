@@ -8,7 +8,8 @@ import { ActiveFilterChips } from "@/components/shop/ActiveFilterChips";
 import { ShopControls } from "@/components/shop/ShopControls";
 import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
 import { useShopUrlState, useShopScrollRestore } from "@/hooks/useShopUrlState";
-import { useProductStore, type ShopSeed } from "@/store/productStore";
+import { useProductStore, countShopProducts, type ShopSeed } from "@/store/productStore";
+import type { DraftFilters } from "@/components/shop/FilterSidebar";
 import { useShopListing } from "@/hooks/useShopListing";
 import { ShopLoadMore } from "@/components/shop/ShopLoadMore";
 import { useTranslation } from "@/context/TranslationContext";
@@ -65,6 +66,8 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
     onPriceChange: setPriceRange,
     maxPrice: priceMax,
     filteredCount: shopTotal,
+    countFor: (d: DraftFilters) =>
+      countShopProducts({ ...filters, categoryIds: d.categoryIds, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }),
   };
 
   const clearFilters = () => {

@@ -20,7 +20,16 @@ export interface FilterSidebarProps {
   onPriceChange?: (val: [number, number]) => void;
   maxPrice?: number;
   filteredCount?: number;
+  countFor?: (draft: DraftFilters) => Promise<number>;
   onApply?: () => void;
+}
+
+export interface DraftFilters {
+  categoryIds: string[];
+  inStock: boolean;
+  hasDiscount: boolean;
+  minPrice: number | undefined;
+  maxPrice: number | undefined;
 }
 
 export function FilterSidebar({
@@ -35,6 +44,7 @@ export function FilterSidebar({
   onPriceChange,
   maxPrice = DEFAULT_PRICE_MAX,
   filteredCount,
+  countFor,
   onApply,
 }: FilterSidebarProps) {
   const { t } = useTranslation();
@@ -79,8 +89,33 @@ export function FilterSidebar({
   const hasActiveFilters =
     draftFilterCount > 0 || draftPrice[0] > 0 || draftPrice[1] < maxPrice;
 
-  // Count of products matching the applied filters.
-  const previewCount = filteredCount;
+  const draftKey = JSON.stringify([draftCategoryIds, draftInStock, draftDiscount, draftPrice]);
+  const appliedKey = JSON.stringify([activeCategoryIds, inStockOnly, hasDiscountOnly, [priceRange[0], priceRange[1]]]);
+  const [draftCount, setDraftCount] = useState<{ key: string; count: number } | null>(null);
+
+  // Live count for the unapplied selection.
+  useEffect(() => {
+    if (!countFor || draftKey === appliedKey) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      countFor({
+        categoryIds: draftCategoryIds,
+        inStock: draftInStock,
+        hasDiscount: draftDiscount,
+        minPrice: draftPrice[0] > 0 ? draftPrice[0] : undefined,
+        maxPrice: draftPrice[1] < maxPrice ? draftPrice[1] : undefined,
+      })
+        .then((count) => !cancelled && setDraftCount({ key: draftKey, count }))
+        .catch(() => {});
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey, appliedKey]);
+
+  const previewCount = draftKey === appliedKey ? filteredCount : draftCount?.key === draftKey ? draftCount.count : undefined;
 
   return (
     <aside className="w-full flex-shrink-0 space-y-8">
