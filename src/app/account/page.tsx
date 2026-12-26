@@ -1,5 +1,6 @@
 "use client";
 
+import { joinName } from "@/utils/helper";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -195,7 +196,7 @@ export default function AccountPage() {
                         {addr.isDefault && (
                           <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary">{t("account.addresses.defaultShipping")}</p>
                         )}
-                        <h3 className="font-heading text-xl">{[addr.firstName, addr.lastName].filter(Boolean).join(" ") || session?.user?.name}</h3>
+                        <h3 className="font-heading text-xl">{joinName(addr.firstName, addr.lastName) || session?.user?.name}</h3>
                         <div className="space-y-0.5 text-sm muted-italic leading-relaxed">
                           <p>{addr.street}</p>
                           <p>{addr.city}, {addr.state} {addr.zipCode}</p>

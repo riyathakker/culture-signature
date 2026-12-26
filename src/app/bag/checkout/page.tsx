@@ -20,7 +20,7 @@ export default async function CheckoutPage() {
   return (
     <HomePageContainer label={[{ label: translate("cart.page.title"), href: ROUTES.SHOPPING_BAG }, { label: translate("cart.checkout.title") }]}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        <div className="lg:col-span-2 space-y-12">
+        <div className="lg:col-span-2 lg:sticky lg:top-32 lg:self-start rounded-xl border border-border/10 bg-secondary/30 shadow-luxury p-6 md:p-8">
           <ShippingForm />
         </div>
 

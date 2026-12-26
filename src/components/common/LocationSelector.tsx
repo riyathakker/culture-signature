@@ -6,6 +6,7 @@ import { Country, State, City } from "country-state-city";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/context/TranslationContext";
+import { cn } from "@/lib/utils";
 
 interface LocationValues {
   country: string;
@@ -31,6 +32,8 @@ interface LocationSelectorProps {
   allowedCountries?: string[];
   /** Hides the country field (the value is still kept by the parent). */
   hideCountry?: boolean;
+  /** Lays pin code, state and city out in one row (pin code first). */
+  inlineRow?: boolean;
 }
 
 export function LocationSelector({
@@ -40,6 +43,7 @@ export function LocationSelector({
   labelClassName = "text-xs font-bold uppercase tracking-widest",
   allowedCountries,
   hideCountry = false,
+  inlineRow = false,
 }: LocationSelectorProps) {
   const { t } = useTranslation();
   const allCountries = Country.getAllCountries();
@@ -74,6 +78,19 @@ export function LocationSelector({
     onChange("city", e.target.value);
   };
 
+  const zipField = (
+      <div className={cn("space-y-2", inlineRow && "col-span-2 sm:col-span-1")}>
+        <Label className={labelClassName}>{t("common.location.zipCode")}</Label>
+        <Input
+          placeholder={t("common.location.enterZip")}
+          value={values.zipCode}
+          onChange={(e) => onChange("zipCode", e.target.value)}
+          className="h-10 border-muted-foreground/20"
+        />
+        {errors?.zipCode && <p className="text-xs text-destructive">{errors.zipCode}</p>}
+      </div>
+  );
+
   return (
     <div className="space-y-4">
       {/* Country */}
@@ -99,7 +116,8 @@ export function LocationSelector({
       )}
 
       {/* State */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className={cn("grid grid-cols-2 gap-4", inlineRow && "sm:grid-cols-3")}>
+        {inlineRow && zipField}
         <div className="space-y-2">
           <Label className={labelClassName}>{t("common.location.state")}</Label>
           <div className="relative">
@@ -153,17 +171,7 @@ export function LocationSelector({
         </div>
       </div>
 
-      {/* Pin code */}
-      <div className="space-y-2">
-        <Label className={labelClassName}>{t("common.location.zipCode")}</Label>
-        <Input
-          placeholder={t("common.location.enterZip")}
-          value={values.zipCode}
-          onChange={(e) => onChange("zipCode", e.target.value)}
-          className="h-10 border-muted-foreground/20"
-        />
-        {errors?.zipCode && <p className="text-xs text-destructive">{errors.zipCode}</p>}
-      </div>
+      {!inlineRow && zipField}
     </div>
   );
 }
