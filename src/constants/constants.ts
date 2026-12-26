@@ -135,13 +135,20 @@ export const HERO_IMAGE_POOL = [
   "/hero/hero_image14.png",
 ];
 
-export const HERO_FLOAT_COUNT = 4;
+export const HERO_FLOAT_COUNT = 6;
+
+// lg+: two mirrored columns of 3 (outer, larger inset middle, outer) that overlap slightly.
+const HERO_SIZE = "lg:h-[32%] lg:w-28 xl:w-36";
+const HERO_MID_SIZE = "lg:h-[38%] lg:w-32 xl:w-40";
+const HERO_EXTRA = "hidden lg:block";
 
 export const HERO_SLOTS = [
-  { position: "top-2 left-0 sm:left-4 lg:left-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "-rotate-6", sequence: 0 },
-  { position: "top-0 right-0 sm:right-4 lg:right-16", size: "w-28 h-36 sm:w-36 sm:h-48 lg:w-44 lg:h-60", rotate: "rotate-6", sequence: 1 },
-  { position: "bottom-0 left-6 sm:left-12 lg:left-28", size: "w-24 h-32 sm:w-32 sm:h-44 lg:w-40 lg:h-52", rotate: "rotate-3", translate: "translate-y-1/3", sequence: 3 },
-  { position: "bottom-2 right-2 sm:right-16 lg:right-32", size: "w-24 h-32 sm:w-28 sm:h-36 lg:w-36 lg:h-48", rotate: "-rotate-3", sequence: 2 },
+  { position: "top-2 left-0 sm:left-4 lg:top-[3%] lg:left-3 xl:left-8", size: `w-28 h-36 sm:w-36 sm:h-48 ${HERO_SIZE}`, rotate: "-rotate-6 lg:-rotate-[5deg]", sequence: 0 },
+  { position: "top-0 right-0 sm:right-4 lg:top-[3%] lg:right-3 xl:right-8", size: `w-28 h-36 sm:w-36 sm:h-48 ${HERO_SIZE}`, rotate: "rotate-6 lg:rotate-[5deg]", sequence: 1 },
+  { position: "bottom-0 left-6 sm:left-12 lg:bottom-auto lg:top-[64%] lg:left-3 xl:left-8 lg:z-[11]", size: `w-24 h-32 sm:w-32 sm:h-44 ${HERO_SIZE}`, rotate: "rotate-3 lg:-rotate-[3deg]", translate: "translate-y-1/3 lg:translate-y-0", sequence: 4 },
+  { position: "bottom-2 right-2 sm:right-16 lg:bottom-auto lg:top-[64%] lg:right-3 xl:right-8 lg:z-[11]", size: `w-24 h-32 sm:w-28 sm:h-36 ${HERO_SIZE}`, rotate: "-rotate-3 lg:rotate-[3deg]", sequence: 5 },
+  { position: `${HERO_EXTRA} lg:top-[30%] lg:left-6 xl:left-36`, size: HERO_MID_SIZE, rotate: "rotate-[8deg]", sequence: 2 },
+  { position: `${HERO_EXTRA} lg:top-[30%] lg:right-6 xl:right-36`, size: HERO_MID_SIZE, rotate: "-rotate-[8deg]", sequence: 3 },
 ];
 
 export const PINCODE_STORAGE_KEY = "cs_last_pincode";

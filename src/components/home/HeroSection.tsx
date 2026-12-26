@@ -25,7 +25,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative bg-accent">
+    <section className="relative bg-hero">
       {/* Melts the hero's background into the section below instead of a hard cut. */}
       <div
         aria-hidden
@@ -37,9 +37,9 @@ export function HeroSection() {
           return (
             <motion.div
               key={src}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 + slot.sequence * 0.15, ease: "easeOut" }}
+              initial={{ opacity: 0, scale: 0.85, y: 40 }}
+              animate={{ opacity: 0.85, scale: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 + slot.sequence * 0.3, ease: "easeOut" }}
               className={cn(
                 "absolute z-10 overflow-hidden rounded-2xl bg-gradient-to-b from-white/0 to-white shadow-xl ring-1 ring-white/60",
                 slot.position,
@@ -71,7 +71,7 @@ export function HeroSection() {
 
           <div
             aria-hidden
-            className="pointer-events-none select-none whitespace-nowrap font-sans text-[clamp(2.75rem,11vw,7rem)] leading-[0.85] font-bold tracking-tight text-primary/10 uppercase"
+            className="pointer-events-none select-none whitespace-nowrap font-sans text-[clamp(1.75rem,7vw,4.25rem)] leading-[0.85] font-bold tracking-tight text-primary/10 uppercase"
           >
             {t("home.hero.signatureLine1")}
           </div>
@@ -80,14 +80,14 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative z-10 -my-[0.3em] whitespace-nowrap px-6 font-heading text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] tracking-tighter text-foreground"
+            className="relative z-10 -my-[0.12em] whitespace-nowrap px-6 font-heading text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] tracking-tighter text-foreground"
           >
             <span className="italic">{t("home.hero.title2")}</span>
           </motion.h1>
 
           <div
             aria-hidden
-            className="pointer-events-none select-none whitespace-nowrap font-sans text-[clamp(2.75rem,11vw,7rem)] leading-[0.85] font-bold tracking-tight text-primary/10 uppercase"
+            className="pointer-events-none select-none whitespace-nowrap font-sans text-[clamp(1.75rem,7vw,4.25rem)] leading-[0.85] font-bold tracking-tight text-primary/10 uppercase"
           >
             {t("home.hero.signatureLine2")}
           </div>

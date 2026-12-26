@@ -20,6 +20,7 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-section-tint: var(--section-tint);
+  --color-hero: var(--hero);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -69,6 +70,7 @@
   --input: #E2E2E2;
   --ring: #95473D;
   --section-tint: #F2E8DE;
+  --hero: #E8D1C5;
   --radius: 0.5rem;
   --sidebar: #FAF9F6;
   --sidebar-foreground: #1A1A1A;
@@ -94,6 +96,7 @@
   --muted: #2A2A2A;
   --muted-foreground: #A3A3A3;
   --accent: #95473D33;
+  --hero: #95473D33;
   --accent-foreground: #FAF9F6;
   --destructive: #ef4444;
   --destructive-foreground: #FAF9F6;
