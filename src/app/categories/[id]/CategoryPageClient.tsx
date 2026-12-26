@@ -54,7 +54,7 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
           <div className="flex items-center gap-4 flex-row">
             <FilterDrawer />
             <p className="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">
-              {t("shop.showing").replace("{count}", shopTotal.toString())}
+              {t(shopTotal === 1 ? "shop.showingOne" : "shop.showing").replace("{count}", shopTotal.toString())}
             </p>
           </div>
           <ShopControls sortBy={sortBy} onSortChange={setSortBy} />

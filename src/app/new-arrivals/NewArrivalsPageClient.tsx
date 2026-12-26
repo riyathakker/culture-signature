@@ -85,7 +85,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
           <div className="flex items-center gap-3">
             <FilterDrawer {...sharedFilterProps} />
             <p className="hidden sm:inline-block text-spaced-bold text-muted-foreground whitespace-nowrap">
-              {t("shop.showing").replace("{count}", shopTotal.toString())}
+              {t(shopTotal === 1 ? "shop.showingOne" : "shop.showing").replace("{count}", shopTotal.toString())}
             </p>
           </div>
           <ShopControls sortBy={sortBy} onSortChange={setSortBy} />
