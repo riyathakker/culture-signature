@@ -6,7 +6,7 @@ const withPWA = withPWAInit({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
-  disable: true, //update when site goes live
+  disable: process.env.NEXT_PUBLIC_PWA !== "1", // flip default when site goes live
   workboxOptions: {
     disableDevLogs: true,
   },

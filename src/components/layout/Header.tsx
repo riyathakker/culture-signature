@@ -2,7 +2,7 @@
 
 import { AnnouncementBar } from "./AnnouncementBar";
 import { Navbar } from "./Navbar";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -10,26 +10,13 @@ import { usePathname } from "next/navigation";
 
 export function Header() {
   const pathname = usePathname();
-  const [hidden, setHidden] = useState(false);
-  const lastScrollY = useRef(0);
+  const [scrolled, setScrolled] = useState(false);
 
   const isAdminPage = pathname?.startsWith("/admin");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY.current;
-
-      if (currentScrollY < 80) {
-        setHidden(false);
-      } else if (delta > 5) {
-        setHidden(true);
-      } else if (delta < -5) {
-        setHidden(false);
-      }
-
-      lastScrollY.current = currentScrollY;
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 80);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -37,10 +24,7 @@ export function Header() {
   if (isAdminPage) return null;
 
   return (
-    <header className={cn(
-      "fixed top-0 left-0 w-full z-40 transition-transform duration-300 ease-in-out",
-      hidden ? "-translate-y-full" : "translate-y-0"
-    )}>
+    <header className="fixed top-0 left-0 w-full z-40">
       <AnimatePresence>
           <motion.div 
             initial={{ height: 0, opacity: 0 }}
@@ -51,7 +35,7 @@ export function Header() {
             <AnnouncementBar />
           </motion.div>
       </AnimatePresence>
-      <div className="bg-background border-b shadow-sm">
+      <div className={cn("border-b shadow-sm transition-colors duration-300", scrolled ? "bg-background/70 backdrop-blur-md" : "bg-background")}>
         <Navbar />
       </div>
     </header>

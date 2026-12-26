@@ -206,7 +206,7 @@ export const PASSWORD_BAR_COLORS = ["bg-muted", "bg-destructive", "bg-amber-500"
 
 export const PWA_DISMISS_KEY = "pwa_install_dismissed";
 
-export const PWA_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+export const PWA_DISMISS_TTL_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
 
 export const PWA_PATH_LABELS: { prefix: string; labelKey: string }[] = [
   { prefix: "/account/orders", labelKey: "account.orders.heading" },

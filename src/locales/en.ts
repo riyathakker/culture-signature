@@ -1242,6 +1242,8 @@ export const en = {
     },
     installTitle: "Add to Home Screen",
     installDescription: "Install Culture Signature for the best experience",
+    iosInstructions: "Share > Add to Home Screen",
+    firefoxInstructions: "Open the browser menu, then tap \"Install\"",
   },
   announcement: {
     message: "Free Shipping on all orders over ₹2,000  •  New Collection Available Now  •  ",

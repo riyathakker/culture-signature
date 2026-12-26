@@ -102,10 +102,6 @@ export function MobileMenu() {
   const [isSignOutDialogOpen, setIsSignOutDialogOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
   const { data: session, status } = useSession();
   const isLoggedIn = status === "authenticated";
   const isAdmin = (session?.user as any)?.role === "ADMIN";
@@ -136,7 +132,7 @@ export function MobileMenu() {
         <SheetContent side="left" className="w-full sm:max-w-sm flex flex-col p-0">
           <SheetHeader className="px-6 pt-4 pb-2">
             <SheetTitle className="font-heading text-xl leading-7 tracking-tighter text-primary uppercase">
-              <Link href={ROUTES.HOME}>{t("common.brandName")}</Link>
+              <Link href={ROUTES.HOME} onClick={closeAndNavigate}>{t("common.brandName")}</Link>
             </SheetTitle>
           </SheetHeader>
 

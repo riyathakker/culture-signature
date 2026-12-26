@@ -8,7 +8,7 @@ import { NavLinks } from "./navbar/NavLinks";
 
 export function Navbar() {
   return (
-    <nav className="w-full transition-all duration-500 bg-background py-2 md:py-4">
+    <nav className="w-full py-2 md:py-4">
       <Container className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-2 sm:px-2 lg:flex lg:gap-4 lg:px-10">
         {/* Left: hamburger on mobile, logo on desktop */}
         <div className="flex items-center justify-start lg:flex-none">
