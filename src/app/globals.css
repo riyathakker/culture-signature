@@ -128,19 +128,20 @@
     @apply font-sans overflow-x-hidden;
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
-    scrollbar-color: var(--primary) var(--secondary);
+    scrollbar-color: var(--primary) transparent;
   }
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--secondary);
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
     background-color: var(--primary);
     border-radius: 999px;
-    border: 2px solid var(--secondary);
+    border: 2px solid transparent;
+    background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
     background-color: var(--primary);

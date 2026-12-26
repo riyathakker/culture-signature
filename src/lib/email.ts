@@ -36,7 +36,7 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
 // email clients ignore alpha, so that is flattened onto the page colour (#FAF9F6) here.
 const C = {
   page: "#E6D5D1", // hero background
-  card: "#ffffff",
+  card: "#FAF9F6",
   panel: "#FAF3F1", // soft tint for boxes and the footer
   line: "#EBDDD9",
   brand: "#95473D", // primary
