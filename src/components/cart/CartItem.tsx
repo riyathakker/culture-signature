@@ -43,7 +43,7 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
         )}
       </div>
 
-      <div className="flex-1 flex flex-col justify-between py-1">
+      <div className={cn("flex-1 flex flex-col py-1", variant === "page" && "justify-between")}>
         <div className="space-y-1">
           <div className="flex justify-between items-start gap-2">
             <h4 className={cn(
@@ -52,12 +52,14 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
             )}>
               {item.name}
             </h4>
-            <button
-              onClick={() => removeItem(item.id, item.color)}
-              className="text-muted-foreground hover:text-primary transition-all p-1 rounded-full hover:bg-secondary/50 group"
-            >
-              <X className="w-4 h-4 group-hover:scale-110 transition-transform" />
-            </button>
+            {variant === "page" && (
+              <button
+                onClick={() => removeItem(item.id, item.color)}
+                className="text-muted-foreground hover:text-primary transition-all p-1 rounded-full hover:bg-secondary/50 group"
+              >
+                <X className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              </button>
+            )}
           </div>
           {item.color && (
             <div className="flex items-center gap-1.5">
@@ -74,7 +76,7 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
           )}
         </div>
 
-        <div className="flex flex-col gap-3 mt-4">
+        <div className={cn("flex flex-col gap-3", variant === "page" ? "mt-4" : "flex-1")}>
           <div>
             <p className={cn(
               "font-medium",
@@ -98,7 +100,7 @@ export function CartItem({ item, variant = "drawer" }: CartItemProps) {
               }
             }}
             size="sm"
-            className="self-start"
+            className="self-start mt-auto"
           />
         </div>
       </div>

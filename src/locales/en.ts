@@ -723,10 +723,13 @@ export const en = {
     menu: "Menu",
   },
   cart: {
-    goToBag: "Go to shopping bag",
     item: {
       noImage: "No Image",
       each: "each",
+    },
+    drawer: {
+      title: "Your Bag ({count})",
+      checkout: "Checkout",
     },
     page: {
       title: "Shopping Bag",

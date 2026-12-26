@@ -29,7 +29,7 @@ export function HeroSection() {
       {/* Melts the hero's background into the section below instead of a hard cut. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-20 sm:h-28 bg-gradient-to-b from-transparent to-section-tint"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-8 sm:h-28 bg-gradient-to-b from-transparent to-section-tint"
       />
       <div className="relative flex h-[calc(100vh-100px)] items-center justify-center md:h-[calc(100vh-115px)]">
         {images.map((src, i) => {
@@ -96,7 +96,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-2 flex flex-wrap items-center justify-center gap-6 px-6"
+            className="mt-2 flex flex-col items-center justify-center gap-4 px-6 sm:flex-row sm:gap-6"
           >
             <Link href={ROUTES.COLLECTIONS}>
               <Button className="h-auto gap-2 px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase shadow-lg shadow-primary/20">
