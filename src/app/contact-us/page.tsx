@@ -17,7 +17,14 @@ import {
 
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { socialLinks } from "@/constants/constants";
+import {
+  CONTACT_MESSAGE_MAX_LENGTH,
+  CONTACT_NAME_MAX_LENGTH,
+  CONTACT_SUBJECT_MAX_LENGTH,
+  EMAIL_RE,
+  socialLinks,
+} from "@/constants/constants";
+import { ApiError } from "@/lib/errors";
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -39,6 +46,7 @@ export default function ContactPage() {
     const nextErrors: Partial<Record<keyof typeof form, string>> = {};
     if (!form.name.trim()) nextErrors.name = t("contact.form.errors.name");
     if (!form.email.trim()) nextErrors.email = t("contact.form.errors.email");
+    else if (!EMAIL_RE.test(form.email.trim())) nextErrors.email = t("contact.form.errors.emailInvalid");
     if (!form.message.trim()) nextErrors.message = t("contact.form.errors.message");
 
     if (Object.keys(nextErrors).length > 0) {
@@ -53,8 +61,10 @@ export default function ContactPage() {
       toast.success(t("contact.form.success"));
       setForm({ name: "", email: "", subject: "", message: "" });
       setErrors({});
-    } catch {
-      toast.error(t("contact.form.error"));
+    } catch (error) {
+      // 429 and 400 carry a specific, user-readable reason from the server.
+      const known = error instanceof ApiError && (error.status === 429 || error.status === 400);
+      toast.error(known ? error.message : t("contact.form.error"));
     } finally {
       setSubmitting(false);
     }
@@ -181,7 +191,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-6" onSubmit={handleSubmit} noValidate>
 
             <div className="grid-split">
 
@@ -193,6 +203,7 @@ export default function ContactPage() {
                 <Input
                   id="contact-name"
                   value={form.name}
+                  maxLength={CONTACT_NAME_MAX_LENGTH}
                   onChange={handleChange("name")}
                   placeholder={t("contact.form.placeholders.fullName")}
                   aria-invalid={!!errors.name}
@@ -214,6 +225,7 @@ export default function ContactPage() {
                 <Input
                   id="contact-email"
                   type="email"
+                  maxLength={254}
                   value={form.email}
                   onChange={handleChange("email")}
                   placeholder={t("contact.form.placeholders.email")}
@@ -237,6 +249,7 @@ export default function ContactPage() {
               <Input
                 id="contact-subject"
                 value={form.subject}
+                maxLength={CONTACT_SUBJECT_MAX_LENGTH}
                 onChange={handleChange("subject")}
                 placeholder={t("contact.form.placeholders.subject")}
                 className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
@@ -251,17 +264,25 @@ export default function ContactPage() {
               <Textarea
                 id="contact-message"
                 value={form.message}
+                maxLength={CONTACT_MESSAGE_MAX_LENGTH}
                 onChange={handleChange("message")}
                 placeholder={t("contact.form.placeholders.message")}
                 aria-invalid={!!errors.message}
                 aria-describedby={errors.message ? "contact-message-error" : undefined}
                 className="min-h-[160px] resize-none bg-background border-primary/10 focus-visible:ring-primary/20"
               />
-              {errors.message && (
-                <p id="contact-message-error" className="text-xs text-destructive">
-                  {errors.message}
+              <div className="flex items-start justify-between gap-4">
+                {errors.message ? (
+                  <p id="contact-message-error" className="text-xs text-destructive">
+                    {errors.message}
+                  </p>
+                ) : (
+                  <span />
+                )}
+                <p className="shrink-0 text-xs text-muted-foreground">
+                  {t("contact.form.charCount", { count: form.message.length, max: CONTACT_MESSAGE_MAX_LENGTH })}
                 </p>
-              )}
+              </div>
             </div>
 
             <Button
