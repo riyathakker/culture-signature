@@ -21,6 +21,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
+  CONTACT_MAP_URL,
   CONTACT_MESSAGE_MAX_LENGTH,
   CONTACT_NAME_MAX_LENGTH,
   CONTACT_SUBJECT_MAX_LENGTH,
@@ -96,7 +97,7 @@ export default function ContactPage() {
     },
     {
       icon: MapPin,
-      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t("contact.channels.address").replace(/\n/g, " "))}`,
+      href: CONTACT_MAP_URL,
       title: t("contact.channels.visit"),
       content: (
         <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
