@@ -79,9 +79,9 @@ export default function OrderDetailPage() {
   const shipping = Math.max(0, Math.round((order.totalPrice - net) * 100) / 100);
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Back + Header */}
-      <div className="space-y-4">
+      <div className="space-y-2">
         <Link
           href={ROUTES.ACCOUNT.ORDERS}
           className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground hover:text-primary transition-colors"
@@ -89,19 +89,11 @@ export default function OrderDetailPage() {
           <ArrowLeft className="w-3 h-3" /> {t("account.orders.allOrders")}
         </Link>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="text-3xl font-heading">{t("account.orders.orderDetails")}</h2>
-            <p className="muted-italic">{t("account.orders.orderDetailsSubtitle")}</p>
-          </div>
-          <Badge variant="outline" className={cn("text-sm font-bold uppercase tracking-widest px-4 py-2 w-fit", orderStatusClass(order.status, true))}>
-            {t(`account.orders.status.${order.status.toLowerCase()}`)}
-          </Badge>
-        </div>
+        
       </div>
 
       {/* Order tracker */}
-      <div className="border border-border/40 rounded-sm px-4 bg-secondary/10">
+      <div className="border border-border/40 rounded-sm px-4 py-2 bg-secondary/10">
         <OrderTracker status={order.status} createdAt={String(order.createdAt)} />
       </div>
 
@@ -130,7 +122,7 @@ export default function OrderDetailPage() {
       </div>
 
       {/* Items */}
-      <div className="space-y-4">
+      <div className="space-y-4 mb-6">
         <h3 className="text-lg font-heading">{t("account.orders.yourItems")}</h3>
         <div className="space-y-3">
           {order.items?.map((item: any) => {
@@ -150,6 +142,7 @@ export default function OrderDetailPage() {
                 <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold">
                   {t("account.orders.qty")} {item.quantity} × ₹{item.price.toLocaleString("en-IN")}
                 </p>
+                <p className="font-bold text-sm">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
                 {review && (
                   <div className="mt-2 space-y-1">
                     <div className="flex items-center gap-2">
@@ -163,7 +156,6 @@ export default function OrderDetailPage() {
                 )}
               </div>
               <div className="flex flex-col items-end gap-2 shrink-0">
-                <p className="font-bold text-sm">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
                 {order.status === "DELIVERED" && !review && (
                   <ReviewModal
                     productId={item.product?.id}
