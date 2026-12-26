@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Heart, Share2 } from "lucide-react";
@@ -60,6 +61,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
 
   const toggleWishlist = () => {
     if (status !== "authenticated") {
+      toast.info(t("wishlist.signInRequired"));
       router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname)}`);
       return;
     }
