@@ -86,9 +86,13 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
     addItem(buildCartItem());
   };
 
-  const handleBuyNow = () => {
-    if (!cartItem) addItem(buildCartItem());
-    router.push(ROUTES.SHOPPING_BAG);
+  const handleBuyNow = async () => {
+    if (!cartItem) await addItem(buildCartItem());
+    router.push(
+      status === "authenticated"
+        ? ROUTES.CHECKOUT
+        : `${ROUTES.AUTH.LOGIN}?callbackUrl=${encodeURIComponent(ROUTES.CHECKOUT)}`
+    );
   };
   const isOutOfStock = effStock === 0;
   const discountPercentage = convertINRToDiscountPercentage(effBasePrice, effBasePrice - effNetPrice);
