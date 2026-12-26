@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Container } from "./Container";
 import { usePathname } from "next/navigation";
-import { socialLinks } from "@/constants/constants";
+import { CONTACT_EMAIL, socialLinks } from "@/constants/constants";
 
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
@@ -119,7 +119,7 @@ export function Footer() {
             <div className="flex items-center text-spaced text-primary-foreground/70 text-[10px] sm:text-xs">
               <span className="flex items-center justify-center text-center break-all">
                 <Mail className="w-3 h-3 mr-2 shrink-0" />
-                jalpathakkar@culturesignature.com
+                {CONTACT_EMAIL}
               </span>
             </div>
           </div>

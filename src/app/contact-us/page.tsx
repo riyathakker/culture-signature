@@ -18,6 +18,7 @@ import {
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import {
+  CONTACT_EMAIL,
   CONTACT_MESSAGE_MAX_LENGTH,
   CONTACT_NAME_MAX_LENGTH,
   CONTACT_SUBJECT_MAX_LENGTH,
@@ -85,7 +86,7 @@ export default function ContactPage() {
       title: t("contact.channels.email"),
       content: (
         <p className="text-sm text-muted-foreground break-all">
-          jalpathakker@culturesignature.com
+          {CONTACT_EMAIL}
         </p>
       ),
     },

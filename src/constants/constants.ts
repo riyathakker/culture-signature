@@ -180,10 +180,12 @@ export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
 
-/** Shown in email footers as "write to …"; the line is left out when unset. */
-export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || "";
+export const CONTACT_EMAIL = "contact@culturesignatureindia.com";
 
-export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
+/** Shown in email footers as "write to …"; the line is left out when unset. */
+export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || CONTACT_EMAIL;
+
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@culturesignatureindia.com";
 
 export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
