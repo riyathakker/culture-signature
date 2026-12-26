@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { CartItem } from "@/components/cart/CartItem";
+import { FreeShippingBanner } from "@/components/cart/FreeShippingBanner";
 import { useCartStore, cartLineKey } from "@/store/cartStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
@@ -55,10 +56,13 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto px-4">
-              {items.map((item) => (
-                <CartItem key={cartLineKey(item.id, item.color)} item={item} />
-              ))}
+            <div className="flex-1 space-y-4 overflow-y-auto p-4">
+              <FreeShippingBanner />
+              <div className="rounded-xl border border-border/10 bg-secondary/30 shadow-luxury divide-y divide-border/50">
+                {items.map((item) => (
+                  <CartItem key={cartLineKey(item.id, item.color)} item={item} />
+                ))}
+              </div>
             </div>
             <div className="space-y-3 border-t border-border/50 p-4">
               <div className="flex items-center justify-between">
