@@ -28,6 +28,8 @@ interface AuthPageContentProps {
 export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, resetToken = null }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const isLocalPath = callbackUrl.startsWith("/") && !callbackUrl.startsWith("//");
+  const backHref = callbackUrl === ROUTES.CHECKOUT ? ROUTES.SHOPPING_BAG : isLocalPath ? callbackUrl : "/";
 
   const [view, setView] = useState<AuthView>(initialView);
   const [showPassword, setShowPassword] = useState(false);
@@ -110,7 +112,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
           />
 
           <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-4">
-            <Link href="/" aria-label={t("common.back")} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/90 backdrop-blur-sm transition-colors hover:bg-white/20">
+            <Link href={backHref} aria-label={t("common.back")} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/90 backdrop-blur-sm transition-colors hover:bg-white/20">
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div className="w-9" />
@@ -125,7 +127,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
         {/* Desktop: back link */}
         <div className="hidden md:flex items-center justify-between px-10 pt-10">
           <Link
-            href="/"
+            href={backHref}
             className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-bold py-2.5 -my-2.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
