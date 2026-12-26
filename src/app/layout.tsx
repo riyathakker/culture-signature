@@ -22,6 +22,7 @@ import { Providers } from "@/components/Providers";
 import { ConditionalShell } from "@/components/layout/ConditionalShell";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
 import { BackToTop } from "@/components/common/BackToTop";
+import { AnalyticsScripts } from "@/components/common/AnalyticsScripts";
 import NextTopLoader from "nextjs-toploader";
 import { auth } from "@/auth";
 
@@ -29,8 +30,6 @@ import { translate } from "@/lib/translate";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // No maximum-scale - capping zoom fails accessibility (users must be able to
-  // pinch-zoom).
   viewportFit: "cover",
 };
 
@@ -38,9 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: translate("seo.home.title"), template: `%s | ${translate("common.brandName")}` },
   description: translate("seo.home.description"),
-  // "./" resolves against metadataBase to each page's own URL, so every page gets its own canonical.
   alternates: { canonical: "./" },
-  // PWA stays off until launch; set NEXT_PUBLIC_PWA=1 to test it locally.
   manifest: process.env.NEXT_PUBLIC_PWA === "1" ? "/manifest.json" : undefined,
 
   appleWebApp: {
@@ -79,13 +76,14 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-hidden" suppressHydrationWarning>
         <Providers session={session}>
-          <NextTopLoader color="#95473D" height={2} showSpinner={false} />
+          <NextTopLoader color="var(--primary)" height={2} showSpinner={false} />
           <ConditionalShell>
             <LayoutWrapper>
               {children}
             </LayoutWrapper>
           </ConditionalShell>
           <BackToTop />
+          <AnalyticsScripts />
         </Providers>
       </body>
     </html>

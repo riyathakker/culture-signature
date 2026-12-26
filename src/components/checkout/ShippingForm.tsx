@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { useCheckoutStore } from "@/store/checkoutStore";
 import { useAddressStore } from "@/store/addressStore";
 import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { MapPin, Loader2, ChevronDown, User } from "lucide-react";
 import {
   DropdownMenu,
@@ -35,6 +36,10 @@ export function ShippingForm() {
   const { t } = useTranslation();
   const { shippingAddress, setShippingAddress } = useCheckoutStore();
   const { addresses: savedAddresses, isLoading, fetchAddresses } = useAddressStore();
+
+  useEffect(() => {
+    trackEvent("checkout_start");
+  }, []);
 
   useEffect(() => {
     // Country is fixed to India for now.

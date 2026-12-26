@@ -19,6 +19,7 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { optimizeImage } from "@/lib/imageUrl";
+import { tagSession, trackEvent } from "@/lib/analytics";
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -97,6 +98,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
     }
 
     setIsFinalizing(true);
+    trackEvent("payment_started");
     try {
       const orderResponse = await fetch("/api/razorpay/order", {
         method: "POST",
@@ -168,11 +170,14 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      trackEvent("order_success");
       toast.success(t("cart.summary.messages.orderPlaced"));
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
     } catch (error: any) {
       console.error("Finalize error:", error);
+      trackEvent("payment_failed");
+      tagSession("payment_error", String(error.message).slice(0, 100));
       toast.error(error.message || t("cart.summary.messages.orderError"));
       setShowWhatsAppFallback(true);
     } finally {
