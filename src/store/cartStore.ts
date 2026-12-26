@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
 import { Discount } from "@/types";
 import { CartService } from "@/services/cart";
+import { trackEvent } from "@/lib/analytics";
 
 import { translate } from "@/lib/translate";
 export type CartItem = {
@@ -88,6 +89,8 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
       toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }));
       return;
     }
+
+    trackEvent("add_to_cart");
 
     set((state) => {
       if (existingItem) {

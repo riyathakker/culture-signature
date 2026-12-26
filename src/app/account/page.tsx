@@ -95,11 +95,10 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="space-y-8 sm:space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Profile */}
+    <div className="space-y-6 md:space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <section className="space-y-6">
         <div className="flex items-center justify-between">
-          <SectionHeader>{t("account.settings.personalInfo")}</SectionHeader>
+          <SectionHeader className="mb-0 md:mb-0">{t("account.settings.personalInfo")}</SectionHeader>
           {!isEditingProfile && (
             <button
               onClick={openEditProfile}
@@ -120,6 +119,10 @@ export default function AccountPage() {
                   onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
                   className="border-border/50 h-10"
                 />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-spaced-bold">{t("common.emailAddress")}</Label>
+                <Input value={session?.user?.email ?? ""} disabled className="border-border/50 h-10" />
               </div>
               <div className="space-y-2">
                 <Label className="text-spaced-bold">{t("account.settings.mobileNumber")}</Label>
@@ -164,8 +167,8 @@ export default function AccountPage() {
           <Separator />
 
           <section className="space-y-6">
-            <div className="flex lg:flex-row justify-between items-start sm:items-end gap-4">
-              <SectionHeader>{t("account.addresses.heading")}</SectionHeader>
+            <div className="flex justify-between items-center gap-4">
+              <SectionHeader className="mb-0 md:mb-0">{t("account.addresses.heading")}</SectionHeader>
               <AddressDialog />
             </div>
 
@@ -187,8 +190,11 @@ export default function AccountPage() {
                     key={addr.id}
                     className="relative border border-border/50 rounded-sm p-6 md:p-8 space-y-6 hover:border-primary/50 transition-all duration-500 group bg-card shadow-sm hover:shadow-md"
                   >
-                    <div className="space-y-4">
-                      <div className="space-y-1 md:pr-16">
+                    <div>
+                      <div className="space-y-1 pr-12">
+                        {addr.isDefault && (
+                          <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary">{t("account.addresses.defaultShipping")}</p>
+                        )}
                         <h3 className="font-heading text-xl">{[addr.firstName, addr.lastName].filter(Boolean).join(" ") || session?.user?.name}</h3>
                         <div className="space-y-0.5 text-sm muted-italic leading-relaxed">
                           <p>{addr.street}</p>

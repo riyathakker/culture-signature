@@ -1,10 +1,7 @@
-/** A single content block within a Privacy Policy section: either a paragraph or a bulleted list. */
 export type PrivacyBlock = { text: string } | { items: string[] };
 
-/** A named sub-topic within a Privacy Policy section (e.g. "Payment Information" under "Information We Collect"). */
 export type PrivacySubsection = { title: string; blocks: PrivacyBlock[] };
 
-/** A single top-level section of the Privacy Policy. */
 export type PrivacySection = {
   title: string;
   blocks: PrivacyBlock[];
@@ -22,15 +19,15 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
       {
         title: "Personal Information",
         blocks: [
-          { text: "When you create an account, place an order, contact us, or subscribe to our communications, we may collect:" },
-          { items: ["Full name", "Email address", "Mobile/phone number", "Billing address", "Shipping/delivery address", "Account login information", "Order and purchase history", "Information provided when contacting our customer support"] }
+          { text: "When you create an account, place an order, contact us, we may collect:" },
+          { items: ["Full name", "Email address", "Mobile/phone number", "Billing address", "Shipping address", "Account login information", "Order and purchase history", "Information provided when contacting our customer support"] }
         ]
       },
       {
         title: "Payment Information",
         blocks: [
           { text: "Payments made through our website may be processed by third-party payment service providers." },
-          { text: "Culture Signature does not directly store your complete debit card, credit card, UPI, CVV, PIN, or banking credentials on its servers. Payment information is handled by the applicable payment gateway in accordance with its own privacy and security practices." }
+          { text: "Culture Signature does not directly store your complete debit card, credit card, UPI, CVV, PIN, or banking credentials on its servers. Payment information is handled by the razorpay payment gateway in accordance with its own privacy and security practices." }
         ]
       },
       {
@@ -760,12 +757,6 @@ export const en = {
       codePlaceholder: "ENTER CODE",
       proceedToCheckout: "Proceed to Checkout",
       finalizeAcquisition: "Place Order",
-      footerNote: "Free shipping above ₹{threshold}. Delivery in 4–8 working days. Securely processed via Razorpay.",
-      footerNoteCheckout: "Delivery in 4–8 working days. By placing your order, you agree to our Terms & Conditions.",
-      badges: {
-        expressDelivery: "White Glove Delivery",
-        securePayment: "Authenticity Guaranteed"
-      },
       whatsappFallback: {
         title: "Payment Failed",
         description: "We couldn't process your payment. Would you like to continue your order over WhatsApp instead?",
@@ -817,7 +808,7 @@ export const en = {
       signatureLine1: "Culture is our",
       signatureLine2: "Signature",
       title2: "Worn for Generations.",
-      cta: "Explor Collection",
+      cta: "Explore Collection",
       ctaSecondary: "Our Story"
     },
     categories: {
@@ -1024,6 +1015,16 @@ export const en = {
     discount: "Discount",
     featured: "Featured",
     invalidEmail: "Please enter a valid email address.",
+    damageTooManyReports: "You have submitted several reports recently. Please try again in an hour.",
+    damageOrderNotEligible: "This item can only be reported within {days} days of delivery.",
+    damageAlreadyReported: "You have already reported this item. We will be in touch soon.",
+    damagePhotosRequired: "Please take at least one photo of the damage.",
+    damageTooManyPhotos: "You can add up to {max} photos.",
+    damageInvalidPhoto: "One of the photos could not be read. Please take it again.",
+    damagePhotoTooLarge: "A photo is too large. Please take it again.",
+    damageDescriptionRequired: "Please describe the damage.",
+    damageDescriptionTooLong: "Your description is too long. Please keep it under {max} characters.",
+    damageFailed: "We could not submit your report. Please try again.",
     orderId: "Order ID",
     location: {
       country: "Country",
@@ -1159,9 +1160,11 @@ export const en = {
       success: "Thank you - your inquiry has been received.",
       error: "Something went wrong. Please try again.",
       validation: "Please fill in your name, email and message.",
+      charCount: "{count} / {max}",
       errors: {
         name: "Please enter your name.",
         email: "Please enter your email.",
+        emailInvalid: "Please enter a valid email address.",
         message: "Please enter a message."
       }
     }
@@ -1328,6 +1331,9 @@ export const en = {
     thisPromotionalCodeHasExpired: "This promotional code has expired",
     tooManyRequestsPleaseTryAgain: "Too many requests. Please try again later.",
     nameEmailAndMessageAreRequired: "Name, email and message are required.",
+    invalidEmail: "Please enter a valid email address.",
+    messageTooLong: "Your message is too long. Please keep it under {max} characters.",
+    tooManyContactRequests: "You have sent several messages recently. Please wait a few minutes and try again.",
     failedToSubmitInquiry: "Failed to submit inquiry.",
     noFileUploaded: "No file uploaded",
     onlyJpegPngWebpGifOr: "Only JPEG, PNG, WebP, GIF, or AVIF images are allowed",

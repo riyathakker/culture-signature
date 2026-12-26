@@ -107,7 +107,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         {trigger || (
-          <Button className="uppercase tracking-widest text-[10px] font-bold h-10 gap-2">
+          <Button variant="ghost" className="uppercase tracking-widest text-[10px] font-bold h-10 gap-2 px-0 text-primary hover:bg-transparent hover:opacity-70">
             <Plus className="w-4 h-4" /> {t("account.addresses.addNew")}
           </Button>
         )}
@@ -170,6 +170,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
               }}
               onChange={(field, value) => setValue(field, value, { shouldValidate: true })}
               allowedCountries={["India"]}
+              hideCountry
               errors={{
                 country: errors.country?.message,
                 state: errors.state?.message,

@@ -25,6 +25,7 @@ model User {
   reviews   Review[]
   wishlist  WishlistItem[]
   passwordResetTokens PasswordResetToken[]
+  damageReports       DamageReport[]
 }
 
 model Address {
@@ -77,6 +78,7 @@ model Product {
   reviews            Review[]
   wishlist           WishlistItem[]
   stockNotifications StockNotification[]
+  damageReports      DamageReport[]
 
   @@index([categoryId])
   @@index([isLimitedDrop, isDeleted, createdAt])
@@ -90,6 +92,29 @@ model Category {
   status    CategoryStatus @default(ACTIVE)
   image     String?
   products  Product[]
+}
+
+model DamageReport {
+  id          String       @id @default(cuid())
+  userId      String
+  orderId     String
+  productId   String
+  description String
+  images      String[]
+  imageHashes String[]
+  flags       String[]
+  status      ReportStatus @default(OPEN)
+  adminNote   String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  isDeleted   Boolean      @default(false)
+  user        User         @relation(fields: [userId], references: [id])
+  order       Order        @relation(fields: [orderId], references: [id])
+  product     Product      @relation(fields: [productId], references: [id])
+
+  @@index([userId])
+  @@index([orderId, productId])
+  @@index([status, createdAt])
 }
 
 model Order {
@@ -116,6 +141,7 @@ model Order {
   paymentOrderId String?     @unique
   user           User?       @relation(fields: [userId], references: [id])
   items          OrderItem[]
+  damageReports  DamageReport[]
 }
 
 model OrderItem {
@@ -248,6 +274,12 @@ model Exhibition {
 
   @@index([endDate])
   @@index([date])
+}
+
+enum ReportStatus {
+  OPEN
+  APPROVED
+  REJECTED
 }
 
 enum Role {

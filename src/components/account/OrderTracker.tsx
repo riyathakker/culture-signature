@@ -14,7 +14,7 @@ export function OrderTracker({ status, createdAt }: Props) {
   const { t } = useTranslation();
   if (status === "CANCELLED") {
     return (
-      <div className="flex items-center gap-3 px-5 py-4 rounded-sm border border-destructive/30 bg-destructive/5">
+      <div className="flex items-center gap-3 rounded-sm border border-destructive/30 bg-destructive/5">
         <XCircle className="w-5 h-5 text-destructive shrink-0" />
         <div>
           <p className="text-sm font-bold text-destructive uppercase tracking-widest">{t("account.orders.tracker.cancelled")}</p>

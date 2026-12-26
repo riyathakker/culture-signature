@@ -63,7 +63,7 @@ export function loadRazorpayScript(): Promise<void> {
 export function orderStatusClass(status: string, tinted = false): string {
   switch (status) {
     case "DELIVERED":
-      return tinted ? "border-green-500 text-green-500 bg-green-500/5" : "border-green-500 text-green-500";
+      return tinted ? "border-green-700 text-green-700 bg-green-700/5" : "border-green-700 text-green-700";
     case "PENDING":
       return tinted ? "border-amber-500 text-amber-500 bg-amber-500/5" : "border-amber-500 text-amber-500";
     case "CANCELLED":

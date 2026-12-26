@@ -8,6 +8,7 @@ import { useTranslation } from "@/context/TranslationContext";
 import { useCountdown } from "@/hooks/useCountdown";
 import { ApiError, getErrorMessage } from "@/lib/errors";
 import { postJson } from "@/lib/http";
+import { trackEvent } from "@/lib/analytics";
 
 export type AuthView = "login" | "signup" | "forgot-password" | "reset-password";
 type AuthField = "name" | "email" | "password" | "code" | "confirm" | "token";
@@ -204,6 +205,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed, resetToken, s
         const result = await signIn("credentials", { email: email.trim(), password, redirect: false });
         if (result?.error) {
           if (result.error === "CredentialsSignin" || result.code === "credentials" || result.status === 401) {
+            trackEvent("login_failed");
             setErrors({ password: t("auth.login.error") });
           } else {
             toast.error(SERVER_ERROR, { id: "auth-error" });
@@ -243,6 +245,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed, resetToken, s
         return;
       }
 
+      trackEvent("signup_success");
       const loginResult = await signIn("credentials", { email: email.trim(), password, redirect: false });
       if (loginResult?.error) {
         toast.error(t("auth.signup.autoLoginError"), { id: "auth-error" });

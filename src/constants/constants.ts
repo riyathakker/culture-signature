@@ -110,6 +110,12 @@ export const DEFAULT_PRICE_MAX = 100000;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const CONTACT_NAME_MAX_LENGTH = 100;
+export const CONTACT_SUBJECT_MAX_LENGTH = 150;
+export const CONTACT_MESSAGE_MAX_LENGTH = 1000;
+export const CONTACT_RATE_LIMIT = 5;
+export const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
+
 export const STOCK_NOTIFY_CHANGE_EVENT = "stock-notify-change";
 
 export const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
@@ -174,10 +180,12 @@ export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
 
-/** Shown in email footers as "write to …"; the line is left out when unset. */
-export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || "";
+export const CONTACT_EMAIL = "contact@culturesignatureindia.com";
 
-export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "riyathakker1329@gmail.com";
+/** Shown in email footers as "write to …"; the line is left out when unset. */
+export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || CONTACT_EMAIL;
+
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@culturesignatureindia.com";
 
 export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
@@ -301,6 +309,24 @@ export const CELEB_IMAGES: CelebImage[] = [
 export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 
 export const UPLOAD_MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
+
+export const DAMAGE_REPORT_WINDOW_DAYS = 7;
+export const DAMAGE_REPORT_MAX_PHOTOS = 4;
+export const DAMAGE_REPORT_DESCRIPTION_MAX_LENGTH = 500;
+export const DAMAGE_REPORT_RATE_LIMIT = 3;
+export const DAMAGE_REPORT_RATE_WINDOW_MS = 60 * 60 * 1000;
+export const DAMAGE_PHOTO_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
+export const DAMAGE_PHOTO_MAX_AGE_MS = 30 * 60 * 1000;
+export const DAMAGE_PHOTO_MIN_DIMENSION = 600;
+export const DAMAGE_EDITING_SOFTWARE_RE = /midjourney|dall[-\s·]?e|stable\s?diffusion|firefly|imagen|gemini|openai|ai[-\s]generated|photoshop|gimp|canva|lightroom/i;
+
+export const DAMAGE_FLAGS = {
+  NO_CAMERA_INFO: "NO_CAMERA_INFO",
+  OLD_PHOTO: "OLD_PHOTO",
+  EDITING_SOFTWARE: "EDITING_SOFTWARE",
+  DUPLICATE_IMAGE: "DUPLICATE_IMAGE",
+  LOW_RESOLUTION: "LOW_RESOLUTION",
+} as const;
 
 // Same generic response whether or not the email is already registered, so the
 // endpoint can't be used to enumerate accounts.

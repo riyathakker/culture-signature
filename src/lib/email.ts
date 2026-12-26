@@ -323,3 +323,37 @@ export async function sendContactInquiry(inquiry: InquiryLike) {
     ),
   });
 }
+
+type DamageReportLike = {
+  id: string;
+  orderId: string;
+  productName: string;
+  customerName?: string | null;
+  customerEmail?: string | null;
+  description: string;
+  images: string[];
+  flags: string[];
+};
+
+/** Damaged-item report submitted → notification to admin. */
+export async function sendDamageReport(report: DamageReportLike) {
+  const photos = report.images
+    .map((url) => `<a href="${escapeHtml(url)}"><img src="${escapeHtml(url)}" width="160" style="margin:0 8px 8px 0;border-radius:8px;border:1px solid ${C.line};" alt="Damage photo"/></a>`)
+    .join("");
+  await send({
+    to: ADMIN_EMAIL,
+    subject: `Damage report: ${report.productName} - order ${report.orderId}`,
+    html: layout(
+      "New damage report",
+      `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:${C.text};">
+         <strong>Product:</strong> ${escapeHtml(report.productName)}<br/>
+         <strong>Order:</strong> ${escapeHtml(report.orderId)}<br/>
+         <strong>Customer:</strong> ${escapeHtml(report.customerName || "-")} (${escapeHtml(report.customerEmail || "-")})
+       </p>
+       <div style="background:${C.panel};border-left:3px solid ${C.brand};border-radius:6px;padding:16px;margin:12px 0;font-size:14px;line-height:1.6;color:${C.text};white-space:pre-wrap;">${escapeHtml(report.description)}</div>
+       <div>${photos}</div>
+       ${report.flags.length ? `<p style="font-size:13px;color:${C.brand};margin-top:12px;"><strong>Photo checks flagged:</strong> ${escapeHtml(report.flags.join(", "))}</p>` : ""}
+       <p style="font-size:12px;color:${C.muted};margin-top:16px;">Report #${report.id}</p>`
+    ),
+  });
+}

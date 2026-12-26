@@ -36,7 +36,7 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
       <PWABottomNav />
-      <PWAInstallPrompt />
+      {isHome && <PWAInstallPrompt />}
     </>
   );
 }

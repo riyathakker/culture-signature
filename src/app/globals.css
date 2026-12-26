@@ -10,6 +10,9 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-playfair);
+  --spacing-control-sm: 2.25rem;
+  --spacing-control-md: 2.75rem;
+  --spacing-control-lg: 3.25rem;
   --font-heading: var(--font-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -206,11 +209,23 @@
 
 @layer components {
   .btn-luxury {
-    @apply py-7 px-10 uppercase tracking-[0.2em] text-xs h-auto bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-[0.98] shadow-lg shadow-primary/10 rounded-lg inline-flex items-center justify-center font-bold cursor-pointer;
+    @apply h-control-md! px-10 uppercase tracking-[0.2em] text-xs bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-[0.98] shadow-lg shadow-primary/10 rounded-lg inline-flex items-center justify-center font-bold cursor-pointer;
   }
 
   .input-luxury {
-    @apply h-12 bg-secondary/30 border-transparent focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all rounded-lg px-6 text-sm placeholder:text-muted-foreground/50;
+    @apply h-control-md! bg-secondary/30 border-transparent focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all rounded-lg px-6 text-sm placeholder:text-muted-foreground/50;
+  }
+
+  .control-sm {
+    @apply h-control-sm!;
+  }
+
+  .control-md {
+    @apply h-control-md!;
+  }
+
+  .control-lg {
+    @apply h-control-lg!;
   }
 
   .label-luxury {
