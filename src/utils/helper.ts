@@ -89,3 +89,12 @@ export const startOfDay = (d: string | Date) => {
   x.setHours(0, 0, 0, 0);
   return x.getTime();
 };
+
+/** Splits a single "full name" input into the first/last pair the schema stores. */
+export const splitFullName = (full: string) => {
+  const [firstName = "", ...rest] = full.trim().split(/\s+/);
+  return { firstName, lastName: rest.join(" ") };
+};
+
+export const joinName = (firstName?: string | null, lastName?: string | null) =>
+  [firstName, lastName].filter(Boolean).join(" ");

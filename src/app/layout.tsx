@@ -74,7 +74,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased overflow-x-hidden`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-hidden" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-clip" suppressHydrationWarning>
         <Providers session={session}>
           <NextTopLoader color="var(--primary)" height={2} showSpinner={false} />
           <ConditionalShell>

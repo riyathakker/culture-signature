@@ -519,7 +519,7 @@ export const en = {
       description: "Enter your details to access your account.",
       submit: "Sign in to your account",
       remember: "Remember",
-      forgotPassword: "Lost?",
+      forgotPassword: "Forgot password?",
       newToBrand: "New to Culture Signature?",
       createAccount: "Create an Account",
       error: "Invalid email or password",
@@ -648,15 +648,13 @@ export const en = {
         save: "Save Address",
         update: "Update Address",
         placeholders: {
-          firstName: "John",
-          lastName: "Doe",
+          fullName: "John Doe",
           street: "123 Luxury Lane",
           phone: "9876543210",
         },
         validation: {
-          firstName: "First name is required",
-          lastName: "Last name is required",
-          street: "Street is required",
+          fullName: "Full name is required",
+          street: "Address is required",
           country: "Country is required",
           state: "State is required",
           city: "City is required",
@@ -723,6 +721,8 @@ export const en = {
     item: {
       noImage: "No Image",
       each: "each",
+      remove: "Remove",
+      moveToWishlist: "Move to wishlist",
     },
     drawer: {
       title: "Your Bag ({count})",
@@ -735,6 +735,11 @@ export const en = {
       browseCollection: "Browse Collection",
       continueShopping: "Continue Shopping",
       moveToWishlist: "Move all",
+      suggestions: {
+        title: "You may also like",
+        add: "Add",
+        added: "{name} added to your bag",
+      },
     },
     summary: {
       signInToCheckout: "Sign In to Checkout",
@@ -745,18 +750,20 @@ export const en = {
         recordingDesc: "Recording your order and preparing confirmation. Almost there.",
       },
       title: "Order Summary",
-      reviewTitle: "Order Review",
       qty: "Qty: {count}",
       subtotal: "Subtotal",
       total: "Total Amount",
-      finalTotal: "Final Total",
-      promotionalCode: "Promotional Discount",
       secureCheckout: "Secure checkout",
       addPromoCode: "Add a promo code",
-      inclusiveOfTaxes: "Inclusive of all taxes",
+      yourOrder: "Your order",
+      editBag: "Edit bag",
+      freeShippingTaxes: "Free shipping, taxes included",
+      taxesIncluded: "Taxes included",
+      payAmount: "Pay ₹{amount}",
+      freeShippingAdd: "Add ₹{amount} more for free shipping",
+      freeShippingUnlocked: "You've unlocked free shipping",
       codePlaceholder: "ENTER CODE",
       proceedToCheckout: "Proceed to Checkout",
-      finalizeAcquisition: "Place Order",
       whatsappFallback: {
         title: "Payment Failed",
         description: "We couldn't process your payment. Would you like to continue your order over WhatsApp instead?",
@@ -776,13 +783,11 @@ export const en = {
     },
     checkout: {
       shipping: {
-        title: "Shipping Information",
-        useSavedAddress: "Use Saved Address",
+        useSavedAddress: "Use saved address",
         default: "DEFAULT",
         phone: "Phone Number",
         placeholders: {
-          firstName: "Riya",
-          lastName: "Sharma",
+          fullName: "Riya Sharma",
           street: "Flat 4B, 12 MG Road, Andheri West",
           phone: "98765 43210",
         }
@@ -827,7 +832,7 @@ export const en = {
     trust: {
       delivery: {
         title: "Fast Delivery",
-        desc: "Free shipping over ₹2,000 · 4–8 working days"
+        desc: "Free shipping over ₹2,000 · 4–8 business days"
       },
       quality: {
         title: "Quality Assured",
@@ -879,6 +884,7 @@ export const en = {
   },
   shop: {
     showing: "Showing {count} items",
+    showingOne: "Showing 1 item",
     noMatches: "No matches found in the current collection.",
     clearFilters: "Clear all filters",
     seenCount: "You've seen {shown} of {total} products",
@@ -998,9 +1004,7 @@ export const en = {
     products: "Products",
     categories: "Categories",
     fullName: "Full Name",
-    firstName: "First Name",
-    lastName: "Last Name",
-    streetAddress: "Street Address",
+    streetAddress: "Address",
     emailAddress: "Email Address",
     total: "Total",
     shipping: "Shipping",
@@ -1077,6 +1081,7 @@ export const en = {
     emptyTitle: "Your wishlist is empty",
     emptyDescription: "Browse our collection and save your favorites here.",
     explore: "Explore Collection",
+    signInRequired: "Sign in to save items to your wishlist",
     addError: "Couldn't add to wishlist. Please try again.",
     updateError: "Couldn't update wishlist. Please try again.",
   },
@@ -1174,8 +1179,8 @@ export const en = {
       title: "Shipping Policy",
       subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
       sections: {
-        processing: { title: "1. Processing Times", content: "As our pieces are often finished to order, please allow 4-8 business days for processing. Custom masterpieces may require extended timeframes, which will be communicated through email." },
-        methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", complimentary: "Complimentary", international: "International", internationalCourier: "DHL/FedEx Priority" } },
+        processing: { title: "1. Delivery Times", content: "Please allow 4-8 business days for delivery. As our pieces are often finished to order, this includes processing and transit. Custom masterpieces may require extended timeframes, which will be communicated through email." },
+        methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", domesticRate: "₹100 · Free on orders ₹2,000+", international: "International", internationalCourier: "DHL/FedEx Priority" } },
         signature: { title: "3. Signature Requirement", content: "To ensure the security of your high-value purchase, all Culture Signature shipments require an adult signature upon delivery. We do not ship to P.O. boxes." },
         customs: { title: "4. International Customs", content: "For international orders, the recipient is responsible for any local customs duties or import taxes. These are not included in the shipping rate and will be collected by the courier at the time of delivery." }
       }

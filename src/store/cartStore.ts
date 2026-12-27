@@ -15,6 +15,7 @@ export type CartItem = {
   stock: number;
   color?: string;
   colorHex?: string;
+  description?: string;
 };
 
 /** Stable per-line identity: a product may appear once per selected color. */
@@ -86,7 +87,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
 
     // Client-side stock check
     if (newQuantity > item.stock) {
-      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }));
+      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }), { id: "stock-limit" });
       return;
     }
 
@@ -140,7 +141,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     const item = state.items.find((i) => sameLine(i, id, color));
 
     if (item && quantity > item.stock) {
-      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }));
+      toast.error(translate("cart.stockLimit", { count: item.stock, items: item.stock === 1 ? translate("account.orders.itemSingular") : translate("account.orders.itemPlural") }), { id: "stock-limit" });
       return;
     }
 
@@ -188,6 +189,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
   },
 }), {
   name: "cs-cart",
+  skipHydration: true, // rehydrated after mount so the first client render matches the server HTML
   storage: createJSONStorage(() => localStorage),
   // Persist only the cart contents; auth/loading are runtime-only.
   partialize: (state) => ({ items: state.items, appliedPromo: state.appliedPromo }),

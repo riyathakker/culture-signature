@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Heart, Share2 } from "lucide-react";
@@ -60,6 +61,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
 
   const toggleWishlist = () => {
     if (status !== "authenticated") {
+      toast.info(t("wishlist.signInRequired"));
       router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname)}`);
       return;
     }
@@ -73,6 +75,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   const buildCartItem = (): CartItem => ({
     id: product.id,
     name: product.name,
+    description: product.description || "",
     price: effNetPrice,
     quantity: 1,
     image: effImage,
@@ -85,9 +88,13 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
     addItem(buildCartItem());
   };
 
-  const handleBuyNow = () => {
-    if (!cartItem) addItem(buildCartItem());
-    router.push(ROUTES.SHOPPING_BAG);
+  const handleBuyNow = async () => {
+    if (!cartItem) await addItem(buildCartItem());
+    router.push(
+      status === "authenticated"
+        ? ROUTES.CHECKOUT
+        : `${ROUTES.AUTH.LOGIN}?callbackUrl=${encodeURIComponent(ROUTES.CHECKOUT)}`
+    );
   };
   const isOutOfStock = effStock === 0;
   const discountPercentage = convertINRToDiscountPercentage(effBasePrice, effBasePrice - effNetPrice);

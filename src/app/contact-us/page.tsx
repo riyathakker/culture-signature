@@ -19,6 +19,9 @@ import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_MAP_URL,
   CONTACT_MESSAGE_MAX_LENGTH,
   CONTACT_NAME_MAX_LENGTH,
   CONTACT_SUBJECT_MAX_LENGTH,
@@ -74,24 +77,27 @@ export default function ContactPage() {
   const contactInfo = [
     {
       icon: Phone,
+      href: `tel:${CONTACT_PHONE}`,
       title: t("contact.channels.call"),
       content: (
-        <p className="text-sm text-muted-foreground">
-          +91 78789 04555
-        </p>
+        <a href={`tel:${CONTACT_PHONE}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+          {CONTACT_PHONE_DISPLAY}
+        </a>
       ),
     },
     {
       icon: Mail,
+      href: `mailto:${CONTACT_EMAIL}`,
       title: t("contact.channels.email"),
       content: (
-        <p className="text-sm text-muted-foreground break-all">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted-foreground break-all hover:text-primary transition-colors">
           {CONTACT_EMAIL}
-        </p>
+        </a>
       ),
     },
     {
       icon: MapPin,
+      href: CONTACT_MAP_URL,
       title: t("contact.channels.visit"),
       content: (
         <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -137,9 +143,18 @@ export default function ContactPage() {
                     key={index}
                     className="group space-y-4"
                   >
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/5 border border-primary/10 transition-all duration-300 group-hover:bg-primary/10">
-                      <Icon className="w-5 h-5 text-primary" />
-                    </div>
+                    {(() => {
+                      const iconBox = "flex items-center justify-center w-12 h-12 rounded-full bg-primary/5 border border-primary/10 transition-all duration-300 group-hover:bg-primary/10";
+                      return item.href ? (
+                        <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" aria-label={item.title} className={iconBox}>
+                          <Icon className="w-5 h-5 text-primary" />
+                        </a>
+                      ) : (
+                        <div className={iconBox}>
+                          <Icon className="w-5 h-5 text-primary" />
+                        </div>
+                      );
+                    })()}
 
                     <div className="space-y-1">
                       <h3 className="text-lg font-heading">

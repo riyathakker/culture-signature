@@ -180,6 +180,9 @@ export const STOCK_NOTIFY_BATCH_SIZE = 5;
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
 
+export const CONTACT_PHONE = "+917878904555";
+export const CONTACT_MAP_URL = "https://maps.app.goo.gl/85jT37mVLypnXgnS7";
+export const CONTACT_PHONE_DISPLAY = "+91 78789 04555";
 export const CONTACT_EMAIL = "contact@culturesignatureindia.com";
 
 /** Shown in email footers as "write to …"; the line is left out when unset. */
@@ -191,14 +194,12 @@ export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export const OTP_MAX_ATTEMPTS = 5;
 
-// Mirrors the display math in cartStore/CartSummary - this file is the
-// server-trusted source of truth; client numbers are never used to price an order.
 export const FREE_SHIPPING_THRESHOLD = 2000;
 
 export const SHIPPING_COST = 100;
 
-// Float rounding can differ by fractions of a rupee between the amount
-// charged by the payment gateway and the amount recomputed here.
+export const BAG_SUGGESTIONS_COUNT = 4;
+
 export const AMOUNT_TOLERANCE = 1;
 
 export const OFFLINE_TOAST_ID = "offline";

@@ -1,14 +1,17 @@
 import { COLLECTIONS_PAGE_SIZE } from "@/constants/constants";
 import { getShopPage } from "@/lib/catalog";
+import { queryFromSearchParams } from "@/lib/shopQuery";
 import type { ShopSeed } from "@/store/productStore";
 import { CollectionsPageClient } from "./CollectionsPageClient";
 
 export default async function CollectionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ search?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { search } = await searchParams;
+  const sp = await searchParams;
+  const search = sp.search;
+  const q = queryFromSearchParams(sp);
 
   // Fetched on the server so the product grid is in the HTML crawlers receive.
   // On failure the client falls back to its own fetch.
@@ -17,13 +20,8 @@ export default async function CollectionsPage({
     const result = await getShopPage({
       page: 1,
       pageSize: COLLECTIONS_PAGE_SIZE,
-      categoryIds: [],
+      ...q,
       search: typeof search === "string" ? search : "",
-      minPrice: null,
-      maxPrice: null,
-      inStock: false,
-      hasDiscount: false,
-      sort: "newest",
     });
     initial = result as unknown as ShopSeed;
   } catch (error) {

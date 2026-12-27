@@ -178,14 +178,14 @@ export default function OrderDetailPage() {
           <div className="bg-secondary/20 rounded-sm p-6 border border-border/30 space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground uppercase tracking-widest text-[11px] font-bold">{t("common.subtotal")}</span>
-              <span>₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+              <span>₹{subtotal.toLocaleString("en-IN")}</span>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-sm text-primary">
                 <span className="uppercase tracking-widest text-[11px] font-bold">
                   {t("common.discount")} {(order as any).promoCode ? `(${(order as any).promoCode})` : ""}
                 </span>
-                <span className="font-bold">-₹{discount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                <span className="font-bold">-₹{discount.toLocaleString("en-IN")}</span>
               </div>
             )}
             <div className="flex justify-between text-sm">
@@ -199,7 +199,7 @@ export default function OrderDetailPage() {
             <Separator className="bg-border/40" />
             <div className="flex justify-between font-heading text-lg text-primary">
               <span>{t("common.total")}</span>
-              <span>₹{order.totalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+              <span>₹{order.totalPrice.toLocaleString("en-IN")}</span>
             </div>
           </div>
         </div>

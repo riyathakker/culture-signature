@@ -21,6 +21,7 @@ import { Plus, MapPin, Loader2 } from "lucide-react";
 import { useAddressStore } from "@/store/addressStore";
 import dynamic from "next/dynamic";
 import { useTranslation } from "@/context/TranslationContext";
+import { joinName, splitFullName } from "@/utils/helper";
 
 // Lazy-load the location picker (large country-state-city dataset) so opening
 // the address dialog doesn't block on it.
@@ -37,8 +38,7 @@ const LocationSelector = dynamic(
 );
 
 interface AddressFormValues {
-  firstName: string;
-  lastName: string;
+  fullName: string;
   street: string;
   city: string;
   state: string;
@@ -68,9 +68,8 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
     setValue,
     watch,
   } = useForm<AddressFormValues>({
-    defaultValues: address || {
-      firstName: "",
-      lastName: "",
+    defaultValues: address ? { ...address, fullName: joinName(address.firstName, address.lastName) } : {
+      fullName: "",
       street: "",
       city: "",
       state: "",
@@ -83,9 +82,10 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
 
   const isDefault = watch("isDefault");
 
-  const onSubmit = async (data: AddressFormValues) => {
+  const onSubmit = async ({ fullName, ...rest }: AddressFormValues) => {
     setIsLoading(true);
     try {
+      const data = { ...rest, ...splitFullName(fullName) };
       if (address) {
         await updateAddress({ ...data, id: address.id });
       } else {
@@ -121,27 +121,15 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
 
         <form id="address-form" onSubmit={handleSubmit(onSubmit)} className="space-y-6 py-4 overflow-y-auto flex-1 pr-1">
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="firstName" className="text-xs font-bold uppercase tracking-widest">{t("common.firstName")}</Label>
-                <Input
-                  id="firstName"
-                  placeholder={t("account.addresses.form.placeholders.firstName")}
-                  {...register("firstName", { required: t("account.addresses.form.validation.firstName") })}
-                  className="border-muted-foreground/20"
-                />
-                {errors.firstName && <p className="text-xs text-destructive">{errors.firstName.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="lastName" className="text-xs font-bold uppercase tracking-widest">{t("common.lastName")}</Label>
-                <Input
-                  id="lastName"
-                  placeholder={t("account.addresses.form.placeholders.lastName")}
-                  {...register("lastName", { required: t("account.addresses.form.validation.lastName") })}
-                  className="border-muted-foreground/20"
-                />
-                {errors.lastName && <p className="text-xs text-destructive">{errors.lastName.message}</p>}
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="fullName" className="text-xs font-bold uppercase tracking-widest">{t("common.fullName")}</Label>
+              <Input
+                id="fullName"
+                placeholder={t("account.addresses.form.placeholders.fullName")}
+                {...register("fullName", { required: t("account.addresses.form.validation.fullName"), validate: (v) => !!v.trim() || t("account.addresses.form.validation.fullName") })}
+                className="border-muted-foreground/20"
+              />
+              {errors.fullName && <p className="text-xs text-destructive">{errors.fullName.message}</p>}
             </div>
 
             <div className="space-y-2">

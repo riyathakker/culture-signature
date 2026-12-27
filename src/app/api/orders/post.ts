@@ -1,3 +1,4 @@
+import { joinName } from "@/utils/helper";
 import { AMOUNT_TOLERANCE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
@@ -80,7 +81,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
             totalPrice: totals.total,
             discountAmount: totals.discountAmount,
             promoCode: discountUsable ? promoCode : null,
-            customerName: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
+            customerName: joinName(shippingAddress.firstName, shippingAddress.lastName),
             street: shippingAddress.street,
             city: shippingAddress.city,
             state: shippingAddress.state,
@@ -203,7 +204,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
           totalPrice: totals.total,
           discountAmount: totals.discountAmount,
           promoCode: discountUsable ? promoCode : null,
-          customerName: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
+          customerName: joinName(shippingAddress.firstName, shippingAddress.lastName),
           street: shippingAddress.street,
           city: shippingAddress.city,
           state: shippingAddress.state,

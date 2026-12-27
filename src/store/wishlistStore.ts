@@ -101,6 +101,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
   clearWishlist: () => set({ items: [] }),
 }), {
   name: "cs-wishlist",
+  skipHydration: true,
   storage: createJSONStorage(() => localStorage),
   // Persist only the wishlist contents; auth/loading are runtime-only.
   partialize: (state) => ({ items: state.items }),

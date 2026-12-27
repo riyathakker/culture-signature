@@ -1,5 +1,5 @@
 "use client";
-import { loadRazorpayScript } from "@/utils/helper";
+import { joinName, loadRazorpayScript } from "@/utils/helper";
 
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
@@ -75,16 +75,16 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
   const buildWhatsAppOrderMessage = () => {
     const lines = items.map((item, idx) =>
-      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+      `${idx + 1}. ${item.name}${item.color ? ` (${item.color})` : ""} x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString("en-IN")}`
     );
     return [
       "Hi Culture Signature! ✨ I'd like to place the following order:",
       "",
       ...lines,
       "",
-      `Grand Total: ₹${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      `Grand Total: ₹${total.toLocaleString("en-IN")}`,
       "",
-      `Shipping Details: ${shippingAddress.firstName} ${shippingAddress.lastName}, ${shippingAddress.street}, ${shippingAddress.city}, ${shippingAddress.state} ${shippingAddress.zipCode}`,
+      `Shipping Details: ${joinName(shippingAddress.firstName, shippingAddress.lastName)}, ${shippingAddress.street}, ${shippingAddress.city}, ${shippingAddress.state} ${shippingAddress.zipCode}`,
       `Phone: ${shippingAddress.phone}`,
       "",
       "Could you help me complete the payment and confirm this order?",
@@ -92,7 +92,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   };
 
   const handleFinalize = async () => {
-    if (!shippingAddress.firstName || !shippingAddress.lastName || !shippingAddress.street || !shippingAddress.state || !shippingAddress.city || !shippingAddress.zipCode || !shippingAddress.phone) {
+    if (!shippingAddress.firstName || !shippingAddress.street || !shippingAddress.state || !shippingAddress.city || !shippingAddress.zipCode || !shippingAddress.phone) {
       toast.error(t("cart.summary.messages.completeShipping"));
       return;
     }
@@ -106,7 +106,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         body: JSON.stringify({
           items,
           promoCode: appliedPromo?.code,
-          customerName: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
+          customerName: joinName(shippingAddress.firstName, shippingAddress.lastName),
           customerEmail: session?.user?.email || "guest@culturesignature.com",
           customerPhone: shippingAddress.phone,
         }),
@@ -130,7 +130,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           name: t("common.brandName"),
           description: t("cart.summary.title"),
           prefill: {
-            name: `${shippingAddress.firstName} ${shippingAddress.lastName}`,
+            name: joinName(shippingAddress.firstName, shippingAddress.lastName),
             email: session?.user?.email || "",
             contact: shippingAddress.phone,
           },
@@ -222,18 +222,36 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const discountValue = getDiscountAmount();
   const netAmount = subtotal - discountValue;
 
-  const shippingCost = (netAmount > 0 && netAmount >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_COST;
+  const shippingCost = netAmount > 0 && netAmount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
 
   const total = netAmount + shippingCost;
 
-  return (
-    <div className="bg-secondary/30 p-6 md:p-8 rounded-xl space-y-6 md:space-y-8 sticky top-32 border border-border/10 shadow-luxury">
-      <h3 className="text-2xl font-heading">
-        {variant === "checkout" ? t("cart.summary.reviewTitle") : t("cart.summary.title")}
-      </h3>
+  const totalBlock = (
+    <div className="flex items-end justify-between gap-4">
+      <div>
+        <p className="text-sm font-medium text-foreground">{t("cart.summary.total")}</p>
+        <p className="text-xs text-muted-foreground">
+          {shippingCost === 0 ? t("cart.summary.freeShippingTaxes") : t("cart.summary.taxesIncluded")}
+        </p>
+      </div>
+      <p className="font-heading text-3xl text-primary">₹{total.toLocaleString("en-IN")}</p>
+    </div>
+  );
 
+  return (
+    <div className={cn(
+      "p-6 md:p-8 rounded-xl space-y-6 md:space-y-8 border",
+      "bg-secondary/30 border-border/10 shadow-luxury",
+      variant === "cart" && "sticky top-32"
+    )}>
       {variant === "checkout" && (
-        <div className="space-y-4 max-h-60 overflow-y-auto pr-2 no-scrollbar">
+        <div className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-heading text-2xl">{t("cart.summary.yourOrder")}</h2>
+            <Link href={ROUTES.SHOPPING_BAG} className="text-xs text-primary underline underline-offset-4 hover:opacity-70">
+              {t("cart.summary.editBag")}
+            </Link>
+          </div>
           {items.map((item) => (
             <div key={cartLineKey(item.id, item.color)} className="flex gap-4 items-center">
               <div className="w-12 h-16 bg-muted rounded-sm relative flex-shrink-0 overflow-hidden">
@@ -245,34 +263,32 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 {item.color && (
                   <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{item.color}</p>
                 )}
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
+                <p className="text-xs text-muted-foreground">
                   {t("cart.summary.qty", { count: item.quantity })}
                 </p>
               </div>
-              <p className="text-sm font-medium">₹{(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+              <p className="text-sm font-medium">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
             </div>
           ))}
-          <Separator className="bg-border/50" />
         </div>
       )}
 
+      {variant === "cart" ? (
       <div className="space-y-4">
         <div className="flex justify-between text-sm uppercase tracking-widest">
           <span className="text-muted-foreground">{t("cart.summary.subtotal")}</span>
-          <span className="font-medium">₹{subtotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+          <span className="font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
 
         {appliedPromo && (
           <div className="flex justify-between text-sm uppercase tracking-widest text-primary animate-in fade-in slide-in-from-right-4 duration-500">
             <span className="flex items-center gap-2">
               {appliedPromo.code}
-              {variant === "cart" && (
-                <button onClick={removePromo} className="hover:text-destructive transition-colors">
-                  <X className="w-3 h-3" />
-                </button>
-              )}
+              <button onClick={removePromo} className="hover:text-destructive transition-colors">
+                <X className="w-3 h-3" />
+              </button>
             </span>
-            <span className="font-bold">-₹{discountValue.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+            <span className="font-bold">-₹{discountValue.toLocaleString("en-IN")}</span>
           </div>
         )}
 
@@ -286,12 +302,25 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         </div>
 
         <Separator className="bg-border/50" />
-        <div className="flex justify-between text-xl font-heading text-primary">
-          <span>{variant === "checkout" ? t("cart.summary.finalTotal") : t("cart.summary.total")}</span>
-          <span>₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-        </div>
-        <p className="-mt-2 text-[10px] text-muted-foreground tracking-wide">{t("cart.summary.inclusiveOfTaxes")}</p>
+        {totalBlock}
       </div>
+      ) : (
+      <div className="space-y-3 border-t border-border/50 pt-5">
+        {appliedPromo && (
+          <div className="flex justify-between text-sm text-primary">
+            <span>{appliedPromo.code}</span>
+            <span className="font-bold">-₹{discountValue.toLocaleString("en-IN")}</span>
+          </div>
+        )}
+        {shippingCost > 0 && (
+          <div className="flex justify-between text-sm">
+            <span className="text-muted-foreground">{t("common.shipping")}</span>
+            <span>₹{shippingCost.toLocaleString("en-IN")}</span>
+          </div>
+        )}
+        {totalBlock}
+      </div>
+      )}
 
       {/* Coupon Section - Cart and Checkout */}
       {(variant === "cart" || (variant === "checkout" && !appliedPromo)) && (
@@ -365,7 +394,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
               className="w-full h-12 uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20"
             >
               {isFinalizing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-              {t("cart.summary.finalizeAcquisition")} <span aria-hidden className="mx-2">•</span> ₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <ArrowRight className="ml-2 w-4 h-4" />
+              {t("cart.summary.payAmount", { amount: total.toLocaleString("en-IN") })}
             </Button>
           )
         )}

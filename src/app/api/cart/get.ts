@@ -17,6 +17,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
             select: {
               id: true,
               name: true,
+              description: true,
               price: true,
               discount: true,
               stock: true,
@@ -34,6 +35,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     return {
       id: item.product.id,
       name: item.product.name,
+      description: item.product.description || "",
       price: v.price,
       quantity: item.quantity,
       image: v.image,
