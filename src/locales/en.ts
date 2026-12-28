@@ -658,7 +658,7 @@ export const en = {
           country: "Country is required",
           state: "State is required",
           city: "City is required",
-          zipCode: "Zip code is required",
+          zipCode: "Pin code is required",
           phone: "Phone number is required",
         },
       },
@@ -738,7 +738,6 @@ export const en = {
       suggestions: {
         title: "You may also like",
         add: "Add",
-        added: "{name} added to your bag",
       },
     },
     summary: {
@@ -751,6 +750,7 @@ export const en = {
       },
       title: "Order Summary",
       qty: "Qty: {count}",
+      unitPrice: "Price: ₹{amount}",
       subtotal: "Subtotal",
       total: "Total Amount",
       secureCheckout: "Secure checkout",
@@ -787,9 +787,9 @@ export const en = {
         default: "DEFAULT",
         phone: "Phone Number",
         placeholders: {
-          fullName: "Riya Sharma",
-          street: "Flat 4B, 12 MG Road, Andheri West",
-          phone: "98765 43210",
+          fullName: "Enter your full name",
+          street: "House no., building, street, area",
+          phone: "10-digit mobile number",
         }
       },
       success: {
@@ -1039,8 +1039,8 @@ export const en = {
       city: "City",
       selectCity: "Select city",
       selectStateFirst: "Select a state first",
-      zipCode: "Pin Code / Zip Code",
-      enterZip: "Enter zip code",
+      zipCode: "Pin Code",
+      enterZip: "Enter 6-digit pin code",
     },
     tryAgain: "Try Again",
     viewAll: "View All",

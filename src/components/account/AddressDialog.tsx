@@ -21,7 +21,7 @@ import { Plus, MapPin, Loader2 } from "lucide-react";
 import { useAddressStore } from "@/store/addressStore";
 import dynamic from "next/dynamic";
 import { useTranslation } from "@/context/TranslationContext";
-import { joinName, splitFullName } from "@/utils/helper";
+import { isIndianPincode, joinName, splitFullName } from "@/utils/helper";
 
 // Lazy-load the location picker (large country-state-city dataset) so opening
 // the address dialog doesn't block on it.
@@ -147,7 +147,7 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
             <input type="hidden" {...register("country", { required: t("account.addresses.form.validation.country") })} />
             <input type="hidden" {...register("state", { required: t("account.addresses.form.validation.state") })} />
             <input type="hidden" {...register("city", { required: t("account.addresses.form.validation.city") })} />
-            <input type="hidden" {...register("zipCode", { required: t("account.addresses.form.validation.zipCode") })} />
+            <input type="hidden" {...register("zipCode", { required: t("account.addresses.form.validation.zipCode"), validate: (pin) => isIndianPincode(pin) || t("shop.product.details.pincode.invalid") })} />
 
             <LocationSelector
               values={{

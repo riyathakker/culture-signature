@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
+import { QuickAddButton } from "@/components/common/QuickAddButton";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { ProductRowSkeleton } from "@/components/home/HomeSkeletons";
 
@@ -92,12 +93,12 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
             {products.map((product) => {
               const finalPrice = product.price - (product.discount || 0);
               return (
-                <div key={product.id} className="flex-shrink-0">
-                  <Link
-                    href={`/product/${product.id}`}
-                    data-card
-                    className="group flex flex-col items-center w-[42vw] max-w-[220px] md:w-[220px] snap-start"
-                  >
+                <div
+                  key={product.id}
+                  data-card
+                  className="flex shrink-0 flex-col w-[42vw] max-w-[220px] md:w-[220px] snap-start"
+                >
+                  <Link href={`/product/${product.id}`} className="group block">
                     <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-secondary/30">
                       {product.images?.[0] ? (
                         <Image
@@ -111,13 +112,14 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
                         <div className="w-full h-full bg-muted" />
                       )}
                     </div>
-                    <h3 className="mt-2 font-heading text-sm md:text-base text-center text-foreground">
+                    <h3 className="mt-2 font-heading text-sm md:text-base truncate text-foreground">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
-                      ₹{finalPrice.toLocaleString()}
-                    </p>
                   </Link>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm text-muted-foreground">₹{finalPrice.toLocaleString("en-IN")}</p>
+                    <QuickAddButton product={product} />
+                  </div>
                 </div>
               );
             })}

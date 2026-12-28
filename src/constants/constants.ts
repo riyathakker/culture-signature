@@ -157,6 +157,9 @@ export const HERO_SLOTS = [
   { position: `${HERO_EXTRA} lg:top-[30%] lg:right-6 xl:right-36`, size: HERO_MID_SIZE, rotate: "-rotate-[8deg]", sequence: 3 },
 ];
 
+// The excluded two-digit prefixes are not assigned to any Indian postal circle.
+export const INDIAN_PINCODE_REGEX = /^(?!10|29|35|54|55|8[6-9])[1-9]\d{5}$/;
+
 export const PINCODE_STORAGE_KEY = "cs_last_pincode";
 
 export const WAITLIST_DISCOUNT_PERCENT = 10;

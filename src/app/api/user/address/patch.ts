@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
 import { translate } from "@/lib/translate";
+import { isIndianPincode } from "@/utils/helper";
+
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   const userId = req.userId;
 
@@ -12,6 +14,10 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
   try {
     const body = await req.json();
     const { id, firstName, lastName, street, city, state, zipCode, country, phone, isDefault } = body;
+
+    if (zipCode !== undefined && !isIndianPincode(zipCode)) {
+      return NextResponse.json({ error: translate("shop.product.details.pincode.invalid") }, { status: 400 });
+    }
 
     if (isDefault) {
       await prisma.address.updateMany({

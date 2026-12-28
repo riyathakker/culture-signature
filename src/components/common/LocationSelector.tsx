@@ -1,5 +1,6 @@
 "use client";
-import { nameToIsoCode } from "@/utils/helper";
+import { useState } from "react";
+import { isIndianPincode, nameToIsoCode } from "@/utils/helper";
 
 import { LOCATION_SELECT_CLASS } from "@/constants/constants";
 import { Country, State, City } from "country-state-city";
@@ -32,7 +33,7 @@ interface LocationSelectorProps {
   allowedCountries?: string[];
   /** Hides the country field (the value is still kept by the parent). */
   hideCountry?: boolean;
-  /** Lays pin code, state and city out in one row (pin code first). */
+  /** Lays state, city and pin code out in one row. */
   inlineRow?: boolean;
 }
 
@@ -46,6 +47,7 @@ export function LocationSelector({
   inlineRow = false,
 }: LocationSelectorProps) {
   const { t } = useTranslation();
+  const [zipBlurred, setZipBlurred] = useState(false);
   const allCountries = Country.getAllCountries();
   const countryOptions = allowedCountries
     ? allCountries.filter((c) => allowedCountries.includes(c.name))
@@ -58,6 +60,11 @@ export function LocationSelector({
   const allCities = countryIso && stateIso
     ? City.getCitiesOfState(countryIso, stateIso)
     : [];
+
+  const isIndia = countryIso === "IN";
+  const showInvalidPincode =
+    isIndia && !!values.zipCode && !isIndianPincode(values.zipCode) && (zipBlurred || values.zipCode.length >= 6);
+  const zipError = showInvalidPincode ? t("shop.product.details.pincode.invalid") : errors?.zipCode;
 
   const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const name = e.target.value;
@@ -84,10 +91,15 @@ export function LocationSelector({
         <Input
           placeholder={t("common.location.enterZip")}
           value={values.zipCode}
-          onChange={(e) => onChange("zipCode", e.target.value)}
+          onChange={(e) =>
+            onChange("zipCode", isIndia ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value)
+          }
+          onBlur={() => setZipBlurred(true)}
+          inputMode={isIndia ? "numeric" : undefined}
+          aria-invalid={!!zipError}
           className="h-10 border-muted-foreground/20"
         />
-        {errors?.zipCode && <p className="text-xs text-destructive">{errors.zipCode}</p>}
+        {zipError && <p className="text-xs text-destructive">{zipError}</p>}
       </div>
   );
 
@@ -117,7 +129,6 @@ export function LocationSelector({
 
       {/* State */}
       <div className={cn("grid grid-cols-2 gap-4", inlineRow && "sm:grid-cols-3")}>
-        {inlineRow && zipField}
         <div className="space-y-2">
           <Label className={labelClassName}>{t("common.location.state")}</Label>
           <div className="relative">
@@ -169,6 +180,8 @@ export function LocationSelector({
           </div>
           {errors?.city && <p className="text-xs text-destructive">{errors.city}</p>}
         </div>
+
+        {inlineRow && zipField}
       </div>
 
       {!inlineRow && zipField}

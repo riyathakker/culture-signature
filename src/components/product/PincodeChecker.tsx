@@ -1,5 +1,5 @@
 "use client";
-import { getDeliveryDays, addBusinessDays } from "@/utils/helper";
+import { getDeliveryDays, addBusinessDays, isIndianPincode } from "@/utils/helper";
 
 import { PINCODE_STORAGE_KEY } from "@/constants/constants";
 import { useState, useRef } from "react";
@@ -33,7 +33,7 @@ export function PincodeChecker() {
 
   const check = () => {
     const pin = input.trim();
-    if (!/^[1-9][0-9]{5}$/.test(pin)) {
+    if (!isIndianPincode(pin)) {
       setStatus("error");
       setResult(null);
       return;

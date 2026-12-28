@@ -1,5 +1,5 @@
 "use client";
-import { joinName, loadRazorpayScript } from "@/utils/helper";
+import { isIndianPincode, joinName, loadRazorpayScript } from "@/utils/helper";
 
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,8 @@ import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { optimizeImage } from "@/lib/imageUrl";
 import { tagSession, trackEvent } from "@/lib/analytics";
+
+class PaymentIncompleteError extends Error {}
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -96,6 +98,10 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       toast.error(t("cart.summary.messages.completeShipping"));
       return;
     }
+    if (!isIndianPincode(shippingAddress.zipCode)) {
+      toast.error(t("shop.product.details.pincode.invalid"));
+      return;
+    }
 
     setIsFinalizing(true);
     trackEvent("payment_started");
@@ -137,11 +143,11 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           theme: { color: "#95473D" },
           handler: (response) => resolve(response),
           modal: {
-            ondismiss: () => reject(new Error(t("cart.summary.messages.paymentFailed"))),
+            ondismiss: () => reject(new PaymentIncompleteError(t("cart.summary.messages.paymentFailed"))),
           },
         });
         rzp.on("payment.failed", (resp: any) =>
-          reject(new Error(resp?.error?.description || t("cart.summary.messages.paymentFailed")))
+          reject(new PaymentIncompleteError(resp?.error?.description || t("cart.summary.messages.paymentFailed")))
         );
         rzp.open();
       });
@@ -178,7 +184,10 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       console.error("Finalize error:", error);
       trackEvent("payment_failed");
       tagSession("payment_error", String(error.message).slice(0, 100));
-      toast.error(error.message || t("cart.summary.messages.orderError"));
+      // The fallback dialog already explains a failed or cancelled payment.
+      if (!(error instanceof PaymentIncompleteError)) {
+        toast.error(error.message || t("cart.summary.messages.orderError"));
+      }
       setShowWhatsAppFallback(true);
     } finally {
       setProcessingStage(null);
@@ -234,7 +243,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           {shippingCost === 0 ? t("cart.summary.freeShippingTaxes") : t("cart.summary.taxesIncluded")}
         </p>
       </div>
-      <p className="font-heading text-3xl text-primary">₹{total.toLocaleString("en-IN")}</p>
+      <p className="text-lg font-bold text-foreground">₹{total.toLocaleString("en-IN")}</p>
     </div>
   );
 
@@ -266,8 +275,9 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
                 <p className="text-xs text-muted-foreground">
                   {t("cart.summary.qty", { count: item.quantity })}
                 </p>
+                <p className="text-xs text-muted-foreground">{t("cart.summary.unitPrice", { amount: item.price.toLocaleString("en-IN") })}</p>
               </div>
-              <p className="text-sm font-medium">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
+              <p className="text-sm font-medium shrink-0">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
             </div>
           ))}
         </div>

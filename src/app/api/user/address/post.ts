@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 
 import { translate } from "@/lib/translate";
+import { isIndianPincode } from "@/utils/helper";
+
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   const userId = req.userId;
 
@@ -15,6 +17,10 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
 
     if (!street || !city || !state || !zipCode || !country) {
       return NextResponse.json({ error: translate("api.requiredFieldsAreMissing") }, { status: 400 });
+    }
+
+    if (!isIndianPincode(zipCode)) {
+      return NextResponse.json({ error: translate("shop.product.details.pincode.invalid") }, { status: 400 });
     }
 
     if (isDefault) {

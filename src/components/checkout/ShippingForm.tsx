@@ -46,10 +46,7 @@ export function ShippingForm() {
   useEffect(() => {
     // Country is fixed to India for now.
     if (!shippingAddress.country) setShippingAddress({ country: "India" });
-    fetchAddresses().then(() => {
-      const defaultAddress = useAddressStore.getState().addresses.find((a) => a.isDefault);
-      if (defaultAddress && !shippingAddress.street) handleSelectAddress(defaultAddress);
-    });
+    fetchAddresses();
   }, []);
 
   const handleFullNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {

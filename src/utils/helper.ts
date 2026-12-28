@@ -1,4 +1,4 @@
-import { RAZORPAY_SCRIPT_SRC } from "@/constants/constants";
+import { INDIAN_PINCODE_REGEX, RAZORPAY_SCRIPT_SRC } from "@/constants/constants";
 
 export const convertINRToDiscountPercentage = (originalPrice: number, discountPrice: number) => {
     if (originalPrice <= 0 || discountPrice <= 0) {
@@ -22,6 +22,8 @@ export function nameToIsoCode(
 ) {
   return list.find((i) => i.name === name)?.isoCode ?? "";
 }
+
+export const isIndianPincode = (pin: unknown) => typeof pin === "string" && INDIAN_PINCODE_REGEX.test(pin);
 
 export function getDeliveryDays(pin: string): number {
   const first = parseInt(pin[0], 10);
