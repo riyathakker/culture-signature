@@ -12,6 +12,7 @@ import Image from "next/image";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
+import { GoogleSignIn } from "./GoogleSignIn";
 import { ResetLinkSent } from "./ResetLinkSent";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import { ROUTES } from "@/constants/routes";
@@ -21,11 +22,13 @@ interface AuthPageContentProps {
   callbackUrl?: string;
   /** Arrived here because the previous session expired. */
   sessionExpired?: boolean;
+  /** Returned here after a failed or cancelled Google sign-in. */
+  signInFailed?: boolean;
   /** One-time token from the password-reset email (for the "reset-password" view). */
   resetToken?: string | null;
 }
 
-export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, resetToken = null }: AuthPageContentProps) {
+export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, signInFailed = false, resetToken = null }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const isLocalPath = callbackUrl.startsWith("/") && !callbackUrl.startsWith("//");
@@ -162,9 +165,9 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
             </div>
 
             {/* Form */}
-            {sessionExpired && view === "login" && (
+            {(sessionExpired || signInFailed) && view === "login" && (
               <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
-                {t("auth.common.sessionExpired")}
+                {signInFailed ? t("auth.common.signInFailed") : t("auth.common.sessionExpired")}
               </div>
             )}
 
@@ -312,6 +315,8 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
               </Button>
             </form>
             )}
+
+            {(view === "login" || view === "signup") && <GoogleSignIn callbackUrl={callbackUrl} />}
 
             {/* Toggle login / signup */}
             <div className="text-center">

@@ -1,5 +1,6 @@
 "use client";
 
+import { PENDING_GUEST_MERGE_KEY } from "@/constants/constants";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -37,9 +38,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     setIsAuthenticated(status === "authenticated");
     setWishlistAuthenticated(status === "authenticated");
     if (status === "authenticated") {
+      const pendingMerge = sessionStorage.getItem(PENDING_GUEST_MERGE_KEY);
+      sessionStorage.removeItem(PENDING_GUEST_MERGE_KEY);
       // Merge any guest wishlist/cart on the actual guest→auth transition;
       // otherwise (e.g. refresh while already logged in) just load the server state.
-      if (prevStatus.current === "unauthenticated") {
+      if (prevStatus.current === "unauthenticated" || pendingMerge) {
         mergeGuestWishlistOnLogin();
         mergeGuestCartOnLogin();
       } else {

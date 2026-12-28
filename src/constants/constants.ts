@@ -116,6 +116,8 @@ export const CONTACT_MESSAGE_MAX_LENGTH = 1000;
 export const CONTACT_RATE_LIMIT = 5;
 export const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
 
+export const PENDING_GUEST_MERGE_KEY = "cs_pending_guest_merge";
+
 export const STOCK_NOTIFY_CHANGE_EVENT = "stock-notify-change";
 
 export const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";

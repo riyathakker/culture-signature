@@ -11,7 +11,8 @@ export const authConfig = {
   session: { strategy: "jwt", maxAge: SESSION_MAX_AGE_SECONDS },
   providers: [],
   pages: {
-    signIn: "/",
+    signIn: "/login",
+    error: "/login",
   },
   callbacks: {
     async jwt({ token, user, trigger, session }) {

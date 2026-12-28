@@ -579,6 +579,9 @@ export const en = {
       showPassword: "Show password",
       hidePassword: "Hide password",
       processing: "Processing...",
+      or: "or",
+      continueWithGoogle: "Continue with Google",
+      signInFailed: "We couldn't sign you in. Please try again, or use your email and password.",
       brandTagline: "Culture Signature by Jalpa Thakkar",
     },
     passwordStrength: {
