@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { QuantitySelector } from "./QuantitySelector";
+import { QuickAddButton } from "./QuickAddButton";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
@@ -21,12 +22,13 @@ import { optimizeImage } from "@/lib/imageUrl";
 interface ProductCardProps {
   product: Product;
   variant?: "default" | "wishlist";
-  hideActions?: boolean;
+  /** Shows an Add button beside the price instead of the hover actions. */
+  quickAdd?: boolean;
   /** Card sits on a dark (e.g. primary-colored) background - swap text colors that would otherwise vanish. */
   onDark?: boolean;
 }
 
-export function ProductCard({ product, variant = "default", hideActions = false, onDark = false }: ProductCardProps) {
+export function ProductCard({ product, variant = "default", quickAdd = false, onDark = false }: ProductCardProps) {
   const pathname = usePathname();
   const from = pathname.startsWith("/collections")
     ? "collections"
@@ -132,7 +134,7 @@ export function ProductCard({ product, variant = "default", hideActions = false,
             </button>
           )}
 
-          {!isOutOfStock && !isMobile && !hideActions && (
+          {!isOutOfStock && !isMobile && !quickAdd && (
             <div className="absolute bottom-4 left-0 w-full px-4 translate-y-4 opacity-0 pointer-events-none group-hover:translate-y-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-500 z-20 flex gap-2">
               {!isAdmin && (
                 cartItem ? (
@@ -205,11 +207,11 @@ export function ProductCard({ product, variant = "default", hideActions = false,
         </div>
 
         {/* --- PRODUCT INFO (links to product page) --- */}
-        <Link href={productHref}>
-          <div className={cn(
-            "py-2 transition-opacity duration-500",
-            isOutOfStock ? "opacity-50" : "opacity-100"
-          )}>
+        <div className={cn(
+          "py-2 transition-opacity duration-500",
+          isOutOfStock ? "opacity-50" : "opacity-100"
+        )}>
+          <Link href={productHref} className="block">
             <div className="flex justify-between items-center gap-2">
               <h3
                 className={cn(
@@ -226,21 +228,22 @@ export function ProductCard({ product, variant = "default", hideActions = false,
                 </div>
               )}
             </div>
+          </Link>
 
-            <div className="flex justify-between flex-col gap-2 md:flex-row md:items-center md:gap-0">
-              <div className="flex items-center gap-3">
-                <span className="text-sm md:text-base font-bold">
-                  ₹{(effBasePrice - (product.discount || 0)).toLocaleString()}
+          <div className="flex items-center justify-between gap-2">
+            <Link href={productHref} className={cn("flex flex-1 min-w-0 items-center", quickAdd ? "flex-wrap gap-x-2" : "gap-3")}>
+              <span className="text-sm md:text-base font-bold">
+                ₹{(effBasePrice - (product.discount || 0)).toLocaleString()}
+              </span>
+              {(product.discount || 0) > 0 && (
+                <span className={cn("text-xs line-through opacity-50", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>
+                  ₹{effBasePrice.toLocaleString()}
                 </span>
-                {(product.discount || 0) > 0 && (
-                  <span className={cn("text-xs line-through opacity-50", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>
-                    ₹{effBasePrice.toLocaleString()}
-                  </span>
-                )}
-              </div>
-            </div>
+              )}
+            </Link>
+            {quickAdd && !isOutOfStock && <QuickAddButton product={product} />}
           </div>
-        </Link>
+        </div>
       </div>
     </>
   );

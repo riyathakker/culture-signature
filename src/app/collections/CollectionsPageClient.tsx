@@ -122,7 +122,7 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
             <div className="grid-gallery">
               {shopProducts.map((product, i) => (
                 <RevealItem key={product.id} index={i}>
-                  <ProductCard product={product} hideActions={false} />
+                  <ProductCard product={product} />
                 </RevealItem>
               ))}
             </div>
