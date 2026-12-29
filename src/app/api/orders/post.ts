@@ -1,4 +1,4 @@
-import { joinName } from "@/utils/helper";
+import { isIndianPincode, joinName } from "@/utils/helper";
 import { AMOUNT_TOLERANCE } from "@/constants/constants";
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
@@ -56,6 +56,11 @@ export default async function handler(req: NextRequest & { userId?: string; user
 
     const isManualOrder = !razorpay_order_id && !razorpay_payment_id && !razorpay_signature;
     if (isManualOrder) {
+      // Paid orders are checked before payment, so a charged customer is never rejected here.
+      if (!isIndianPincode(shippingAddress.zipCode)) {
+        return NextResponse.json({ error: translate("shop.product.details.pincode.invalid") }, { status: 400 });
+      }
+
       const requestedItems = items as RequestedItem[];
       const products = await prisma.product.findMany({
         where: { id: { in: requestedItems.map((i) => i.id) }, isDeleted: false },
