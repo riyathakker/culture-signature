@@ -1,5 +1,3 @@
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
 type ClarityFn = (command: "event" | "set" | "stop", ...args: string[]) => void;
 type GtagFn = (command: "event", name: string, params?: Record<string, string>) => void;
 type AnalyticsWindow = Window & { clarity?: ClarityFn; gtag?: GtagFn } & Record<string, unknown>;
@@ -26,15 +24,13 @@ export function tagSession(key: string, value: string) {
   win()?.clarity?.("set", key, value);
 }
 
-export function stopTracking() {
+export function stopTracking(gaId?: string) {
   win()?.clarity?.("stop");
-  if (GA_ID) {
-    const w = win();
-    if (w) w[`ga-disable-${GA_ID}`] = true;
-  }
+  const w = win();
+  if (w && gaId) w[`ga-disable-${gaId}`] = true;
 }
 
-export function resumeTracking() {
+export function resumeTracking(gaId?: string) {
   const w = win();
-  if (w && GA_ID) w[`ga-disable-${GA_ID}`] = false;
+  if (w && gaId) w[`ga-disable-${gaId}`] = false;
 }
