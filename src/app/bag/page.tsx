@@ -41,13 +41,11 @@ export default function BagPage() {
   };
 
   const handleMoveAllToWishlist = async () => {
-    for (const item of items) await toWishlist(item);
-    await clearCart();
+    await Promise.all([...items.map(toWishlist), clearCart()]);
   };
 
   const handleMoveToWishlist = async (item: (typeof items)[number]) => {
-    await toWishlist(item);
-    await removeItem(item.id, item.color);
+    await Promise.all([toWishlist(item), removeItem(item.id, item.color)]);
   };
 
   return (

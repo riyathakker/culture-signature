@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, User, Mail, Lock } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { getSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 
 interface AuthModalProps {
   open?: boolean;

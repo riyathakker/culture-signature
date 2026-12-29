@@ -1,4 +1,4 @@
-import { SHOP_PAGE_SIZE } from "@/constants/constants";
+import { SHOP_CLIENT_CACHE_MS, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
 import { Product } from "@/types";
 import { ProductService } from "@/services/product";
@@ -16,8 +16,11 @@ interface ShopFilters {
 
 let homeSectionsPromise: Promise<void> | null = null;
 
-// Fetches one page of shop products from the paginated API.
-async function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
+const shopPageCache = new Map<string, { at: number; result: Promise<ShopSeed> }>();
+
+// One page of shop products. Briefly cached, so applying filters the drawer already
+// counted (or going back to earlier ones) needs no new request.
+function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
   const params = new URLSearchParams();
   params.set("page", String(page));
   params.set("limit", String(pageSize));
@@ -30,7 +33,19 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   if (filters.sort) params.set("sort", filters.sort);
   if (filters.maxTotal) params.set("maxTotal", String(filters.maxTotal));
 
-  const res = await fetch(`/api/products?${params.toString()}`);
+  const key = params.toString();
+  const cached = shopPageCache.get(key);
+  if (cached && Date.now() - cached.at < SHOP_CLIENT_CACHE_MS) return cached.result;
+
+  const result = requestShopPage(key);
+  shopPageCache.set(key, { at: Date.now(), result });
+  result.catch(() => shopPageCache.delete(key));
+  return result;
+}
+
+async function requestShopPage(query: string): Promise<ShopSeed> {
+  const res = await fetch(`/api/products?${query}`);
+  if (!res.ok) throw new Error(`Products request failed (${res.status})`);
   const data = await res.json();
   return {
     items: (Array.isArray(data?.items) ? data.items : []) as Product[],
@@ -41,8 +56,8 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
 }
 
 /** Number of products matching `filters`, without touching the listing state. */
-export async function countShopProducts(filters: ShopFilters) {
-  return (await fetchShopPage(filters, 1, 1)).total;
+export async function countShopProducts(filters: ShopFilters, pageSize: number) {
+  return (await fetchShopPage(filters, 1, pageSize)).total;
 }
 
 /** First page of a listing, rendered on the server. */
@@ -242,6 +257,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
     set({ shopLoading: true, shopFilters: filters, shopPage: 1, shopPageSize: pageSize });
     try {
       const data = await fetchShopPage(filters, 1, pageSize);
+      if (get().shopFilters !== filters) return; // newer filters were applied meanwhile
       set({
         shopProducts: data.items,
         shopTotal: data.total,
@@ -250,9 +266,10 @@ export const useProductStore = create<ProductState>((set, get) => ({
       });
     } catch (error) {
       console.error("Failed to load shop products", error);
+      if (get().shopFilters !== filters) return;
       set({ shopProducts: [], shopTotal: 0, shopHasMore: false });
     } finally {
-      set({ shopLoading: false });
+      if (get().shopFilters === filters) set({ shopLoading: false });
     }
   },
 
@@ -265,6 +282,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
     set({ shopLoadingMore: true });
     try {
       const data = await fetchShopPage(shopFilters, nextPage, shopPageSize);
+      if (get().shopFilters !== shopFilters) return;
       set((s) => ({
         shopProducts: [...s.shopProducts, ...data.items],
         shopTotal: data.total,

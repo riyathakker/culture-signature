@@ -64,7 +64,7 @@ export function AccountSidebar() {
         open={isSignOutDialogOpen}
         onOpenChange={setIsSignOutDialogOpen}
         onConfirm={() => {
-          signOut({ callbackUrl: ROUTES.HOME });
+          return signOut({ callbackUrl: ROUTES.HOME });
         }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}

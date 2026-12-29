@@ -20,7 +20,7 @@ interface RevealItemProps extends HTMLMotionProps<"div"> {
  */
 export function RevealItem({
   index = 0,
-  step = 0.06,
+  step = 0.03,
   staggerCap = 6,
   y = 18,
   className,
@@ -33,7 +33,7 @@ export function RevealItem({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{
-        duration: 0.5,
+        duration: 0.3,
         delay: (index % staggerCap) * step,
         ease: LUXURY_EASE,
       }}

@@ -71,7 +71,7 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
         open={signOutOpen}
         onOpenChange={setSignOutOpen}
         onConfirm={() => {
-          signOut({ redirect: false }).then(() => {
+          return signOut({ redirect: false }).then(() => {
             window.location.href = ROUTES.HOME;
           });
         }}

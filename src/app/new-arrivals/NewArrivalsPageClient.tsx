@@ -63,7 +63,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
     maxPrice: priceMax,
     filteredCount: shopTotal,
     countFor: (d: DraftFilters) =>
-      countShopProducts({ ...filters, categoryIds: d.categoryIds, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }),
+      countShopProducts({ ...filters, categoryIds: d.categoryIds, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }, SHOP_PAGE_SIZE),
   };
 
   const clearFilters = () => {

@@ -76,7 +76,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-clip" suppressHydrationWarning>
         <Providers session={session}>
-          <NextTopLoader color="var(--primary)" height={2} showSpinner={false} />
+          <NextTopLoader color="var(--primary)" height={3} showSpinner={false} />
           <ConditionalShell>
             <LayoutWrapper>
               {children}

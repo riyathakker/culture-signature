@@ -4,6 +4,7 @@ import { DEFAULT_PRICE_MAX } from "@/constants/constants";
 import { Slider } from "@/components/ui/slider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCategoryStore } from "@/store/categoryStore";
 import { useTranslation } from "@/context/TranslationContext";
@@ -91,7 +92,7 @@ export function FilterSidebar({
 
   const draftKey = JSON.stringify([draftCategoryIds, draftInStock, draftDiscount, draftPrice]);
   const appliedKey = JSON.stringify([activeCategoryIds, inStockOnly, hasDiscountOnly, [priceRange[0], priceRange[1]]]);
-  const [draftCount, setDraftCount] = useState<{ key: string; count: number } | null>(null);
+  const [draftCount, setDraftCount] = useState<{ key: string; count: number | undefined } | null>(null);
 
   // Live count for the unapplied selection.
   useEffect(() => {
@@ -106,7 +107,7 @@ export function FilterSidebar({
         maxPrice: draftPrice[1] < maxPrice ? draftPrice[1] : undefined,
       })
         .then((count) => !cancelled && setDraftCount({ key: draftKey, count }))
-        .catch(() => {});
+        .catch(() => !cancelled && setDraftCount({ key: draftKey, count: undefined }));
     }, 300);
     return () => {
       cancelled = true;
@@ -116,6 +117,8 @@ export function FilterSidebar({
   }, [draftKey, appliedKey]);
 
   const previewCount = draftKey === appliedKey ? filteredCount : draftCount?.key === draftKey ? draftCount.count : undefined;
+
+  const isCounting = !!countFor && draftKey !== appliedKey && draftCount?.key !== draftKey;
 
   return (
     <aside className="w-full flex-shrink-0 space-y-8">
@@ -213,6 +216,7 @@ export function FilterSidebar({
       </div>
 
       <div className="space-y-3 border-muted-foreground/10">
+        {isCounting && <Loader2 className="mx-auto h-4 w-4 animate-spin text-muted-foreground" />}
         {previewCount !== undefined && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold text-center">
             {previewCount} {previewCount === 1 ? t("common.product") : t("common.products")}

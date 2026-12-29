@@ -94,7 +94,7 @@ export function AdminSidebar() {
       <ConfirmationDialog
         open={signOutOpen}
         onOpenChange={setSignOutOpen}
-        onConfirm={() => { signOut({ callbackUrl: ROUTES.HOME }); }}
+        onConfirm={() => signOut({ callbackUrl: ROUTES.HOME })}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}
         confirmText={t("nav.account.signOut")}
