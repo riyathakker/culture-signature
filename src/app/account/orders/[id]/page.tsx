@@ -47,7 +47,7 @@ export default function OrderDetailPage() {
 
   useEffect(() => {
     if (status === "unauthenticated") { router.push(ROUTES.HOME); return; }
-    if (status === "authenticated" && myOrders.length === 0) fetchMyOrders();
+    if (status === "authenticated") fetchMyOrders();
   }, [status]);
 
   const order = myOrders.find((o) => o.id === id);
@@ -161,7 +161,7 @@ export default function OrderDetailPage() {
                     productId={item.product?.id}
                     productName={item.product?.name}
                     orderId={order.id as string}
-                    onSuccess={() => fetchMyOrders()}
+                    onSuccess={() => fetchMyOrders(true)}
                   />
                 )}
               </div>

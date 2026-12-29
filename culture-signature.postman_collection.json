@@ -670,30 +670,6 @@
           }
         },
         {
-          "name": "Order status stream (SSE)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Cookie",
-                "value": "{{session_cookie}}",
-                "description": "Paste your logged-in session cookie (see collection docs)."
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/orders/stream",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "stream"
-              ]
-            }
-          }
-        },
-        {
           "name": "My account summary",
           "request": {
             "method": "GET",

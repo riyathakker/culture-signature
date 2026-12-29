@@ -7,6 +7,9 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useCartStore } from "@/store/cartStore";
+import { useAccountStore } from "@/store/accountStore";
+import { useAddressStore } from "@/store/addressStore";
+import { useOrderStore } from "@/store/orderStore";
 import { useSession } from "next-auth/react";
 import { ResetPasswordLauncher } from "@/components/auth/ResetPasswordLauncher";
 
@@ -55,6 +58,9 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       clearWishlist();
       clearLocalWishlist();
       clearLocalCart();
+      useOrderStore.setState({ myOrders: [], lastFetchedMyOrders: null });
+      useAccountStore.setState({ user: null, lastFetched: null });
+      useAddressStore.setState({ addresses: [], lastFetched: null });
     }
     prevStatus.current = status;
   }, [

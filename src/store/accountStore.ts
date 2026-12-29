@@ -30,7 +30,8 @@ export const useAccountStore = create<AccountStore>((set, get) => ({
 
   fetchAccount: async (force = false) => {
     const { lastFetched, isLoading } = get();
-    if (!force && !isLoading && lastFetched && Date.now() - lastFetched < 60000) return;
+    if (isLoading) return;
+    if (!force && lastFetched && Date.now() - lastFetched < 60000) return;
     set({ isLoading: true });
     try {
       const res = await fetch("/api/account");

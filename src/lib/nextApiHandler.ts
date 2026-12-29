@@ -22,13 +22,24 @@ async function isSessionFresh(userId: string, sessionRole: string | undefined): 
   return ok && dbUser!.role === (sessionRole ?? null);
 }
 
-export default function apiHandler(handler: (req: NextRequest & { userEmail?: string; userId?: string }, context?: any) => Promise<NextResponse>) {
+interface RateLimitOverride {
+  bucket: string;
+  limit: number;
+}
+
+export default function apiHandler(
+  handler: (req: NextRequest & { userEmail?: string; userId?: string }, context?: any) => Promise<Response>,
+  rateLimitOverride?: RateLimitOverride
+) {
   return async (req: NextRequest, context?: any) => {
     try {
       // Throttle before any auth/DB work so abusive clients and bots are cheap to reject.
       const isRead = req.method === "GET" || req.method === "HEAD";
-      const limit = isRead ? API_RATE_LIMIT_READ : API_RATE_LIMIT_WRITE;
-      const { allowed, resetAt } = rateLimit(`api:${isRead ? "r" : "w"}:${getClientIp(req)}`, limit, API_RATE_WINDOW_MS);
+      const { bucket, limit } = rateLimitOverride ?? {
+        bucket: isRead ? "r" : "w",
+        limit: isRead ? API_RATE_LIMIT_READ : API_RATE_LIMIT_WRITE,
+      };
+      const { allowed, resetAt } = rateLimit(`api:${bucket}:${getClientIp(req)}`, limit, API_RATE_WINDOW_MS);
       if (!allowed) {
         return NextResponse.json(
           { success: false, error: translate("api.tooManyRequestsPleaseTryAgain") },

@@ -1,3 +1,4 @@
+import { CART_SYNC_DELAY_MS } from "@/constants/constants";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
@@ -22,6 +23,12 @@ export type CartItem = {
 export const cartLineKey = (id: string, color?: string) => `${id}::${color || ""}`;
 const sameLine = (a: CartItem, id: string, color?: string) =>
   a.id === id && (a.color || "") === (color || "");
+
+const pendingSyncs = new Map<string, ReturnType<typeof setTimeout>>();
+const cancelSync = (key: string) => {
+  clearTimeout(pendingSyncs.get(key));
+  pendingSyncs.delete(key);
+};
 
 type CartStore = {
   items: CartItem[];
@@ -118,6 +125,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
   },
 
   removeItem: async (id, color) => {
+    cancelSync(cartLineKey(id, color));
     set((state) => ({
       items: state.items.filter((item) => !sameLine(item, id, color)),
     }));
@@ -153,16 +161,24 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
 
     if (!get().isAuthenticated) return;
 
-    try {
-      await CartService.updateQuantity(id, quantity, color);
-    } catch (error: any) {
-      console.error("Failed to update quantity:", error);
-      toast.error(error.message || translate("cart.updateError"));
-      get().fetchCart(); // Re-sync
-    }
+    const key = cartLineKey(id, color);
+    cancelSync(key);
+    pendingSyncs.set(key, setTimeout(async () => {
+      pendingSyncs.delete(key);
+      const line = get().items.find((i) => sameLine(i, id, color));
+      if (!line || !get().isAuthenticated) return;
+      try {
+        await CartService.updateQuantity(id, line.quantity, color);
+      } catch (error: any) {
+        console.error("Failed to update quantity:", error);
+        toast.error(error.message || translate("cart.updateError"));
+        get().fetchCart(); // Re-sync
+      }
+    }, CART_SYNC_DELAY_MS));
   },
 
   clearCart: async () => {
+    [...pendingSyncs.keys()].forEach(cancelSync);
     set({ items: [], appliedPromo: null });
     if (!get().isAuthenticated) return;
 

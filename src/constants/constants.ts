@@ -62,6 +62,23 @@ export const FRESHNESS_TTL_MS = 60 * 1000;
 export const API_RATE_WINDOW_MS = 60 * 1000;
 export const API_RATE_LIMIT_READ = 120; // GET/HEAD per window
 export const API_RATE_LIMIT_WRITE = 30; // POST/PUT/PATCH/DELETE per window
+export const ADMIN_BULK_RATE_LIMIT = 200; // image uploads / product creates per window, for bulk upload
+
+// Reverse proxies in front of the app (e.g. Nginx = 1, Cloudflare + Nginx = 2).
+export const TRUSTED_PROXY_COUNT = Math.max(1, Number(process.env.TRUSTED_PROXY_COUNT) || 1);
+
+export const LOGIN_RATE_WINDOW_MS = 15 * 60 * 1000;
+export const LOGIN_RATE_LIMIT_PER_ACCOUNT = 10; // per IP + email
+export const LOGIN_RATE_LIMIT_PER_IP = 50; // high enough for shared mobile/office IPs
+
+export const PAYMENT_ORDER_RATE_LIMIT = 10;
+export const PAYMENT_ORDER_RATE_WINDOW_MS = 10 * 60 * 1000;
+
+export const STORE_CACHE_MS = 5 * 60 * 1000;
+export const WISHLIST_CACHE_MS = 60 * 1000;
+export const CART_SYNC_DELAY_MS = 400; // rapid +/- clicks become one request
+export const SEARCH_DEBOUNCE_MS = 300;
+export const ORDER_REFRESH_MS = 60 * 1000; // orders page, only while the tab is visible
 
 /**
  * Cached, read-only access to the public catalogue.

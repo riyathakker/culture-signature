@@ -15,6 +15,7 @@ interface ShopFilters {
 }
 
 let homeSectionsPromise: Promise<void> | null = null;
+let filterIndexPromise: Promise<void> | null = null;
 
 const shopPageCache = new Map<string, { at: number; result: Promise<ShopSeed> }>();
 
@@ -227,7 +228,6 @@ export const useProductStore = create<ProductState>((set, get) => ({
     const state = get();
 
     const cacheValid =
-      state.newArrivals.length > 0 &&
       state.lastFetchedNewArrivals &&
       Date.now() - state.lastFetchedNewArrivals < 300000 &&
       state.lastFetchedFeatured &&
@@ -262,11 +262,11 @@ export const useProductStore = create<ProductState>((set, get) => ({
   fetchFilterIndex: async () => {
     const { lastFetchedFilterIndex } = get();
     if (lastFetchedFilterIndex && Date.now() - lastFetchedFilterIndex < 300000) return;
-    try {
-      set({ filterIndex: await ProductService.getFilterIndex(), lastFetchedFilterIndex: Date.now() });
-    } catch (error) {
-      console.error("Failed to fetch filter index", error);
-    }
+    filterIndexPromise ??= ProductService.getFilterIndex()
+      .then((filterIndex) => set({ filterIndex, lastFetchedFilterIndex: Date.now() }))
+      .catch((error) => console.error("Failed to fetch filter index", error))
+      .finally(() => { filterIndexPromise = null; });
+    return filterIndexPromise;
   },
 
   // Adopt a page 1 that the server already rendered, so the first visit needs no fetch.

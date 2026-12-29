@@ -9,8 +9,8 @@ export default async function handler(
   try {
     const { id } = await context.params;
 
-    const product = await prisma.product.findUnique({
-      where: { id },
+    const product = await prisma.product.findFirst({
+      where: { id, isDeleted: false },
       include: { category: true },
     });
 

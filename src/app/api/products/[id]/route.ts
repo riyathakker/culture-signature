@@ -1,6 +1,4 @@
-import { NextRequest } from "next/server";
-import handler from "./get";
+import apiHandler from "@/lib/nextApiHandler";
+import getHandler from "./get";
 
-export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
-  return handler(req, context);
-}
+export const GET = apiHandler(getHandler);

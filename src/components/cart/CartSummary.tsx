@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore, cartLineKey } from "@/store/cartStore";
 import { useCheckoutStore } from "@/store/checkoutStore";
+import { useAccountStore } from "@/store/accountStore";
+import { useAddressStore } from "@/store/addressStore";
+import { useOrderStore } from "@/store/orderStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ShieldCheck, Lock, ArrowRight, X, Loader2, ChevronDown, TicketPercent } from "lucide-react";
 import Link from "next/link";
@@ -182,6 +185,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      markOrderDataStale();
       trackEvent("order_success");
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
@@ -221,6 +225,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      markOrderDataStale();
 
       // When WhatsApp opens as an app this page stays alive, so move on once the customer returns.
       const handleReturn = () => {
@@ -482,6 +487,13 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
     </div>
   );
 }
+
+// Placing an order changes the order list and can save a new default address.
+const markOrderDataStale = () => {
+  useOrderStore.setState({ lastFetchedMyOrders: null });
+  useAccountStore.setState({ lastFetched: null });
+  useAddressStore.setState({ lastFetched: null });
+};
 
 export function CartSummary() {
   return <OrderSummary variant="cart" />;

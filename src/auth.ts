@@ -6,6 +6,7 @@ import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { authConfig } from "@/auth.config";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
+import { LOGIN_RATE_LIMIT_PER_ACCOUNT, LOGIN_RATE_LIMIT_PER_IP, LOGIN_RATE_WINDOW_MS } from "@/constants/constants";
 
 // Exact match first; fall back to a case-insensitive one so "Name@x.com" still
 // finds the account stored as "name@x.com" (signup lowercases emails).
@@ -52,8 +53,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         const ip = getClientIp(request);
         const email = (credentials.email as string).toLowerCase();
-        const { allowed } = rateLimit(`login:${ip}:${email}`, 10, 15 * 60 * 1000);
-        if (!allowed) return null;
+        const byIp = rateLimit(`login-ip:${ip}`, LOGIN_RATE_LIMIT_PER_IP, LOGIN_RATE_WINDOW_MS);
+        if (!byIp.allowed) return null;
+        const byAccount = rateLimit(`login:${ip}:${email}`, LOGIN_RATE_LIMIT_PER_ACCOUNT, LOGIN_RATE_WINDOW_MS);
+        if (!byAccount.allowed) return null;
 
         const user = await findUserByEmail((credentials.email as string).trim());
 

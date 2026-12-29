@@ -24,6 +24,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 import { useOrderStore } from "@/store/orderStore";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
@@ -36,15 +37,9 @@ export default function AdminOrders() {
   const { t } = useTranslation();
   const { orders, totalOrders, isLoading, fetchOrders, updateOrderStatus } = useOrderStore();
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(searchQuery);
   const [activeStatus, setActiveStatus] = useState("");
   const [expandedOrders, setExpandedOrders] = useState<Set<string>>(new Set());
-
-  // Debounce the search term so typing doesn't fire a request per keystroke.
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedQuery(searchQuery), 300);
-    return () => clearTimeout(timeout);
-  }, [searchQuery]);
 
   const toggleOrderExpansion = (orderId: string) => {
     const newExpanded = new Set(expandedOrders);

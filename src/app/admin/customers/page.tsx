@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 import { useCustomerStore } from "@/store/customerStore";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
@@ -20,6 +21,7 @@ export default function AdminCustomers() {
   const { t } = useTranslation();
   const { customers, totalCustomers, isLoading, fetchCustomers } = useCustomerStore();
   const [searchQuery, setSearchQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(searchQuery);
   const [activeRole, setActiveRole] = useState("");
 
   const {
@@ -33,17 +35,17 @@ export default function AdminCustomers() {
     data: customers,
     totalItems: totalCustomers,
     isServerSide: true,
-    dependencies: [searchQuery, activeRole],
+    dependencies: [debouncedQuery, activeRole],
   });
 
   useEffect(() => {
     fetchCustomers({
       page: currentPage,
       limit: pageSize,
-      query: searchQuery,
+      query: debouncedQuery,
       role: activeRole,
     });
-  }, [currentPage, pageSize, searchQuery, activeRole, fetchCustomers]);
+  }, [currentPage, pageSize, debouncedQuery, activeRole, fetchCustomers]);
 
   const columns: Column<any>[] = [
     {

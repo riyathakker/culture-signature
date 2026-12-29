@@ -1,9 +1,7 @@
-// In-memory sliding-window-ish (fixed window) rate limiter, keyed by an
-// arbitrary string (usually IP, or IP+identifier for login/signup abuse).
-// This process holds the counters, so it only protects a single Node
-// instance - fine for this app's single-server deployment, but if it's ever
-// moved behind multiple serverless/edge instances, swap this for a shared
-// store (e.g. Upstash Redis) so limits are enforced across instances.
+import { TRUSTED_PROXY_COUNT } from "@/constants/constants";
+
+// In-memory fixed-window limiter. Each server instance counts separately, so on
+// Vercel these limits are best-effort: they reset on cold starts and aren't shared.
 
 interface Bucket {
   count: number;
@@ -45,8 +43,12 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
   return { allowed: true, remaining: limit - bucket.count, resetAt: bucket.resetAt };
 }
 
+/**
+ * Proxies append the address they saw to x-forwarded-for, so only the last
+ * TRUSTED_PROXY_COUNT entries are reliable; anything before them is client-supplied.
+ */
 export function getClientIp(req: Request): string {
-  const forwardedFor = req.headers.get("x-forwarded-for");
-  if (forwardedFor) return forwardedFor.split(",")[0].trim();
+  const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((ip) => ip.trim()).filter(Boolean);
+  if (chain.length) return chain[Math.max(0, chain.length - TRUSTED_PROXY_COUNT)];
   return req.headers.get("x-real-ip") || "unknown";
 }

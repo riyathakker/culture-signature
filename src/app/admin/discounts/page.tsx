@@ -19,6 +19,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 import { useDiscountStore } from "@/store/discountStore";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
 import { AdminFilterDropdown } from "@/components/admin/AdminFilterDropdown";
@@ -30,6 +31,7 @@ import { useTranslation } from "@/context/TranslationContext";
 export default function DiscountsPage() {
   const { discounts, totalDiscounts, isLoading, fetchDiscounts, deleteDiscount } = useDiscountStore();
   const [searchQuery, setSearchQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(searchQuery);
   const [activeStatus, setActiveStatus] = useState("");
   const { t } = useTranslation();
 
@@ -49,16 +51,16 @@ export default function DiscountsPage() {
     data: discounts,
     totalItems: totalDiscounts,
     isServerSide: true,
-    dependencies: [searchQuery, activeStatus],
+    dependencies: [debouncedQuery, activeStatus],
   });
 
   useEffect(() => {
     fetchDiscounts(true, {
       page: currentPage,
       limit: pageSize,
-      query: searchQuery,
+      query: debouncedQuery,
     });
-  }, [currentPage, pageSize, searchQuery, fetchDiscounts]);
+  }, [currentPage, pageSize, debouncedQuery, fetchDiscounts]);
 
   const handleEdit = useCallback((discount: any) => {
     setSelectedDiscount(discount);
