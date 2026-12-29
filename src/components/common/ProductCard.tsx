@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { Heart, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore, CartItem } from "@/store/cartStore";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { useWishlistStore } from "@/store/wishlistStore";
@@ -63,10 +62,6 @@ export function ProductCard({ product, variant = "default", quickAdd = false, on
   const handleAddToCart = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     e?.preventDefault();
-    if (isOutOfStock) {
-      toast.error(t("shop.product.unavailable"));
-      return;
-    }
     const item: CartItem = {
       id: product.id,
       name: product.name,

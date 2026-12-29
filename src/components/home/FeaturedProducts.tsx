@@ -17,7 +17,6 @@ import { useCartStore, CartItem } from "@/store/cartStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 import type { Product } from "@/types";
-import { toast } from "sonner";
 
 function MiniProductCard({
   product,
@@ -162,10 +161,6 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
 
   const handleAddHeroToCart = () => {
     if (!hero) return;
-    if (hero.stock === 0) {
-      toast.error(t("shop.product.unavailable"));
-      return;
-    }
     const item: CartItem = {
       id: hero.id,
       name: hero.name,
@@ -226,9 +221,10 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: Produc
                   </Link>
                   <Button
                     onClick={handleAddHeroToCart}
+                    disabled={hero.stock === 0}
                     className="h-auto rounded-full bg-primary-foreground px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-primary hover:bg-primary-foreground/90 gap-2"
                   >
-                    {t("shop.product.addToCart")}
+                    {hero.stock === 0 ? t("shop.product.unavailable") : t("shop.product.addToCart")}
                     <ShoppingBag className="w-3.5 h-3.5" />
                   </Button>
                 </div>

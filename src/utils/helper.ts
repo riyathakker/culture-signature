@@ -1,4 +1,5 @@
 import { INDIAN_PINCODE_REGEX, RAZORPAY_SCRIPT_SRC } from "@/constants/constants";
+import type { ShippingAddress } from "@/types";
 
 export const convertINRToDiscountPercentage = (originalPrice: number, discountPrice: number) => {
     if (originalPrice <= 0 || discountPrice <= 0) {
@@ -21,6 +22,19 @@ export function nameToIsoCode(
   name: string
 ) {
   return list.find((i) => i.name === name)?.isoCode ?? "";
+}
+
+/** Translation key of the problem with each invalid shipping field; empty when the address is complete. */
+export function getShippingErrorKeys(address: ShippingAddress) {
+  const errors: Partial<Record<keyof ShippingAddress, string>> = {};
+  if (!address.firstName?.trim()) errors.firstName = "account.addresses.form.validation.fullName";
+  if (!address.phone?.trim()) errors.phone = "account.addresses.form.validation.phone";
+  if (!address.street?.trim()) errors.street = "account.addresses.form.validation.street";
+  if (!address.state) errors.state = "account.addresses.form.validation.state";
+  if (!address.city) errors.city = "account.addresses.form.validation.city";
+  if (!address.zipCode) errors.zipCode = "account.addresses.form.validation.zipCode";
+  else if (!isIndianPincode(address.zipCode)) errors.zipCode = "shop.product.details.pincode.invalid";
+  return errors;
 }
 
 export const isIndianPincode = (pin: unknown) => typeof pin === "string" && INDIAN_PINCODE_REGEX.test(pin);

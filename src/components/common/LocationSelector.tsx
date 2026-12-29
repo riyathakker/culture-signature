@@ -139,6 +139,7 @@ export function LocationSelector({
                   value={values.state}
                   onChange={handleStateChange}
                   disabled={!countryIso}
+                  aria-invalid={!!errors?.state}
                 >
                   <option value="">{t("common.location.selectState")}</option>
                   {allStates.map((s) => (
@@ -168,6 +169,7 @@ export function LocationSelector({
               value={values.city}
               onChange={handleCityChange}
               disabled={!stateIso}
+              aria-invalid={!!errors?.city}
             >
               <option value="">
                 {stateIso ? t("common.location.selectCity") : t("common.location.selectStateFirst")}

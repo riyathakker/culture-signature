@@ -1,5 +1,5 @@
 "use client";
-import { isIndianPincode, joinName, loadRazorpayScript } from "@/utils/helper";
+import { getShippingErrorKeys, joinName, loadRazorpayScript } from "@/utils/helper";
 
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
@@ -31,28 +31,29 @@ interface OrderSummaryProps {
 export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const { t } = useTranslation();
   const { items, appliedPromo, setAppliedPromo, getDiscountAmount, clearCart } = useCartStore();
-  const { shippingAddress, resetCheckout } = useCheckoutStore();
+  const { shippingAddress, setShowShippingErrors, resetCheckout } = useCheckoutStore();
   const router = useRouter();
   const [promoCode, setPromoCode] = useState("");
+  const [promoError, setPromoError] = useState("");
   const [isApplying, setIsApplying] = useState(false);
   const [promoOpen, setPromoOpen] = useState(false);
   const [isFinalizing, setIsFinalizing] = useState(false);
-  const [processingStage, setProcessingStage] = useState<"verifying" | "recording" | null>(null);
+  const [processingStage, setProcessingStage] = useState<"preparing" | "recording" | "whatsapp" | null>(null);
   const [showWhatsAppFallback, setShowWhatsAppFallback] = useState(false);
-  const [isWhatsAppFallbackLoading, setIsWhatsAppFallbackLoading] = useState(false);
   const { data: session } = useSession();
 
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
-  if (subtotal <= 0) {
+  if (subtotal <= 0 && !processingStage) {
     redirect(ROUTES.SHOPPING_BAG);
   }
   const handleApplyPromo = async () => {
     if (!promoCode.trim()) {
-      toast.error(t("cart.summary.messages.invalidCode"));
+      setPromoError(t("cart.summary.messages.invalidCode"));
       return;
     }
 
+    setPromoError("");
     setIsApplying(true);
     try {
       const response = await fetch(`/api/promos/${promoCode.toUpperCase()}`);
@@ -62,10 +63,9 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       }
 
       setAppliedPromo(data);
-      toast.success(t("cart.summary.messages.codeApplied", { code: promoCode.toUpperCase() }));
       setPromoCode("");
     } catch (error: any) {
-      toast.error(error.message || t("cart.summary.messages.invalidOrExpiredCode"));
+      setPromoError(error.message || t("cart.summary.messages.invalidOrExpiredCode"));
       setAppliedPromo(null);
     } finally {
       setIsApplying(false);
@@ -95,16 +95,19 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   };
 
   const handleFinalize = async () => {
-    if (!shippingAddress.firstName || !shippingAddress.street || !shippingAddress.state || !shippingAddress.city || !shippingAddress.zipCode || !shippingAddress.phone) {
-      toast.error(t("cart.summary.messages.completeShipping"));
-      return;
-    }
-    if (!isIndianPincode(shippingAddress.zipCode)) {
-      toast.error(t("shop.product.details.pincode.invalid"));
+    if (Object.keys(getShippingErrorKeys(shippingAddress)).length > 0) {
+      setShowShippingErrors(true);
+      // The form can be off screen on phones, so bring the first problem into view.
+      requestAnimationFrame(() => {
+        const field = document.querySelector<HTMLElement>('#shipping-form [aria-invalid="true"]');
+        field?.scrollIntoView({ behavior: "smooth", block: "center" });
+        field?.focus({ preventScroll: true });
+      });
       return;
     }
 
     setIsFinalizing(true);
+    setProcessingStage("preparing");
     trackEvent("payment_started");
     try {
       const orderResponse = await fetch("/api/razorpay/order", {
@@ -128,6 +131,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       const { razorpay_order_id, amount, currency, key_id } = await orderResponse.json();
 
       await loadRazorpayScript();
+      setProcessingStage(null);
 
       const payment = await new Promise<RazorpayCheckoutResponse>((resolve, reject) => {
         const rzp = new window.Razorpay({
@@ -179,7 +183,6 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       await clearCart();
       resetCheckout();
       trackEvent("order_success");
-      toast.success(t("cart.summary.messages.orderPlaced"));
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
     } catch (error: any) {
@@ -191,14 +194,13 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         toast.error(error.message || t("cart.summary.messages.orderError"));
       }
       setShowWhatsAppFallback(true);
-    } finally {
       setProcessingStage(null);
       setIsFinalizing(false);
     }
   };
 
   const handleContinueViaWhatsApp = async () => {
-    setIsWhatsAppFallbackLoading(true);
+    setProcessingStage("whatsapp");
     try {
       const orderResponse = await fetch("/api/orders", {
         method: "POST",
@@ -216,16 +218,24 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       }
 
       const waLink = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(buildWhatsAppOrderMessage())}`;
-      window.open(waLink, "_blank", "noopener,noreferrer");
 
       await clearCart();
       resetCheckout();
-      toast.success(t("cart.summary.messages.orderPlaced"));
+
+      // When WhatsApp opens as an app this page stays alive, so move on once the customer returns.
+      const handleReturn = () => {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", handleReturn);
+        router.replace(ROUTES.ACCOUNT.ORDERS);
+      };
+      document.addEventListener("visibilitychange", handleReturn);
+
+      // Same tab: a new tab opened after the request above is often blocked as a popup.
+      window.location.assign(waLink);
     } catch (error: any) {
       console.error("WhatsApp fallback error:", error);
       toast.error(error.message || t("cart.summary.messages.orderError"));
-    } finally {
-      setIsWhatsAppFallbackLoading(false);
+      setProcessingStage(null);
     }
   };
 
@@ -354,7 +364,12 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
             <Input
               placeholder={t("cart.summary.codePlaceholder")}
               value={appliedPromo ? appliedPromo.code : promoCode}
-              onChange={(e) => !appliedPromo && setPromoCode(e.target.value.toUpperCase())}
+              onChange={(e) => {
+                if (appliedPromo) return;
+                setPromoCode(e.target.value.toUpperCase());
+                setPromoError("");
+              }}
+              aria-invalid={!!promoError}
               disabled={!!appliedPromo}
               className="h-9 text-xs tracking-widest bg-background border-none shadow-inner uppercase disabled:opacity-70 disabled:cursor-not-allowed"
               onKeyDown={(e) => !appliedPromo && e.key === "Enter" && handleApplyPromo()}
@@ -379,6 +394,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
             )}
           </div>
           )}
+          {promoOpen && promoError && <p role="alert" className="px-4 pb-4 -mt-2 text-xs text-destructive">{promoError}</p>}
         </div>
       )}
 
@@ -419,7 +435,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       {/* Full-screen processing overlay */}
       {processingStage && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background/95 backdrop-blur-md">
+        <div role="status" className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background/95 backdrop-blur-md">
           <div className="flex flex-col items-center gap-8 max-w-sm text-center px-8">
             {/* Animated ring */}
             <div className="relative w-20 h-20">
@@ -431,12 +447,10 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
             <div className="space-y-3">
               <h3 className="text-xl font-heading tracking-widest uppercase">
-                {processingStage === "verifying" ? t("cart.summary.processing.verifyingTitle") : t("cart.summary.processing.recordingTitle")}
+                {t(`cart.summary.processing.${processingStage}Title`)}
               </h3>
               <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] leading-relaxed">
-                {processingStage === "verifying"
-                  ? t("cart.summary.processing.verifyingDesc")
-                  : t("cart.summary.processing.recordingDesc")}
+                {t(`cart.summary.processing.${processingStage}Desc`)}
               </p>
             </div>
 
@@ -463,7 +477,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
         description={t("cart.summary.whatsappFallback.description")}
         confirmText={t("cart.summary.whatsappFallback.confirm")}
         cancelText={t("common.tryAgain")}
-        isLoading={isWhatsAppFallbackLoading}
+        isLoading={processingStage === "whatsapp"}
       />
     </div>
   );

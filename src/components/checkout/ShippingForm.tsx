@@ -5,8 +5,9 @@ import { Label } from "@/components/ui/label";
 import { useCheckoutStore } from "@/store/checkoutStore";
 import { useAddressStore } from "@/store/addressStore";
 import { useEffect, useState } from "react";
-import { joinName, splitFullName } from "@/utils/helper";
+import { getShippingErrorKeys, joinName, splitFullName } from "@/utils/helper";
 import { trackEvent } from "@/lib/analytics";
+import type { ShippingAddress } from "@/types";
 import { MapPin, Loader2, ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
@@ -15,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 import { useTranslation } from "@/context/TranslationContext";
 import dynamic from "next/dynamic";
@@ -35,13 +37,18 @@ const LocationSelector = dynamic(
 
 export function ShippingForm() {
   const { t } = useTranslation();
-  const { shippingAddress, setShippingAddress } = useCheckoutStore();
+  const { shippingAddress, setShippingAddress, showShippingErrors, setShowShippingErrors } = useCheckoutStore();
   const { addresses: savedAddresses, isLoading, fetchAddresses } = useAddressStore();
   const [fullName, setFullName] = useState(() => joinName(shippingAddress.firstName, shippingAddress.lastName));
 
   useEffect(() => {
     trackEvent("checkout_start");
-  }, []);
+    return () => setShowShippingErrors(false);
+  }, [setShowShippingErrors]);
+
+  const errors: Partial<Record<keyof ShippingAddress, string>> = showShippingErrors
+    ? Object.fromEntries(Object.entries<string>(getShippingErrorKeys(shippingAddress)).map(([field, key]) => [field, t(key)]))
+    : {};
 
   useEffect(() => {
     // Country is fixed to India for now.
@@ -85,7 +92,7 @@ export function ShippingForm() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
+    <div id="shipping-form" className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
       <div className="flex justify-end empty:hidden">
         {savedAddresses.length > 0 && (
           <DropdownMenu>
@@ -126,13 +133,15 @@ export function ShippingForm() {
             placeholder={t("cart.checkout.shipping.placeholders.fullName")}
             value={fullName}
             onChange={handleFullNameChange}
+            aria-invalid={!!errors.firstName}
             className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
           />
+          {errors.firstName && <p className="text-xs text-destructive">{errors.firstName}</p>}
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="phone" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.phone")}</Label>
-          <div className="flex h-12 items-center rounded-md border border-muted-foreground/30 bg-transparent focus-within:ring-2 focus-within:ring-primary">
+          <div className={cn("flex h-12 items-center rounded-md border border-muted-foreground/30 bg-transparent focus-within:ring-2 focus-within:ring-primary", errors.phone && "border-destructive")}>
             <span className="px-4 text-sm font-medium text-muted-foreground select-none">+91</span>
             <span aria-hidden className="h-6 w-px bg-muted-foreground/30" />
             <input
@@ -143,9 +152,11 @@ export function ShippingForm() {
               placeholder={t("cart.checkout.shipping.placeholders.phone")}
               value={(shippingAddress.phone || "").replace(/^\+91[\s-]*/, "")}
               onChange={(e) => setShippingAddress({ phone: e.target.value.replace(/\D/g, "").slice(0, 10) })}
+              aria-invalid={!!errors.phone}
               className="h-full flex-1 min-w-0 bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground/60"
             />
           </div>
+          {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
         </div>
 
         <div className="md:col-span-2 space-y-2">
@@ -155,8 +166,10 @@ export function ShippingForm() {
             placeholder={t("cart.checkout.shipping.placeholders.street")}
             value={shippingAddress.street || ""}
             onChange={handleChange}
+            aria-invalid={!!errors.street}
             className="rounded-md border-muted-foreground/30 h-12 focus-visible:ring-primary bg-transparent"
           />
+          {errors.street && <p className="text-xs text-destructive">{errors.street}</p>}
         </div>
 
         <div className="md:col-span-2">
@@ -172,6 +185,7 @@ export function ShippingForm() {
             allowedCountries={["India"]}
             hideCountry // country field hidden for now; fixed to India
             inlineRow
+            errors={errors}
           />
         </div>
       </div>

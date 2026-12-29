@@ -92,7 +92,6 @@ export function AddressDialog({ address, trigger }: AddressDialogProps) {
         await createAddress(data);
       }
 
-      toast.success(address ? t("account.addresses.messages.updated") : t("account.addresses.messages.added"));
       setOpen(false);
       if (!address) reset();
       router.refresh();

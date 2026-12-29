@@ -26,7 +26,6 @@ export function AddressActions({ address }: AddressActionsProps) {
     try {
       await deleteAddress(address.id);
 
-      toast.success(t("account.addresses.messages.deleted"));
       setIsDeleteDialogOpen(false);
       router.refresh();
     } catch {
@@ -41,7 +40,6 @@ export function AddressActions({ address }: AddressActionsProps) {
     try {
       await setDefaultAddress(address);
 
-      toast.success(t("account.addresses.messages.defaultUpdated"));
       router.refresh();
     } catch {
       toast.error(t("common.error"));

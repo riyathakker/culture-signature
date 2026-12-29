@@ -55,7 +55,6 @@ export default function ContactPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      toast.error(t("contact.form.validation"));
       return;
     }
 
