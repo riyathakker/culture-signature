@@ -89,6 +89,8 @@ export const MAX_PASSWORD_LENGTH = 15;
 
 export const SHOP_PAGE_SIZE = 12;
 
+export const ABOUT_FEATURED_COUNT = 6;
+
 export const SHOP_CLIENT_CACHE_MS = 60_000;
 
 export const COLLECTIONS_PAGE_SIZE = 16;

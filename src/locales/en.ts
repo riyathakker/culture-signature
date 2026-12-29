@@ -1104,38 +1104,23 @@ export const en = {
   },
   about: {
     breadcrumb: "About Us",
-    visionary: {
-      header: "The Visionary",
-      name: "Jalpa Thakkar",
-      quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to meticulous Indian craftsmanship."
+    hero: {
+      title: "Indian jewellery and bags, made by hand since 2013",
+      description: "Founded by Jalpa Thakkar, Culture Signature makes handcrafted pieces that keep Indian craft part of everyday life.",
+      cta: "Shop the collection",
+      imageAlt: "Jalpa Thakkar, founder of Culture Signature",
     },
-    cards: {
-      vision: {
-        title: "Our Vision",
-        description: "To globally delight our clients with uniquely crafted jewellery, anticipating and fulfilling their diverse needs and cultural preferences."
-      },
-      mission: {
-        title: "Our Mission",
-        description: "Empowering women, celebrating their uniqueness, and inspiring them to embrace their true selves while preserving Indian heritage."
-      },
-      legacy: {
-        title: "Our Legacy",
-        description: "Pursuing perfection in every handcrafted piece, ensuring that every Culture Signature creation is a masterpiece of its own."
-      }
+    quote: {
+      text: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
+      author: "Jalpa Thakkar, Founder",
     },
-    pillars: {
-      subtitle: "Our Core Pillars",
-      title: "The Values We Live By",
-      list: [
-        { title: "Creative Designs", desc: "Unique and enchanting jewellery that captures the imagination." },
-        { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
-        { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
-        { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
-        { title: "Respectful Bonds", desc: "Fostering positive connections with our team and clients." },
-        { title: "Global Delight", desc: "Anticipating desires and fulfilling cultural preferences worldwide." }
-      ]
-    }
+    values: {
+      title: "What we stand for",
+      handmade: { title: "Made by hand", description: "Small differences in each piece come from work done by hand, not by machine." },
+      ethical: { title: "Honest and ethical", description: "We are open about how we work, and we choose our materials with care." },
+      indian: { title: "Proudly Indian", description: "Our designs keep traditional Indian craft alive in jewellery and bags you can wear today." },
+    },
+    featured: { title: "Find your signature piece" },
   },
   contact: {
     breadcrumb: "Contact Us",
@@ -1392,6 +1377,3 @@ export type Translations = typeof en;
 
 /** A single FAQ entry, derived from the translations so the shape stays in sync. */
 export type FaqItem = (typeof en)["home"]["faq"]["questions"][number];
-
-/** A single "core pillar" entry on the About page, derived from the translations. */
-export type PillarItem = (typeof en)["about"]["pillars"]["list"][number];
