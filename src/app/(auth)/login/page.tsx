@@ -12,8 +12,9 @@ function LoginContent() {
   const resetToken = searchParams.get("token");
 
   const sessionExpired = searchParams.get("expired") === "1";
+  const signInFailed = searchParams.has("error");
 
-  return <AuthPageContent initialView={view || "login"} callbackUrl={callbackUrl} sessionExpired={sessionExpired} resetToken={resetToken} />;
+  return <AuthPageContent initialView={view || "login"} callbackUrl={callbackUrl} sessionExpired={sessionExpired} signInFailed={signInFailed} resetToken={resetToken} />;
 }
 
 export default function LoginPage() {

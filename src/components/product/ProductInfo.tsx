@@ -2,8 +2,8 @@
 
 import { toast } from "sonner";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Heart, Share2 } from "lucide-react";
+import { useRouter } from "nextjs-toploader/app";
+import { Heart, Loader2, Share2 } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { cn } from "@/lib/utils";
 import { swatchStyle, resolveVariant } from "@/lib/colorVariant";
@@ -35,6 +35,7 @@ interface ProductInfoProps {
 }
 
 export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
+  const [isBuying, setIsBuying] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const colors = product.colors ?? [];
   const [activeColor, setActiveColor] = useState<ColorVariant | null>(colors.length > 0 ? colors[0] : null);
@@ -89,7 +90,9 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
   };
 
   const handleBuyNow = async () => {
+    setIsBuying(true);
     if (!cartItem) await addItem(buildCartItem());
+    setIsBuying(false);
     router.push(
       status === "authenticated"
         ? ROUTES.CHECKOUT
@@ -210,7 +213,8 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
                   {t("shop.product.addToCart")}
                 </Button>
               )}
-              <Button onClick={handleBuyNow} variant="outline" className="flex-1 h-12 uppercase tracking-[0.2em] text-xs border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              <Button onClick={handleBuyNow} disabled={isBuying} variant="outline" className="flex-1 h-12 uppercase tracking-[0.2em] text-xs border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                {isBuying && <Loader2 className="animate-spin" />}
                 {t("shop.product.details.buyNow")}
               </Button>
             </div>

@@ -10,7 +10,9 @@ import { useParams } from "next/navigation";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { ROUTES } from "@/constants/routes";
 import { useCategoryStore } from "@/store/categoryStore";
-import type { ShopSeed } from "@/store/productStore";
+import { useProductStore, countShopProducts, type ShopSeed } from "@/store/productStore";
+import { ActiveFilterChips } from "@/components/shop/ActiveFilterChips";
+import type { DraftFilters } from "@/components/shop/FilterSidebar";
 import { useShopListing } from "@/hooks/useShopListing";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { DEFAULT_PRICE_MAX, SHOP_PAGE_SIZE } from "@/constants/constants";
@@ -21,9 +23,17 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
   const { id } = useParams();
   const { t } = useTranslation();
   const { categories, fetchCategories } = useCategoryStore();
-  const { sortBy, setSortBy, priceRange } = useShopUrlState(false);
-  const minPrice = priceRange[0];
-  const maxPrice = priceRange[1] < DEFAULT_PRICE_MAX ? priceRange[1] : undefined;
+  const {
+    inStockOnly, setInStockOnly,
+    hasDiscountOnly, setHasDiscountOnly,
+    priceRange, setPriceRange,
+    sortBy, setSortBy,
+  } = useShopUrlState(false);
+  const storePriceMax = useProductStore((s) => s.shopPriceMax);
+  const filterIndex = useProductStore((s) => s.filterIndex);
+  const priceMax = storePriceMax || initial?.priceMax || DEFAULT_PRICE_MAX;
+  const priceLow = priceRange[0];
+  const priceHigh = Math.min(priceRange[1], priceMax);
 
   useEffect(() => { fetchCategories(); }, [fetchCategories]);
   const category = categories.find((c) => c.id === id) ?? null;
@@ -32,9 +42,21 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
   // Filters sent to the paginated API for this category.
   const filters = {
     categoryIds: id ? [id as string] : [],
-    minPrice,
-    maxPrice,
+    minPrice: priceLow > 0 ? priceLow : undefined,
+    maxPrice: priceHigh < priceMax ? priceHigh : undefined,
+    inStock: inStockOnly,
+    hasDiscount: hasDiscountOnly,
     sort: sortBy,
+  };
+
+  const sharedFilterProps = {
+    inStockOnly,
+    onInStockChange: setInStockOnly,
+    hasDiscountOnly,
+    onHasDiscountChange: setHasDiscountOnly,
+    priceRange: [priceLow, priceHigh] as [number, number],
+    onPriceChange: setPriceRange,
+    maxPrice: priceMax,
   };
 
   // Reload page 1 whenever the category, sort, or price range changes.
@@ -52,13 +74,21 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
       <div className="space-y-8">
         <div className="flex flex-row justify-between items-center gap-3 border-b border-muted-foreground/10 pb-6">
           <div className="flex items-center gap-4 flex-row">
-            <FilterDrawer />
+            <FilterDrawer
+              {...sharedFilterProps}
+              filteredCount={shopTotal}
+              countFor={(d: DraftFilters) =>
+                countShopProducts(filterIndex, { ...filters, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice })
+              }
+            />
             <p className="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">
               {t(shopTotal === 1 ? "shop.showingOne" : "shop.showing").replace("{count}", shopTotal.toString())}
             </p>
           </div>
           <ShopControls sortBy={sortBy} onSortChange={setSortBy} />
         </div>
+
+        <ActiveFilterChips {...sharedFilterProps} categoryIds={[]} onCategoryChange={() => {}} />
 
         {shopLoading ? (
           <div className="grid-gallery">

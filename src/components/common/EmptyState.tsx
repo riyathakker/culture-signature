@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -38,10 +38,8 @@ export function EmptyState({ icon: Icon, title, description, action, className }
       </div>
 
       {action && (
-        <Link href={action.href}>
-          <Button className="py-4 px-8 uppercase tracking-[0.2em] text-xs h-auto gap-2">
-            {action.label} <ArrowRight className="w-4 h-4" />
-          </Button>
+        <Link href={action.href} className={cn(buttonVariants(), "py-4 px-8 uppercase tracking-[0.2em] text-xs h-auto gap-2")}>
+          {action.label} <ArrowRight className="w-4 h-4" />
         </Link>
       )}
     </div>

@@ -2,9 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { CheckCircle2, ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 
 import { useTranslation } from "@/context/TranslationContext";
@@ -43,15 +44,11 @@ function SuccessContent() {
       </p>
 
       <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-        <Link href={ROUTES.ACCOUNT.ORDERS}>
-          <Button variant="outline" className="h-12 px-8 uppercase tracking-widest text-[10px] font-bold border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500 min-w-[200px]">
-            {t("cart.checkout.success.trackOrder")} <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
+        <Link href={ROUTES.ACCOUNT.ORDERS} className={cn(buttonVariants({ variant: "outline" }), "h-12 px-8 uppercase tracking-widest text-[10px] font-bold border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500 min-w-[200px]")}>
+          {t("cart.checkout.success.trackOrder")} <ArrowRight className="ml-2 w-4 h-4" />
         </Link>
-        <Link href={ROUTES.COLLECTIONS}>
-          <Button className="h-12 px-8 uppercase tracking-widest text-[10px] font-bold min-w-[200px] shadow-xl shadow-primary/20">
-            {t("cart.checkout.success.continueExploring")} <ShoppingBag className="ml-2 w-4 h-4" />
-          </Button>
+        <Link href={ROUTES.COLLECTIONS} className={cn(buttonVariants(), "h-12 px-8 uppercase tracking-widest text-[10px] font-bold min-w-[200px] shadow-xl shadow-primary/20")}>
+          {t("cart.checkout.success.continueExploring")} <ShoppingBag className="ml-2 w-4 h-4" />
         </Link>
       </div>
     </div>

@@ -89,6 +89,8 @@ export const MAX_PASSWORD_LENGTH = 15;
 
 export const SHOP_PAGE_SIZE = 12;
 
+export const SHOP_CLIENT_CACHE_MS = 60_000;
+
 export const COLLECTIONS_PAGE_SIZE = 16;
 
 // 2 satellites per side, per page.
@@ -115,6 +117,8 @@ export const CONTACT_SUBJECT_MAX_LENGTH = 150;
 export const CONTACT_MESSAGE_MAX_LENGTH = 1000;
 export const CONTACT_RATE_LIMIT = 5;
 export const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
+
+export const PENDING_GUEST_MERGE_KEY = "cs_pending_guest_merge";
 
 export const STOCK_NOTIFY_CHANGE_EVENT = "stock-notify-change";
 
@@ -156,6 +160,9 @@ export const HERO_SLOTS = [
   { position: `${HERO_EXTRA} lg:top-[30%] lg:left-6 xl:left-36`, size: HERO_MID_SIZE, rotate: "rotate-[8deg]", sequence: 2 },
   { position: `${HERO_EXTRA} lg:top-[30%] lg:right-6 xl:right-36`, size: HERO_MID_SIZE, rotate: "-rotate-[8deg]", sequence: 3 },
 ];
+
+// The excluded two-digit prefixes are not assigned to any Indian postal circle.
+export const INDIAN_PINCODE_REGEX = /^(?!10|29|35|54|55|8[6-9])[1-9]\d{5}$/;
 
 export const PINCODE_STORAGE_KEY = "cs_last_pincode";
 

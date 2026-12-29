@@ -15,6 +15,8 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 function CartBadge({ count }: { count: number }) {
   return (
@@ -69,27 +71,29 @@ export function NavbarActions() {
       <AuthModal />
 
       {isLoggedIn && !isAdmin && (
-        <Link href="/wishlist">
-          <IconButton
-            icon={Heart}
-            className="hidden md:flex"
-            aria-label={t("nav.wishlist")}
-          />
+        <Link
+          href="/wishlist"
+          aria-label={t("nav.wishlist")}
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "group hidden rounded-full md:inline-flex")}
+        >
+          <Heart className="size-5 transition-colors group-hover:text-primary" />
         </Link>
       )}
 
       {!isAdmin && (
         <>
-          <button type="button" className="relative mr-2 md:hidden" onClick={() => setCartOpen(true)}>
-            <IconButton icon={ShoppingBag} aria-label={t("nav.bag")} />
+          <div className="relative mr-2 md:hidden">
+            <IconButton icon={ShoppingBag} aria-label={t("nav.bag")} onClick={() => setCartOpen(true)} />
             <CartBadge count={itemCount} />
-          </button>
+          </div>
           <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />
-          <Link href={ROUTES.SHOPPING_BAG} className="hidden md:block">
-            <div className="relative group">
-              <IconButton icon={ShoppingBag} aria-label={t("nav.bag")} />
-              <CartBadge count={itemCount} />
-            </div>
+          <Link
+            href={ROUTES.SHOPPING_BAG}
+            aria-label={t("nav.bag")}
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "group relative hidden rounded-full md:inline-flex")}
+          >
+            <ShoppingBag className="size-5 transition-colors group-hover:text-primary" />
+            <CartBadge count={itemCount} />
           </Link>
         </>
       )}

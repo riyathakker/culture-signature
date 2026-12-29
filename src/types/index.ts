@@ -1,5 +1,7 @@
 export type Role = "ADMIN" | "USER";
 
+export type FilterIndexItem = { categoryId: string; price: number; discount: number; stock: number };
+
 type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 
 type CategoryStatus = "ACTIVE" | "ARCHIVED";

@@ -7,13 +7,14 @@ import { useWishlistStore } from "@/store/wishlistStore";
 import { useSession } from "next-auth/react";
 import { Heart } from "lucide-react";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
+import { ProductGridSkeleton } from "@/components/shop/ProductSkeleton";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
 
 export default function WishlistPage() {
-  const { data: session } = useSession();
-  const { items, fetchWishlist } = useWishlistStore();
+  const { data: session, status } = useSession();
+  const { items, fetchWishlist, isLoading } = useWishlistStore();
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -33,7 +34,9 @@ export default function WishlistPage() {
 
   return (
     <HomePageContainer label={[{ label: t("wishlist.breadcrumb") }]}>
-      {shown.length === 0 ? (
+      {shown.length === 0 && (isLoading || status === "loading") ? (
+        <ProductGridSkeleton count={4} />
+      ) : shown.length === 0 ? (
         <EmptyState
           icon={Heart}
           title={t("wishlist.emptyTitle")}

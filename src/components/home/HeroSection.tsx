@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
@@ -98,11 +98,9 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.45 }}
             className="mt-2 flex flex-col items-center justify-center gap-4 px-6 sm:flex-row sm:gap-6"
           >
-            <Link href={ROUTES.COLLECTIONS}>
-              <Button className="h-auto gap-2 px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase shadow-lg shadow-primary/20">
-                {t("home.hero.cta")}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
+            <Link href={ROUTES.COLLECTIONS} className={cn(buttonVariants(), "h-auto gap-2 px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase shadow-lg shadow-primary/20")}>
+              {t("home.hero.cta")}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href={ROUTES.ABOUT_US}

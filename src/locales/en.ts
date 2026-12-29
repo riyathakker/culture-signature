@@ -579,6 +579,9 @@ export const en = {
       showPassword: "Show password",
       hidePassword: "Hide password",
       processing: "Processing...",
+      or: "or",
+      continueWithGoogle: "Continue with Google",
+      signInFailed: "We couldn't sign you in. Please try again, or use your email and password.",
       brandTagline: "Culture Signature by Jalpa Thakkar",
     },
     passwordStrength: {
@@ -636,12 +639,6 @@ export const en = {
       removeTitle: "Remove Address",
       removeDescription: "Are you sure you want to remove \"{street}\" from your shipping collection?",
       removeConfirm: "Yes, Remove",
-      messages: {
-        deleted: "Address deleted",
-        defaultUpdated: "Default address updated",
-        updated: "Address updated",
-        added: "Address added",
-      },
       form: {
         phone: "Phone Number",
         setDefaultLabel: "Set as default address",
@@ -658,7 +655,7 @@ export const en = {
           country: "Country is required",
           state: "State is required",
           city: "City is required",
-          zipCode: "Zip code is required",
+          zipCode: "Pin code is required",
           phone: "Phone number is required",
         },
       },
@@ -676,7 +673,6 @@ export const en = {
       deleteConfirm: "Delete Account",
       messages: {
         updateSuccess: "Profile updated successfully",
-        deleteSuccess: "Account deleted successfully. Farewell.",
         deleteError: "Failed to delete account",
       },
     },
@@ -738,19 +734,21 @@ export const en = {
       suggestions: {
         title: "You may also like",
         add: "Add",
-        added: "{name} added to your bag",
       },
     },
     summary: {
       signInToCheckout: "Sign In to Checkout",
       processing: {
-        verifyingTitle: "Confirming Payment",
+        preparingTitle: "Preparing Payment",
         recordingTitle: "Securing Your Order",
-        verifyingDesc: "Verifying your payment with our secure gateway. Please do not close this window.",
+        preparingDesc: "Opening our secure payment gateway. Please do not close this window.",
         recordingDesc: "Recording your order and preparing confirmation. Almost there.",
+        whatsappTitle: "Opening WhatsApp",
+        whatsappDesc: "Saving your order and taking you to WhatsApp. Please do not close this window.",
       },
       title: "Order Summary",
       qty: "Qty: {count}",
+      unitPrice: "Price: ₹{amount}",
       subtotal: "Subtotal",
       total: "Total Amount",
       secureCheckout: "Secure checkout",
@@ -771,14 +769,11 @@ export const en = {
       },
       messages: {
         invalidCode: "Please enter a valid promotional code.",
-        codeApplied: "Promotional code {code} applied!",
         invalidOrExpiredCode: "Invalid or expired promotional code.",
-        completeShipping: "Please complete your shipping information.",
         orderError: "Something went wrong while finalizing your order.",
         paymentOrderError: "Failed to create payment order",
         paymentFailed: "Payment failed or was cancelled.",
         recordOrderError: "Failed to record your order. Please contact support.",
-        orderPlaced: "Order placed successfully. Thank you!"
       }
     },
     checkout: {
@@ -787,9 +782,9 @@ export const en = {
         default: "DEFAULT",
         phone: "Phone Number",
         placeholders: {
-          fullName: "Riya Sharma",
-          street: "Flat 4B, 12 MG Road, Andheri West",
-          phone: "98765 43210",
+          fullName: "Enter your full name",
+          street: "House no., building, street, area",
+          phone: "10-digit mobile number",
         }
       },
       success: {
@@ -1039,8 +1034,8 @@ export const en = {
       city: "City",
       selectCity: "Select city",
       selectStateFirst: "Select a state first",
-      zipCode: "Pin Code / Zip Code",
-      enterZip: "Enter zip code",
+      zipCode: "Pin Code",
+      enterZip: "Enter 6-digit pin code",
     },
     tryAgain: "Try Again",
     viewAll: "View All",
@@ -1164,7 +1159,6 @@ export const en = {
       sending: "Sending...",
       success: "Thank you - your inquiry has been received.",
       error: "Something went wrong. Please try again.",
-      validation: "Please fill in your name, email and message.",
       charCount: "{count} / {max}",
       errors: {
         name: "Please enter your name.",
@@ -1390,5 +1384,4 @@ export type Translations = typeof en;
 /** A single FAQ entry, derived from the translations so the shape stays in sync. */
 export type FaqItem = (typeof en)["home"]["faq"]["questions"][number];
 
-/** A single "core pillar" entry on the About page, derived from the translations. */
 export type PillarItem = (typeof en)["about"]["pillars"]["list"][number];

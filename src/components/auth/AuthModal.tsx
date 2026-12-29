@@ -8,11 +8,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Eye, EyeOff, User, Mail, Lock } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { getSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 
 interface AuthModalProps {
   open?: boolean;
@@ -22,6 +21,7 @@ interface AuthModalProps {
 import { useTranslation } from "@/context/TranslationContext";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
+import { GoogleSignIn } from "./GoogleSignIn";
 import { ResetLinkSent } from "./ResetLinkSent";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import { PasswordStrength } from "./PasswordStrength";
@@ -136,7 +136,6 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
                 </Label>
                 {view === "login" && (
                   <div className="flex items-center space-x-2">
-                    {/* <Checkbox id="remember" className="rounded-sm border-muted-foreground/30" /> */}
                     <Label htmlFor="remember" className="text-xs font-medium text-muted-foreground cursor-pointer">{t("auth.login.remember")}</Label>
                   </div>
                 )}
@@ -251,6 +250,8 @@ export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: Au
             </Button>
           </form>
           )}
+
+          {(view === "login" || view === "signup") && <GoogleSignIn callbackUrl={callbackUrl ?? undefined} />}
 
           <div className="text-center">
             {view === "login" ? (

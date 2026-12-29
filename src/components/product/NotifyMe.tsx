@@ -28,6 +28,7 @@ export function NotifyMe({ productId }: { productId: string }) {
   const accountEmail = session?.user?.email ?? "";
 
   const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   // A successful request is remembered on this device. The server snapshot is
@@ -44,7 +45,7 @@ export function NotifyMe({ productId }: { productId: string }) {
 
     const target = (accountEmail || email).trim();
     if (!EMAIL_RE.test(target)) {
-      toast.error(t("common.invalidEmail"));
+      setEmailError(t("common.invalidEmail"));
       return;
     }
 
@@ -82,18 +83,22 @@ export function NotifyMe({ productId }: { productId: string }) {
   return (
     <form onSubmit={submit} className="space-y-3" noValidate>
       {!accountEmail && (
-        <Input
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          maxLength={254}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder={t("shop.product.details.notify.emailPlaceholder")}
-          aria-label={t("shop.product.details.notify.emailPlaceholder")}
-          className="h-12"
-          required
-        />
+        <div className="space-y-2">
+          <Input
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            maxLength={254}
+            value={email}
+            onChange={(e) => { setEmail(e.target.value); setEmailError(""); }}
+            placeholder={t("shop.product.details.notify.emailPlaceholder")}
+            aria-label={t("shop.product.details.notify.emailPlaceholder")}
+            aria-invalid={!!emailError}
+            className="h-12"
+            required
+          />
+          {emailError && <p role="alert" className="text-xs text-destructive">{emailError}</p>}
+        </div>
       )}
       <Button
         type="submit"

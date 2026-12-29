@@ -81,6 +81,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                 // on mount via `complete` so the skeleton doesn't get stuck.
                 ref={(el) => { if (el?.complete) markLoaded(i); }}
                 onLoad={() => markLoaded(i)}
+                onError={() => markLoaded(i)}
                 className={cn(
                   "w-full h-full object-cover transition-opacity duration-300",
                   loadedIndices.has(i) ? "opacity-100" : "opacity-0"
@@ -108,6 +109,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                   loading={i === 0 ? "eager" : "lazy"}
                   ref={(el) => { if (el?.complete) markLoaded(i); }}
                   onLoad={() => markLoaded(i)}
+                  onError={() => markLoaded(i)}
                   className="h-full w-full object-cover"
                 />
               </ImageLightbox>
@@ -154,6 +156,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                 alt=""
                 ref={(el) => { if (el?.complete) markLoaded(activeIndex); }}
                 onLoad={() => markLoaded(activeIndex)}
+                onError={() => markLoaded(activeIndex)}
                 className="w-full h-full object-cover"
               />
             </ImageLightbox>

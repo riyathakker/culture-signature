@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { useCategoryStore } from "@/store/categoryStore";
+import { useProductStore } from "@/store/productStore";
 import { useTranslation } from "@/context/TranslationContext";
 
 export interface FilterSidebarProps {
@@ -20,7 +21,7 @@ export interface FilterSidebarProps {
   onPriceChange?: (val: [number, number]) => void;
   maxPrice?: number;
   filteredCount?: number;
-  countFor?: (draft: DraftFilters) => Promise<number>;
+  countFor?: (draft: DraftFilters) => number | undefined;
   onApply?: () => void;
 }
 
@@ -56,7 +57,10 @@ export function FilterSidebar({
   const [draftDiscount, setDraftDiscount] = useState(hasDiscountOnly);
   const [draftPrice, setDraftPrice] = useState<[number, number]>([priceRange[0], priceRange[1]]);
 
+  const fetchFilterIndex = useProductStore((s) => s.fetchFilterIndex);
+
   useEffect(() => { fetchCategories(); }, [fetchCategories]);
+  useEffect(() => { fetchFilterIndex(); }, [fetchFilterIndex]);
 
   const handleCategoryToggle = (categoryId: string) => {
     setDraftCategoryIds((prev) =>
@@ -91,31 +95,16 @@ export function FilterSidebar({
 
   const draftKey = JSON.stringify([draftCategoryIds, draftInStock, draftDiscount, draftPrice]);
   const appliedKey = JSON.stringify([activeCategoryIds, inStockOnly, hasDiscountOnly, [priceRange[0], priceRange[1]]]);
-  const [draftCount, setDraftCount] = useState<{ key: string; count: number } | null>(null);
-
-  // Live count for the unapplied selection.
-  useEffect(() => {
-    if (!countFor || draftKey === appliedKey) return;
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      countFor({
-        categoryIds: draftCategoryIds,
-        inStock: draftInStock,
-        hasDiscount: draftDiscount,
-        minPrice: draftPrice[0] > 0 ? draftPrice[0] : undefined,
-        maxPrice: draftPrice[1] < maxPrice ? draftPrice[1] : undefined,
-      })
-        .then((count) => !cancelled && setDraftCount({ key: draftKey, count }))
-        .catch(() => {});
-    }, 300);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftKey, appliedKey]);
-
-  const previewCount = draftKey === appliedKey ? filteredCount : draftCount?.key === draftKey ? draftCount.count : undefined;
+  const previewCount =
+    draftKey === appliedKey
+      ? filteredCount
+      : countFor?.({
+          categoryIds: draftCategoryIds,
+          inStock: draftInStock,
+          hasDiscount: draftDiscount,
+          minPrice: draftPrice[0] > 0 ? draftPrice[0] : undefined,
+          maxPrice: draftPrice[1] < maxPrice ? draftPrice[1] : undefined,
+        });
 
   return (
     <aside className="w-full flex-shrink-0 space-y-8">

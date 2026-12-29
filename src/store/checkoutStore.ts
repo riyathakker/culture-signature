@@ -5,6 +5,9 @@ import type { ShippingAddress } from "@/types";
 interface CheckoutStore {
   shippingAddress: ShippingAddress;
   setShippingAddress: (address: Partial<ShippingAddress>) => void;
+  /** Set once the customer tries to pay with an incomplete address. */
+  showShippingErrors: boolean;
+  setShowShippingErrors: (show: boolean) => void;
   resetCheckout: () => void;
 }
 
@@ -14,5 +17,7 @@ export const useCheckoutStore = create<CheckoutStore>((set) => ({
     set((state) => ({
       shippingAddress: { ...state.shippingAddress, ...address },
     })),
-  resetCheckout: () => set({ shippingAddress: INITIAL_SHIPPING_ADDRESS }),
+  showShippingErrors: false,
+  setShowShippingErrors: (show) => set({ showShippingErrors: show }),
+  resetCheckout: () => set({ shippingAddress: INITIAL_SHIPPING_ADDRESS, showShippingErrors: false }),
 }));

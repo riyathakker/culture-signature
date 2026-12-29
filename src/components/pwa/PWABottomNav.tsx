@@ -2,7 +2,8 @@
 
 import { PWA_ACCOUNT_TABS, PWA_ADMIN_TABS, PWA_MAIN_TABS } from "@/constants/constants";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
 import { useSession } from "next-auth/react";

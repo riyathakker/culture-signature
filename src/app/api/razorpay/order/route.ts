@@ -6,13 +6,19 @@ import { razorpayKeyId } from "@/lib/razorpay";
 import { resolveOrderLines, isDiscountUsable, computeOrderTotals, type RequestedItem } from "@/lib/orderPricing";
 
 import { translate } from "@/lib/translate";
+import { isIndianPincode } from "@/utils/helper";
+
 export async function POST(req: Request) {
   try {
     const session = await auth();
-    const { items, promoCode, customerName, customerEmail, customerPhone } = await req.json();
+    const { items, promoCode, customerName, customerEmail, customerPhone, zipCode } = await req.json();
 
     if (!customerPhone || !customerName || !customerEmail) {
       return NextResponse.json({ error: translate("api.customerDetailsAreRequired") }, { status: 400 });
+    }
+
+    if (!isIndianPincode(zipCode)) {
+      return NextResponse.json({ error: translate("shop.product.details.pincode.invalid") }, { status: 400 });
     }
 
     const requestedItems = items as RequestedItem[];

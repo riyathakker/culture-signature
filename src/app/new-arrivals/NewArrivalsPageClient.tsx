@@ -29,6 +29,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
 
   // Price ceiling comes from the server (max price across the catalogue).
   const storePriceMax = useProductStore((s) => s.shopPriceMax);
+  const filterIndex = useProductStore((s) => s.filterIndex);
   const priceMax = storePriceMax || initial?.priceMax || DEFAULT_PRICE_MAX;
   const priceLow = priceRange[0];
   const priceHigh = Math.min(priceRange[1], priceMax);
@@ -63,7 +64,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
     maxPrice: priceMax,
     filteredCount: shopTotal,
     countFor: (d: DraftFilters) =>
-      countShopProducts({ ...filters, categoryIds: d.categoryIds, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }),
+      countShopProducts(filterIndex, { ...filters, categoryIds: d.categoryIds, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }),
   };
 
   const clearFilters = () => {

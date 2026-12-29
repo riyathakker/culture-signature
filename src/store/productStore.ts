@@ -1,6 +1,6 @@
-import { SHOP_PAGE_SIZE } from "@/constants/constants";
+import { SHOP_CLIENT_CACHE_MS, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
-import { Product } from "@/types";
+import { FilterIndexItem, Product } from "@/types";
 import { ProductService } from "@/services/product";
 
 interface ShopFilters {
@@ -16,8 +16,11 @@ interface ShopFilters {
 
 let homeSectionsPromise: Promise<void> | null = null;
 
-// Fetches one page of shop products from the paginated API.
-async function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
+const shopPageCache = new Map<string, { at: number; result: Promise<ShopSeed> }>();
+
+// One page of shop products. Briefly cached, so going back to earlier filters
+// needs no new request.
+function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
   const params = new URLSearchParams();
   params.set("page", String(page));
   params.set("limit", String(pageSize));
@@ -30,7 +33,19 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   if (filters.sort) params.set("sort", filters.sort);
   if (filters.maxTotal) params.set("maxTotal", String(filters.maxTotal));
 
-  const res = await fetch(`/api/products?${params.toString()}`);
+  const key = params.toString();
+  const cached = shopPageCache.get(key);
+  if (cached && Date.now() - cached.at < SHOP_CLIENT_CACHE_MS) return cached.result;
+
+  const result = requestShopPage(key);
+  shopPageCache.set(key, { at: Date.now(), result });
+  result.catch(() => shopPageCache.delete(key));
+  return result;
+}
+
+async function requestShopPage(query: string): Promise<ShopSeed> {
+  const res = await fetch(`/api/products?${query}`);
+  if (!res.ok) throw new Error(`Products request failed (${res.status})`);
   const data = await res.json();
   return {
     items: (Array.isArray(data?.items) ? data.items : []) as Product[],
@@ -40,9 +55,24 @@ async function fetchShopPage(filters: ShopFilters, page: number, pageSize: numbe
   };
 }
 
-/** Number of products matching `filters`, without touching the listing state. */
-export async function countShopProducts(filters: ShopFilters) {
-  return (await fetchShopPage(filters, 1, 1)).total;
+/**
+ * Number of products matching `filters`, counted in the browser. Must mirror queryShopPage
+ * in lib/catalog. Undefined when it can't be known: index not loaded, or a text search.
+ */
+export function countShopProducts(index: FilterIndexItem[], filters: ShopFilters): number | undefined {
+  if (index.length === 0 || filters.search?.trim()) return undefined;
+  const { categoryIds, inStock, hasDiscount, maxTotal, minPrice = 0, maxPrice = Infinity } = filters;
+  return index
+    .filter((p) =>
+      (!categoryIds?.length || categoryIds.includes(p.categoryId)) &&
+      (!inStock || p.stock > 0) &&
+      (!hasDiscount || p.discount > 0)
+    )
+    .slice(0, maxTotal)
+    .filter((p) => {
+      const price = p.price - (p.discount || 0);
+      return price >= minPrice && price <= maxPrice;
+    }).length;
 }
 
 /** First page of a listing, rendered on the server. */
@@ -62,6 +92,8 @@ interface ProductState {
   lastFetched: number | null;
   lastFetchedNewArrivals: number | null;
   lastFetchedFeatured: number | null;
+  filterIndex: FilterIndexItem[];
+  lastFetchedFilterIndex: number | null;
 
   // Shop/collections infinite-scroll slice
   shopProducts: Product[];
@@ -80,6 +112,7 @@ interface ProductState {
 
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
   fetchHomeSections: () => Promise<void>;
+  fetchFilterIndex: () => Promise<void>;
   seedShopProducts: (data: ShopSeed, filters: ShopFilters, pageSize: number) => void;  // server-rendered page 1, no fetch
   loadShopProducts: (filters: ShopFilters, pageSize?: number) => Promise<void>;  // page 1 (filters changed)
   loadMoreShopProducts: () => Promise<void>;                  // next page (scroll)
@@ -99,6 +132,8 @@ export const useProductStore = create<ProductState>((set, get) => ({
   lastFetched: null,
   lastFetchedNewArrivals: null,
   lastFetchedFeatured: null,
+  filterIndex: [],
+  lastFetchedFilterIndex: null,
 
   shopProducts: [],
   shopTotal: 0,
@@ -224,6 +259,16 @@ export const useProductStore = create<ProductState>((set, get) => ({
     return homeSectionsPromise;
   },
 
+  fetchFilterIndex: async () => {
+    const { lastFetchedFilterIndex } = get();
+    if (lastFetchedFilterIndex && Date.now() - lastFetchedFilterIndex < 300000) return;
+    try {
+      set({ filterIndex: await ProductService.getFilterIndex(), lastFetchedFilterIndex: Date.now() });
+    } catch (error) {
+      console.error("Failed to fetch filter index", error);
+    }
+  },
+
   // Adopt a page 1 that the server already rendered, so the first visit needs no fetch.
   seedShopProducts: (data, filters, pageSize) =>
     set({
@@ -242,6 +287,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
     set({ shopLoading: true, shopFilters: filters, shopPage: 1, shopPageSize: pageSize });
     try {
       const data = await fetchShopPage(filters, 1, pageSize);
+      if (get().shopFilters !== filters) return; // newer filters were applied meanwhile
       set({
         shopProducts: data.items,
         shopTotal: data.total,
@@ -250,9 +296,10 @@ export const useProductStore = create<ProductState>((set, get) => ({
       });
     } catch (error) {
       console.error("Failed to load shop products", error);
+      if (get().shopFilters !== filters) return;
       set({ shopProducts: [], shopTotal: 0, shopHasMore: false });
     } finally {
-      set({ shopLoading: false });
+      if (get().shopFilters === filters) set({ shopLoading: false });
     }
   },
 
@@ -265,6 +312,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
     set({ shopLoadingMore: true });
     try {
       const data = await fetchShopPage(shopFilters, nextPage, shopPageSize);
+      if (get().shopFilters !== shopFilters) return;
       set((s) => ({
         shopProducts: [...s.shopProducts, ...data.items],
         shopTotal: data.total,

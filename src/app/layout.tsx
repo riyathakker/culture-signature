@@ -31,6 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#1a1a1a",
 };
 
 export const metadata: Metadata = {
@@ -46,7 +47,6 @@ export const metadata: Metadata = {
     title: translate("auth.common.brandTagline"),
   },
   formatDetection: { telephone: false },
-  themeColor: "#1a1a1a",
   openGraph: {
     type: "website",
     title: translate("auth.common.brandTagline"),
@@ -76,7 +76,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-clip" suppressHydrationWarning>
         <Providers session={session}>
-          <NextTopLoader color="var(--primary)" height={2} showSpinner={false} />
+          <NextTopLoader color="var(--primary)" height={3} showSpinner={false} />
           <ConditionalShell>
             <LayoutWrapper>
               {children}

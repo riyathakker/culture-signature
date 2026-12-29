@@ -72,6 +72,20 @@ export const getRelatedProducts = unstable_cache(
   cacheOpts
 );
 
+const sellingPrice = (p: { price: number; discount: number }) => p.price - (p.discount || 0);
+
+/** Just the fields the shop filters use, for every product, newest first. */
+export const getFilterIndex = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      where: { isDeleted: false },
+      select: { categoryId: true, price: true, discount: true, stock: true },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    }),
+  ["catalog-filter-index-v2"],
+  cacheOpts
+);
+
 interface ShopPageQuery {
   page: number;
   pageSize: number;
@@ -103,14 +117,13 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
   if (q.maxTotal) {
     const newest = await prisma.product.findMany({
       where,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }], // same tie-break as getFilterIndex
       take: q.maxTotal,
       select: { id: true },
     });
     where.id = { in: newest.map((p) => p.id) };
   }
 
-  const sellingPrice = (p: { price: number; discount: number }) => p.price - (p.discount || 0);
   const sortsByPrice = q.sort === "price-low" || q.sort === "price-high";
   const filtersByPrice = q.minPrice !== null || q.maxPrice !== null;
 
@@ -140,17 +153,12 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
     return { items: ids.map((id) => byId.get(id)!).filter(Boolean), total: inRange.length };
   };
 
-  // Page, matching count and the global selling-price ceiling (price slider) together.
-  const [{ items, total }, priceRows] = await Promise.all([
-    filtersByPrice || sortsByPrice
-      ? pricedPage()
-      : Promise.all([
-          prisma.product.findMany({ where, include: { category: true }, orderBy, skip, take: q.pageSize }),
-          prisma.product.count({ where }),
-        ]).then(([items, total]) => ({ items, total })),
-    prisma.product.findMany({ where: { isDeleted: false }, select: { price: true, discount: true } }),
-  ]);
-  const priceMax = priceRows.reduce((max, r) => Math.max(max, sellingPrice(r)), 0);
+  const { items, total } = await (filtersByPrice || sortsByPrice
+    ? pricedPage()
+    : Promise.all([
+        prisma.product.findMany({ where, include: { category: true }, orderBy, skip, take: q.pageSize }),
+        prisma.product.count({ where }),
+      ]).then(([items, total]) => ({ items, total })));
 
   return {
     items,
@@ -158,18 +166,21 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
     page: q.page,
     pageSize: q.pageSize,
     hasMore: skip + items.length < total,
-    priceMax,
   };
 }
 
-const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page"], cacheOpts);
+const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page-v3"], cacheOpts);
 
 /**
  * One page of the shop/collections/new-arrivals grid. Free-text searches skip
  * the cache (unbounded key space); everything else is cached per filter set.
  */
-export function getShopPage(q: ShopPageQuery & { search?: string }) {
+export async function getShopPage(q: ShopPageQuery & { search?: string }) {
   const search = (q.search ?? "").trim();
   const query = { ...q, search, categoryIds: [...q.categoryIds].sort() };
-  return search ? queryShopPage(query) : getShopPageCached(query);
+  const [page, index] = await Promise.all([
+    search ? queryShopPage(query) : getShopPageCached(query),
+    getFilterIndex(),
+  ]);
+  return { ...page, priceMax: index.reduce((max, p) => Math.max(max, sellingPrice(p)), 0) };
 }

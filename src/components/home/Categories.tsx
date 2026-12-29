@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useCategoryStore } from "@/store/categoryStore";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import { CategoriesSkeleton } from "@/components/home/HomeSkeletons";
 import { optimizeImage } from "@/lib/imageUrl";
@@ -93,21 +94,17 @@ export function Categories({ initialCategories }: { initialCategories?: Category
                 showUnderline={false}
                 className="items-center text-center md:items-start md:text-left"
               />
-              <Link href={ROUTES.CATEGORIES} className="hidden md:inline-block">
-                <Button variant="luxuryOutline" className=" px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
-                  {t("home.categories.shopAll")}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
+              <Link href={ROUTES.CATEGORIES} className={cn(buttonVariants({ variant: "luxuryOutline" }), "px-5 py-2.5 text-xs uppercase tracking-[0.15em] hidden md:inline-flex")}>
+                {t("home.categories.shopAll")}
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             <CategoryList categories={visibleCategories} />
 
-            <Link href={ROUTES.CATEGORIES} className="mt-3 md:hidden md:mt-0">
-              <Button variant="luxuryOutline" className="px-5 py-2.5 text-xs uppercase tracking-[0.15em]">
-                {t("home.categories.shopAll")}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
+            <Link href={ROUTES.CATEGORIES} className={cn(buttonVariants({ variant: "luxuryOutline" }), "px-5 py-2.5 text-xs uppercase tracking-[0.15em] mt-3 md:hidden md:mt-0")}>
+              {t("home.categories.shopAll")}
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>

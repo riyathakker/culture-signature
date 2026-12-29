@@ -22,7 +22,8 @@ import {
 import { IconButton } from "@/components/common/IconButton";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { useSession, signOut } from "next-auth/react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { navigationLinks } from "@/constants/constants";
@@ -327,7 +328,7 @@ export function MobileMenu() {
         onOpenChange={setIsSignOutDialogOpen}
         onConfirm={() => {
           setOpen(false);
-          signOut({ callbackUrl: "/" });
+          return signOut({ callbackUrl: "/" });
         }}
         title={t("nav.account.signOut")}
         description={t("nav.account.signOutConfirm")}

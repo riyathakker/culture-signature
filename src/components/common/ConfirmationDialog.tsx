@@ -10,13 +10,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { useTranslation } from "@/context/TranslationContext";
 
 interface ConfirmationDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirm: () => void;
+  /** The dialog stays open with a spinner until a returned promise settles. */
+  onConfirm: () => unknown;
   title: string;
   description: string;
   confirmText?: string;
@@ -37,8 +38,21 @@ export function ConfirmationDialog({
   isLoading = false,
 }: ConfirmationDialogProps) {
   const { t } = useTranslation();
+  const [isPending, setIsPending] = React.useState(false);
+  const busy = isLoading || isPending;
+
+  const handleConfirm = async () => {
+    setIsPending(true);
+    try {
+      await onConfirm();
+    } finally {
+      setIsPending(false);
+      onOpenChange(false);
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <div className="flex items-center gap-4 mb-2">
@@ -55,20 +69,18 @@ export function ConfirmationDialog({
           <Button
             variant="ghost"
             onClick={() => onOpenChange(false)}
-            disabled={isLoading}
+            disabled={busy}
             className="uppercase tracking-widest text-[10px] font-bold"
           >
             {cancelText ?? t("common.cancel")}
           </Button>
           <Button
             variant={variant === "destructive" ? "destructive" : "default"}
-            onClick={() => {
-              onConfirm();
-              if (!isLoading) onOpenChange(false);
-            }}
-            disabled={isLoading}
+            onClick={handleConfirm}
+            disabled={busy}
             className="uppercase tracking-widest text-[10px] font-bold px-8"
           >
+            {busy && <Loader2 className="animate-spin" />}
             {confirmText ?? t("common.continue")}
           </Button>
         </DialogFooter>

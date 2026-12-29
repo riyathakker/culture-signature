@@ -67,7 +67,6 @@ export default function AccountPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || t("common.error"));
       await update({ name: profileForm.name, mobileNo: profileForm.mobileNo });
-      toast.success(t("account.settings.messages.updateSuccess"));
       setIsEditingProfile(false);
     } catch (error: any) {
       toast.error(error.message);
@@ -81,7 +80,6 @@ export default function AccountPage() {
     try {
       const res = await fetch("/api/auth/delete-account", { method: "POST" });
       if (!res.ok) throw new Error(t("account.settings.messages.deleteError"));
-      toast.success(t("account.settings.messages.deleteSuccess"));
       window.location.href = "/api/auth/signout";
     } catch (error: any) {
       toast.error(error.message);

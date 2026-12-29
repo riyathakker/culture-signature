@@ -12,7 +12,7 @@ import {
   Users,
   Activity
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 import { useTranslation } from "@/context/TranslationContext";
 export default function NewDiscountPage() {
@@ -74,10 +75,8 @@ export default function NewDiscountPage() {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href="/admin/discounts">
-            <Button variant="ghost" size="icon" className="rounded-full hover:bg-secondary/50">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
+          <Link href="/admin/discounts" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full hover:bg-secondary/50")}>
+            <ArrowLeft className="w-5 h-5" />
           </Link>
           <div className="space-y-1">
             <h1 className="text-3xl font-heading tracking-tight">{t("admin.discounts.new.title")}</h1>
