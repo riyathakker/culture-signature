@@ -31,6 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#1a1a1a",
 };
 
 export const metadata: Metadata = {
@@ -46,7 +47,6 @@ export const metadata: Metadata = {
     title: translate("auth.common.brandTagline"),
   },
   formatDetection: { telephone: false },
-  themeColor: "#1a1a1a",
   openGraph: {
     type: "website",
     title: translate("auth.common.brandTagline"),

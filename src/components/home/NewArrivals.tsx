@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductImage } from "@/components/common/ProductImage";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
@@ -13,7 +13,6 @@ import { ProductRowSkeleton } from "@/components/home/HomeSkeletons";
 import { useProductStore } from "@/store/productStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
-import { optimizeImage } from "@/lib/imageUrl";
 import type { Product } from "@/types";
 
 export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }) {
@@ -100,17 +99,7 @@ export function NewArrivals({ initialProducts }: { initialProducts?: Product[] }
                 >
                   <Link href={`/product/${product.id}`} className="group block">
                     <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-secondary/30">
-                      {product.images?.[0] ? (
-                        <Image
-                          src={optimizeImage(product.images[0], 440)}
-                          alt={product.name}
-                          fill
-                          sizes="(max-width: 768px) 42vw, 220px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-muted" />
-                      )}
+                      <ProductImage src={product.images?.[0]} alt={product.name} width={440} sizes="(max-width: 768px) 42vw, 220px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <h3 className="mt-2 font-heading text-sm md:text-base truncate text-foreground">
                       {product.name}

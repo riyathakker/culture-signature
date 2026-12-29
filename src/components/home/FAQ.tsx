@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
 import {
   Accordion,
@@ -9,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
@@ -29,10 +30,8 @@ export function FAQ() {
               <h2 className="font-heading tracking-tight text-foreground text-2xl md:text-3xl">
                 {t("home.faq.title")}
               </h2>
-              <Link href={ROUTES.CONTACT_US}>
-                <Button className="h-auto px-6 py-3 text-xs font-bold uppercase tracking-[0.2em]">
-                  {t("contact.breadcrumb")}
-                </Button>
+              <Link href={ROUTES.CONTACT_US} className={cn(buttonVariants(), "h-auto px-6 py-3 text-xs font-bold uppercase tracking-[0.2em]")}>
+                {t("contact.breadcrumb")}
               </Link>
             </div>
 

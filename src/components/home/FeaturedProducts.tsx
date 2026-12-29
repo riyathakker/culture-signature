@@ -4,7 +4,7 @@ import { DOUBLE_CLICK_WINDOW_MS, FEATURED_CARD_VARIANTS, FEATURED_DISPLAY_LIMIT,
 import { useEffect, useRef, useState } from "react";
 
 import Link from "next/link";
-import Image from "next/image";
+import { ProductImage } from "@/components/common/ProductImage";
 import { useRouter } from "nextjs-toploader/app";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
@@ -15,7 +15,6 @@ import { Container } from "@/components/layout/Container";
 import { useProductStore } from "@/store/productStore";
 import { useCartStore, CartItem } from "@/store/cartStore";
 import { useTranslation } from "@/context/TranslationContext";
-import { optimizeImage } from "@/lib/imageUrl";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 import type { Product } from "@/types";
 import { toast } from "sonner";
@@ -59,17 +58,7 @@ function MiniProductCard({
     <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col h-full ${className ?? ""}`}>
       <a href={`/product/${product.id}`} onClick={handleClick} className="block cursor-pointer">
         <div className="relative aspect-square rounded-lg overflow-hidden bg-secondary/30 mb-2">
-          {product.images?.[0] ? (
-            <Image
-              src={optimizeImage(product.images[0], 280)}
-              alt={product.name}
-              fill
-              sizes="140px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="w-full h-full bg-muted" />
-          )}
+          <ProductImage src={product.images?.[0]} alt={product.name} width={280} sizes="140px" className="object-cover" />
         </div>
         <p className="text-sm md:text-base font-bold">₹{finalPrice.toLocaleString()}</p>
         <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{product.name}</p>
@@ -114,17 +103,7 @@ function HeroArch({ hero }: { hero: Product }) {
         href={`/product/${hero.id}`}
         className="absolute inset-x-[5%] top-5 bottom-0 rounded-t-full overflow-hidden block bg-secondary/30 pointer-events-auto"
       >
-        {hero.images?.[0] ? (
-          <Image
-            src={optimizeImage(hero.images[0], 760)}
-            alt={hero.name}
-            fill
-            sizes="(max-width: 768px) 50vw, 340px"
-            className="object-cover"
-          />
-        ) : (
-          <div className="w-full h-full bg-muted" />
-        )}
+        <ProductImage src={hero.images?.[0]} alt={hero.name} width={760} sizes="(max-width: 768px) 50vw, 340px" className="object-cover" />
       </Link>
     </>
   );

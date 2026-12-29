@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { ProductImage } from "@/components/common/ProductImage";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Heart, Star } from "lucide-react";
@@ -17,7 +17,6 @@ import { convertINRToDiscountPercentage } from "@/utils/helper";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { Product } from "@/types";
-import { optimizeImage } from "@/lib/imageUrl";
 
 interface ProductCardProps {
   product: Product;
@@ -190,17 +189,7 @@ export function ProductCard({ product, variant = "default", quickAdd = false, on
           )}>
             <Link href={productHref} className="absolute inset-0 block">
               <div className="absolute inset-0 transition-all duration-700 ease-in-out md:group-hover:scale-110">
-                {displayImage ? (
-                  <Image
-                    src={optimizeImage(displayImage, 600)}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-muted animate-pulse" />
-                )}
+                <ProductImage src={displayImage} alt={product.name} width={600} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />
               </div>
             </Link>
           </div>

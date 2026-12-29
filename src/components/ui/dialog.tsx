@@ -11,8 +11,20 @@ function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
-function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+function DialogTrigger({ children, render, ...props }: DialogPrimitive.Trigger.Props) {
+  // A single element child becomes the trigger itself, so buttons never nest.
+  const resolvedRender =
+    render ?? (React.isValidElement(children) ? (children as React.ReactElement) : undefined)
+
+  if (resolvedRender) {
+    return <DialogPrimitive.Trigger data-slot="dialog-trigger" render={resolvedRender} {...props} />
+  }
+
+  return (
+    <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props}>
+      {children}
+    </DialogPrimitive.Trigger>
+  )
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
