@@ -74,13 +74,15 @@ export const getRelatedProducts = unstable_cache(
 
 const sellingPrice = (p: { price: number; discount: number }) => p.price - (p.discount || 0);
 
-/** Highest selling price in the catalogue (price slider ceiling); the same for every filter set. */
-const getPriceMax = unstable_cache(
-  async () => {
-    const rows = await prisma.product.findMany({ where: { isDeleted: false }, select: { price: true, discount: true } });
-    return rows.reduce((max, r) => Math.max(max, sellingPrice(r)), 0);
-  },
-  ["catalog-price-max"],
+/** Just the fields the shop filters use, for every product, newest first. */
+export const getFilterIndex = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      where: { isDeleted: false },
+      select: { categoryId: true, price: true, discount: true, stock: true },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    }),
+  ["catalog-filter-index-v2"],
   cacheOpts
 );
 
@@ -115,7 +117,7 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
   if (q.maxTotal) {
     const newest = await prisma.product.findMany({
       where,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }], // same tie-break as getFilterIndex
       take: q.maxTotal,
       select: { id: true },
     });
@@ -167,7 +169,7 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
   };
 }
 
-const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page-v2"], cacheOpts);
+const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page-v3"], cacheOpts);
 
 /**
  * One page of the shop/collections/new-arrivals grid. Free-text searches skip
@@ -176,9 +178,9 @@ const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page-v2"]
 export async function getShopPage(q: ShopPageQuery & { search?: string }) {
   const search = (q.search ?? "").trim();
   const query = { ...q, search, categoryIds: [...q.categoryIds].sort() };
-  const [page, priceMax] = await Promise.all([
+  const [page, index] = await Promise.all([
     search ? queryShopPage(query) : getShopPageCached(query),
-    getPriceMax(),
+    getFilterIndex(),
   ]);
-  return { ...page, priceMax };
+  return { ...page, priceMax: index.reduce((max, p) => Math.max(max, sellingPrice(p)), 0) };
 }

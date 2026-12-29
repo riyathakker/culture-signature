@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
-import { getHomeSections, getShopPage } from "@/lib/catalog";
+import { getFilterIndex, getHomeSections, getShopPage } from "@/lib/catalog";
 
 import { translate } from "@/lib/translate";
 const toNumberOrNull = (v: string | null) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
@@ -20,6 +20,8 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   const isPaginated = pageParam !== null;
 
   try {
+    if (searchParams.get("index") === "1") return NextResponse.json(await getFilterIndex());
+
     // Home-page sections (cached; see lib/catalog).
     if (sections) {
       const wanted = sections.split(",").filter(Boolean);

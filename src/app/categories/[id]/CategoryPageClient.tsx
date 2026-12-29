@@ -30,6 +30,7 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
     sortBy, setSortBy,
   } = useShopUrlState(false);
   const storePriceMax = useProductStore((s) => s.shopPriceMax);
+  const filterIndex = useProductStore((s) => s.filterIndex);
   const priceMax = storePriceMax || initial?.priceMax || DEFAULT_PRICE_MAX;
   const priceLow = priceRange[0];
   const priceHigh = Math.min(priceRange[1], priceMax);
@@ -77,7 +78,7 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
               {...sharedFilterProps}
               filteredCount={shopTotal}
               countFor={(d: DraftFilters) =>
-                countShopProducts({ ...filters, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice }, SHOP_PAGE_SIZE)
+                countShopProducts(filterIndex, { ...filters, inStock: d.inStock, hasDiscount: d.hasDiscount, minPrice: d.minPrice, maxPrice: d.maxPrice })
               }
             />
             <p className="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">

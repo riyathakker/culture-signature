@@ -1,5 +1,5 @@
 import { api } from "./api";
-import { Product } from "@/types";
+import { FilterIndexItem, Product } from "@/types";
 
 export class ProductService {
   static async getAllAdmin(params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }): Promise<Product[] | { items: Product[]; total: number }> {
@@ -25,6 +25,13 @@ export class ProductService {
     return api<{ newArrivals: Product[]; featured: Product[] }>({
       method: "GET",
       endpoint: "/products?sections=new,featured",
+    });
+  }
+
+  static async getFilterIndex(): Promise<FilterIndexItem[]> {
+    return api<FilterIndexItem[]>({
+      method: "GET",
+      endpoint: "/products?index=1",
     });
   }
 

@@ -1,6 +1,6 @@
 import { SHOP_CLIENT_CACHE_MS, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
-import { Product } from "@/types";
+import { FilterIndexItem, Product } from "@/types";
 import { ProductService } from "@/services/product";
 
 interface ShopFilters {
@@ -18,8 +18,8 @@ let homeSectionsPromise: Promise<void> | null = null;
 
 const shopPageCache = new Map<string, { at: number; result: Promise<ShopSeed> }>();
 
-// One page of shop products. Briefly cached, so applying filters the drawer already
-// counted (or going back to earlier ones) needs no new request.
+// One page of shop products. Briefly cached, so going back to earlier filters
+// needs no new request.
 function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
   const params = new URLSearchParams();
   params.set("page", String(page));
@@ -55,9 +55,24 @@ async function requestShopPage(query: string): Promise<ShopSeed> {
   };
 }
 
-/** Number of products matching `filters`, without touching the listing state. */
-export async function countShopProducts(filters: ShopFilters, pageSize: number) {
-  return (await fetchShopPage(filters, 1, pageSize)).total;
+/**
+ * Number of products matching `filters`, counted in the browser. Must mirror queryShopPage
+ * in lib/catalog. Undefined when it can't be known: index not loaded, or a text search.
+ */
+export function countShopProducts(index: FilterIndexItem[], filters: ShopFilters): number | undefined {
+  if (index.length === 0 || filters.search?.trim()) return undefined;
+  const { categoryIds, inStock, hasDiscount, maxTotal, minPrice = 0, maxPrice = Infinity } = filters;
+  return index
+    .filter((p) =>
+      (!categoryIds?.length || categoryIds.includes(p.categoryId)) &&
+      (!inStock || p.stock > 0) &&
+      (!hasDiscount || p.discount > 0)
+    )
+    .slice(0, maxTotal)
+    .filter((p) => {
+      const price = p.price - (p.discount || 0);
+      return price >= minPrice && price <= maxPrice;
+    }).length;
 }
 
 /** First page of a listing, rendered on the server. */
@@ -77,6 +92,8 @@ interface ProductState {
   lastFetched: number | null;
   lastFetchedNewArrivals: number | null;
   lastFetchedFeatured: number | null;
+  filterIndex: FilterIndexItem[];
+  lastFetchedFilterIndex: number | null;
 
   // Shop/collections infinite-scroll slice
   shopProducts: Product[];
@@ -95,6 +112,7 @@ interface ProductState {
 
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
   fetchHomeSections: () => Promise<void>;
+  fetchFilterIndex: () => Promise<void>;
   seedShopProducts: (data: ShopSeed, filters: ShopFilters, pageSize: number) => void;  // server-rendered page 1, no fetch
   loadShopProducts: (filters: ShopFilters, pageSize?: number) => Promise<void>;  // page 1 (filters changed)
   loadMoreShopProducts: () => Promise<void>;                  // next page (scroll)
@@ -114,6 +132,8 @@ export const useProductStore = create<ProductState>((set, get) => ({
   lastFetched: null,
   lastFetchedNewArrivals: null,
   lastFetchedFeatured: null,
+  filterIndex: [],
+  lastFetchedFilterIndex: null,
 
   shopProducts: [],
   shopTotal: 0,
@@ -237,6 +257,16 @@ export const useProductStore = create<ProductState>((set, get) => ({
     })();
 
     return homeSectionsPromise;
+  },
+
+  fetchFilterIndex: async () => {
+    const { lastFetchedFilterIndex } = get();
+    if (lastFetchedFilterIndex && Date.now() - lastFetchedFilterIndex < 300000) return;
+    try {
+      set({ filterIndex: await ProductService.getFilterIndex(), lastFetchedFilterIndex: Date.now() });
+    } catch (error) {
+      console.error("Failed to fetch filter index", error);
+    }
   },
 
   // Adopt a page 1 that the server already rendered, so the first visit needs no fetch.
