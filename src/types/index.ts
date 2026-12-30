@@ -1,4 +1,4 @@
-export type Role = "ADMIN" | "USER";
+type Role = "ADMIN" | "USER";
 
 export type FilterIndexItem = { categoryId: string; price: number; discount: number; stock: number };
 
@@ -112,6 +112,31 @@ export interface Order {
   isDeleted: boolean;
   user?: User | null;
   items?: OrderItem[];
+}
+
+export type DamageReportStatus = "OPEN" | "APPROVED" | "REJECTED";
+
+export interface DamageReportSummary {
+  id: string;
+  orderId: string;
+  productId: string;
+  status: DamageReportStatus;
+  createdAt: string;
+}
+
+export interface DamageUploadTicket {
+  url: string;
+  publicId: string;
+  fields: Record<string, string>;
+}
+
+export interface AdminDamageReport extends DamageReportSummary {
+  description: string;
+  images: string[];
+  flags: string[];
+  user: { name: string | null; email: string | null; mobileNo: string | null };
+  product: { name: string };
+  order: { deliveredAt: string | null };
 }
 
 export interface Discount {

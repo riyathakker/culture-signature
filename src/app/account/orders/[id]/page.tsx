@@ -1,20 +1,21 @@
 "use client";
-import { orderStatusClass } from "@/utils/helper";
 
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useOrderStore } from "@/store/orderStore";
-import { Loader2, ArrowLeft, MapPin, Package, Calendar, Hash, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Loader2, ArrowLeft, MapPin, Calendar, Hash, Star } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants/routes";
+import { useDamageReportStore } from "@/store/damageReportStore";
+import { DamageReportModal } from "@/components/account/DamageReportModal";
+import { DamageStatusBadge } from "@/components/common/DamageStatusBadge";
+import { getDamageDeadline, isDamageWindowOpen } from "@/lib/damageWindow";
+import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { ReviewModal } from "@/components/account/ReviewModal";
 import { OrderTracker } from "@/components/account/OrderTracker";
 import { useTranslation } from "@/context/TranslationContext";
-import { optimizeImage } from "@/lib/imageUrl";
 
 function StarRow({ rating }: { rating: number }) {
   return (
@@ -43,14 +44,20 @@ export default function OrderDetailPage() {
   const { status } = useSession();
   const router = useRouter();
   const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
+  const { myReports, fetchMyReports } = useDamageReportStore();
   const { t } = useTranslation();
 
   useEffect(() => {
     if (status === "unauthenticated") { router.push(ROUTES.HOME); return; }
-    if (status === "authenticated" && myOrders.length === 0) fetchMyOrders();
+    if (status === "authenticated") fetchMyOrders();
   }, [status]);
 
   const order = myOrders.find((o) => o.id === id);
+  const isDelivered = order?.status === "DELIVERED";
+
+  useEffect(() => {
+    if (isDelivered) fetchMyReports();
+  }, [isDelivered, fetchMyReports]);
 
   if (myOrdersLoading || status === "loading") {
     return (
@@ -78,6 +85,9 @@ export default function OrderDetailPage() {
   // was actually charged, independent of any later change to the shipping rule.
   const shipping = Math.max(0, Math.round((order.totalPrice - net) * 100) / 100);
 
+  const damageDeadline = getDamageDeadline(order.deliveredAt);
+  const canReportDamage = isDelivered && isDamageWindowOpen(order.deliveredAt);
+
   return (
     <div className="space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Back + Header */}
@@ -94,11 +104,11 @@ export default function OrderDetailPage() {
 
       {/* Order tracker */}
       <div className="border border-border/40 rounded-sm px-4 py-2 bg-secondary/10">
-        <OrderTracker status={order.status} createdAt={String(order.createdAt)} />
+        <OrderTracker status={order.status} createdAt={order.createdAt} deliveredAt={order.deliveredAt} />
       </div>
 
       {/* Meta info */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
             <Hash className="w-3 h-3" /> {t("common.orderId")}
@@ -113,28 +123,17 @@ export default function OrderDetailPage() {
             {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
           </p>
         </div>
-        <div className="bg-secondary/20 rounded-sm p-4 space-y-1 border border-border/30">
-          <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-            <Package className="w-3 h-3" /> {t("common.items")}
-          </div>
-          <p className="text-sm font-medium">{order.items?.length || 0} {order.items?.length === 1 ? t("account.orders.itemSingular") : t("account.orders.itemPlural")}</p>
-        </div>
       </div>
 
       {/* Items */}
       <div className="space-y-4 mb-6">
-        <h3 className="text-lg font-heading">{t("account.orders.yourItems")}</h3>
+        <h3 className="text-lg font-heading">{t("account.orders.yourItems", { count: order.items?.length ?? 0 })}</h3>
         <div className="space-y-3">
           {order.items?.map((item: any) => {
             const review = (order as any).reviews?.find((r: any) => r.productId === item.product?.id);
-            return (
-            <div key={item.id} className="flex items-start gap-4 p-4 bg-background border border-border/40 rounded-sm">
-              <div className="w-16 h-20 rounded-sm overflow-hidden bg-secondary/30 shrink-0">
-                {item.product?.images?.[0] && (
-                  <img src={optimizeImage(item.product.images[0], 128)} alt={item.product.name} loading="lazy" className="w-full h-full object-cover" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0 space-y-1">
+            const report = myReports.find((r) => r.orderId === order.id && r.productId === item.productId);
+            const details = (
+              <>
                 <p className="font-heading text-base leading-tight">{item.product?.name}</p>
                 {item.color && (
                   <p className="text-[11px] uppercase tracking-widest text-muted-foreground">{item.color}</p>
@@ -143,6 +142,32 @@ export default function OrderDetailPage() {
                   {t("account.orders.qty")} {item.quantity} × ₹{item.price.toLocaleString("en-IN")}
                 </p>
                 <p className="font-bold text-sm">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
+              </>
+            );
+            return (
+            <div key={item.id} className="flex flex-wrap sm:flex-nowrap items-start gap-4 p-4 bg-background border border-border/40 rounded-sm">
+              <ImageLightbox
+                src={item.product?.images?.[0]}
+                alt={item.product?.name}
+                images={item.product?.images}
+                width={128}
+                className="w-16 h-20 rounded-sm overflow-hidden bg-secondary/30 shrink-0"
+              />
+              <div className="flex-1 min-w-0 space-y-1">
+                {item.product && !item.product.isDeleted ? (
+                  <Link href={`/product/${item.productId}`} className="block space-y-1 hover:text-primary transition-colors">
+                    {details}
+                  </Link>
+                ) : details}
+                {report && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-xs text-muted-foreground">{t("damageReport.yourReport")}</span>
+                    <DamageStatusBadge status={report.status} />
+                    {report.status === "APPROVED" && (
+                      <p className="basis-full text-xs text-muted-foreground">{t("damageReport.dispatchNote")}</p>
+                    )}
+                  </div>
+                )}
                 {review && (
                   <div className="mt-2 space-y-1">
                     <div className="flex items-center gap-2">
@@ -155,13 +180,21 @@ export default function OrderDetailPage() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-col items-end gap-2 shrink-0">
+              <div className="flex basis-full gap-2 empty:hidden *:flex-1 max-sm:*:px-2 sm:basis-auto sm:flex-col sm:items-end sm:shrink-0 sm:*:flex-none">
                 {order.status === "DELIVERED" && !review && (
                   <ReviewModal
                     productId={item.product?.id}
                     productName={item.product?.name}
                     orderId={order.id as string}
-                    onSuccess={() => fetchMyOrders()}
+                    onSuccess={() => fetchMyOrders(true)}
+                  />
+                )}
+                {canReportDamage && damageDeadline && (!report || report.status === "REJECTED") && (
+                  <DamageReportModal
+                    orderId={order.id}
+                    productId={item.productId}
+                    productName={item.product?.name}
+                    deadline={damageDeadline}
                   />
                 )}
               </div>

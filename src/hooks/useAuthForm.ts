@@ -149,7 +149,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed, resetToken, s
       if (!resetToken) { setErrors({ token: t("auth.resetPassword.missingToken") }); return; }
       const problems: AuthErrors = {};
       if (password.length < MIN_PASSWORD_LENGTH) {
-        problems.password = t("auth.resetPassword.tooShort", { min: String(MIN_PASSWORD_LENGTH) });
+        problems.password = t("auth.signup.passwordTooShort", { min: String(MIN_PASSWORD_LENGTH) });
       } else if (password !== confirm) {
         problems.confirm = t("auth.resetPassword.mismatch");
       }

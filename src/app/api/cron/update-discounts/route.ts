@@ -37,26 +37,6 @@ export async function GET(req: Request) {
     });
 
     // 2. Update discounts where usage limit has been reached
-    await prisma.discount.updateMany({
-      where: {
-        status: "ACTIVE",
-        usageLimit: {
-          not: null,
-        },
-        usedCount: {
-          gte: prisma.discount.fields.usageLimit, // This doesn't work in updateMany directly in Prisma
-        },
-        isDeleted: false,
-      },
-      data: {
-        status: "EXPIRED",
-      },
-    });
-    
-    // Actually, Prisma updateMany doesn't support comparing two fields directly easily.
-    // For usage limit, we might need to find first then update, or use a raw query if it's many.
-    // But usually, it's safer to find the specific IDs.
-
     const usageReachedDiscounts = await prisma.discount.findMany({
       where: {
         status: "ACTIVE",

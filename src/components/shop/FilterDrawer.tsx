@@ -15,12 +15,7 @@ import { FilterSidebar, FilterSidebarProps } from "./FilterSidebar";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
 
-interface FilterDrawerProps extends FilterSidebarProps {
-  filteredCount?: number;
-  maxPrice?: number;
-}
-
-export function FilterDrawer(props: FilterDrawerProps) {
+export function FilterDrawer(props: FilterSidebarProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [mountKey, setMountKey] = useState(0);
@@ -64,7 +59,6 @@ export function FilterDrawer(props: FilterDrawerProps) {
           <FilterSidebar
             key={mountKey}
             {...props}
-            filteredCount={props.filteredCount}
             onApply={() => setOpen(false)}
           />
         </div>

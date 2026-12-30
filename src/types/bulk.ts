@@ -21,7 +21,6 @@ export interface BulkRow {
   enableColors: boolean;
   status: RowStatus;
   errorMsg?: string;
-  showImages: boolean;
 }
 
 export interface PoolImage {

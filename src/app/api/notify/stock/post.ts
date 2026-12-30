@@ -13,7 +13,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
   try {
     const ip = getClientIp(req);
     if (!rateLimit(`stock-notify:${ip}`, 15, 10 * 60 * 1000).allowed) {
-      return NextResponse.json({ error: translate("api.tooManyRequestsPleaseTryAgain2") }, { status: 429 });
+      return NextResponse.json({ error: translate("api.tooManyRequestsPleaseTryAgain") }, { status: 429 });
     }
 
     const body = await req.json().catch(() => ({}));
@@ -22,7 +22,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
 
     if (!productId) {
-      return NextResponse.json({ error: translate("api.productIsRequired2") }, { status: 400 });
+      return NextResponse.json({ error: translate("api.productIsRequired") }, { status: 400 });
     }
     if (!EMAIL_RE.test(email) || email.length > 254) {
       return NextResponse.json({ error: translate("common.invalidEmail") }, { status: 400 });
@@ -33,7 +33,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       select: { id: true, stock: true },
     });
     if (!product) {
-      return NextResponse.json({ error: translate("api.productNotFound2") }, { status: 404 });
+      return NextResponse.json({ error: translate("api.productNotFound") }, { status: 404 });
     }
 
     // Already available - no need to wait; let the page tell the shopper.

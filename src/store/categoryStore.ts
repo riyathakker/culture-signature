@@ -2,14 +2,14 @@ import { create } from "zustand";
 import { Category } from "@/types";
 import { CategoryService } from "@/services/category";
 
+const pendingCategories = new Map<boolean, Promise<void>>();
+
 interface CategoryState {
   categories: Category[];
   totalCategories: number;
   isLoading: boolean;
   showingArchived: boolean;
   lastFetched: number | null;
-  setCategories: (categories: Category[]) => void;
-  setLoading: (isLoading: boolean) => void;
   fetchCategories: (includeArchived?: boolean, params?: { page?: number; limit?: number; query?: string }) => Promise<void>;
   addCategory: (category: Category) => void;
   updateCategory: (category: Category) => void;
@@ -25,8 +25,6 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   isLoading: false,
   showingArchived: false,
   lastFetched: null,
-  setCategories: (categories) => set({ categories, totalCategories: categories.length, lastFetched: Date.now() }),
-  setLoading: (isLoading) => set({ isLoading }),
 
   addCategory: (category) =>
     set((state) => ({
@@ -71,38 +69,46 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
     if (
       !needsRefetch &&
       !params &&
-      state.categories.length > 0 &&
       state.lastFetched &&
       Date.now() - state.lastFetched < 600000
     ) {
       return;
     }
 
-    set({ isLoading: true, showingArchived: includeArchived });
-    try {
-      const data = await CategoryService.getAll(includeArchived, params);
+    // Several components ask for categories on the same page; share one request.
+    const pending = !params && pendingCategories.get(includeArchived);
+    if (pending) return pending;
 
-      if (data && typeof data === "object" && "items" in data) {
-        set({
-          categories: data.items,
-          totalCategories: data.total,
-          lastFetched: Date.now(),
-        });
-      } else if (Array.isArray(data)) {
-        set({
-          categories: data,
-          totalCategories: data.length,
-          lastFetched: Date.now(),
-        });
-      } else {
-        console.error("Categories response is not recognized:", data);
-        set({ categories: [], totalCategories: 0 });
+    set({ isLoading: true, showingArchived: includeArchived });
+    const request = (async () => {
+      try {
+        const data = await CategoryService.getAll(includeArchived, params);
+
+        if (data && typeof data === "object" && "items" in data) {
+          set({
+            categories: data.items,
+            totalCategories: data.total,
+            lastFetched: Date.now(),
+          });
+        } else if (Array.isArray(data)) {
+          set({
+            categories: data,
+            totalCategories: data.length,
+            lastFetched: Date.now(),
+          });
+        } else {
+          console.error("Categories response is not recognized:", data);
+          set({ categories: [], totalCategories: 0 });
+        }
+      } catch (error) {
+        console.error("Failed to fetch categories", error);
+        set({ categories: [], totalCategories: 0, lastFetched: null });
+      } finally {
+        set({ isLoading: false });
+        if (!params) pendingCategories.delete(includeArchived);
       }
-    } catch (error) {
-      console.error("Failed to fetch categories", error);
-      set({ categories: [], totalCategories: 0 });
-    } finally {
-      set({ isLoading: false });
-    }
+    })();
+    if (!params) pendingCategories.set(includeArchived, request);
+    return request;
   },
 }));

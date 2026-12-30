@@ -13,11 +13,6 @@ import { useAuthStore } from "@/store/authStore";
 import { getSession } from "next-auth/react";
 import { useRouter } from "nextjs-toploader/app";
 
-interface AuthModalProps {
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-}
-
 import { useTranslation } from "@/context/TranslationContext";
 import { useAuthForm, type AuthView } from "@/hooks/useAuthForm";
 import { FieldError } from "./FieldError";
@@ -26,11 +21,10 @@ import { ResetLinkSent } from "./ResetLinkSent";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import { PasswordStrength } from "./PasswordStrength";
 
-export function AuthModal({ open: openProp, onOpenChange: onOpenChangeProp }: AuthModalProps) {
+export function AuthModal() {
   const { t } = useTranslation();
-  const { isModalOpen, callbackUrl, closeModal, initialView, resetToken } = useAuthStore();
-  const open = openProp ?? isModalOpen;
-  const onOpenChange = onOpenChangeProp ?? ((val: boolean) => { if (!val) closeModal(); });
+  const { isModalOpen: open, callbackUrl, closeModal, initialView, resetToken } = useAuthStore();
+  const onOpenChange = (val: boolean) => { if (!val) closeModal(); };
   const [view, setView] = useState<AuthView>("login");
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();

@@ -90,7 +90,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       const updateData: any = { status };
       if (status === "SHIPPED") {
         updateData.shippedAt = new Date();
-      } else if (status === "DELIVERED") {
+      } else if (status === "DELIVERED" && existing.status !== "DELIVERED") {
         updateData.deliveredAt = new Date();
       }
 

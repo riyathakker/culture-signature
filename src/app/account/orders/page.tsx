@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { ORDER_REFRESH_MS } from "@/constants/constants";
 import {
   Table, TableBody, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
@@ -17,34 +18,24 @@ import { useTranslation } from "@/context/TranslationContext";
 export default function OrdersPage() {
   const { status } = useSession();
   const router = useRouter();
-  const { myOrders, myOrdersLoading, fetchMyOrders, applyOrderUpdate } = useOrderStore();
+  const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
   const { t } = useTranslation();
-  const sseRef = useRef<EventSource | null>(null);
 
   useEffect(() => {
     if (status === "unauthenticated") { router.push(ROUTES.HOME); return; }
     if (status !== "authenticated") return;
 
-    fetchMyOrders();
+    fetchMyOrders(true);
 
-    // SSE: subscribe to live order status updates
-    const es = new EventSource("/api/orders/stream");
-    sseRef.current = es;
-
-    es.onmessage = (e) => {
-      try {
-        const msg = JSON.parse(e.data);
-        if (msg.type === "init") {
-          useOrderStore.setState({ myOrders: msg.orders, myOrdersLoading: false });
-        } else if (msg.type === "update") {
-          applyOrderUpdate(msg.orders);
-        }
-      } catch {}
+    const refreshIfVisible = () => {
+      if (document.visibilityState === "visible") fetchMyOrders(true);
     };
-
-    es.onerror = () => { es.close(); };
-
-    return () => { es.close(); sseRef.current = null; };
+    const interval = setInterval(refreshIfVisible, ORDER_REFRESH_MS);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
   }, [status]);
 
   if (myOrdersLoading) {

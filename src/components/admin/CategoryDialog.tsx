@@ -33,18 +33,14 @@ interface CategoryFormValues {
 
 interface CategoryDialogProps {
   category?: any;
-  trigger?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onSuccess?: (category: any) => void;
 }
 
 export function CategoryDialog({
   category,
-  trigger,
   open: externalOpen,
   onOpenChange: setExternalOpen,
-  onSuccess,
 }: CategoryDialogProps) {
   const { t } = useTranslation();
   const { createCategory, updateCategoryById } = useCategoryStore();
@@ -84,14 +80,12 @@ export function CategoryDialog({
     setIsLoading(true);
     try {
       const img = image[0] ?? null;
-      const savedCategory = category
-        ? await updateCategoryById(category.id, data.name, data.status, img)
-        : await createCategory(data.name, img);
+      if (category) await updateCategoryById(category.id, data.name, data.status, img);
+      else await createCategory(data.name, img);
 
       toast.success(category ? t("admin.categories.dialog.messages.updateSuccess") : t("admin.categories.dialog.messages.createSuccess"));
       setOpen?.(false);
       if (!category) { reset(); setImage([]); }
-      if (onSuccess) onSuccess(savedCategory);
       router.refresh();
     } catch (error: any) {
       toast.error(error.message || t("common.error"));
@@ -102,15 +96,13 @@ export function CategoryDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {trigger ? (
-        <DialogTrigger>{trigger}</DialogTrigger>
-      ) : !isControlled ? (
+      {!isControlled && (
         <DialogTrigger>
           <Button className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20">
             <Plus className="w-4 h-4 mr-2" /> {category ? t("admin.categories.dialog.buttons.edit") : t("admin.categories.newCategory")}
           </Button>
         </DialogTrigger>
-      ) : null}
+      )}
       <DialogContent className="sm:max-w-[500px] bg-background border-none">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl tracking-tight">

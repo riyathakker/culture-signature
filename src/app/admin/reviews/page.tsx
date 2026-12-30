@@ -14,7 +14,6 @@ import { usePagination } from "@/hooks/usePagination";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { optimizeImage } from "@/lib/imageUrl";
 
 import { useTranslation } from "@/context/TranslationContext";
 function StarRating({ rating }: { rating: number }) {
@@ -213,11 +212,13 @@ export default function AdminReviews() {
           <div className="bg-background border border-border/50 rounded-sm p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-sm overflow-hidden bg-secondary/30 shrink-0">
-                  {r.product?.images?.[0] && (
-                    <img src={optimizeImage(r.product.images[0], 80)} alt={r.product.name} loading="lazy" className="w-full h-full object-cover" />
-                  )}
-                </div>
+                <ImageLightbox
+                  src={r.product?.images?.[0]}
+                  alt={r.product?.name}
+                  images={r.product?.images}
+                  width={80}
+                  className="w-10 h-10 rounded-sm overflow-hidden bg-secondary/30 shrink-0"
+                />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{r.product?.name || "-"}</p>
                   <p className="text-[10px] text-muted-foreground">{r.user?.name || t("common.anonymous")}</p>

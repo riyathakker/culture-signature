@@ -1,3 +1,4 @@
+import { STORE_CACHE_MS } from "@/constants/constants";
 import { create } from "zustand";
 import { AddressService } from "@/services/address";
 
@@ -14,9 +15,14 @@ interface Address {
   phone?: string;
 }
 
+// Only one address can be the default.
+const clearOtherDefaults = (addresses: Address[], saved: Address) =>
+  saved.isDefault ? addresses.map((a) => (a.id === saved.id ? a : { ...a, isDefault: false })) : addresses;
+
 interface AddressStore {
   addresses: Address[];
   isLoading: boolean;
+  lastFetched: number | null;
 
   fetchAddresses: () => Promise<void>;
   createAddress: (data: any) => Promise<any>;
@@ -28,15 +34,17 @@ interface AddressStore {
 export const useAddressStore = create<AddressStore>((set, get) => ({
   addresses: [],
   isLoading: false,
+  lastFetched: null,
 
   fetchAddresses: async () => {
-    if (get().isLoading) return;
+    const { isLoading, lastFetched } = get();
+    if (isLoading || (lastFetched && Date.now() - lastFetched < STORE_CACHE_MS)) return;
     set({ isLoading: true });
     try {
       const res = await fetch("/api/user/address");
       if (!res.ok) throw new Error("Failed to fetch addresses");
       const addresses = await res.json();
-      set({ addresses, isLoading: false });
+      set({ addresses, isLoading: false, lastFetched: Date.now() });
     } catch {
       set({ isLoading: false });
     }
@@ -44,13 +52,13 @@ export const useAddressStore = create<AddressStore>((set, get) => ({
 
   createAddress: async (data) => {
     const result = await AddressService.createAddress(data);
-    set((s) => ({ addresses: [...s.addresses, result] }));
+    set((s) => ({ addresses: [...clearOtherDefaults(s.addresses, result), result] }));
     return result;
   },
 
   updateAddress: async (data) => {
     const result = await AddressService.updateAddress(data);
-    set((s) => ({ addresses: s.addresses.map((a) => (a.id === data.id ? result : a)) }));
+    set((s) => ({ addresses: clearOtherDefaults(s.addresses, result).map((a) => (a.id === data.id ? result : a)) }));
     return result;
   },
 

@@ -66,7 +66,7 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
             </div>
             <div className="space-y-3 border-t border-border/50 p-4">
               <div className="flex items-center justify-between">
-                <span>{t("cart.summary.subtotal")}</span>
+                <span>{t("common.subtotal")}</span>
                 <span className="font-medium">₹{subtotal.toLocaleString()}</span>
               </div>
               <Link href={checkoutHref} className="block">

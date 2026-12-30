@@ -1,3 +1,4 @@
+import { WISHLIST_CACHE_MS } from "@/constants/constants";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ type WishlistStore = {
   items: WishlistItem[];
   isLoading: boolean;
   isAuthenticated: boolean;
+  lastFetched: number | null;
   setIsAuthenticated: (status: boolean) => void;
   fetchWishlist: (force?: boolean) => Promise<void>;
   mergeGuestWishlistOnLogin: () => Promise<void>;
@@ -25,6 +27,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
   items: [],
   isLoading: false,
   isAuthenticated: false,
+  lastFetched: null,
 
   setIsAuthenticated: (status: boolean) => set({ isAuthenticated: status }),
 
@@ -44,14 +47,15 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
   },
 
   // Local-only clear (used on logout) - never touches the server wishlist.
-  clearLocalWishlist: () => set({ items: [] }),
+  clearLocalWishlist: () => set({ items: [], lastFetched: null }),
 
   fetchWishlist: async (force = false) => {
-    if (!get().isAuthenticated && !force) return;
+    const { isAuthenticated, isLoading, lastFetched } = get();
+    if (!force && (!isAuthenticated || isLoading || (lastFetched && Date.now() - lastFetched < WISHLIST_CACHE_MS))) return;
     set({ isLoading: true });
     try {
       const items = await WishlistService.getWishlist();
-      set({ items });
+      set({ items, lastFetched: Date.now() });
     } catch (error) {
       console.error("Failed to fetch wishlist:", error);
     } finally {

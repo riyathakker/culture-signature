@@ -57,3 +57,10 @@ export async function api<T>({
 
   return {} as T;
 }
+
+export function toQueryString(params: Record<string, string | number | boolean | undefined> = {}): string {
+  const entries = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== "")
+    .map(([k, v]) => [k, String(v)]);
+  return entries.length ? `?${new URLSearchParams(entries)}` : "";
+}

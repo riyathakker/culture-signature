@@ -3,9 +3,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { optimizeImage } from "@/lib/imageUrl";
 import { useTranslation } from "@/context/TranslationContext";
+
+const POPUP_ARROW_CLASS =
+  "absolute top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-1.5 text-foreground hover:bg-background transition-colors";
 
 interface ImageLightboxProps {
   src: string;
@@ -18,6 +22,8 @@ interface ImageLightboxProps {
   initialIndex?: number;
   /** Cap the delivered width of the inline (non-fullscreen) image, in px. */
   width?: number;
+  /** Cover the whole screen instead of opening a small popup. */
+  fullscreen?: boolean;
   children?: React.ReactNode;
 }
 
@@ -29,11 +35,12 @@ export function ImageLightbox({
   images,
   initialIndex,
   width,
+  fullscreen = false,
   children,
 }: ImageLightboxProps) {
   const { t } = useTranslation();
   const gallery = images && images.length > 0 ? images : [src];
-  const startIndex = initialIndex ?? gallery.indexOf(src) ?? 0;
+  const startIndex = initialIndex ?? Math.max(0, gallery.indexOf(src));
 
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(startIndex);
@@ -52,24 +59,24 @@ export function ImageLightbox({
 
   const handleOpen = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setCurrent(initialIndex ?? gallery.indexOf(src) ?? 0);
+    setCurrent(initialIndex ?? Math.max(0, gallery.indexOf(src)));
     setOpen(true);
   };
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && fullscreen) setOpen(false);
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    if (fullscreen) document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      if (fullscreen) document.body.style.overflow = "";
     };
-  }, [open, prev, next]);
+  }, [open, fullscreen, prev, next]);
 
   if (!src && !children) {
     return <div className={className} />;
@@ -81,7 +88,7 @@ export function ImageLightbox({
       tabIndex={0}
       aria-label={t("common.viewFullscreen", { alt })}
       onClick={handleOpen}
-      onKeyDown={(e) => e.key === "Enter" && handleOpen(e as any)}
+      onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && handleOpen(e as any)}
       className={cn("relative group cursor-zoom-in", className)}
     >
       {children ?? (
@@ -92,10 +99,38 @@ export function ImageLightbox({
           <ZoomIn className="w-4 h-4 text-white" />
         </div>
       </div>
+      {mounted && !fullscreen && (
+        // Popup clicks bubble through the React tree, so stop them reaching this trigger or a clickable row.
+        <div className="contents" onClick={(e) => e.stopPropagation()}>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent className="w-[min(80vw,20rem)] p-2 bg-background">
+              <DialogTitle className="sr-only">{alt}</DialogTitle>
+              <div className="relative">
+                <img src={optimizeImage(gallery[current], 640)} alt={alt} className="w-full max-h-[60vh] object-contain rounded-sm" />
+                {gallery.length > 1 && (
+                  <>
+                    <button type="button" onClick={prev} aria-label={t("common.previous")} className={cn(POPUP_ARROW_CLASS, "left-1")}>
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button type="button" onClick={next} aria-label={t("common.next")} className={cn(POPUP_ARROW_CLASS, "right-1")}>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-sm bg-background/80 px-2 py-0.5 text-[10px] font-bold">
+                      {current + 1} / {gallery.length}
+                    </span>
+                  </>
+                )}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      )}
     </div>
   );
 
   if (!mounted) return trigger;
+
+  if (!fullscreen) return trigger;
 
   return (
     <>

@@ -11,7 +11,7 @@ import { NetworkStatus } from "@/components/NetworkStatus";
 export function Providers({ children, session }: { children: React.ReactNode; session: Session | null }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
-    <SessionProvider session={session}>
+    <SessionProvider session={session} refetchOnWindowFocus={false}>
       <TranslationProvider>
         {/* reducedMotion="user" makes every framer-motion animation respect the
             viewer's OS "reduce motion" setting automatically. */}

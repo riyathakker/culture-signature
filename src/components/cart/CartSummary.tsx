@@ -1,4 +1,5 @@
 "use client";
+import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { getShippingErrorKeys, joinName, loadRazorpayScript } from "@/utils/helper";
 
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
@@ -7,6 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore, cartLineKey } from "@/store/cartStore";
 import { useCheckoutStore } from "@/store/checkoutStore";
+import { useAccountStore } from "@/store/accountStore";
+import { useAddressStore } from "@/store/addressStore";
+import { useOrderStore } from "@/store/orderStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ShieldCheck, Lock, ArrowRight, X, Loader2, ChevronDown, TicketPercent } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +23,6 @@ import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
-import { optimizeImage } from "@/lib/imageUrl";
 import { tagSession, trackEvent } from "@/lib/analytics";
 
 class PaymentIncompleteError extends Error {}
@@ -182,6 +185,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      markOrderDataStale();
       trackEvent("order_success");
       router.refresh();
       router.push(`/bag/checkout/success?id=${order.id}`);
@@ -221,6 +225,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       await clearCart();
       resetCheckout();
+      markOrderDataStale();
 
       // When WhatsApp opens as an app this page stays alive, so move on once the customer returns.
       const handleReturn = () => {
@@ -275,10 +280,12 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           </div>
           {items.map((item) => (
             <div key={cartLineKey(item.id, item.color)} className="flex gap-4 items-center">
-              <div className="w-12 h-16 bg-muted rounded-sm relative flex-shrink-0 overflow-hidden">
-                <img src={optimizeImage(item.image, 96)} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-luxury-gradient opacity-10" />
-              </div>
+              <ImageLightbox
+                src={item.image}
+                alt={item.name}
+                width={96}
+                className="w-12 h-16 bg-muted rounded-sm shrink-0 overflow-hidden"
+              />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-heading truncate">{item.name}</p>
                 {item.color && (
@@ -298,7 +305,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       {variant === "cart" ? (
       <div className="space-y-4">
         <div className="flex justify-between text-sm uppercase tracking-widest">
-          <span className="text-muted-foreground">{t("cart.summary.subtotal")}</span>
+          <span className="text-muted-foreground">{t("common.subtotal")}</span>
           <span className="font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
 
@@ -482,6 +489,13 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
     </div>
   );
 }
+
+// Placing an order changes the order list and can save a new default address.
+const markOrderDataStale = () => {
+  useOrderStore.setState({ lastFetchedMyOrders: null });
+  useAccountStore.setState({ lastFetched: null });
+  useAddressStore.setState({ lastFetched: null });
+};
 
 export function CartSummary() {
   return <OrderSummary variant="cart" />;

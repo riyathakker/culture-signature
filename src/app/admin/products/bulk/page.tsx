@@ -8,7 +8,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useCategoryStore } from "@/store/categoryStore";
-import { useProductStore } from "@/store/productStore";
 import { ProductService } from "@/services/product";
 import { useTranslation } from "@/context/TranslationContext";
 import { BulkGlobalDefaults } from "@/components/admin/bulk/BulkGlobalDefaults";
@@ -31,14 +30,12 @@ const makeRow = (): BulkRow => ({
   colors: [],
   enableColors: false,
   status: "idle",
-  showImages: false,
 });
 
 export default function BulkProductUpload() {
   const router = useRouter();
   const { t } = useTranslation();
   const { categories, fetchCategories } = useCategoryStore();
-  const { fetchProducts } = useProductStore();
   const initialRows = [makeRow(), makeRow()];
   const [rows, setRows] = useState<BulkRow[]>(initialRows);
   const [openUid, setOpenUid] = useState<string | null>(initialRows[0].uid);
@@ -170,7 +167,6 @@ export default function BulkProductUpload() {
     }
 
     setIsSubmitting(false);
-    fetchProducts();
 
     if (successCount > 0) {
       toast.success(

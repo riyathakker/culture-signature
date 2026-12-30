@@ -24,15 +24,16 @@ export const useReviewStore = create<ReviewStore>((set, get) => ({
   currentProductId: null,
 
   fetchReviews: async (productId) => {
-    if (get().currentProductId === productId && get().reviews.length > 0) return;
-    set({ isLoading: true, currentProductId: productId });
+    if (get().currentProductId === productId) return;
+    set({ isLoading: true, currentProductId: productId, reviews: [] });
     try {
       const res = await fetch(`/api/reviews?productId=${productId}`);
       if (!res.ok) throw new Error("Failed to fetch reviews");
       const reviews = await res.json();
-      set({ reviews, isLoading: false });
+      if (get().currentProductId === productId) set({ reviews, isLoading: false });
     } catch {
-      set({ isLoading: false });
+      // Forget the product so the next visit retries.
+      if (get().currentProductId === productId) set({ isLoading: false, currentProductId: null });
     }
   },
 

@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   try {
     const { email, source } = await req.json();
     if (!email || typeof email !== "string" || !/^\S+@\S+\.\S+$/.test(email)) {
-      return NextResponse.json({ error: translate("api.aValidEmailIsRequired") }, { status: 400 });
+      return NextResponse.json({ error: translate("common.invalidEmail") }, { status: 400 });
     }
     const normalizedEmail = email.trim().toLowerCase();
 

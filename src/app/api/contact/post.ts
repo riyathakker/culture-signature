@@ -30,7 +30,7 @@ export default async function handler(req: NextRequest) {
     }
 
     if (!EMAIL_RE.test(email.trim())) {
-      return NextResponse.json({ error: translate("api.invalidEmail") }, { status: 400 });
+      return NextResponse.json({ error: translate("common.invalidEmail") }, { status: 400 });
     }
 
     if (

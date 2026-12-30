@@ -148,7 +148,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
                 {view === "login" && t("auth.login.eyebrow")}
                 {view === "signup" && t("auth.signup.eyebrow")}
                 {view === "forgot-password" && t("auth.forgotPassword.eyebrow")}
-                {view === "reset-password" && t("auth.resetPassword.eyebrow")}
+                {view === "reset-password" && t("auth.forgotPassword.eyebrow")}
               </p>
               <h1 className="font-heading text-3xl text-foreground leading-tight">
                 {view === "login" && t("auth.login.title")}

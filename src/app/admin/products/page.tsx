@@ -30,6 +30,7 @@ import { Switch } from "@/components/ui/switch";
 
 import { useCategoryStore } from "@/store/categoryStore";
 import { useProductStore } from "@/store/productStore";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { ROUTES } from "@/constants/routes";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
@@ -155,15 +156,9 @@ export default function AdminProducts() {
   const { products, totalProducts, isLoading, fetchProducts, updateProductById, deleteProductById } = useProductStore();
   const { categories, fetchCategories } = useCategoryStore();
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(searchQuery);
   const [activeStatus, setActiveStatus] = useState("");
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
-
-  // Debounce the search term so typing doesn't fire a request per keystroke.
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedQuery(searchQuery), 300);
-    return () => clearTimeout(timeout);
-  }, [searchQuery]);
 
   const {
     currentPage,

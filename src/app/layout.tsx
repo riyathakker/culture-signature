@@ -83,7 +83,7 @@ export default async function RootLayout({
             </LayoutWrapper>
           </ConditionalShell>
           <BackToTop />
-          <AnalyticsScripts />
+          <AnalyticsScripts clarityId={process.env.CLARITY_ID} gaId={process.env.GA_ID} />
         </Providers>
       </body>
     </html>

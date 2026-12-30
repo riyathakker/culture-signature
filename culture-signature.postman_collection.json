@@ -203,24 +203,6 @@
           }
         },
         {
-          "name": "Get product by id",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/products/PRODUCT_ID",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "PRODUCT_ID"
-              ]
-            }
-          }
-        },
-        {
           "name": "List categories",
           "request": {
             "method": "GET",
@@ -233,41 +215,6 @@
               "path": [
                 "api",
                 "categories"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Home content",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/content",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "content"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Featured reviews",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/reviews/featured",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "reviews",
-                "featured"
               ]
             }
           }
@@ -341,30 +288,6 @@
                 "api",
                 "promos",
                 "WELCOME10"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Pincode lookup",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/location/pincode?pincode=400001",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "location",
-                "pincode"
-              ],
-              "query": [
-                {
-                  "key": "pincode",
-                  "value": "400001"
-                }
               ]
             }
           }
@@ -665,30 +588,6 @@
               "path": [
                 "api",
                 "orders"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Order status stream (SSE)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Cookie",
-                "value": "{{session_cookie}}",
-                "description": "Paste your logged-in session cookie (see collection docs)."
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/orders/stream",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "stream"
               ]
             }
           }
@@ -1115,30 +1014,6 @@
                 "admin",
                 "products",
                 "PRODUCT_ID"
-              ]
-            }
-          }
-        },
-        {
-          "name": "List categories",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Cookie",
-                "value": "{{session_cookie}}",
-                "description": "Paste your logged-in session cookie (see collection docs)."
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/admin/categories",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "categories"
               ]
             }
           }

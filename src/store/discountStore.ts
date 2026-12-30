@@ -9,7 +9,6 @@ interface DiscountState {
   totalDiscounts: number;
   isLoading: boolean;
   lastFetched: number | null;
-  setLoading: (isLoading: boolean) => void;
   fetchDiscounts: (force?: boolean, params?: { page?: number; limit?: number; query?: string }) => Promise<void>;
   deleteDiscount: (id: string) => Promise<void>;
   createDiscount: (data: any) => Promise<Discount>;
@@ -21,7 +20,6 @@ export const useDiscountStore = create<DiscountState>((set, get) => ({
   totalDiscounts: 0,
   isLoading: false,
   lastFetched: null,
-  setLoading: (isLoading) => set({ isLoading }),
   fetchDiscounts: async (force = false, params) => {
     const state = get();
     // Cache for 5 minutes unless forced (skip cache if pagination params are active)

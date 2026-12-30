@@ -1,4 +1,4 @@
-export const SHOP_SORTS = ["newest", "price-low", "price-high", "popularity"] as const;
+const SHOP_SORTS = ["newest", "price-low", "price-high", "popularity"] as const;
 
 export interface ShopQuery {
   categoryIds: string[];

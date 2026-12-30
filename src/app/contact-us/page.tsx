@@ -50,7 +50,7 @@ export default function ContactPage() {
     const nextErrors: Partial<Record<keyof typeof form, string>> = {};
     if (!form.name.trim()) nextErrors.name = t("contact.form.errors.name");
     if (!form.email.trim()) nextErrors.email = t("contact.form.errors.email");
-    else if (!EMAIL_RE.test(form.email.trim())) nextErrors.email = t("contact.form.errors.emailInvalid");
+    else if (!EMAIL_RE.test(form.email.trim())) nextErrors.email = t("common.invalidEmail");
     if (!form.message.trim()) nextErrors.message = t("contact.form.errors.message");
 
     if (Object.keys(nextErrors).length > 0) {
@@ -220,7 +220,7 @@ export default function ContactPage() {
                   value={form.name}
                   maxLength={CONTACT_NAME_MAX_LENGTH}
                   onChange={handleChange("name")}
-                  placeholder={t("contact.form.placeholders.fullName")}
+                  placeholder={t("account.addresses.form.placeholders.fullName")}
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
                   className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"

@@ -23,10 +23,10 @@ export const ROUTES = {
     ORDERS: "/admin/orders",
     CUSTOMERS: "/admin/customers",
     DISCOUNTS: "/admin/discounts",
-    DISCOUNTS_NEW: "/admin/discounts/new",
     CATEGORIES: "/admin/categories",
     CONTENT: "/admin/content",
     REVIEWS: "/admin/reviews",
+    DAMAGE_REPORTS: "/admin/damage-reports",
   },
   ACCOUNT: {
     DASHBOARD: "/account",
@@ -34,15 +34,12 @@ export const ROUTES = {
   },
   AUTH: {
     LOGIN: "/login",
-    SIGNUP: "/signup",
   }
 };
 
 export const API_ROUTES = {
   ADMIN: {
-    OVERVIEW: "/api/admin/overview",
     PRODUCTS: "/api/admin/products",
-    PRODUCT_BY_ID: (id: string) => `/api/admin/products/${id}`,
     ORDERS: "/api/admin/orders",
     CUSTOMERS: "/api/admin/users",
     DISCOUNTS: "/api/admin/discounts",

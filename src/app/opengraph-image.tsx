@@ -30,7 +30,6 @@ export default async function Image() {
           <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05, marginTop: 18, fontFamily: "serif" }}>Culture Signature</div>
           <div style={{ display: "flex", fontSize: 34, marginTop: 22, opacity: 0.8, fontStyle: "italic", fontFamily: "serif" }}>by Jalpa Thakkar</div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={modelSrc} alt="" height={600} style={{ position: "absolute", right: 40, bottom: 0, height: 600 }} />
       </div>
     ),

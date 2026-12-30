@@ -20,6 +20,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
       return;
     }
 
+    if (state.isLoading) return;
     set({ isLoading: true });
     try {
       const data = await AdminService.getOverview();

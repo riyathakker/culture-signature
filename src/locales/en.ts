@@ -194,6 +194,33 @@ export const en = {
       removeDescription: "This review will be permanently hidden from the product page. This cannot be undone.",
       empty: "No reviews found.",
     },
+    damageReports: {
+      searchPlaceholder: "Search product, customer or order ID...",
+      empty: "No damage reports found.",
+      loadError: "Failed to load damage reports",
+      dialogDescription: "Check the photos and details, then approve or reject the report.",
+      contact: "Contact",
+      delivered: "Delivered",
+      reported: "Reported",
+      photoAlt: "Damage photo {number}",
+      flagsHint: "Automatic photo checks. These are hints, not proof.",
+      flags: {
+        NO_CAMERA_INFO: "No camera details",
+        OLD_PHOTO: "Not taken just before reporting",
+        EDITING_SOFTWARE: "Edited or generated with software",
+        DUPLICATE_IMAGE: "Photo used before",
+        LOW_RESOLUTION: "Low resolution",
+      },
+      deletePhotos: "Delete Photos",
+      dispatchNote: "Dispatch the replacement within 2-3 days of approval.",
+      approve: "Approve",
+      reject: "Reject",
+      reopen: "Reopen",
+      photosDeleted: "Photos were deleted after this report was resolved.",
+      resolveDescription: "The damage photos will be permanently deleted from storage. This cannot be undone.",
+      updated: "Damage report updated",
+      updateError: "Failed to update damage report",
+    },
     orders: {
       grandTotal: "Grand Total",
       confirmPayment: "Confirm Payment",
@@ -238,6 +265,7 @@ export const en = {
       customers: "Customers",
       discounts: "Discounts",
       content: "Content",
+      damageReports: "Damage Reports",
     },
     discounts: {
       newOffer: "New Offer",
@@ -556,7 +584,6 @@ export const en = {
       resend: "Send again",
     },
     resetPassword: {
-      eyebrow: "Account recovery",
       title: "Choose a new password",
       description: "Pick a password you haven't used before.",
       newPassword: "New password",
@@ -564,7 +591,6 @@ export const en = {
       confirmPlaceholder: "Re-enter your password",
       submit: "Update password",
       mismatch: "Passwords don't match.",
-      tooShort: "Password must be at least {min} characters.",
       missingToken: "This reset link is incomplete. Please request a new one.",
       success: "Password updated. Please sign in with your new password.",
       requestNew: "Request a new link",
@@ -596,10 +622,8 @@ export const en = {
     orders: {
       heading: "Order History",
       emptyDescription: "No orders yet. Start shopping!",
-      orderDetails: "Order Details",
-      orderDetailsSubtitle: "Your order details.",
       allOrders: "All Orders",
-      yourItems: "Your Items",
+      yourItems: "Your Items ({count})",
       priceBreakdown: "Price Breakdown",
       shippingAddress: "Shipping Address",
       emptyTitle: "No orders yet",
@@ -691,6 +715,26 @@ export const en = {
       error: "Failed to submit review",
     },
   },
+  damageReport: {
+    button: "Report Damage",
+    title: "Report Damage",
+    subtitle: "Tell us what is wrong with {name}.",
+    deadline: "Report by {date}",
+    description: "What is damaged?",
+    placeholder: "Describe the damage and where it is on the item",
+    photos: "Photos",
+    addPhoto: "Add",
+    submit: "Submit Report",
+    submitting: "Submitting...",
+    success: "Report submitted. We will review it within 2-3 business days.",
+    yourReport: "Damage report",
+    dispatchNote: "Your replacement will be dispatched within 2-3 days of approval.",
+    status: {
+      OPEN: "Under Review",
+      APPROVED: "Approved",
+      REJECTED: "Rejected",
+    },
+  },
   nav: {
     account: {
       adminPanel: "Admin Panel",
@@ -717,7 +761,6 @@ export const en = {
     item: {
       noImage: "No Image",
       each: "each",
-      remove: "Remove",
       moveToWishlist: "Move to wishlist",
     },
     drawer: {
@@ -733,7 +776,6 @@ export const en = {
       moveToWishlist: "Move all",
       suggestions: {
         title: "You may also like",
-        add: "Add",
       },
     },
     summary: {
@@ -749,7 +791,6 @@ export const en = {
       title: "Order Summary",
       qty: "Qty: {count}",
       unitPrice: "Price: ₹{amount}",
-      subtotal: "Subtotal",
       total: "Total Amount",
       secureCheckout: "Secure checkout",
       addPromoCode: "Add a promo code",
@@ -780,7 +821,6 @@ export const en = {
       shipping: {
         useSavedAddress: "Use saved address",
         default: "DEFAULT",
-        phone: "Phone Number",
         placeholders: {
           fullName: "Enter your full name",
           street: "House no., building, street, area",
@@ -912,9 +952,9 @@ export const en = {
       viewCollection: "View Collection",
       details: {
         notFound: "Product not found.",
-        relatedTitle: "Complete the Look",
+        relatedTitle: "Similar Ornaments",
         relatedSubtitle: "You May Also Like",
-        shippingNote: "Free worldwide shipping on all orders over ₹10,000.",
+        shippingNote: "Free shipping in India on orders of ₹2,000 or more.",
         color: "Color",
         onlyLeft: "Only {count} left",
         soldOut: "Sold out",
@@ -1014,16 +1054,6 @@ export const en = {
     discount: "Discount",
     featured: "Featured",
     invalidEmail: "Please enter a valid email address.",
-    damageTooManyReports: "You have submitted several reports recently. Please try again in an hour.",
-    damageOrderNotEligible: "This item can only be reported within {days} days of delivery.",
-    damageAlreadyReported: "You have already reported this item. We will be in touch soon.",
-    damagePhotosRequired: "Please take at least one photo of the damage.",
-    damageTooManyPhotos: "You can add up to {max} photos.",
-    damageInvalidPhoto: "One of the photos could not be read. Please take it again.",
-    damagePhotoTooLarge: "A photo is too large. Please take it again.",
-    damageDescriptionRequired: "Please describe the damage.",
-    damageDescriptionTooLong: "Your description is too long. Please keep it under {max} characters.",
-    damageFailed: "We could not submit your report. Please try again.",
     orderId: "Order ID",
     location: {
       country: "Country",
@@ -1150,7 +1180,6 @@ export const en = {
       subject: "Subject",
       message: "Message",
       placeholders: {
-        fullName: "John Doe",
         email: "john@example.com",
         subject: "Inquiry about jewellery",
         message: "How can we assist you today?"
@@ -1163,7 +1192,6 @@ export const en = {
       errors: {
         name: "Please enter your name.",
         email: "Please enter your email.",
-        emailInvalid: "Please enter a valid email address.",
         message: "Please enter a message."
       }
     }
@@ -1307,6 +1335,17 @@ export const en = {
     },
   },
   api: {
+    damageTooManyReports: "You have submitted several reports recently. Please try again in an hour.",
+    damageOrderNotEligible: "This item can only be reported within {hours} hours of delivery.",
+    damageAlreadyReported: "You have already reported this item. We will be in touch soon.",
+    damagePhotosRequired: "Please take at least one photo of the damage.",
+    damageTooManyPhotos: "You can add up to {max} photos.",
+    damageInvalidPhoto: "One of the photos could not be read. Please take it again.",
+    damagePhotoTooLarge: "A photo is too large. Please take it again.",
+    damageDescriptionRequired: "Please describe the damage.",
+    damageDescriptionTooLong: "Your description is too long. Please keep it under {max} characters.",
+    damageUploadFailed: "We could not upload your photos. Please check your connection and try again.",
+    damageFailed: "We could not submit your report. Please try again.",
     internalServerError: "Internal server error",
     productNotFound: "Product not found",
     unauthorized: "Unauthorized",
@@ -1330,7 +1369,6 @@ export const en = {
     thisPromotionalCodeHasExpired: "This promotional code has expired",
     tooManyRequestsPleaseTryAgain: "Too many requests. Please try again later.",
     nameEmailAndMessageAreRequired: "Name, email and message are required.",
-    invalidEmail: "Please enter a valid email address.",
     messageTooLong: "Your message is too long. Please keep it under {max} characters.",
     tooManyContactRequests: "You have sent several messages recently. Please wait a few minutes and try again.",
     failedToSubmitInquiry: "Failed to submit inquiry.",
@@ -1354,9 +1392,6 @@ export const en = {
     productIdRequired: "Product ID required",
     thisItemIsOutOfStock: "This item is out of stock.",
     failedToSubscribePleaseTryAgain: "Failed to subscribe. Please try again.",
-    tooManyRequestsPleaseTryAgain2: "Too many requests. Please try again shortly.",
-    productIsRequired2: "Product is required.",
-    productNotFound2: "Product not found.",
     tooManySignupAttemptsPleaseTry: "Too many signup attempts. Please try again later.",
     nameEmailAndPasswordAreRequired: "Name, email and password are required",
     verificationCodeIsRequired: "Verification code is required",
@@ -1374,12 +1409,8 @@ export const en = {
     failedToSendVerificationCode: "Failed to send verification code",
     noItemsProvided: "No items provided.",
     oneOrMoreItemsAreNo: "One or more items are no longer available.",
-    internalServerError2: "Internal Server Error",
-    aValidEmailIsRequired: "A valid email is required",
   },
 };
-
-export type Translations = typeof en;
 
 /** A single FAQ entry, derived from the translations so the shape stays in sync. */
 export type FaqItem = (typeof en)["home"]["faq"]["questions"][number];
