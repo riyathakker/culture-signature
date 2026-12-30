@@ -7,10 +7,14 @@ import { useTranslation } from "@/context/TranslationContext";
 
 interface Props {
   status: string;
-  createdAt?: string;
+  createdAt?: string | Date;
+  deliveredAt?: string | Date | null;
 }
 
-export function OrderTracker({ status, createdAt }: Props) {
+const formatStepDate = (date: string | Date) =>
+  new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+export function OrderTracker({ status, createdAt, deliveredAt }: Props) {
   const { t } = useTranslation();
   if (status === "CANCELLED") {
     return (
@@ -42,6 +46,8 @@ export function OrderTracker({ status, createdAt }: Props) {
           const done = i < activeIdx;
           const active = i === activeIdx;
           const Icon = step.icon;
+          const isDeliveredStep = active && step.status === "DELIVERED";
+          const stepDate = isDeliveredStep ? deliveredAt : done && i === 0 ? createdAt : null;
 
           return (
             <div key={step.status} className="flex flex-col items-center gap-2 z-10" style={{ width: `${100 / ORDER_TRACKER_STEPS.length}%` }}>
@@ -63,14 +69,14 @@ export function OrderTracker({ status, createdAt }: Props) {
                 )}>
                   {t(step.labelKey)}
                 </p>
-                {active && (
+                {active && !isDeliveredStep && (
                   <p className="text-[9px] text-primary font-bold uppercase tracking-widest mt-0.5">
                     {t("account.orders.tracker.current")}
                   </p>
                 )}
-                {done && i === 0 && createdAt && (
+                {stepDate && (
                   <p className="text-[9px] text-muted-foreground mt-0.5">
-                    {new Date(createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                    {formatStepDate(stepDate)}
                   </p>
                 )}
               </div>

@@ -13,7 +13,8 @@ export default async function handler() {
     where: { isDeleted: false },
     include: {
       user: { select: { name: true, email: true, mobileNo: true } },
-      product: { select: { name: true, images: true } },
+      product: { select: { name: true } },
+      order: { select: { deliveredAt: true } },
     },
     orderBy: { createdAt: "desc" },
   });

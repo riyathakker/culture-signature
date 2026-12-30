@@ -26,6 +26,7 @@ export const ROUTES = {
     CATEGORIES: "/admin/categories",
     CONTENT: "/admin/content",
     REVIEWS: "/admin/reviews",
+    DAMAGE_REPORTS: "/admin/damage-reports",
   },
   ACCOUNT: {
     DASHBOARD: "/account",

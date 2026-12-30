@@ -1,4 +1,5 @@
 "use client";
+import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { getShippingErrorKeys, joinName, loadRazorpayScript } from "@/utils/helper";
 
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
@@ -22,7 +23,6 @@ import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
-import { optimizeImage } from "@/lib/imageUrl";
 import { tagSession, trackEvent } from "@/lib/analytics";
 
 class PaymentIncompleteError extends Error {}
@@ -280,10 +280,12 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           </div>
           {items.map((item) => (
             <div key={cartLineKey(item.id, item.color)} className="flex gap-4 items-center">
-              <div className="w-12 h-16 bg-muted rounded-sm relative flex-shrink-0 overflow-hidden">
-                <img src={optimizeImage(item.image, 96)} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-luxury-gradient opacity-10" />
-              </div>
+              <ImageLightbox
+                src={item.image}
+                alt={item.name}
+                width={96}
+                className="w-12 h-16 bg-muted rounded-sm shrink-0 overflow-hidden"
+              />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-heading truncate">{item.name}</p>
                 {item.color && (

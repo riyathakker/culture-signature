@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCartStore, CartItem as CartItemType } from "@/store/cartStore";
+import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import { useTranslation } from "@/context/TranslationContext";
 import { optimizeImage } from "@/lib/imageUrl";
@@ -26,7 +27,9 @@ function CartPageRow({ item, onMoveToWishlist, compact }: { item: CartItemType; 
   const image = (
     <div className="relative w-20 h-24 md:w-24 md:h-28 shrink-0 overflow-hidden rounded-sm bg-secondary/30">
       {item.image ? (
-        <Image src={optimizeImage(item.image, 256)} alt={item.name} fill className="object-cover" sizes="128px" />
+        <ImageLightbox src={item.image} alt={item.name} className="w-full h-full">
+          <Image src={optimizeImage(item.image, 256)} alt={item.name} fill className="object-cover" sizes="128px" />
+        </ImageLightbox>
       ) : (
         <div className="w-full h-full bg-muted flex items-center justify-center">
           <span className="text-muted-foreground font-serif text-xs">{t("cart.item.noImage")}</span>

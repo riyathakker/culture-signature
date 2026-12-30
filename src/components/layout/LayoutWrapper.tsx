@@ -10,6 +10,7 @@ import { useCartStore } from "@/store/cartStore";
 import { useAccountStore } from "@/store/accountStore";
 import { useAddressStore } from "@/store/addressStore";
 import { useOrderStore } from "@/store/orderStore";
+import { useDamageReportStore } from "@/store/damageReportStore";
 import { useSession } from "next-auth/react";
 import { ResetPasswordLauncher } from "@/components/auth/ResetPasswordLauncher";
 
@@ -59,6 +60,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       clearLocalWishlist();
       clearLocalCart();
       useOrderStore.setState({ myOrders: [], lastFetchedMyOrders: null });
+      useDamageReportStore.setState({ myReports: [], lastFetchedMine: null, reports: [], lastFetched: null });
       useAccountStore.setState({ user: null, lastFetched: null });
       useAddressStore.setState({ addresses: [], lastFetched: null });
     }

@@ -102,7 +102,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
           {images.map((img, i) => (
             <div key={i} className="relative h-full w-full shrink-0 snap-center snap-always">
               {!loadedIndices.has(i) && <Skeleton className="absolute inset-0 rounded-none" />}
-              <ImageLightbox src={img} alt="" images={images} initialIndex={i} width={1000} className="h-full w-full">
+              <ImageLightbox fullscreen src={img} alt="" images={images} initialIndex={i} width={1000} className="h-full w-full">
                 <img
                   src={optimizeImage(img, 1000)}
                   alt=""
@@ -143,7 +143,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
             transition={{ duration: 0.5 }}
             className="w-full h-full"
           >
-            <ImageLightbox
+            <ImageLightbox fullscreen
               src={images[activeIndex]}
               alt=""
               images={images}

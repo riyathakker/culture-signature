@@ -8,7 +8,7 @@ import {
 } from "@/components/common/SocialIcons";
 import { ROUTES } from "./routes";
 import { translate } from "@/lib/translate";
-import { ChevronLeft, ClipboardList, CreditCard, Edit, FolderOpen, Home, LayoutDashboard, LayoutGrid, Package, PackageCheck, ShoppingBag, Sparkles, Star, Tag, Truck, User, Users } from "lucide-react";
+import { ChevronLeft, ClipboardList, CreditCard, Edit, FolderOpen, Home, LayoutDashboard, LayoutGrid, Package, PackageCheck, ShoppingBag, Sparkles, Star, Tag, TriangleAlert, Truck, User, Users } from "lucide-react";
 import { type MetadataRoute } from "next";
 import type { ShippingAddress } from "@/types";
 
@@ -274,6 +274,7 @@ export const PWA_ADMIN_TABS = [
   { labelKey: "admin.sidebar.content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
   { labelKey: "admin.sidebar.customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
   { labelKey: "common.reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
+  { labelKey: "admin.sidebar.damageReports", href: ROUTES.ADMIN.DAMAGE_REPORTS, icon: TriangleAlert },
   { labelKey: "admin.sidebar.overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
 ];
 
@@ -330,10 +331,11 @@ export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/w
 
 export const UPLOAD_MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
 
-export const DAMAGE_REPORT_WINDOW_DAYS = 7;
+export const DAMAGE_REPORT_WINDOW_HOURS = 48;
 export const DAMAGE_REPORT_MAX_PHOTOS = 4;
 export const DAMAGE_REPORT_DESCRIPTION_MAX_LENGTH = 500;
 export const DAMAGE_REPORT_RATE_LIMIT = 3;
+export const DAMAGE_UPLOAD_RATE_LIMIT = 10;
 export const DAMAGE_REPORT_RATE_WINDOW_MS = 60 * 60 * 1000;
 export const DAMAGE_PHOTO_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
 export const DAMAGE_PHOTO_MAX_AGE_MS = 30 * 60 * 1000;

@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import Link from "next/link";
 import { useTranslation } from "@/context/TranslationContext";
-import { optimizeImage } from "@/lib/imageUrl";
 
 function OrderItems({ order }: { order: any }) {
   const { t } = useTranslation();
@@ -72,11 +71,14 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
             <div className="flex items-center justify-between gap-3">
               <div className="flex gap-2">
                 {order.items.slice(0, 3).map((item: any) => (
-                  <div key={item.id} className="relative w-10 h-10 rounded-sm overflow-hidden bg-secondary/40 shrink-0">
-                    {item.product?.images?.[0] && (
-                      <img src={optimizeImage(item.product.images[0], 80)} alt={item.product.name} loading="lazy" className="w-full h-full object-cover" />
-                    )}
-                  </div>
+                  <ImageLightbox
+                    key={item.id}
+                    src={item.product?.images?.[0]}
+                    alt={item.product?.name}
+                    images={item.product?.images}
+                    width={80}
+                    className="w-10 h-10 rounded-sm overflow-hidden bg-secondary/40 shrink-0"
+                  />
                 ))}
                 {order.items.length > 3 && (
                   <div className="w-10 h-10 rounded-sm bg-secondary flex items-center justify-center shrink-0">

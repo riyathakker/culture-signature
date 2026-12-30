@@ -14,6 +14,7 @@ import {
   Sparkles,
   LogOut,
   Star,
+  TriangleAlert,
   Home,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
@@ -36,6 +37,7 @@ export function AdminSidebar() {
     { label: t("admin.sidebar.content"), href: ROUTES.ADMIN.CONTENT, icon: Sparkles },
     { label: t("admin.sidebar.customers"), href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
     { label: t("common.reviews"), href: ROUTES.ADMIN.REVIEWS, icon: Star },
+    { label: t("admin.sidebar.damageReports"), href: ROUTES.ADMIN.DAMAGE_REPORTS, icon: TriangleAlert },
     { label: t("admin.sidebar.overview"), href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
   ];
 
