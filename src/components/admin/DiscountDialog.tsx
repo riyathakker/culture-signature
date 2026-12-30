@@ -118,7 +118,7 @@ export function DiscountDialog({ discount, open: externalOpen, onOpenChange: set
     <Dialog open={open} onOpenChange={setOpen}>
       {!isControlled && (
         <DialogTrigger>
-          <Button className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20">
+          <Button className="text-sm font-bold h-12 px-8 shadow-xl shadow-primary/20">
             <Plus className="w-4 h-4 mr-2" /> {t("admin.discounts.newOffer")}
           </Button>
         </DialogTrigger>
@@ -194,7 +194,7 @@ export function DiscountDialog({ discount, open: externalOpen, onOpenChange: set
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-14 uppercase tracking-[0.2em] text-[10px] font-bold mt-4"
+            className="w-full h-14 text-sm font-bold mt-4"
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
             {discount ? t("admin.discounts.dialog.buttons.edit") : t("admin.discounts.dialog.buttons.create")}

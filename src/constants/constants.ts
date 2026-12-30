@@ -131,6 +131,7 @@ export const DEFAULT_PRICE_MAX = 100000;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const MAX_DISCOUNT_PERCENT = 70;
 export const PRODUCT_DETAIL_FIELDS = ["material", "size", "weight", "care"] as const;
 export const PRODUCT_DETAIL_MAX_LENGTH = 255;
 
@@ -228,8 +229,6 @@ export const AMOUNT_TOLERANCE = 1;
 
 export const OFFLINE_TOAST_ID = "offline";
 
-export const WAITLIST_LAUNCH_ENDPOINT = "/api/admin/notify/launch";
-
 
 export const LOCATION_SELECT_CLASS =
   "h-10 w-full rounded-md border border-muted-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 appearance-none";
@@ -272,16 +271,16 @@ export const PWA_ACCOUNT_TABS = [
 ];
 
 export const PWA_ADMIN_TABS = [
-  { labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home, isBack: true },
-  { labelKey: "common.products", href: ROUTES.ADMIN.PRODUCTS, icon: Package },
-  { labelKey: "admin.sidebar.discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
-  { labelKey: "admin.sidebar.orders", href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
-  { labelKey: "common.categories", href: ROUTES.ADMIN.CATEGORIES, icon: FolderOpen },
-  { labelKey: "admin.sidebar.content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
-  { labelKey: "admin.sidebar.customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
-  { labelKey: "common.reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
-  { labelKey: "admin.sidebar.damageReports", href: ROUTES.ADMIN.DAMAGE_REPORTS, icon: TriangleAlert },
   { labelKey: "admin.sidebar.overview", href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
+  { labelKey: "admin.sidebar.orders", href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
+  { labelKey: "common.products", href: ROUTES.ADMIN.PRODUCTS, icon: Package },
+  { labelKey: "common.categories", href: ROUTES.ADMIN.CATEGORIES, icon: FolderOpen },
+  { labelKey: "admin.sidebar.damageReports", href: ROUTES.ADMIN.DAMAGE_REPORTS, icon: TriangleAlert },
+  { labelKey: "admin.sidebar.discounts", href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
+  { labelKey: "common.reviews", href: ROUTES.ADMIN.REVIEWS, icon: Star },
+  { labelKey: "admin.sidebar.customers", href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
+  { labelKey: "admin.sidebar.content", href: ROUTES.ADMIN.CONTENT, icon: Edit },
+  { labelKey: "admin.sidebar.store", href: ROUTES.HOME, icon: Home, isBack: true },
 ];
 
 export const ACCOUNT_NAV_ITEMS = [

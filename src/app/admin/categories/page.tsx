@@ -131,7 +131,7 @@ export default function CategoriesPage() {
           <Badge
             variant="outline"
             className={cn(
-              "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+              "text-xs font-bold h-5 rounded-none px-2",
               isArchived
                 ? "border-muted-foreground/30 text-muted-foreground bg-muted/5"
                 : "border-primary/30 text-primary bg-primary/5"
@@ -206,7 +206,7 @@ export default function CategoriesPage() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2 flex-shrink-0",
+                      "text-xs font-bold h-5 rounded-none px-2 flex-shrink-0",
                       isArchived
                         ? "border-muted-foreground/30 text-muted-foreground bg-muted/5"
                         : "border-primary/30 text-primary bg-primary/5"
@@ -215,7 +215,7 @@ export default function CategoriesPage() {
                     {isArchived ? t("common.archived") : t("common.active")}
                   </Badge>
                 </div>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">
+                <p className="text-sm text-muted-foreground mt-0.5">
                   {cat._count?.products || 0} {t("common.products").toLowerCase()}
                 </p>
               </div>

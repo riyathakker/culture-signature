@@ -38,20 +38,20 @@ export function AdminFilterDropdown({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Button variant="outline" className="h-12 px-6 uppercase tracking-widest text-[10px] font-bold border-border/50 gap-2 min-w-[140px]">
+        <Button variant="outline" className="h-12 px-6 text-sm font-bold border-border/50 gap-2 min-w-[140px]">
           {Icon && <Icon className="w-4 h-4" /> }
           {selectedOption ? selectedOption.label : label}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 max-h-64 overflow-y-auto">
-        <DropdownMenuItem onClick={() => onSelect("")} className="uppercase text-[10px] font-bold tracking-widest">
+        <DropdownMenuItem onClick={() => onSelect("")} className="text-sm font-bold">
           {allLabel ?? t("common.all")}
         </DropdownMenuItem>
         {options.map((opt) => (
           <DropdownMenuItem 
             key={opt.value} 
             onClick={() => onSelect(opt.value)}
-            className="uppercase text-[10px] font-bold tracking-widest"
+            className="text-sm font-bold"
           >
             {opt.label}
           </DropdownMenuItem>

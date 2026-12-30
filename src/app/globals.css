@@ -215,6 +215,15 @@
     @apply !text-[10px] !uppercase !tracking-widest !font-bold;
   }
 
+  /* Scoped to body so admin popups, which render outside the panel, match too. */
+  body:has(.admin-panel) .text-spaced-bold {
+    @apply !text-sm !normal-case !tracking-normal !font-medium;
+  }
+
+  body:has(.admin-panel) :is(h1, h2, h3, h4, .font-heading, .font-serif, .muted-italic):not(.admin-brand) {
+    @apply !font-sans !not-italic;
+  }
+
   .text-spaced {
     @apply !text-[10px] !uppercase !tracking-widest text-primary-foreground;
   }

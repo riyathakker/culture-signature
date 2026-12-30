@@ -31,6 +31,7 @@ import { Switch } from "@/components/ui/switch";
 import { useCategoryStore } from "@/store/categoryStore";
 import { useProductStore } from "@/store/productStore";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { MAX_DISCOUNT_PERCENT } from "@/constants/constants";
 import { ROUTES } from "@/constants/routes";
 import { AdminTable, Column } from "@/components/admin/AdminTable";
 import { AdminFilterBar } from "@/components/admin/AdminFilterBar";
@@ -136,14 +137,14 @@ const EditableCell = ({
   return (
     <div
       data-no-row-click
-      onDoubleClick={() => setIsEditing(true)}
+      onClick={() => setIsEditing(true)}
       className={cn(
         "cursor-pointer relative",
         className
       )}
-      title={t("admin.products.doubleClick")}
+      title={t("admin.products.clickToEdit")}
     >
-      <div className="group-hover:text-primary transition-colors">
+      <div className="inline-block border-b border-dashed border-muted-foreground/40 transition-colors hover:border-primary hover:text-primary">
         {renderValue ? renderValue(initialValue) : (field === 'price' ? `₹${initialValue.toLocaleString()}` : initialValue)}
       </div>
     </div>
@@ -203,7 +204,7 @@ export default function AdminProducts() {
           const newPrice = discountPercent > 0 ? newFinal / (1 - discountPercent / 100) : newFinal;
           payload = { price: newPrice, discount: newPrice - newFinal };
         } else {
-          const newPercent = Math.min(Math.max(parseFloat(value) || 0, 0), 70);
+          const newPercent = Math.min(Math.max(parseFloat(value) || 0, 0), MAX_DISCOUNT_PERCENT);
           const currentFinal = currentPrice - currentDiscount;
           const newPrice = newPercent > 0 ? currentFinal / (1 - newPercent / 100) : currentFinal;
           payload = { price: newPrice, discount: newPrice - currentFinal };
@@ -214,7 +215,7 @@ export default function AdminProducts() {
       }
 
       await updateProductById(id, payload);
-      toast.success(t("admin.products.messages.updateSuccess", { field: field.charAt(0).toUpperCase() + field.slice(1) }));
+      toast.success(t("admin.products.messages.updateSuccess"));
     } catch (error) {
       toast.error(t("admin.products.messages.updateError"));
       throw error;
@@ -272,7 +273,7 @@ export default function AdminProducts() {
           )}
           <div className="flex flex-col text-left">
             <span className="font-bold text-sm tracking-tight">{product.name}</span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{product.category?.name || t("admin.products.uncategorized")}</span>
+            <span className="text-sm text-muted-foreground">{product.category?.name || t("admin.products.uncategorized")}</span>
           </div>
         </div>
       ),
@@ -356,9 +357,12 @@ export default function AdminProducts() {
           <Badge
             variant="outline"
             className={cn(
-              "text-[9px] tracking-[0.15em] font-bold h-5 uppercase rounded-none px-2",
-              isOutOfStock ? "border-destructive text-destructive bg-destructive/5" : "border-success text-success bg-success/5",
-              isLowStock ? "border-amber-500 text-amber-500 bg-amber-500/5" : "border-success text-success bg-success/5"
+              "h-6 rounded-md px-2 text-xs font-medium",
+              isOutOfStock
+                ? "border-destructive text-destructive bg-destructive/5"
+                : isLowStock
+                  ? "border-amber-500 text-amber-500 bg-amber-500/5"
+                  : "border-success text-success bg-success/5"
             )}
           >
             {isOutOfStock ? t("common.outOfStock") : isLowStock ? t("common.lowStock") : t("common.inStock")}
@@ -385,12 +389,12 @@ export default function AdminProducts() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      <div className="flex items-center gap-3">
-        <Link href={ROUTES.ADMIN.PRODUCTS_BULK} className={cn(buttonVariants({ variant: "outline" }), "uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-6 border-border/60")}>
-          <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" />  {t("admin.products.bulkUpload")}
+      <div className="flex flex-wrap items-center gap-3">
+        <Link href={ROUTES.ADMIN.PRODUCTS_NEW} className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}>
+          <Plus className="h-5 w-5" /> {t("admin.products.newProduct")}
         </Link>
-        <Link href={ROUTES.ADMIN.PRODUCTS_NEW} className={cn(buttonVariants(), "uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20")}>
-          <Plus className="w-4 h-4 mr-2 hidden sm:inline-block" /> {t("admin.products.newProduct")}
+        <Link href={ROUTES.ADMIN.PRODUCTS_BULK} className={cn(buttonVariants({ variant: "outline" }), "h-12 px-6 text-base")}>
+          {t("admin.products.bulkUpload")}
         </Link>
       </div>
       <AdminFilterBar
@@ -448,7 +452,7 @@ export default function AdminProducts() {
                 <div className="flex items-start justify-between gap-1">
                   <div className="min-w-0">
                     <p className="font-bold text-sm tracking-tight truncate">{product.name}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{(product.category as Category)?.name || t("admin.products.uncategorized")}</p>
+                    <p className="text-sm text-muted-foreground">{(product.category as Category)?.name || t("admin.products.uncategorized")}</p>
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger>
@@ -475,7 +479,7 @@ export default function AdminProducts() {
                 </div>
                 <div className="flex items-center justify-end">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("common.featured")}</span>
+                    <span className="text-sm text-muted-foreground">{t("common.featured")}</span>
                     <Switch checked={product.isFeatured} onCheckedChange={() => toggleFeatured(product.id, product.isFeatured)} />
                   </div>
                 </div>

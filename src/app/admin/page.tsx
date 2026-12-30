@@ -8,6 +8,7 @@ import {
   Users,
   ArrowUpRight,
   Package,
+  Plus,
 } from "lucide-react";
 import { 
   Table, 
@@ -20,15 +21,17 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants/routes";
 import {cn} from "@/lib/utils"
 import { useAdminStore } from "@/store/adminStore";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { CommonLoader } from "@/components/common/Loader";
-import { WaitlistLaunch } from "@/components/admin/WaitlistLaunch";
 
 import { useTranslation } from "@/context/TranslationContext";
 export default function AdminOverview() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { overview: data, isLoading, fetchOverview } = useAdminStore();
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export default function AdminOverview() {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4 text-center">
         <p className="muted-italic">{t("admin.overview.failedLoad")}</p>
-        <Button onClick={() => fetchOverview()} variant="outline" className="uppercase tracking-widest text-[10px] font-bold">
+        <Button onClick={() => fetchOverview()} variant="outline" className="text-sm font-bold">
           {t("common.tryAgain")}
         </Button>
       </div>
@@ -54,6 +57,10 @@ export default function AdminOverview() {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
+      <Link href={ROUTES.ADMIN.PRODUCTS_NEW} className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}>
+        <Plus className="h-5 w-5" /> {t("admin.products.newProduct")}
+      </Link>
+
       <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
         <StatCard label={t("admin.overview.totalRevenue")} value={formatPrice(data.revenue)} icon={IndianRupee} />
         <StatCard label={t("admin.overview.activeOrders")} value={data.activeOrders.toString()} icon={ShoppingBag} />
@@ -61,14 +68,12 @@ export default function AdminOverview() {
         <StatCard label={t("common.lowStock")} value={data.lowStockProducts.length.toString()} icon={Package} />
       </div>
 
-      <WaitlistLaunch />
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Recent Orders */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex justify-between items-end">
-            <h3 className="text-[10px] uppercase tracking-[0.3em] font-bold">{t("admin.overview.priorityOrders")}</h3>
-            <Link href="/admin/orders" className="text-spaced-bold text-primary hover:opacity-70">{t("common.viewAll")}</Link>
+            <h3 className="font-heading text-xl">{t("admin.overview.priorityOrders")}</h3>
+            <Link href={ROUTES.ADMIN.ORDERS} className="text-spaced-bold text-primary hover:opacity-70">{t("common.viewAll")}</Link>
           </div>
           <div className="bg-background border border-border/50 rounded-sm overflow-hidden">
             <Table>
@@ -87,12 +92,12 @@ export default function AdminOverview() {
                   </TableRow>
                 ) : (
                   data.recentOrders.map((order: any) => (
-                    <TableRow key={order.id} className="hover:bg-secondary/5 transition-colors">
-                      <TableCell className="font-bold text-xs">#{order.id.slice(-8).toUpperCase()}</TableCell>
-                      <TableCell className="text-xs font-serif italic">{order.user?.name || t("common.anonymous")}</TableCell>
-                      <TableCell className="text-xs font-bold">{formatPrice(order.totalPrice)}</TableCell>
+                    <TableRow key={order.id} onClick={() => router.push(ROUTES.ADMIN.ORDERS)} className="cursor-pointer hover:bg-secondary/5 transition-colors">
+                      <TableCell className="font-bold text-sm">#{order.id.slice(-8).toUpperCase()}</TableCell>
+                      <TableCell className="text-sm">{order.user?.name || t("common.anonymous")}</TableCell>
+                      <TableCell className="text-sm font-bold">{formatPrice(order.totalPrice)}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="text-[10px] tracking-widest font-bold h-5 uppercase">
+                        <Badge variant="outline" className="h-6 text-xs font-medium">
                           {order.status}
                         </Badge>
                       </TableCell>
@@ -106,7 +111,7 @@ export default function AdminOverview() {
 
         {/* Inventory Alerts */}
         <div className="space-y-4">
-          <h3 className="text-[10px] uppercase tracking-[0.3em] font-bold">{t("admin.overview.inventoryAlerts")}</h3>
+          <h3 className="font-heading text-xl">{t("admin.overview.inventoryAlerts")}</h3>
           <div className="space-y-4">
             {data.lowStockProducts.length === 0 ? (
               <div className="text-center py-6 md:py-8 border border-dashed border-border/50 rounded-sm">

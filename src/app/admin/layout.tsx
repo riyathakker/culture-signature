@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: translateTitle("seo.pages.admin") };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-[#fcfcfc] min-h-screen overflow-x-hidden">
+    <div className="admin-panel bg-[#fcfcfc] min-h-screen overflow-x-hidden">
       <AdminSidebar />
       <div className="lg:ml-64 flex flex-col min-h-screen [overflow-x:clip]">
         <AccountMobileHeader alwaysShowOnMobile />

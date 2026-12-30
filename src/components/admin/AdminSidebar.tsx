@@ -3,24 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import {
-  LayoutDashboard,
-  Package,
-  ShoppingBag,
-  Users,
-  Tag,
-  ChevronRight,
-  LayoutGrid,
-  Sparkles,
-  LogOut,
-  Star,
-  TriangleAlert,
-  Home,
-} from "lucide-react";
+import { Home, LogOut } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { useState } from "react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 
+import { PWA_ADMIN_TABS } from "@/constants/constants";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
 
@@ -29,28 +17,18 @@ export function AdminSidebar() {
   const { t } = useTranslation();
   const [signOutOpen, setSignOutOpen] = useState(false);
 
-  const menuItems = [
-    { label: t("common.products"), href: ROUTES.ADMIN.PRODUCTS, icon: Package },
-    { label: t("admin.sidebar.discounts"), href: ROUTES.ADMIN.DISCOUNTS, icon: Tag },
-    { label: t("admin.sidebar.orders"), href: ROUTES.ADMIN.ORDERS, icon: ShoppingBag },
-    { label: t("common.categories"), href: ROUTES.ADMIN.CATEGORIES, icon: LayoutGrid },
-    { label: t("admin.sidebar.content"), href: ROUTES.ADMIN.CONTENT, icon: Sparkles },
-    { label: t("admin.sidebar.customers"), href: ROUTES.ADMIN.CUSTOMERS, icon: Users },
-    { label: t("common.reviews"), href: ROUTES.ADMIN.REVIEWS, icon: Star },
-    { label: t("admin.sidebar.damageReports"), href: ROUTES.ADMIN.DAMAGE_REPORTS, icon: TriangleAlert },
-    { label: t("admin.sidebar.overview"), href: ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
-  ];
+  const menuItems = PWA_ADMIN_TABS.filter((tab) => tab.href !== ROUTES.HOME);
 
   return (
     <aside className="w-64 h-screen bg-primary border-r border-border/50 fixed left-0 top-0 hidden lg:flex flex-col">
       <div className="p-8">
-        <Link href={ROUTES.ADMIN.DASHBOARD} className="text-2xl text-primary-foreground font-heading tracking-tighter">
+        <Link href={ROUTES.ADMIN.DASHBOARD} className="text-2xl admin-brand text-primary-foreground font-heading tracking-tighter">
           {t("common.brandName")}
         </Link>
         <p className="text-primary-foreground font-serif italic text-sm">{t("common.admin")}</p>
       </div>
 
-      <nav className="flex-1 px-4 space-y-1">
+      <nav className="flex-1 overflow-y-auto px-4 space-y-1">
         {menuItems.map((item) => {
           const isActive = item.href === "/admin"
             ? pathname === "/admin"
@@ -60,17 +38,14 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center justify-between px-4 py-3 rounded-sm transition-all group",
+                "flex items-center gap-3 rounded-lg px-4 py-2.5 text-base transition-colors",
                 isActive
                   ? "bg-primary-foreground text-primary shadow-sm"
-                  : "hover:bg-primary-foreground/60 text-primary-foreground"
+                  : "text-primary-foreground hover:bg-primary-foreground/10"
               )}
             >
-              <div className="flex items-center gap-3">
-                <item.icon className={cn("w-4 h-4", isActive ? "text-primary" : "text-primary-foreground")} />
-                <span className="text-spaced-bold">{item.label}</span>
-              </div>
-              {isActive && <ChevronRight className="w-3 h-3" />}
+              <item.icon className="w-5 h-5" />
+              {t(item.labelKey)}
             </Link>
           );
         })}
@@ -79,17 +54,17 @@ export function AdminSidebar() {
       <div className="p-4 border-t border-primary-foreground/10 space-y-1">
         <Link
           href={ROUTES.HOME}
-          className="flex items-center gap-3 px-4 py-3 text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-sm transition-all w-full group"
+          className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-base text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground w-full"
         >
           <Home className="w-4 h-4" />
-          <span className="text-spaced-bold font-bold">{t("nav.links.home")}</span>
+          {t("admin.sidebar.store")}
         </Link>
         <button
           onClick={() => setSignOutOpen(true)}
-          className="flex items-center gap-3 px-4 py-3 text-primary-foreground/60 hover:text-destructive hover:bg-primary-foreground/10 rounded-sm transition-all w-full group"
+          className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-base text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground w-full"
         >
           <LogOut className="w-4 h-4" />
-          <span className="text-spaced-bold font-bold">{t("nav.account.signOut")}</span>
+          {t("nav.account.signOut")}
         </button>
       </div>
 
