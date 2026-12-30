@@ -108,7 +108,7 @@ export default function AdminOrders() {
             />
           ))}
           {order.items && order.items.length > 3 && (
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-[10px] font-bold ring-2 ring-background">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-sm font-bold ring-2 ring-background">
               +{order.items.length - 3}
             </div>
           )}
@@ -120,7 +120,7 @@ export default function AdminOrders() {
       render: (order) => (
         <div className="flex flex-col text-left">
           <span className="font-medium text-sm">{order.user?.name ?? order.customerName}</span>
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{order.user?.email ?? ""}</span>
+          <span className="text-sm text-muted-foreground">{order.user?.email ?? ""}</span>
         </div>
       ),
     },
@@ -130,7 +130,7 @@ export default function AdminOrders() {
         <Badge
           variant="outline"
           className={cn(
-            "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+            "text-xs font-bold h-5 rounded-none px-2",
             order.status === "PENDING" ? "border-amber-500 text-amber-500 bg-amber-500/5" :
               order.status === "PAID" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
                 order.status === "SHIPPED" ? "border-purple-500 text-purple-500 bg-purple-500/5" :
@@ -232,7 +232,7 @@ export default function AdminOrders() {
           onSelect={setActiveStatus}
           allLabel={t("admin.discounts.filters.all")}
         />
-        <Button variant="outline" className="h-12 px-6 uppercase tracking-widest text-[10px] font-bold border-border/50 gap-2">
+        <Button variant="outline" className="h-12 px-6 text-sm font-bold border-border/50 gap-2">
           {t("admin.orders.dateRange")}
         </Button>
       </AdminFilterBar>
@@ -262,7 +262,7 @@ export default function AdminOrders() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+                      "text-xs font-bold h-5 rounded-none px-2",
                       order.status === "PENDING" ? "border-amber-500 text-amber-500 bg-amber-500/5" :
                       order.status === "PAID" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
                       order.status === "SHIPPED" ? "border-purple-500 text-purple-500 bg-purple-500/5" :
@@ -323,14 +323,14 @@ export default function AdminOrders() {
                     />
                   ))}
                   {order.items && order.items.length > 3 && (
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-[10px] font-bold ring-2 ring-background">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-sm font-bold ring-2 ring-background">
                       +{order.items.length - 3}
                     </div>
                   )}
                 </div>
                 <div>
                   <p className="font-medium text-sm">{order.user?.name ?? order.customerName}</p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{order.user?.email ?? ""}</p>
+                  <p className="text-sm text-muted-foreground">{order.user?.email ?? ""}</p>
                 </div>
               </div>
               <div className="flex items-center justify-between border-t border-border/30 pt-2">
@@ -341,7 +341,7 @@ export default function AdminOrders() {
             {expandedOrders.has(order.id) && (
               <div className="p-6 bg-secondary/10 space-y-6 animate-in slide-in-from-top-4 duration-500 border border-t-0 border-border/50 rounded-b-sm">
                 <div className="space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("common.orderItems")}</h4>
+                  <h4 className="text-sm font-bold text-muted-foreground">{t("common.orderItems")}</h4>
                   <div className="space-y-3">
                     {(order.items ?? []).map((item: any) => (
                       <div key={item.id} className="flex items-center justify-between bg-background p-3 border border-border/40">
@@ -354,7 +354,7 @@ export default function AdminOrders() {
                           />
                           <div className="space-y-0.5">
                             <p className="text-sm font-heading">{item.product.name}</p>
-                            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Qty: {item.quantity}</p>
+                            <p className="text-sm text-muted-foreground font-bold">Qty: {item.quantity}</p>
                             <p className="text-xs font-medium text-primary">₹{item.price.toLocaleString()}</p>
                           </div>
                         </div>
@@ -364,25 +364,25 @@ export default function AdminOrders() {
                   </div>
                 </div>
                 <div className="space-y-3 border-t border-border/50 pt-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("common.shipping")}</h4>
+                  <h4 className="text-sm font-bold text-muted-foreground">{t("common.shipping")}</h4>
                   <div className="text-sm space-y-1 text-muted-foreground">
-                    <p className="font-sans font-bold text-primary uppercase tracking-wider text-[10px]">{order.user?.name ?? order.customerName}</p>
+                    <p className="font-sans font-bold text-primary text-sm">{order.user?.name ?? order.customerName}</p>
                     <p>{order.street || t("admin.orders.noAddress")}</p>
                     <p>{order.city}, {order.state} {order.zipCode}</p>
                     <p>{order.country}</p>
                     <p className="text-xs pt-1">
-                      <span className="opacity-60 uppercase text-[9px] font-bold mr-2">{t("admin.orders.contact")}</span>
+                      <span className="opacity-60 text-xs font-bold mr-2">{t("admin.orders.contact")}</span>
                       {order.phone || t("admin.orders.noPhone")}
                     </p>
                   </div>
                 </div>
                 <div className="space-y-2 border-t border-border/50 pt-4">
-                  <div className="flex justify-between text-xs uppercase tracking-widest">
+                  <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">{t("common.subtotal")}</span>
                     <span>₹{order.totalPrice.toLocaleString()}</span>
                   </div>
                   {order.discountAmount > 0 && (
-                    <div className="flex justify-between text-xs uppercase tracking-widest text-primary">
+                    <div className="flex justify-between text-xs text-primary">
                       <span>{order.promoCode}</span>
                       <span>-₹{order.discountAmount.toLocaleString()}</span>
                     </div>
@@ -403,7 +403,7 @@ export default function AdminOrders() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {/* Order Items */}
                 <div className="md:col-span-2 space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.orderComposition")}</h4>
+                  <h4 className="text-sm font-bold text-muted-foreground">{t("admin.orders.orderComposition")}</h4>
                   <div className="space-y-3">
                     {(order.items ?? []).map((item: any) => (
                       <div key={item.id} className="flex items-center justify-between bg-background p-4 border border-border/40 shadow-sm">
@@ -417,7 +417,7 @@ export default function AdminOrders() {
                           />
                           <div className="space-y-1">
                             <p className="text-sm font-heading">{item.product.name}</p>
-                            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Quantity: {item.quantity}</p>
+                            <p className="text-sm text-muted-foreground font-bold">Quantity: {item.quantity}</p>
                             <p className="text-xs font-medium text-primary">₹{item.price.toLocaleString()}</p>
                           </div>
                         </div>
@@ -432,14 +432,14 @@ export default function AdminOrders() {
                 {/* Shipping & Summary */}
                 <div className="space-y-8">
                   <div className="space-y-4">
-                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.shippingLogistics")}</h4>
+                    <h4 className="text-sm font-bold text-muted-foreground">{t("admin.orders.shippingLogistics")}</h4>
                     <div className="text-sm space-y-2 font-serif italic text-muted-foreground">
-                      <p className="font-sans not-italic font-bold text-primary uppercase tracking-wider text-[10px]">{order.user?.name ?? order.customerName}</p>
+                      <p className="font-sans not-italic font-bold text-primary text-sm">{order.user?.name ?? order.customerName}</p>
                       <p>{order.street || t("admin.orders.noAddress")}</p>
                       <p>{order.city}, {order.state} {order.zipCode}</p>
                       <p>{order.country}</p>
                       <p className="font-sans not-italic text-xs border-t border-border/50 pt-2 mt-2">
-                        <span className="opacity-60 uppercase text-[9px] font-bold mr-2">{t("admin.orders.contact")}</span>
+                        <span className="opacity-60 text-xs font-bold mr-2">{t("admin.orders.contact")}</span>
                         {order.phone || t("admin.orders.noPhone")}
                       </p>
                     </div>
@@ -461,14 +461,14 @@ export default function AdminOrders() {
                   </div>
 
                   <div className="space-y-4 pt-4 border-t border-border/50">
-                    <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">{t("admin.orders.financialSummary")}</h4>
+                    <h4 className="text-sm font-bold text-muted-foreground">{t("admin.orders.financialSummary")}</h4>
                     <div className="space-y-3">
-                      <div className="flex justify-between text-xs uppercase tracking-widest">
+                      <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">{t("common.subtotal")}</span>
                         <span>₹{order.totalPrice.toLocaleString()}</span>
                       </div>
                       {order.discountAmount > 0 && (
-                        <div className="flex justify-between text-xs uppercase tracking-widest text-primary">
+                        <div className="flex justify-between text-xs text-primary">
                           <span>{order.promoCode}</span>
                           <span>-₹{order.discountAmount.toLocaleString()}</span>
                         </div>

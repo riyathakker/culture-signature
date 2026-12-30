@@ -84,8 +84,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   return (
     <main className={cn(
       "flex-grow transition-all duration-500 pwa-main-content",
-      !isAdminPanel && !isAuthPage && !isAccount && " pt-[88px] md:pt-[115px]",
-      isAccount && "pt-[88px] md:pt-[115px] lg:pt-[110px] [@media(display-mode:standalone)]:!pt-0",
+      !isAdminPanel && !isAuthPage && !isAccount && " pt-[88px] md:pt-[99px]",
+      isAccount && "pt-[88px] md:pt-[99px] lg:pt-[94px] [@media(display-mode:standalone)]:!pt-0",
       showPWAHeader && "pwa-page-content",
     )}>
       <ResetPasswordLauncher />

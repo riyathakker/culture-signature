@@ -142,7 +142,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
             <ImageUpload value={images} onChange={setImages} maxFiles={8} />
           </Field>
 
-          <Button type="submit" disabled={isLoading} className="w-full h-14 uppercase tracking-[0.2em] text-[10px] font-bold mt-2">
+          <Button type="submit" disabled={isLoading} className="w-full h-14 text-sm font-bold mt-2">
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
             {exhibition ? t("common.saveChanges") : t("admin.content.addButton")}
           </Button>
@@ -181,7 +181,7 @@ export default function ContentPage() {
 
       <Button
         onClick={() => setDialog({ open: true, item: null })}
-        className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20"
+        className="text-sm font-bold h-12 px-8 shadow-xl shadow-primary/20"
       >
         <Plus className="w-4 h-4 mr-2" /> {t("admin.content.addButton")}
       </Button>
@@ -192,7 +192,7 @@ export default function ContentPage() {
       ) : exhibitions.length === 0 ? (
         <div className="py-16 text-center border border-dashed border-border/40 rounded-sm">
           <Camera className="w-8 h-8 text-muted-foreground/20 mx-auto mb-3" />
-          <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground/40">{t("admin.content.empty")}</p>
+          <p className="text-sm font-bold text-muted-foreground/40">{t("admin.content.empty")}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -223,7 +223,7 @@ export default function ContentPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-sm tracking-tight truncate">{ex.title}</span>
                     <Badge variant="outline" className={cn(
-                      "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2 flex-shrink-0",
+                      "text-xs font-bold h-5 rounded-none px-2 flex-shrink-0",
                       derivedStatus === "UPCOMING" ? "border-blue-400/40 text-blue-600 bg-blue-50" :
                         derivedStatus === "ONGOING" ? "border-primary/30 text-primary bg-primary/5" :
                           "border-muted-foreground/30 text-muted-foreground bg-muted/5"
@@ -239,18 +239,18 @@ export default function ContentPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={e => e.stopPropagation()}
-                        className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-wider hover:underline"
+                        className="flex items-center gap-1 text-sm text-primary hover:underline"
                       >
                         <MapPin className="w-3 h-3" />
                         {[parsePlace(ex.location).name, ex.city || parsePlace(ex.location).city].filter(Boolean).join(", ") || t("admin.content.viewOnMap")}
                       </a>
                     )}
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                    <span className="text-sm text-muted-foreground">
                       {format(new Date(ex.date), "dd MMM yyyy")}
                       {ex.endDate && ` - ${format(new Date(ex.endDate), "dd MMM yyyy")}`}
                     </span>
                     {(ex.startTime || ex.endTime) && (
-                      <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                      <span className="text-sm text-muted-foreground flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {ex.startTime}{ex.endTime && ` - ${ex.endTime}`}
                       </span>

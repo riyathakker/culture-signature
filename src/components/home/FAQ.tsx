@@ -26,7 +26,7 @@ export function FAQ() {
         <div className="section-card bg-background">
           <div className="grid md:grid-cols-[1fr_1.6fr] gap-8 md:gap-12 items-start">
             <div className="space-y-2 flex flex-col items-center text-center md:items-start md:text-left md:sticky md:top-24">
-              <span className="text-luxury text-xs!">{t("home.faq.subtitle")}</span>
+              <span className="text-luxury">{t("home.faq.subtitle")}</span>
               <h2 className="font-heading tracking-tight text-foreground text-2xl md:text-3xl">
                 {t("home.faq.title")}
               </h2>
@@ -56,7 +56,7 @@ export function FAQ() {
                       <Plus className="h-3.5 w-3.5" />
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="font-serif italic text-muted-foreground leading-relaxed">
+                  <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

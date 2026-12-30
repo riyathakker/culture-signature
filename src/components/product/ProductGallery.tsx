@@ -48,17 +48,17 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   // while an image is still loading.
   if (images.length === 0) {
     return (
-      <div className="w-full md:w-[500px] shrink-0 relative aspect-square rounded-sm overflow-hidden">
+      <div className="w-full relative aspect-square self-start rounded-lg overflow-hidden">
         <NoImage />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col-reverse md:flex-row gap-4 w-full md:w-fit shrink-0">
+    <div className="flex flex-col-reverse md:flex-row gap-4 w-full min-w-0 self-start">
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto md:max-h-[450px] no-scrollbar">
+        <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto md:max-h-[600px] no-scrollbar">
           {images.map((img, i) => (
             <button
               key={i}
@@ -97,7 +97,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         <div
           ref={scrollerRef}
           onScroll={handleScroll}
-          className="flex aspect-square w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-sm bg-secondary/30 no-scrollbar"
+          className="flex aspect-square w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg bg-secondary/30 no-scrollbar"
         >
           {images.map((img, i) => (
             <div key={i} className="relative h-full w-full shrink-0 snap-center snap-always">
@@ -132,7 +132,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
       </div>
 
       {/* Main image - desktop */}
-      <div className="hidden md:block relative aspect-square w-full md:w-[500px] shrink-0 bg-secondary/30 rounded-sm overflow-hidden group">
+      <div className="hidden md:block relative aspect-square min-w-0 flex-1 bg-secondary/30 rounded-lg overflow-hidden group">
         {!loadedIndices.has(activeIndex) && <Skeleton className="absolute inset-0 rounded-none" />}
         <AnimatePresence mode="wait">
           <motion.div

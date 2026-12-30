@@ -12,11 +12,13 @@ import { useCartStore, CartItem } from "@/store/cartStore";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/context/TranslationContext";
 import { ShareDialog } from "./ShareDialog";
+import { PageTitle } from "../common/PageTitle";
+import { ProductDetails } from "./ProductDetails";
 import { QuantitySelector } from "../common/QuantitySelector";
 import { PincodeChecker } from "./PincodeChecker";
 import { NotifyMe } from "./NotifyMe";
 import { ROUTES } from "@/constants/routes";
-import { ColorVariant } from "@/types";
+import type { ColorVariant, ProductDetailFields } from "@/types";
 import { convertINRToDiscountPercentage } from "@/utils/helper";
 
 interface ProductInfoProps {
@@ -30,7 +32,7 @@ interface ProductInfoProps {
     images: string[];
     stock: number;
     colors?: ColorVariant[] | null;
-  };
+  } & ProductDetailFields;
   onColorChange?: (images: string[]) => void;
 }
 
@@ -106,7 +108,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl lg:text-3xl font-heading tracking-tight text-primary">{product.name}</h1>
+          <PageTitle className="mb-0">{product.name}</PageTitle>
           <div className="flex items-center gap-2">
             {!isAdmin && (
               <Button
@@ -130,7 +132,6 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
             </Button>
           </div>
         </div>
-        
       </div>
 
       <div className="flex items-center gap-3">
@@ -190,9 +191,9 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
         </div>
       )}
 
-      <p className="muted-italic text-base leading-relaxed">
-        {product.description}
-      </p>
+      {product.description && (
+        <p className="text-base leading-relaxed text-muted-foreground">{product.description}</p>
+      )}
 
       {!isAdmin && (
         <div className="pt-3 mb-2">
@@ -224,6 +225,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
 
       {!isAdmin && <PincodeChecker />}
 
+      <ProductDetails product={product} />
 
       <ShareDialog
         open={shareOpen}

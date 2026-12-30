@@ -1,60 +1,73 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { Plus } from "lucide-react";
+import { HomePageContainer } from "@/components/common/HomePageContainer";
+import { PageTitle } from "@/components/common/PageTitle";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { buttonVariants } from "@/components/ui/button";
-import { HomePageContainer } from "@/components/common/HomePageContainer";
+import { Button } from "@/components/ui/button";
+import { WHATSAPP_URL } from "@/constants/constants";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
+import { cn } from "@/lib/utils";
 import type { FaqItem } from "@/locales/en";
+
+const LINK_CLASS = "font-medium text-primary underline underline-offset-4";
 
 export default function FAQPage() {
   const { t } = useTranslation();
-  const faqs = t("home.faq.questions") as FaqItem[];
+  const [showAll, setShowAll] = useState(false);
+  const faqs = [
+    ...(t("home.faq.questions") as unknown as FaqItem[]),
+    ...(t("home.faq.moreQuestions") as unknown as FaqItem[]),
+  ];
+  const half = Math.ceil(faqs.length / 2);
+  const columns = [faqs.slice(0, half), faqs.slice(half)];
 
   return (
-    <HomePageContainer
-      label={[{ label: t("home.faq.breadcrumb") }]}
-    >
-      <Accordion className="mx-auto w-full max-w-5xl gap-3 py-6 md:py-10">
-        {Array.isArray(faqs) && faqs.map((faq, index) => (
-          <AccordionItem
-            key={index}
-            value={`item-${index}`}
-            className="rounded-xl border !border-border/60 bg-card px-5 transition-colors hover:border-border"
-            render={
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-              />
-            }
-          >
-            <AccordionTrigger className="items-center gap-4 font-heading text-base md:text-lg py-4 hover:no-underline hover:text-primary transition-colors text-left cursor-pointer">
-              {faq.question}
-            </AccordionTrigger>
-            <AccordionContent className="font-serif italic text-muted-foreground leading-relaxed">
-              {faq.answer}
-            </AccordionContent>
-          </AccordionItem>
+    <HomePageContainer label={[{ label: t("home.faq.breadcrumb") }]}>
+      <PageTitle>{t("home.faq.pageTitle")}</PageTitle>
+      <p className="text-base lg:text-lg leading-relaxed text-muted-foreground">{t("home.faq.pageIntro")}</p>
+
+      <Accordion className="mt-6 grid items-start gap-3 lg:grid-cols-2 lg:gap-x-6">
+        {columns.map((column, index) => (
+          <div key={column[0].question} className={cn("flex flex-col gap-3", index > 0 && !showAll && "max-lg:hidden")}>
+            {column.map((faq) => (
+              <AccordionItem
+                key={faq.question}
+                value={faq.question}
+                className="rounded-2xl border !border-primary/10 bg-card px-5 transition-colors hover:!border-primary/30 md:px-6"
+              >
+                <AccordionTrigger className="cursor-pointer items-center gap-4 py-4 font-heading text-lg hover:text-primary hover:no-underline aria-expanded:text-primary md:text-xl [&_[data-slot=accordion-trigger-icon]]:hidden">
+                  {faq.question}
+                  <Plus className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-aria-expanded/accordion-trigger:rotate-45" strokeWidth={1.5} />
+                </AccordionTrigger>
+                <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </div>
         ))}
       </Accordion>
 
-      <div className="mx-auto w-full max-w-5xl rounded-xl border border-border/60 bg-secondary/20 px-6 py-6 md:py-8 text-center mb-10">
-        <h2 className="font-heading text-xl md:text-2xl mb-2">{t("home.faq.ctaTitle")}</h2>
-        <p className="muted-italic mb-6">{t("home.faq.ctaDescription")}</p>
-        <Link href={ROUTES.CONTACT_US} className={cn(buttonVariants({ variant: "luxuryOutline" }), "h-auto px-8 py-3 text-sm uppercase tracking-[0.2em]")}>
-          {t("contact.breadcrumb")}
-        </Link>
-      </div>
+      {!showAll && (
+        <Button variant="outline" onClick={() => setShowAll(true)} className="mt-4 h-11 w-full text-base lg:hidden">
+          {t("home.faq.viewAll")}
+        </Button>
+      )}
+
+      <p className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-base text-muted-foreground">
+        <span>{t("home.faq.moreHelp")}</span>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>{t("contact.whatsapp")}</a>
+        <Link href={ROUTES.CONTACT_US} className={LINK_CLASS}>{t("contact.breadcrumb")}</Link>
+      </p>
     </HomePageContainer>
   );
 }

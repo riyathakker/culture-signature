@@ -35,14 +35,6 @@ export function ProductPageClient({
       category: data.category?.name || t("common.collection"),
       categoryId: data.categoryId,
       colors,
-      details: {
-        description: data.description,
-        specifications: [
-          { label: t("common.category"), value: data.category?.name || t("common.collection") },
-          { label: t("common.stock"), value: data.stock > 0 ? t("common.inStock") : t("common.outOfStock") },
-        ],
-        shipping: t("shop.product.details.shippingNote"),
-      },
     };
     return { product, images };
   }, [initialProduct, t]);
@@ -85,7 +77,7 @@ export function ProductPageClient({
           ]}
         />
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 mt-4">
+        <div className="grid gap-6 lg:grid-cols-[min(45%,580px)_1fr] lg:gap-12 mt-4">
           <ProductGallery images={galleryImages} />
           <ProductInfo product={product} onColorChange={setGalleryImages} />
         </div>

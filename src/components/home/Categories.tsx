@@ -32,7 +32,7 @@ function CategoryList({ categories }: { categories: Category[] }) {
               href={`/categories/${cat.id}`}
               className="group flex flex-col items-center gap-2 px-2 md:px-8"
             >
-              <div className="relative w-20 h-20 shrink-0 rounded-full overflow-hidden">
+              <div className="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden">
                 {cat.image ? (
                   <img
                     src={optimizeImage(cat.image, 200)}
@@ -41,7 +41,7 @@ function CategoryList({ categories }: { categories: Category[] }) {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full bg-secondary/40 flex items-center justify-center">
+                  <div className="w-full h-full bg-secondary/40 flex items-center justify-center">
                     <span className="text-2xl font-heading uppercase text-foreground/30">
                       {cat.name ? cat.name[0] : "?"}
                     </span>

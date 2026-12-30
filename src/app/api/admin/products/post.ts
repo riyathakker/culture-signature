@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { invalidateCatalog } from "@/lib/catalog";
+import { parseProductDetails } from "@/lib/productDetails";
 
 import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
@@ -26,6 +27,11 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       return NextResponse.json({ error: translate("api.descriptionMustBe255CharactersOr") }, { status: 400 });
     }
 
+    const details = parseProductDetails(body);
+    if (!details) {
+      return NextResponse.json({ error: translate("api.productDetailsTooLong") }, { status: 400 });
+    }
+
     const product = await prisma.product.create({
       data: {
         name,
@@ -38,6 +44,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
         isFeatured: isFeatured || false,
         isLimitedDrop: isLimitedDrop || false,
         ...(colors !== undefined && { colors }),
+        ...details,
       },
       include: {
         category: true,

@@ -37,7 +37,7 @@ export function AccountMobileHeader({ alwaysShowOnMobile = false }: AccountMobil
         )}
         style={{ paddingTop: "calc(1rem + env(safe-area-inset-top))" }}
       >
-        <Link href={ROUTES.HOME} className="text-xl text-primary-foreground font-heading tracking-tighter leading-none">
+        <Link href={ROUTES.HOME} className="text-xl admin-brand text-primary-foreground font-heading tracking-tighter leading-none">
           {t("common.brandName")}
           <span className="block text-primary-foreground/60 font-serif italic text-xs font-normal">
             {(user as any)?.role === "ADMIN" ? t("common.admin") : t("common.myAccount")}

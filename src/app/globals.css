@@ -204,27 +204,28 @@
   }
 
   .grid-gallery {
-    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4;
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4;
   }
 
   .grid-split {
     @apply grid grid-cols-1 md:grid-cols-2 gap-6;
   }
 
-  .grid-gallery-collection {
-    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8;
-  }
-
   .text-spaced-bold {
     @apply !text-[10px] !uppercase !tracking-widest !font-bold;
   }
 
-  .text-spaced {
-    @apply !text-[10px] !uppercase !tracking-widest text-primary-foreground;
+  /* Scoped to body so admin popups, which render outside the panel, match too. */
+  body:has(.admin-panel) .text-spaced-bold {
+    @apply !text-sm !normal-case !tracking-normal !font-medium;
   }
 
-  .header-spaced-bold {
-    @apply !text-[14px] !uppercase !tracking-[0.3em] !font-bold !text-primary;
+  body:has(.admin-panel) :is(h1, h2, h3, h4, .font-heading, .font-serif, .muted-italic):not(.admin-brand) {
+    @apply !font-sans !not-italic;
+  }
+
+  .text-spaced {
+    @apply !text-[10px] !uppercase !tracking-widest text-primary-foreground;
   }
 
   .muted-italic {

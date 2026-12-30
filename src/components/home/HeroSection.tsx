@@ -31,7 +31,7 @@ export function HeroSection() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-8 sm:h-28 bg-gradient-to-b from-transparent to-section-tint"
       />
-      <div className="relative flex h-[calc(100vh-100px)] items-center justify-center md:h-[calc(100vh-115px)]">
+      <div className="relative flex h-[calc(100vh-100px)] items-center justify-center md:h-[calc(100vh-99px)]">
         {images.map((src, i) => {
           const slot = HERO_SLOTS[i];
           return (

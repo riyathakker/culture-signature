@@ -91,7 +91,7 @@ export default function NewDiscountPage() {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Tag className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.offerDetails")}</h3>
+              <h3 className="text-sm font-bold">{t("admin.discounts.new.offerDetails")}</h3>
             </div>
 
             <div className="grid grid-cols-1 gap-6">
@@ -104,7 +104,7 @@ export default function NewDiscountPage() {
                   onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                   required
                 />
-                <p className="text-[10px] text-muted-foreground italic">{t("admin.discounts.new.codeHint")}</p>
+                <p className="text-sm text-muted-foreground italic">{t("admin.discounts.new.codeHint")}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -151,7 +151,7 @@ export default function NewDiscountPage() {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Calendar className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.validityScope")}</h3>
+              <h3 className="text-sm font-bold">{t("admin.discounts.new.validityScope")}</h3>
             </div>
 
             <div className="grid-split">
@@ -189,7 +189,7 @@ export default function NewDiscountPage() {
           <div className="bg-background border border-border/50 p-8 rounded-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/30 pb-4">
               <Activity className="w-4 h-4 text-primary" />
-              <h3 className="text-[10px] uppercase tracking-[0.2em] font-bold">{t("admin.discounts.new.publishing")}</h3>
+              <h3 className="text-sm font-bold">{t("admin.discounts.new.publishing")}</h3>
             </div>
 
             <div className="space-y-2">
@@ -212,7 +212,7 @@ export default function NewDiscountPage() {
             <div className="pt-4 space-y-3">
               <Button
                 type="submit"
-                className="w-full h-12 uppercase tracking-[0.2em] text-[10px] font-bold"
+                className="w-full h-12 text-sm font-bold"
                 disabled={isLoading}
               >
                 {isLoading ? t("admin.discounts.new.creating") : t("admin.discounts.new.createOffer")}
@@ -221,7 +221,7 @@ export default function NewDiscountPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="w-full h-12 uppercase tracking-[0.2em] text-[10px] font-bold border-border/50"
+                className="w-full h-12 text-sm font-bold border-border/50"
                 onClick={() => router.push("/admin/discounts")}
               >
                 {t("common.cancel")}

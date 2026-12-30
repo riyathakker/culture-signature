@@ -121,7 +121,7 @@ export default function AdminReviews() {
       render: (r) => (
         <div>
           <p className="text-xs font-medium">{r.user?.name || t("common.anonymous")}</p>
-          <p className="text-[10px] text-muted-foreground">{r.user?.email || ""}</p>
+          <p className="text-sm text-muted-foreground">{r.user?.email || ""}</p>
         </div>
       ),
     },
@@ -131,7 +131,7 @@ export default function AdminReviews() {
       render: (r) => (
         <div className="space-y-1">
           <StarRating rating={r.rating} />
-          <span className="text-[10px] text-muted-foreground">{r.rating}/5</span>
+          <span className="text-sm text-muted-foreground">{r.rating}/5</span>
         </div>
       ),
     },
@@ -221,7 +221,7 @@ export default function AdminReviews() {
                 />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{r.product?.name || "-"}</p>
-                  <p className="text-[10px] text-muted-foreground">{r.user?.name || t("common.anonymous")}</p>
+                  <p className="text-sm text-muted-foreground">{r.user?.name || t("common.anonymous")}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -235,9 +235,9 @@ export default function AdminReviews() {
               </p>
             )}
 
-            <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-              <span className="uppercase tracking-widest">{format(new Date(r.createdAt), "dd MMM yyyy")}</span>
-              <Badge variant="outline" className="text-[9px] font-bold h-4 px-1.5">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <span>{format(new Date(r.createdAt), "dd MMM yyyy")}</span>
+              <Badge variant="outline" className="h-5 px-1.5 text-xs font-bold">
                 {r.rating} / 5
               </Badge>
             </div>

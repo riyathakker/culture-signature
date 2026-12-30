@@ -1,160 +1,3 @@
-export type PrivacyBlock = { text: string } | { items: string[] };
-
-export type PrivacySubsection = { title: string; blocks: PrivacyBlock[] };
-
-export type PrivacySection = {
-  title: string;
-  blocks: PrivacyBlock[];
-  subsections?: PrivacySubsection[];
-  contact?: { company: string; website: string; email: string; phone: string; address: string };
-};
-
-const PRIVACY_SECTIONS: PrivacySection[] = [
-  {
-    title: "1. Information We Collect",
-    blocks: [
-      { text: "Depending on how you interact with our website, we may collect the following information:" }
-    ],
-    subsections: [
-      {
-        title: "Personal Information",
-        blocks: [
-          { text: "When you create an account, place an order, contact us, we may collect:" },
-          { items: ["Full name", "Email address", "Mobile/phone number", "Billing address", "Shipping address", "Account login information", "Order and purchase history", "Information provided when contacting our customer support"] }
-        ]
-      },
-      {
-        title: "Payment Information",
-        blocks: [
-          { text: "Payments made through our website may be processed by third-party payment service providers." },
-          { text: "Culture Signature does not directly store your complete debit card, credit card, UPI, CVV, PIN, or banking credentials on its servers. Payment information is handled by the razorpay payment gateway in accordance with its own privacy and security practices." }
-        ]
-      },
-      {
-        title: "Automatically Collected Information",
-        blocks: [
-          { text: "When you browse our website, certain technical information may be automatically collected, such as:" },
-          { items: ["IP address", "Browser type and version", "Device type", "Operating system", "Pages visited", "Time spent on our website", "Referring website or source", "Basic website usage and interaction information"] },
-          { text: "This information may be used to improve website performance, security, and user experience." }
-        ]
-      }
-    ]
-  },
-  {
-    title: "2. How We Use Your Information",
-    blocks: [
-      { text: "We may use the information we collect to:" },
-      { items: ["Process and fulfil your orders", "Deliver products to your provided address", "Process payments and refunds", "Create and manage customer accounts", "Send order confirmations and shipping updates", "Provide customer support", "Respond to enquiries and requests", "Improve our website, products, and services", "Understand customer preferences and website usage", "Prevent fraud, misuse, and unauthorized activities", "Maintain website security", "Comply with applicable legal and regulatory requirements", "Send promotional communications where permitted and where you have provided the necessary consent"] },
-      { text: "We do not use your personal information for purposes unrelated to the services provided by Culture Signature unless permitted or required by applicable law." }
-    ]
-  },
-  {
-    title: "3. Marketing Communications",
-    blocks: [
-      { text: "If you choose to subscribe to our promotional communications, we may send you information about:" },
-      { items: ["New collections", "New arrivals", "Special offers", "Discounts", "Limited-edition launches", "Exhibitions and events", "Brand updates"] },
-      { text: "You may unsubscribe from promotional emails at any time by using the unsubscribe option provided in the communication or by contacting us." },
-      { text: "Transactional communications, such as order confirmations, payment confirmations, shipping updates, and important account-related notifications, may still be sent when necessary to complete or manage your order." }
-    ]
-  },
-  {
-    title: "4. Cookies and Similar Technologies",
-    blocks: [
-      { text: "Our website may use cookies and similar technologies to provide essential website functionality and improve your browsing experience." },
-      { text: "Cookies may help us:" },
-      { items: ["Keep products in your shopping cart", "Maintain login sessions", "Remember preferences", "Understand website usage", "Improve website performance", "Measure the effectiveness of marketing campaigns"] },
-      { text: "You may be able to control or disable cookies through your browser settings. However, disabling certain cookies may affect some website functionality." }
-    ]
-  },
-  {
-    title: "5. Sharing of Information",
-    blocks: [
-      { text: "We may share necessary information with trusted third-party service providers who help us operate our business, including:" },
-      { items: ["Payment gateway providers", "Shipping and logistics partners", "Website hosting and infrastructure providers", "Email and communication service providers", "Analytics and website performance providers", "Customer support or technology service providers"] },
-      { text: "These parties receive only the information reasonably necessary to provide their respective services." },
-      { text: "We may also disclose information where required by applicable law, legal process, governmental authority, or where necessary to protect our legal rights, customers, website, or business." },
-      { text: "We do not sell or rent your personal information to third parties." }
-    ]
-  },
-  {
-    title: "6. Payment Processing",
-    blocks: [
-      { text: "Payments on Culture Signature may be processed through third-party payment gateways." },
-      { text: "When you make a payment, you may be redirected to or interact with the payment gateway's systems. Your payment information may therefore be subject to the payment provider's privacy policy and security practices." },
-      { text: "Culture Signature does not request or store your UPI PIN, ATM PIN, CVV, or online banking password." }
-    ]
-  },
-  {
-    title: "7. Shipping and Delivery",
-    blocks: [
-      { text: "To fulfil your order, we may share necessary delivery information, including your name, phone number, and delivery address, with our logistics and shipping partners." },
-      { text: "This information is used solely for purposes such as shipment processing, delivery, tracking, and resolving delivery-related issues." }
-    ]
-  },
-  {
-    title: "8. Third-Party Services and Links",
-    blocks: [
-      { text: "Our website may use or integrate with third-party services such as payment gateways, shipping providers, analytics services, social media platforms, authentication providers, or other technology services." },
-      { text: "Our website may also contain links to third-party websites or social media pages." },
-      { text: "Culture Signature is not responsible for the privacy practices, content, or security of third-party websites. We recommend reviewing their respective privacy policies before providing personal information." }
-    ]
-  },
-  {
-    title: "9. Google, Apple, or Social Login",
-    blocks: [
-      { text: "If you choose to create or access your Culture Signature account using a third-party authentication provider such as Google or Apple, we may receive information made available to us by that provider, such as your name, email address, and profile information permitted through the authentication process." },
-      { text: "We use this information to create and manage your account and provide the requested services." }
-    ]
-  },
-  {
-    title: "10. Data Security",
-    blocks: [
-      { text: "We take reasonable technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, misuse, or destruction." },
-      { text: "However, no method of transmission over the internet or method of electronic storage is completely secure. Therefore, while we take reasonable steps to protect your information, we cannot guarantee absolute security." }
-    ]
-  },
-  {
-    title: "11. Data Retention",
-    blocks: [
-      { text: "We retain personal information only for as long as reasonably necessary to:" },
-      { items: ["Provide our services", "Complete and maintain transaction records", "Provide customer support", "Comply with legal, tax, accounting, and regulatory requirements", "Resolve disputes", "Prevent fraud or misuse", "Enforce our agreements and policies"] },
-      { text: "When information is no longer reasonably required, it may be deleted, anonymized, or securely disposed of, subject to applicable legal requirements." }
-    ]
-  },
-  {
-    title: "12. Your Rights and Choices",
-    blocks: [
-      { text: "Depending on applicable law, you may have rights regarding your personal information, including the ability to:" },
-      { items: ["Request information about the personal data we process", "Request correction of inaccurate or incomplete information", "Request deletion of personal information where legally applicable", "Withdraw consent where processing is based on consent", "Opt out of promotional communications", "Raise concerns regarding the processing of your personal information"] },
-      { text: "Requests relating to your personal information may be submitted using the contact details provided below." },
-      { text: "We may need to verify your identity before processing certain requests in order to protect your account and personal information." }
-    ]
-  },
-  {
-    title: "13. Children's Privacy",
-    blocks: [
-      { text: "Our website is intended for general consumers and is not specifically directed toward children." },
-      { text: "We do not knowingly collect personal information from children where such collection is prohibited by applicable law." },
-      { text: "If you believe that a child has provided personal information to us improperly, please contact us so that we can take appropriate action." }
-    ]
-  },
-  {
-    title: "14. International Customers",
-    blocks: [
-      { text: "Culture Signature may receive orders from customers located outside India." },
-      { text: "Where personal information is transferred, stored, or processed outside your country, we will take reasonable steps to handle such information in accordance with applicable laws and our contractual or operational requirements." }
-    ]
-  },
-  {
-    title: "15. Changes to This Privacy Policy",
-    blocks: [
-      { text: "We may update this Privacy Policy from time to time to reflect changes in our services, technology, business practices, or applicable legal requirements." },
-      { text: "The updated Privacy Policy will be published on this page with a revised “Last Updated” date." },
-      { text: "We encourage you to periodically review this page for the latest information about our privacy practices." }
-    ]
-  }
-];
-
 export const en = {
   footer: {
     sections: {
@@ -168,18 +11,18 @@ export const en = {
       totalRevenue: "Total Revenue",
       activeOrders: "Active Orders",
       totalCustomers: "Total Customers",
-      failedLoad: "Failed to load the executive summary.",
-      priorityOrders: "Priority Orders",
+      failedLoad: "Could not load the dashboard.",
+      priorityOrders: "Recent Orders",
       noRecentOrders: "No recent orders",
-      inventoryAlerts: "Inventory Alerts",
-      inventorySecured: "Inventory Secured",
+      inventoryAlerts: "Running Low",
+      inventorySecured: "All products are in stock",
       lowStockUnits: "Low stock: {count} units left",
     },
     customers: {
       role: "Role",
-      connoisseur: "Connoisseur",
+      connoisseur: "Customer",
       joined: "Joined",
-      empty: "No customers found matching your criteria.",
+      empty: "No customers found.",
     },
     reviews: {
       remove: "Remove Review",
@@ -229,13 +72,13 @@ export const en = {
       cancelOrder: "Cancel Order",
       dateRange: "Date Range",
       contact: "Contact:",
-      orderComposition: "Order Composition",
-      shippingLogistics: "Shipping Logistics",
-      financialSummary: "Financial Summary",
+      orderComposition: "Items",
+      shippingLogistics: "Delivery",
+      financialSummary: "Payment",
       hideDetails: "Hide Details",
       viewDetails: "View Details",
       searchPlaceholder: "Search order ID or customer...",
-      empty: "No orders found matching your criteria.",
+      empty: "No orders found.",
       noAddress: "No address provided",
       noPhone: "No phone provided",
       shippedOn: "Shipped:",
@@ -244,31 +87,19 @@ export const en = {
       statusUpdateError: "Failed to update order status",
     },
     waitlist: {
-      title: "Waitlist",
-      subscribersLabel: "Subscribers",
-      subscriber: "subscriber",
-      subscribers: "subscribers",
-      notified: "Notified",
-      sendButton: "Send launch email",
-      sending: "Sending…",
-      confirmTitle: "Send launch email?",
-      confirmDescription: "This emails the launch announcement with a personal 10% coupon to {count} {subscribers} who haven't been notified yet. This cannot be undone.",
-      confirmButton: "Send now",
-      sent: "Launch email sent to {count} {subscribers}.",
-      someFailed: "{count} failed - try again to retry.",
-      sendFailed: "Failed to send.",
       sendError: "Failed to send launch emails.",
     },
     sidebar: {
-      overview: "Overview",
+      overview: "Dashboard",
       orders: "Orders",
       customers: "Customers",
       discounts: "Discounts",
-      content: "Content",
+      content: "Exhibitions",
+      store: "View Store",
       damageReports: "Damage Reports",
     },
     discounts: {
-      newOffer: "New Offer",
+      newOffer: "Add Discount",
       searchPlaceholder: "Search coupon codes...",
       filters: {
         all: "All Status",
@@ -280,34 +111,34 @@ export const en = {
       },
       new: {
         title: "Create Discount",
-        subtitle: "Design an exclusive offer for your patrons.",
-        offerDetails: "Offer Details",
-        codeHint: "Patrons will enter this code at checkout.",
+        subtitle: "Create a coupon code for your customers.",
+        offerDetails: "Discount Details",
+        codeHint: "Customers enter this code at checkout.",
         discountType: "Discount Type",
-        validityScope: "Validity & Scope",
+        validityScope: "Dates and Limits",
         publishing: "Publishing",
         initialStatus: "Initial Status",
         scheduled: "Scheduled",
-        createOffer: "Create Offer",
-        creating: "Curating...",
+        createOffer: "Create Discount",
+        creating: "Saving...",
         createFailed: "Failed to create discount",
-        createError: "Could not create the promotional offer.",
-        note: "Note: Once created, coupon codes are unique identifiers for your promotions and should be handled with care to maintain the house's exclusivity.",
+        createError: "Could not create the discount.",
+        note: "Each coupon code can be used for one discount only.",
       },
       table: {
         usage: "Usage",
         expires: "Expires",
       },
-      empty: "No promotional offers match your criteria.",
+      empty: "No discounts found.",
       delete: {
-        title: "Deactivate Discount",
-        description: "Are you sure you want to revoke the exclusive offer \"{code}\"? This action will prevent patrons from utilizing this coupon code."
+        title: "Delete Discount",
+        description: "Delete the discount \"{code}\"? Customers will no longer be able to use this code."
       },
       dialog: {
-        titleCreate: "Create New Discount",
-        titleEdit: "Modify Discount",
-        descCreate: "Design an exclusive offer for your most valued patrons.",
-        descEdit: "Refine the terms of this exclusive offer.",
+        titleCreate: "Add Discount",
+        titleEdit: "Edit Discount",
+        descCreate: "Create a coupon code for your customers.",
+        descEdit: "Change this coupon code.",
         placeholders: {
           code: "e.g., ROYAL20",
           usageLimit: "Unlimited",
@@ -322,8 +153,8 @@ export const en = {
           expiryDate: "Expiry Date",
         },
         buttons: {
-          create: "Curate Offer",
-          edit: "Update Offer"
+          create: "Add Discount",
+          edit: "Save Changes"
         },
         messages: {
           createSuccess: "Discount created successfully.",
@@ -337,45 +168,45 @@ export const en = {
       },
     },
     categories: {
-      newCategory: "New Category",
-      empty: "No collections match your search.",
+      newCategory: "Add Category",
+      empty: "No categories found.",
       messages: {
-        deleteSuccess: "Collection removed successfully",
-        deleteError: "Failed to delete collection",
-        archiveSuccess: "Collection archived successfully",
-        activateSuccess: "Collection activated successfully",
-        statusError: "Failed to change collection status",
+        deleteSuccess: "Category deleted",
+        deleteError: "Could not delete the category",
+        archiveSuccess: "Category hidden from the store",
+        activateSuccess: "Category is visible in the store",
+        statusError: "Could not update the category",
       },
       actions: {
-        activate: "Activate",
-        archive: "Archive",
+        activate: "Show in store",
+        archive: "Hide from store",
       },
       delete: {
-        title: "Remove Collection",
-        description: "Are you sure you want to remove the collection \"{name}\"? This will soft-delete the category.",
+        title: "Delete Category",
+        description: "Delete the category \"{name}\"?",
       },
       dialog: {
-        titleCreate: "Initiate Collection",
-        titleEdit: "Refine Collection",
-        descCreate: "Add a new category to organise your collection.",
-        descEdit: "Update the thematic details of this curated collection.",
+        titleCreate: "Add Category",
+        titleEdit: "Edit Category",
+        descCreate: "Add a name and a photo.",
+        descEdit: "Change the name or photo.",
         labels: {
-          name: "Collection Name",
-          image: "Collection Image",
+          name: "Category Name",
+          image: "Category Photo",
         },
         placeholders: {
-          name: "e.g., Heritage Gold",
+          name: "e.g., Earrings",
         },
         validation: {
           nameRequired: "Name is required",
         },
         buttons: {
-          create: "Establish Collection",
-          edit: "Update Collection"
+          create: "Add Category",
+          edit: "Save Changes"
         },
         messages: {
-          createSuccess: "Collection established successfully.",
-          updateSuccess: "Collection updated successfully.",
+          createSuccess: "Category added.",
+          updateSuccess: "Category saved.",
         }
       }
     },
@@ -417,13 +248,13 @@ export const en = {
       viewOnMap: "View on map",
     },
     products: {
-      newProduct: "New Product",
-      bulkUpload: "Bulk Upload",
-      searchPlaceholder: "Search masterpieces...",
-      noResults: "No masterpieces match your current search criteria.",
-      doubleClick: "Double click to edit",
+      newProduct: "Add Product",
+      bulkUpload: "Add Many Products",
+      searchPlaceholder: "Search products...",
+      noResults: "No products found.",
+      clickToEdit: "Click to change",
       columns: {
-        price: "Final Price",
+        price: "Selling Price",
       },
       status: {
         allStock: "All Stock",
@@ -432,12 +263,12 @@ export const en = {
         all: "All Categories",
       },
       delete: {
-        title: "Remove Masterpiece",
-        description: "Are you sure you want to remove this product from the catalog? This action cannot be undone.",
-        success: "Masterpiece removed from the catalog.",
+        title: "Delete Product",
+        description: "Delete this product from your store? This cannot be undone.",
+        success: "Product deleted.",
       },
       messages: {
-        updateSuccess: "{field} updated",
+        updateSuccess: "Saved",
         updateError: "Failed to update",
         featuredSuccess: "Marked as Featured",
         unfeaturedSuccess: "Removed from Featured",
@@ -742,6 +573,7 @@ export const en = {
       signOutConfirm: "Are you sure you want to end your current session?",
       label: "Account",
       menuLabel: "Account menu",
+      myOrders: "My Orders",
       signIn: "Sign In",
     },
     wishlist: "Wishlist",
@@ -891,8 +723,10 @@ export const en = {
       title: "Common Inquiries",
       subtitle: "Your Questions Answered",
       breadcrumb: "FAQ",
-      ctaTitle: "Still have questions?",
-      ctaDescription: "Our team is happy to help with anything not covered here.",
+      pageTitle: "Frequently Asked Questions",
+      pageIntro: "Find quick answers about our jewellery, orders, delivery and exchanges.",
+      moreHelp: "Still have a question?",
+      viewAll: "View More Questions",
       questions: [
         {
           question: "What is the quality of your jewellery?",
@@ -904,7 +738,7 @@ export const en = {
         },
         {
           question: "What is your return and exchange policy?",
-          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product at no extra cost. Custom-designed and personalized pieces aren't eligible for exchange."
+          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product. Custom-designed and personalized pieces aren't eligible for exchange."
         },
         {
           question: "How can I track my order?",
@@ -913,6 +747,24 @@ export const en = {
         {
           question: "Is it safe to pay on your website?",
           answer: "Yes. Payments are handled by a secure payment gateway, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
+        }
+      ],
+      moreQuestions: [
+        {
+          question: "How long does delivery take?",
+          answer: "Orders in India arrive in 4-8 business days, including the time to finish and pack your piece. Custom pieces may take longer, and we will email you the expected date."
+        },
+        {
+          question: "Do you deliver outside India?",
+          answer: "We currently deliver within India only. If you are ordering from another country, message us on WhatsApp or through our Contact Us page and we will let you know what is possible."
+        },
+        {
+          question: "How do I report a damaged item?",
+          answer: "Within 48 hours of delivery, go to My Account, open your order, tap Report Damage next to the item and add clear photos. We review your report within 2-3 business days. If it is approved, we arrange pickup and dispatch the replacement within 2-3 days."
+        },
+        {
+          question: "Can I visit your boutique?",
+          answer: "Yes, you are welcome to visit us in Surat, Monday to Saturday, 11:00 AM to 6:00 PM. You can find our address and directions on the Contact Us page."
         }
       ]
     }
@@ -949,12 +801,18 @@ export const en = {
       off: "OFF",
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
-      viewCollection: "View Collection",
+      viewCategory: "View {name}",
       details: {
         notFound: "Product not found.",
         relatedTitle: "Similar Ornaments",
         relatedSubtitle: "You May Also Like",
-        shippingNote: "Free shipping in India on orders of ₹2,000 or more.",
+        info: {
+          title: "Product Details",
+          material: "Material",
+          size: "Size",
+          weight: "Weight",
+          care: "Care",
+        },
         color: "Color",
         onlyLeft: "Only {count} left",
         soldOut: "Sold out",
@@ -1129,50 +987,32 @@ export const en = {
     visionary: {
       header: "The Visionary",
       name: "Jalpa Thakkar",
-      quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to meticulous Indian craftsmanship."
-    },
-    cards: {
-      vision: {
-        title: "Our Vision",
-        description: "To globally delight our clients with uniquely crafted jewellery, anticipating and fulfilling their diverse needs and cultural preferences."
-      },
-      mission: {
-        title: "Our Mission",
-        description: "Empowering women, celebrating their uniqueness, and inspiring them to embrace their true selves while preserving Indian heritage."
-      },
-      legacy: {
-        title: "Our Legacy",
-        description: "Pursuing perfection in every handcrafted piece, ensuring that every Culture Signature creation is a masterpiece of its own."
-      }
-    },
-    pillars: {
-      subtitle: "Our Core Pillars",
-      title: "The Values We Live By",
-      list: [
-        { title: "Creative Designs", desc: "Unique and enchanting jewellery that captures the imagination." },
-        { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
-        { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
-        { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
-        { title: "Respectful Bonds", desc: "Fostering positive connections with our team and clients." },
-        { title: "Global Delight", desc: "Anticipating desires and fulfilling cultural preferences worldwide." }
+      story: [
+        "Founded in 2013 by Jalpa Thakkar, Culture Signature brings together the beauty of Indian tradition and the art of fine handcraft. Each piece of jewellery and every bag is made by hand in India, with great care given to every detail.",
+        "Our collections are inspired by antique and traditional Indian designs, from grand necklaces to statement earrings. They are created for women who value their heritage and wish to wear it with confidence, whether at a wedding, a festival or a special evening.",
+        "Over the years, our jewellery has been worn by well-known singers, actors and performers. We are equally honoured to be part of our customers' own celebrations, and we warmly welcome you to visit our boutique in Surat."
       ]
-    }
+    },
+    facts: [
+      { value: "2013", label: "The year we started" },
+      { value: "1 Lakh+", label: "Pieces sold" },
+      { value: "2.5 Lakh+", label: "Instagram followers" },
+      { value: "100%", label: "Handcrafted in India" }
+    ]
   },
   contact: {
     breadcrumb: "Contact Us",
+    title: "We Would Love to Hear From You",
+    intro: "Have a question about a piece, your order or a custom design? Message us on WhatsApp or send us a note, and our team will be glad to help.",
+    whatsapp: "WhatsApp Us",
     channels: {
-      header: "Inquiry Channels",
       call: "Call Us",
       email: "Email Us",
-      visit: "Visit Boutique",
+      visit: "Visit Our Boutique",
+      directions: "Get Directions",
       hours: "Boutique Hours",
       address: "Ground floor Sanskruti app,\nRam Chowk, Ghod Dod Road,\nSurat, Gujarat.",
-      boutiqueHours: "Mon - Sat: 11:00 AM - 8:00 PM",
-      sundayNote: "Sundays by appointment only"
-    },
-    social: {
-      header: "Social Presence"
+      boutiqueHours: "Mon - Sat: 11:00 AM - 6:00 PM"
     },
     form: {
       title: "Send a Message",
@@ -1180,9 +1020,10 @@ export const en = {
       subject: "Subject",
       message: "Message",
       placeholders: {
-        email: "john@example.com",
-        subject: "Inquiry about jewellery",
-        message: "How can we assist you today?"
+        name: "Enter your full name",
+        email: "Enter your email address",
+        subject: "What is your message about?",
+        message: "Write your message here"
       },
       submit: "Send Inquiry",
       sending: "Sending...",
@@ -1199,54 +1040,125 @@ export const en = {
   legal: {
     shipping: {
       title: "Shipping Policy",
-      subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
+      summary: "We currently deliver within India only. Every order is carefully packed and sent by premium express courier.",
       sections: {
-        processing: { title: "1. Delivery Times", content: "Please allow 4-8 business days for delivery. As our pieces are often finished to order, this includes processing and transit. Custom masterpieces may require extended timeframes, which will be communicated through email." },
-        methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", domesticRate: "₹100 · Free on orders ₹2,000+", international: "International", internationalCourier: "DHL/FedEx Priority" } },
-        signature: { title: "3. Signature Requirement", content: "To ensure the security of your high-value purchase, all Culture Signature shipments require an adult signature upon delivery. We do not ship to P.O. boxes." },
-        customs: { title: "4. International Customs", content: "For international orders, the recipient is responsible for any local customs duties or import taxes. These are not included in the shipping rate and will be collected by the courier at the time of delivery." }
-      }
+        domestic: {
+          title: "Delivery in India",
+          items: [
+            "Orders arrive in 4-8 business days, including time to finish and pack your piece.",
+            "Custom pieces may take longer. We will email you the expected date.",
+            "Shipping is ₹100, and free on orders of ₹2,000 or more.",
+            "An adult must sign for the delivery. We do not ship to P.O. boxes.",
+          ],
+        },
+        international: {
+          title: "International Delivery",
+          content: "Online orders outside India are not available yet. If you live abroad, contact us or message us on WhatsApp, and we will help you with your order.",
+          whatsappMessage: "Hi Culture Signature, I would like to ask about international delivery.",
+        },
+      },
     },
     refund: {
       breadcrumb: "Return & Refund Policy",
       title: "Return & Refund",
-      subtitle: "Every piece is inspected before it leaves us - here's what happens if something isn't right.",
-      sections: {
-        commitment: { title: "1. Our Policy", content: "At Culture Signature, all sales are final. We do not offer returns, refunds, or exchanges for change of mind, sizing preferences, or general dissatisfaction. Each piece is quality-checked before dispatch. The only exception is outlined below." },
-        eligibility: { title: "2. Eligibility for Exchange", intro: "An exchange is offered only if your order arrives damaged, defective, or with an item missing - due to an error on our part. To qualify:", items: ["You must report the issue within 48 hours of delivery, along with photos or a video of the item received.", "The item must be unused, unworn, and in its original packaging with all tags intact.", "The issue must be a manufacturing or dispatch error on our part, not damage occurring after delivery."] },
-        nonReturnable: { title: "3. What We Offer", content: "If your claim is approved, we will exchange the item for the same product in the same design. We do not offer refunds, store credit, or exchanges for a different product. Custom-designed pieces and personalized engravings are not eligible for exchange under any circumstance." },
-        process: { title: "4. Exchange Process", intro: "Once you report an issue with supporting evidence:", items: ["Our team will review the claim within 2-3 business days.", "If approved, we will arrange pickup of the item and dispatch its replacement at no extra cost.", "If the claim is not approved - for example, damage after delivery, normal wear, or a change of mind - the order will not be eligible for exchange."] },
-      }
+      summary: "Each piece is quality-checked before dispatch, and all sales are final. We don't offer returns, refunds or exchanges for a change of mind or sizing. If your order arrives damaged, defective or with an item missing, we will exchange it.",
+      sections: [
+        {
+          title: "When You Can Exchange",
+          items: [
+            "Report the issue within 48 hours of delivery, with clear photos or a video of the item you received.",
+            "The item must be unused and unworn, in its original packaging with all tags intact.",
+            "The issue must be a manufacturing or dispatch error, not damage or wear after delivery.",
+            "Custom-designed and personalized pieces are not eligible for exchange.",
+          ],
+        },
+        {
+          title: "How the Exchange Works",
+          items: [
+            "Go to My Account, open your order and tap Report Damage next to the item.",
+            "Our team reviews your report within 2-3 business days.",
+            "If it is approved, we arrange pickup and dispatch the replacement within 2-3 days.",
+            "The replacement is the same product in the same design. We don't offer store credit or a different product.",
+          ],
+        },
+      ],
     },
     privacy: {
       title: "Privacy Policy",
-      subtitle: "Your trust is our most precious masterpiece. Learn how we protect your information.",
-      lastUpdated: "Last Updated: 14 September 2026",
-      intro: [
-        "Welcome to Culture Signature. We value your trust and are committed to protecting your personal information and providing you with a safe and secure shopping experience.",
-        "This Privacy Policy explains how Culture Signature (“we”, “us”, “our”) collects, uses, stores, and protects your information when you visit or use our website, purchase our products, create an account, contact us, or otherwise interact with our services.",
-        "By using our website, you acknowledge that you have read and understood this Privacy Policy."
+      summary: "This policy explains what information Culture Signature collects when you use our website, and how we use and protect it.",
+      lastUpdated: "Last Updated: 30 December 2026",
+      sections: [
+        {
+          title: "What We Collect",
+          items: [
+            "Your name, email, phone number, delivery address and order history.",
+            "Messages, reviews and damage photos you send us. Damage photos are deleted once your report is resolved.",
+            "Your name, email and basic profile details, if you sign in with Google.",
+            "Your device details and how you use our website, through cookies, Google Analytics and Microsoft Clarity.",
+          ],
+        },
+        {
+          title: "How We Use It",
+          items: [
+            "To deliver your orders, manage your account, help you, and send order updates or alerts you asked for.",
+            "To improve our website and prevent fraud.",
+            "We share only what is needed with our payment, delivery, hosting, email and analytics partners, or when the law requires it.",
+            "We never sell or rent your information.",
+          ],
+        },
+        {
+          title: "Payments and Security",
+          items: [
+            "Payments are handled securely by Razorpay. We do not store your card, UPI or bank details.",
+            "We take reasonable steps to protect your information, but no online system is completely secure.",
+            "We keep your information only as long as needed for orders, support and legal records.",
+          ],
+        },
+        {
+          title: "Your Choices",
+          items: [
+            "You can ask to see, correct or delete your information through our Contact Us page.",
+            "You can turn off cookies in your browser, but you may not be able to sign in.",
+            "If we update this policy, the new version and date will appear on this page.",
+          ],
+        },
       ],
-      sections: PRIVACY_SECTIONS,
-      contactLabels: {
-        website: "Website:",
-        email: "Email:",
-        phone: "Phone:",
-        address: "Address:",
-      },
     },
     terms: {
       breadcrumb: "Terms of Service",
       title: "Terms & Conditions",
-      subtitle: "Defining the standards of our relationship and your journey with Culture Signature.",
-      sections: {
-        agreement: { title: "1. Agreement to Terms", content: "By accessing or using the Culture Signature website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our boutique services." },
-        intellectualProperty: { title: "2. Our Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
-        accounts: { title: "3. User Accounts", content: "Members of the \"Inner Circle\" are responsible for maintaining the confidentiality of their account credentials. You agree to notify us immediately of any unauthorized use of your account." },
-        pricing: { title: "4. Pricing & Availability", content: "While we strive for absolute accuracy, pricing or availability errors may occur. We reserve the right to correct any errors and cancel orders if necessary.", note: "Prices are subject to change based on the fluctuating market value of precious metals and gemstones." },
-        liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
-      }
-    }
+      summary: "By accessing or using the Culture Signature website, you agree to these Terms and Conditions. If you do not agree with any part of them, please do not use our website or services.",
+      sections: [
+        {
+          title: "Designs and Content",
+          items: [
+            "All designs, images and content on this website belong exclusively to Culture Signature.",
+            "Copying, changing or distributing them without permission is strictly prohibited and protected by international copyright laws.",
+          ],
+        },
+        {
+          title: "Your Account",
+          items: [
+            "You are responsible for keeping your login details confidential.",
+            "Tell us immediately if you notice any unauthorized use of your account.",
+          ],
+        },
+        {
+          title: "Pricing and Availability",
+          items: [
+            "Prices may change with the market value of precious metals and gemstones.",
+            "Pricing or availability errors may occur. We may correct them and cancel affected orders if necessary.",
+          ],
+        },
+        {
+          title: "Limitation of Liability",
+          items: [
+            "We are not liable for indirect, incidental or consequential damages arising from the use of our products or website.",
+            "Our liability is limited to the purchase price of the item in question.",
+          ],
+        },
+      ],
+    },
   },
   errors: {
     network: "Can't reach the server. Check your internet connection and try again.",
@@ -1352,6 +1264,7 @@ export const en = {
     missingRequiredFields: "Missing required fields",
     couponCodeAlreadyExists: "Coupon code already exists",
     productNameMustBe50Characters: "Product name must be 50 characters or fewer",
+    productDetailsTooLong: "Material, size, weight and care must each be 255 characters or fewer",
     descriptionMustBe255CharactersOr: "Description must be 255 characters or fewer",
     cannotDeleteProductAssociatedWithOrders: "Cannot delete product associated with orders. Consider reducing stock to zero instead.",
     deleted: "Deleted",
@@ -1415,4 +1328,4 @@ export const en = {
 /** A single FAQ entry, derived from the translations so the shape stays in sync. */
 export type FaqItem = (typeof en)["home"]["faq"]["questions"][number];
 
-export type PillarItem = (typeof en)["about"]["pillars"]["list"][number];
+export type AboutFact = (typeof en)["about"]["facts"][number];

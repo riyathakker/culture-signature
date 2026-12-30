@@ -182,7 +182,7 @@ export function ProductCard({ product, variant = "default", quickAdd = false }: 
           )}>
             <Link href={productHref} className="absolute inset-0 block">
               <div className="absolute inset-0 transition-all duration-700 ease-in-out md:group-hover:scale-110">
-                <ProductImage src={displayImage} alt={product.name} width={600} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover" />
+                <ProductImage src={displayImage} alt={product.name} width={600} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw" className="object-cover" />
               </div>
             </Link>
           </div>

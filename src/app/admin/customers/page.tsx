@@ -57,7 +57,7 @@ export default function AdminCustomers() {
           </div>
           <div className="flex flex-col text-left">
             <span className="font-bold text-sm tracking-tight">{customer.name}</span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{customer.email}</span>
+            <span className="text-sm text-muted-foreground">{customer.email}</span>
           </div>
         </div>
       ),
@@ -68,7 +68,7 @@ export default function AdminCustomers() {
         <Badge 
           variant="outline" 
           className={cn(
-            "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+            "text-xs font-bold h-5 rounded-none px-2",
             customer.role === "ADMIN" ? "border-primary text-primary bg-primary/5" : "border-muted-foreground/30 text-muted-foreground bg-muted/5"
           )}
         >
@@ -121,7 +121,7 @@ export default function AdminCustomers() {
                 <Badge
                   variant="outline"
                   className={cn(
-                    "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2 flex-shrink-0",
+                    "text-xs font-bold h-5 rounded-none px-2 flex-shrink-0",
                     customer.role === "ADMIN"
                       ? "border-primary text-primary bg-primary/5"
                       : "border-muted-foreground/30 text-muted-foreground bg-muted/5"
@@ -130,7 +130,7 @@ export default function AdminCustomers() {
                   {customer.role}
                 </Badge>
               </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest truncate">{customer.email}</p>
+              <p className="text-sm text-muted-foreground truncate">{customer.email}</p>
             </div>
           </div>
         )}

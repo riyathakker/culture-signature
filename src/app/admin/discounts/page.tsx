@@ -92,7 +92,7 @@ export default function DiscountsPage() {
     },
     {
       header: t("common.type"),
-      className: "text-xs uppercase tracking-widest font-bold text-muted-foreground",
+      className: "text-xs font-bold text-muted-foreground",
       accessor: "type",
     },
     {
@@ -132,7 +132,7 @@ export default function DiscountsPage() {
         <Badge
           variant="outline"
           className={cn(
-            "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+            "text-xs font-bold h-5 rounded-none px-2",
             discount.status === "ACTIVE" ? "border-green-500 text-green-500 bg-green-500/5" :
               discount.status === "SCHEDULED" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
                 "border-red-500 text-red-500 bg-red-500/5"
@@ -200,7 +200,7 @@ export default function DiscountsPage() {
                 <Badge
                   variant="outline"
                   className={cn(
-                    "text-[9px] tracking-widest font-bold h-5 uppercase rounded-none px-2",
+                    "text-xs font-bold h-5 rounded-none px-2",
                     discount.status === "ACTIVE" ? "border-green-500 text-green-500 bg-green-500/5" :
                       discount.status === "SCHEDULED" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
                         "border-red-500 text-red-500 bg-red-500/5"
@@ -226,13 +226,13 @@ export default function DiscountsPage() {
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{discount.type}</span>
+              <span className="text-sm font-bold text-muted-foreground">{discount.type}</span>
               <span className="font-bold text-sm">
                 {discount.type === "PERCENTAGE" ? `${discount.value}%` : `₹${discount.value.toLocaleString()}`}
               </span>
             </div>
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-muted-foreground">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
                 <span>{t("admin.discounts.table.usage")}</span>
                 <span>{discount.usageLimit ? `${discount.usedCount}/${discount.usageLimit}` : t("admin.discounts.dialog.placeholders.usageLimit")}</span>
               </div>
@@ -244,7 +244,7 @@ export default function DiscountsPage() {
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-border/30 pt-2">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("admin.discounts.table.expires")}</span>
+              <span className="text-sm font-bold text-muted-foreground">{t("admin.discounts.table.expires")}</span>
               <span className="text-xs text-muted-foreground">
                 {discount.expiryDate ? format(new Date(discount.expiryDate), "MMM dd, yyyy") : t("admin.discounts.never")}
               </span>

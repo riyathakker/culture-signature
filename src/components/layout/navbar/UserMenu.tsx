@@ -8,6 +8,7 @@ import {
   User,
   LogOut,
   LayoutDashboard,
+  Package,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -19,6 +20,8 @@ import {
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 
 import { IconButton } from "@/components/common/IconButton";
+import { ROUTES } from "@/constants/routes";
+import { useTranslation } from "@/context/TranslationContext";
 
 interface UserMenuProps {
   isLoggedIn: boolean;
@@ -29,8 +32,6 @@ interface UserMenuProps {
 interface SessionUser {
   role?: string;
 }
-
-import { useTranslation } from "@/context/TranslationContext";
 
 export function UserMenu({
   isLoggedIn,
@@ -47,7 +48,10 @@ export function UserMenu({
   const menuItems = useMemo(
     () => isAdmin
       ? [{ href: "/admin", label: t("nav.account.adminPanel"), icon: LayoutDashboard }]
-      : [{ href: "/account", label: t("common.myAccount"), icon: User }],
+      : [
+          { href: ROUTES.ACCOUNT.DASHBOARD, label: t("common.myAccount"), icon: User },
+          { href: ROUTES.ACCOUNT.ORDERS, label: t("nav.account.myOrders"), icon: Package },
+        ],
     [isAdmin, t]
   );
 
@@ -80,15 +84,9 @@ export function UserMenu({
             const Icon = item.icon;
 
             return (
-              <DropdownMenuItem key={item.href}>
-                <Link
-                  href={item.href}
-                  className="flex items-center cursor-pointer"
-                >
-                  <Icon className="mr-2 h-4 w-4" />
-
-                  <span>{item.label}</span>
-                </Link>
+              <DropdownMenuItem key={item.href} className="cursor-pointer" render={<Link href={item.href} />}>
+                <Icon className="mr-2 h-4 w-4" />
+                <span>{item.label}</span>
               </DropdownMenuItem>
             );
           })}
