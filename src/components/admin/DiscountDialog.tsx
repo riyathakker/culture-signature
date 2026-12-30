@@ -36,12 +36,11 @@ interface DiscountFormValues {
 
 interface DiscountDialogProps {
   discount?: any;
-  trigger?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenChange: setExternalOpen }: DiscountDialogProps) {
+export function DiscountDialog({ discount, open: externalOpen, onOpenChange: setExternalOpen }: DiscountDialogProps) {
   const { t } = useTranslation();
   const { createDiscount, updateDiscountById } = useDiscountStore();
   const [internalOpen, setInternalOpen] = useState(false);
@@ -117,15 +116,13 @@ export function DiscountDialog({ discount, trigger, open: externalOpen, onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {trigger ? (
-        <DialogTrigger>{trigger}</DialogTrigger>
-      ) : !isControlled ? (
+      {!isControlled && (
         <DialogTrigger>
           <Button className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20">
             <Plus className="w-4 h-4 mr-2" /> {t("admin.discounts.newOffer")}
           </Button>
         </DialogTrigger>
-      ) : null}
+      )}
       <DialogContent className="sm:max-w-[550px] bg-background border-none">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl tracking-tight">

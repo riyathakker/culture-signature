@@ -69,7 +69,7 @@ export default function apiHandler(
       return await handler(extendedReq, context);
     } catch (error) {
       console.error("API Error:", error);
-      return NextResponse.json({ success: false, error: translate("api.internalServerError2") }, { status: 500 });
+      return NextResponse.json({ success: false, error: translate("api.internalServerError") }, { status: 500 });
     }
   };
 }

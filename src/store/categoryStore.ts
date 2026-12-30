@@ -10,8 +10,6 @@ interface CategoryState {
   isLoading: boolean;
   showingArchived: boolean;
   lastFetched: number | null;
-  setCategories: (categories: Category[]) => void;
-  setLoading: (isLoading: boolean) => void;
   fetchCategories: (includeArchived?: boolean, params?: { page?: number; limit?: number; query?: string }) => Promise<void>;
   addCategory: (category: Category) => void;
   updateCategory: (category: Category) => void;
@@ -27,8 +25,6 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   isLoading: false,
   showingArchived: false,
   lastFetched: null,
-  setCategories: (categories) => set({ categories, totalCategories: categories.length, lastFetched: Date.now() }),
-  setLoading: (isLoading) => set({ isLoading }),
 
   addCategory: (category) =>
     set((state) => ({

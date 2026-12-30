@@ -1,10 +1,10 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { ensureWaitlistCoupon } from "@/lib/waitlistCoupon";
 
 import { translate } from "@/lib/translate";
-export default async function handler(req: NextRequest) {
+export default async function handler() {
   const session = await auth();
   if (!session || (session.user as { role?: string }).role !== "ADMIN") {
     return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });

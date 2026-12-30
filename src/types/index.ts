@@ -1,4 +1,4 @@
-export type Role = "ADMIN" | "USER";
+type Role = "ADMIN" | "USER";
 
 export type FilterIndexItem = { categoryId: string; price: number; discount: number; stock: number };
 

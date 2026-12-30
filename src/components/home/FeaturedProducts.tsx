@@ -20,11 +20,9 @@ import type { Product } from "@/types";
 
 function MiniProductCard({
   product,
-  className,
   onPromote,
 }: {
   product: Product;
-  className?: string;
   onPromote: (product: Product) => void;
 }) {
   const { t } = useTranslation();
@@ -54,7 +52,7 @@ function MiniProductCard({
   };
 
   return (
-    <div className={`w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col h-full ${className ?? ""}`}>
+    <div className="w-[92px] sm:w-[140px] shrink-0 overflow-hidden rounded-xl bg-background text-foreground p-2 sm:p-2.5 shadow-xl flex flex-col h-full">
       <a href={`/product/${product.id}`} onClick={handleClick} className="block cursor-pointer">
         <div className="relative aspect-square rounded-lg overflow-hidden bg-secondary/30 mb-2">
           <ProductImage src={product.images?.[0]} alt={product.name} width={280} sizes="140px" className="object-cover" />

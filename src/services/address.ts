@@ -1,13 +1,6 @@
 import { api } from "./api";
 
 export class AddressService {
-  static async getAddresses(): Promise<any[]> {
-    return api<any[]>({
-      method: "GET",
-      endpoint: "/user/address",
-    });
-  }
-
   static async createAddress(data: any): Promise<any> {
     return api<any>({
       method: "POST",

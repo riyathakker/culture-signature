@@ -141,11 +141,6 @@ export const STOCK_NOTIFY_CHANGE_EVENT = "stock-notify-change";
 
 export const RAZORPAY_SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
 
-// --- WhatsApp fallback -------------------------------------------------------
-// If the Razorpay payment fails or is cancelled, we offer to place the order
-// as PENDING and continue the conversation (and payment) over WhatsApp
-// instead of losing the sale outright.
-
 export const HERO_IMAGE_POOL = [
   "/hero/hero_image1.png",
   "/hero/hero_image2.png",

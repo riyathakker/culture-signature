@@ -303,7 +303,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       {variant === "cart" ? (
       <div className="space-y-4">
         <div className="flex justify-between text-sm uppercase tracking-widest">
-          <span className="text-muted-foreground">{t("cart.summary.subtotal")}</span>
+          <span className="text-muted-foreground">{t("common.subtotal")}</span>
           <span className="font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
 

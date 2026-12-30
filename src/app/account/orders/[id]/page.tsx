@@ -1,15 +1,12 @@
 "use client";
-import { orderStatusClass } from "@/utils/helper";
 
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useOrderStore } from "@/store/orderStore";
 import { Loader2, ArrowLeft, MapPin, Package, Calendar, Hash, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants/routes";
 import { ReviewModal } from "@/components/account/ReviewModal";
 import { OrderTracker } from "@/components/account/OrderTracker";

@@ -49,7 +49,7 @@ export function QuickAddButton({ product }: { product: Product }) {
       onClick={handleAdd}
       className="h-6 px-2 text-[10px] md:h-7 md:px-2.5 md:text-[0.8rem] shrink-0 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground"
     >
-      {t("cart.page.suggestions.add")}
+      {t("common.add")}
     </Button>
   );
 }

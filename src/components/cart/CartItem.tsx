@@ -40,7 +40,7 @@ function CartPageRow({ item, onMoveToWishlist, compact }: { item: CartItemType; 
   const actions = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <button type="button" onClick={() => removeItem(item.id, item.color)} className={linkClass}>
-        {t("cart.item.remove")}
+        {t("common.remove")}
       </button>
       {onMoveToWishlist && (
         <button type="button" onClick={onMoveToWishlist} className={linkClass}>

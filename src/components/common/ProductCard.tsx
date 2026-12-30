@@ -22,11 +22,9 @@ interface ProductCardProps {
   variant?: "default" | "wishlist";
   /** Shows an Add button beside the price instead of the hover actions. */
   quickAdd?: boolean;
-  /** Card sits on a dark (e.g. primary-colored) background - swap text colors that would otherwise vanish. */
-  onDark?: boolean;
 }
 
-export function ProductCard({ product, variant = "default", quickAdd = false, onDark = false }: ProductCardProps) {
+export function ProductCard({ product, variant = "default", quickAdd = false }: ProductCardProps) {
   const pathname = usePathname();
   const from = pathname.startsWith("/collections")
     ? "collections"
@@ -198,17 +196,14 @@ export function ProductCard({ product, variant = "default", quickAdd = false, on
           <Link href={productHref} className="block">
             <div className="flex justify-between items-center gap-2">
               <h3
-                className={cn(
-                  "font-heading text-sm md:text-lg truncate min-w-0 flex-1 transition-colors",
-                  onDark ? "md:group-hover:text-primary-foreground/70" : "md:group-hover:text-primary"
-                )}
+                className="font-heading text-sm md:text-lg truncate min-w-0 flex-1 transition-colors md:group-hover:text-primary"
               >
                 {product.name}
               </h3>
               {product.rating && (
                 <div className="flex items-center text-primary/80 shrink-0">
                   <Star className="w-3 h-3 fill-current" />
-                  <span className={cn("text-[10px] ml-1 font-sans font-medium", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>{product.rating}</span>
+                  <span className="text-[10px] ml-1 font-sans font-medium text-muted-foreground">{product.rating}</span>
                 </div>
               )}
             </div>
@@ -220,7 +215,7 @@ export function ProductCard({ product, variant = "default", quickAdd = false, on
                 ₹{(effBasePrice - (product.discount || 0)).toLocaleString()}
               </span>
               {(product.discount || 0) > 0 && (
-                <span className={cn("text-xs line-through opacity-50", onDark ? "text-primary-foreground/70" : "text-muted-foreground")}>
+                <span className="text-xs line-through opacity-50 text-muted-foreground">
                   ₹{effBasePrice.toLocaleString()}
                 </span>
               )}

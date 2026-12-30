@@ -14,7 +14,7 @@ const findUserByEmail = async (email: string) =>
   (await prisma.user.findUnique({ where: { email } })) ??
   (await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } } }));
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+export const { handlers, auth } = NextAuth({
   ...authConfig,
   callbacks: {
     ...authConfig.callbacks,

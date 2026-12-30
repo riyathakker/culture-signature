@@ -1,19 +1,11 @@
-import { api } from "./api";
+import { api, toQueryString } from "./api";
 import { Category } from "@/types";
 
 export class CategoryService {
   static async getAll(includeArchived = false, params?: { page?: number; limit?: number; query?: string }): Promise<Category[] | { items: Category[]; total: number }> {
-    const queryParams = new URLSearchParams(
-      Object.entries({
-        includeArchived: String(includeArchived),
-        ...params
-      })
-      .filter(([, v]) => v !== undefined && v !== "")
-      .map(([k, v]) => [k, String(v)])
-    ).toString();
     return api<Category[] | { items: Category[]; total: number }>({
       method: "GET",
-      endpoint: `/categories?${queryParams}`,
+      endpoint: `/categories${toQueryString({ includeArchived, ...params })}`,
     });
   }
 

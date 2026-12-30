@@ -10,7 +10,6 @@ interface OrderState {
   totalOrders: number;
   isLoading: boolean;
   lastFetched: number | null;
-  setLoading: (isLoading: boolean) => void;
   updateOrder: (order: Order) => void;
   fetchOrders: (force?: boolean, params?: { page?: number; limit?: number; query?: string; status?: string }) => Promise<void>;
   updateOrderStatus: (orderId: string, status: string) => Promise<void>;
@@ -29,7 +28,6 @@ export const useOrderStore = create<OrderState>((set, get) => ({
   totalOrders: 0,
   isLoading: false,
   lastFetched: null,
-  setLoading: (isLoading) => set({ isLoading }),
   updateOrder: (order) => set((state) => ({
     orders: state.orders.map((o) => (o.id === order.id ? order : o)),
   })),

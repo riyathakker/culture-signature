@@ -1,16 +1,11 @@
-import { api } from "./api";
+import { api, toQueryString } from "./api";
 import { Order } from "@/types";
 
 export class OrderService {
   static async getAll(params?: { page?: number; limit?: number; query?: string; status?: string }): Promise<Order[] | { items: Order[]; total: number }> {
-    const queryParams = params ? new URLSearchParams(
-      Object.entries(params)
-        .filter(([, v]) => v !== undefined && v !== "")
-        .map(([k, v]) => [k, String(v)])
-    ).toString() : "";
     return api<Order[] | { items: Order[]; total: number }>({
       method: "GET",
-      endpoint: `/admin/orders${queryParams ? `?${queryParams}` : ""}`,
+      endpoint: `/admin/orders${toQueryString(params)}`,
     });
   }
 

@@ -30,7 +30,6 @@ const makeRow = (): BulkRow => ({
   colors: [],
   enableColors: false,
   status: "idle",
-  showImages: false,
 });
 
 export default function BulkProductUpload() {

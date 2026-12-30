@@ -140,7 +140,7 @@ export function ShippingForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="phone" className="text-spaced-bold opacity-60">{t("cart.checkout.shipping.phone")}</Label>
+          <Label htmlFor="phone" className="text-spaced-bold opacity-60">{t("account.addresses.form.phone")}</Label>
           <div className={cn("flex h-12 items-center rounded-md border border-muted-foreground/30 bg-transparent focus-within:ring-2 focus-within:ring-primary", errors.phone && "border-destructive")}>
             <span className="px-4 text-sm font-medium text-muted-foreground select-none">+91</span>
             <span aria-hidden className="h-6 w-px bg-muted-foreground/30" />

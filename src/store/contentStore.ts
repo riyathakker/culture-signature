@@ -13,7 +13,7 @@ interface ContentState {
   deleteExhibition: (id: string) => Promise<void>;
 }
 
-export const useContentStore = create<ContentState>((set, get) => ({
+export const useContentStore = create<ContentState>((set) => ({
   exhibitions: [],
   isLoading: false,
 

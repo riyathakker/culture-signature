@@ -4,10 +4,6 @@ import type { NextAuthConfig } from "next-auth";
 
 export const authConfig = {
   trustHost: true,
-  // Caps how long a revoked/demoted/deleted account's existing session stays
-  // valid - the API layer (nextApiHandler) re-validates role/isDeleted
-  // against the DB on every request, but this bounds the page-level
-  // middleware's exposure window too.
   session: { strategy: "jwt", maxAge: SESSION_MAX_AGE_SECONDS },
   providers: [],
   pages: {

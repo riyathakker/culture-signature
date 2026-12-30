@@ -5,7 +5,6 @@ interface UsePaginationOptions<T> {
   totalItems?: number;
   isServerSide?: boolean;
   dependencies?: any[];
-  initialPageSize?: number;
 }
 
 export function usePagination<T>({
@@ -13,10 +12,9 @@ export function usePagination<T>({
   totalItems,
   isServerSide = false,
   dependencies = [],
-  initialPageSize = 10,
 }: UsePaginationOptions<T>) {
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(initialPageSize);
+  const [pageSize, setPageSize] = useState(10);
 
   // Reset to page 1 when filters change. Done during render, not in an effect, so
   // server-side tables don't first fetch the old page with the new filters.
