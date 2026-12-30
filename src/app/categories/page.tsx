@@ -27,20 +27,20 @@ export default function CollectionsPage() {
           <p className="muted-italic text-lg">{t("collections.empty")}</p>
         </div>
       ) : (
-        <div className="grid-gallery-collection">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:gap-5">
           {categories.filter((cat) => (cat?._count?.products ?? 0) > 0).map((category) => (
             <Link
               key={category.id}
               href={`/categories/${category.id}`}
               className="group block"
             >
-              <div className="aspect-[4/5] bg-secondary/30 relative overflow-hidden mb-4 rounded-lg">
+              <div className="aspect-[4/5] bg-secondary/30 relative overflow-hidden mb-3 rounded-lg">
                 {category.image ? (
                   <img
-                    src={optimizeImage(category.image, 640)}
+                    src={optimizeImage(category.image, 480)}
                     alt={category.name}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -51,18 +51,12 @@ export default function CollectionsPage() {
                 )
                 }
                 <div className="absolute inset-0 bg-luxury-gradient opacity-10 group-hover:opacity-20 transition-opacity" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-95 group-hover:scale-100">
-                  <div className="bg-background/90 backdrop-blur-md px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-bold rounded-lg">
-                    {t("shop.product.viewCollection")}
-                  </div>
+                <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-lg bg-background/95 px-2 py-2.5 text-center text-sm font-medium text-primary opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  {t("shop.product.viewCategory", { name: category.name })}
                 </div>
               </div>
-              <div className="space-y-2">
-                <div className="flex justify-between items-start flex-col md:flex-row md:items-end">
-                  <h3 className="font-heading text-sm md:text-lg group-hover:text-primary transition-colors">{category.name}</h3>
-                  <span className="text-spaced-bold font-bold text-muted-foreground mb-1">{category._count?.products || 0} {t("common.items")}</span>
-                </div>
-              </div>
+              <h3 className="font-heading text-base md:text-lg leading-snug group-hover:text-primary transition-colors">{category.name}</h3>
+              <p className="text-sm text-muted-foreground">{category._count?.products || 0} {t("common.items")}</p>
             </Link>
           ))}
         </div>

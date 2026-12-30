@@ -1,7 +1,7 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
-import { TitleAndDescription } from "@/components/common/HomePageContainer";
+import { PageTitle } from "@/components/common/PageTitle";
 import { Container } from "@/components/layout/Container";
 import { useTranslation } from "@/context/TranslationContext";
 
@@ -22,12 +22,12 @@ export function PolicyPage({ title, breadcrumb = title, summary, note, children 
   const { t } = useTranslation();
   return (
     <div className="bg-background pb-10 md:pb-16">
-      <Container className="pt-4 pb-4 mb-4">
+      <Container className="pt-4 mb-4 md:mb-2">
         <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: breadcrumb }]} />
-        <TitleAndDescription heading={title} />
+        <PageTitle className="mt-3 mb-0">{title}</PageTitle>
       </Container>
 
-      <Container className="space-y-8">
+      <Container className="space-y-8 md:space-y-5">
         <div className="space-y-2">
           <p className="text-base md:text-lg leading-relaxed text-muted-foreground">{summary}</p>
           {note && <p className="text-sm text-muted-foreground">{note}</p>}

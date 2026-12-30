@@ -8,7 +8,7 @@ export default function RefundPage() {
   const sections = t("legal.refund.sections") as unknown as PolicySectionContent[];
 
   return (
-    <PolicyPage title={t("legal.refund.title")} breadcrumb={t("legal.refund.breadcrumb")} summary={t("legal.refund.summary")}>
+    <PolicyPage title={t("legal.refund.title")} summary={t("legal.refund.summary")}>
       {sections.map((section) => <PolicySection key={section.title} {...section} />)}
     </PolicyPage>
   );

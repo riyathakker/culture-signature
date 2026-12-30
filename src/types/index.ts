@@ -36,7 +36,14 @@ export interface Category {
   };
 }
 
-export interface Product {
+export interface ProductDetailFields {
+  material?: string | null;
+  size?: string | null;
+  weight?: string | null;
+  care?: string | null;
+}
+
+export interface Product extends ProductDetailFields {
   id: string;
   name: string;
   description: string | null;

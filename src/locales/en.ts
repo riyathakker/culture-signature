@@ -585,6 +585,7 @@ export const en = {
       signOutConfirm: "Are you sure you want to end your current session?",
       label: "Account",
       menuLabel: "Account menu",
+      myOrders: "My Orders",
       signIn: "Sign In",
     },
     wishlist: "Wishlist",
@@ -734,8 +735,10 @@ export const en = {
       title: "Common Inquiries",
       subtitle: "Your Questions Answered",
       breadcrumb: "FAQ",
-      ctaTitle: "Still have questions?",
-      ctaDescription: "Our team is happy to help with anything not covered here.",
+      pageTitle: "Frequently Asked Questions",
+      pageIntro: "Find quick answers about our jewellery, orders, delivery and exchanges.",
+      moreHelp: "Still have a question?",
+      viewAll: "View More Questions",
       questions: [
         {
           question: "What is the quality of your jewellery?",
@@ -756,6 +759,24 @@ export const en = {
         {
           question: "Is it safe to pay on your website?",
           answer: "Yes. Payments are handled by a secure payment gateway, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
+        }
+      ],
+      moreQuestions: [
+        {
+          question: "How long does delivery take?",
+          answer: "Orders in India arrive in 4-8 business days, including the time to finish and pack your piece. Custom pieces may take longer, and we will email you the expected date."
+        },
+        {
+          question: "Do you deliver outside India?",
+          answer: "We currently deliver within India only. If you are ordering from another country, message us on WhatsApp or through our Contact Us page and we will let you know what is possible."
+        },
+        {
+          question: "How do I report a damaged item?",
+          answer: "Within 48 hours of delivery, go to My Account, open your order, tap Report Damage next to the item and add clear photos. We review your report within 2-3 business days. If it is approved, we arrange pickup and dispatch the replacement within 2-3 days."
+        },
+        {
+          question: "Can I visit your boutique?",
+          answer: "Yes, you are welcome to visit us in Surat, Monday to Saturday, 11:00 AM to 6:00 PM. You can find our address and directions on the Contact Us page."
         }
       ]
     }
@@ -792,12 +813,18 @@ export const en = {
       off: "OFF",
       addToCart: "Add to Cart",
       unavailable: "Unavailable",
-      viewCollection: "View Collection",
+      viewCategory: "View {name}",
       details: {
         notFound: "Product not found.",
         relatedTitle: "Similar Ornaments",
         relatedSubtitle: "You May Also Like",
-        shippingNote: "Free shipping in India on orders of ₹2,000 or more.",
+        info: {
+          title: "Product Details",
+          material: "Material",
+          size: "Size",
+          weight: "Weight",
+          care: "Care",
+        },
         color: "Color",
         onlyLeft: "Only {count} left",
         soldOut: "Sold out",
@@ -972,50 +999,32 @@ export const en = {
     visionary: {
       header: "The Visionary",
       name: "Jalpa Thakkar",
-      quote: "Culture Signature was born from a desire to celebrate the unique essence of every woman while honoring the rich heritage of Indian artistry.",
-      story: "Founded in 2013, Culture Signature is more than a brand; it's a movement. We specialize in handcrafted jewellery and bags that serve as a testament to meticulous Indian craftsmanship."
-    },
-    cards: {
-      vision: {
-        title: "Our Vision",
-        description: "To globally delight our clients with uniquely crafted jewellery, anticipating and fulfilling their diverse needs and cultural preferences."
-      },
-      mission: {
-        title: "Our Mission",
-        description: "Empowering women, celebrating their uniqueness, and inspiring them to embrace their true selves while preserving Indian heritage."
-      },
-      legacy: {
-        title: "Our Legacy",
-        description: "Pursuing perfection in every handcrafted piece, ensuring that every Culture Signature creation is a masterpiece of its own."
-      }
-    },
-    pillars: {
-      subtitle: "Our Core Pillars",
-      title: "The Values We Live By",
-      list: [
-        { title: "Creative Designs", desc: "Unique and enchanting jewellery that captures the imagination." },
-        { title: "Unwavering Integrity", desc: "Upholding transparency and ethical practices in every transaction." },
-        { title: "Master Perfection", desc: "Pursuing excellence in every handcrafted detail." },
-        { title: "Eco Responsibility", desc: "Committed to sustainability and ethical sourcing of materials." },
-        { title: "Respectful Bonds", desc: "Fostering positive connections with our team and clients." },
-        { title: "Global Delight", desc: "Anticipating desires and fulfilling cultural preferences worldwide." }
+      story: [
+        "Founded in 2013 by Jalpa Thakkar, Culture Signature brings together the beauty of Indian tradition and the art of fine handcraft. Each piece of jewellery and every bag is made by hand in India, with great care given to every detail.",
+        "Our collections are inspired by antique and traditional Indian designs, from grand necklaces to statement earrings. They are created for women who value their heritage and wish to wear it with confidence, whether at a wedding, a festival or a special evening.",
+        "Over the years, our jewellery has been worn by well-known singers, actors and performers. We are equally honoured to be part of our customers' own celebrations, and we warmly welcome you to visit our boutique in Surat."
       ]
-    }
+    },
+    facts: [
+      { value: "2013", label: "The year we started" },
+      { value: "1 Lakh+", label: "Pieces sold" },
+      { value: "2.5 Lakh+", label: "Instagram followers" },
+      { value: "100%", label: "Handcrafted in India" }
+    ]
   },
   contact: {
     breadcrumb: "Contact Us",
+    title: "We Would Love to Hear From You",
+    intro: "Have a question about a piece, your order or a custom design? Message us on WhatsApp or send us a note, and our team will be glad to help.",
+    whatsapp: "WhatsApp Us",
     channels: {
-      header: "Inquiry Channels",
       call: "Call Us",
       email: "Email Us",
-      visit: "Visit Boutique",
+      visit: "Visit Our Boutique",
+      directions: "Get Directions",
       hours: "Boutique Hours",
       address: "Ground floor Sanskruti app,\nRam Chowk, Ghod Dod Road,\nSurat, Gujarat.",
-      boutiqueHours: "Mon - Sat: 11:00 AM - 8:00 PM",
-      sundayNote: "Sundays by appointment only"
-    },
-    social: {
-      header: "Social Presence"
+      boutiqueHours: "Mon - Sat: 11:00 AM - 6:00 PM"
     },
     form: {
       title: "Send a Message",
@@ -1023,9 +1032,10 @@ export const en = {
       subject: "Subject",
       message: "Message",
       placeholders: {
-        email: "john@example.com",
-        subject: "Inquiry about jewellery",
-        message: "How can we assist you today?"
+        name: "Enter your full name",
+        email: "Enter your email address",
+        subject: "What is your message about?",
+        message: "Write your message here"
       },
       submit: "Send Inquiry",
       sending: "Sending...",
@@ -1056,7 +1066,6 @@ export const en = {
         international: {
           title: "International Delivery",
           content: "Online orders outside India are not available yet. If you live abroad, contact us or message us on WhatsApp, and we will help you with your order.",
-          whatsapp: "WhatsApp Us",
           whatsappMessage: "Hi Culture Signature, I would like to ask about international delivery.",
         },
       },
@@ -1267,6 +1276,7 @@ export const en = {
     missingRequiredFields: "Missing required fields",
     couponCodeAlreadyExists: "Coupon code already exists",
     productNameMustBe50Characters: "Product name must be 50 characters or fewer",
+    productDetailsTooLong: "Material, size, weight and care must each be 255 characters or fewer",
     descriptionMustBe255CharactersOr: "Description must be 255 characters or fewer",
     cannotDeleteProductAssociatedWithOrders: "Cannot delete product associated with orders. Consider reducing stock to zero instead.",
     deleted: "Deleted",
@@ -1330,4 +1340,4 @@ export const en = {
 /** A single FAQ entry, derived from the translations so the shape stays in sync. */
 export type FaqItem = (typeof en)["home"]["faq"]["questions"][number];
 
-export type PillarItem = (typeof en)["about"]["pillars"]["list"][number];
+export type AboutFact = (typeof en)["about"]["facts"][number];

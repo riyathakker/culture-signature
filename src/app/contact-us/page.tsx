@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "@/context/TranslationContext";
@@ -16,7 +16,8 @@ import {
 } from "lucide-react";
 
 import { HomePageContainer } from "@/components/common/HomePageContainer";
-import { SectionHeader } from "@/components/common/SectionHeader";
+import { PageTitle } from "@/components/common/PageTitle";
+import { WhatsappIcon } from "@/components/common/SocialIcons";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -26,9 +27,13 @@ import {
   CONTACT_NAME_MAX_LENGTH,
   CONTACT_SUBJECT_MAX_LENGTH,
   EMAIL_RE,
-  socialLinks,
+  WHATSAPP_URL,
 } from "@/constants/constants";
 import { ApiError } from "@/lib/errors";
+import { cn } from "@/lib/utils";
+
+const LINK_CLASS = "transition-colors hover:text-primary";
+const INPUT_CLASS = "h-12 bg-background border-primary/15 focus-visible:ring-primary/20";
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -73,243 +78,146 @@ export default function ContactPage() {
     }
   };
 
-  const contactInfo = [
+  const channels = [
     {
       icon: Phone,
-      href: `tel:${CONTACT_PHONE}`,
       title: t("contact.channels.call"),
-      content: (
-        <a href={`tel:${CONTACT_PHONE}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
-          {CONTACT_PHONE_DISPLAY}
-        </a>
-      ),
+      content: <a href={`tel:${CONTACT_PHONE}`} className={LINK_CLASS}>{CONTACT_PHONE_DISPLAY}</a>,
     },
     {
       icon: Mail,
-      href: `mailto:${CONTACT_EMAIL}`,
       title: t("contact.channels.email"),
-      content: (
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted-foreground break-all hover:text-primary transition-colors">
-          {CONTACT_EMAIL}
-        </a>
-      ),
+      content: <a href={`mailto:${CONTACT_EMAIL}`} className={cn(LINK_CLASS, "break-words")}>{CONTACT_EMAIL}</a>,
     },
     {
       icon: MapPin,
-      href: CONTACT_MAP_URL,
       title: t("contact.channels.visit"),
       content: (
-        <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
-          {t("contact.channels.address")}
-        </p>
+        <>
+          <p className="whitespace-pre-line">{t("contact.channels.address")}</p>
+          <a
+            href={CONTACT_MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-block font-medium text-primary underline underline-offset-4"
+          >
+            {t("contact.channels.directions")}
+          </a>
+        </>
       ),
     },
     {
       icon: Clock,
       title: t("contact.channels.hours"),
-      content: (
-        <>
-          <p className="text-sm text-muted-foreground">
-            {t("contact.channels.boutiqueHours")}
-          </p>
-          <p className="text-xs text-primary/60 italic mt-1">
-            {t("contact.channels.sundayNote")}
-          </p>
-        </>
-      ),
+      content: <p>{t("contact.channels.boutiqueHours")}</p>,
     },
   ];
 
+  const fieldProps = (field: keyof typeof form) => ({
+    id: `contact-${field}`,
+    value: form[field],
+    onChange: handleChange(field),
+    "aria-invalid": !!errors[field],
+    "aria-describedby": errors[field] ? `contact-${field}-error` : undefined,
+  });
+
   return (
-    <HomePageContainer
-      label={[{ label: t("contact.breadcrumb") }]}
-    >
+    <HomePageContainer label={[{ label: t("contact.breadcrumb") }]}>
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+        <div>
+          <PageTitle>{t("contact.title")}</PageTitle>
+          <p className="text-base lg:text-lg leading-relaxed text-muted-foreground">{t("contact.intro")}</p>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants(), "mt-6 h-12 w-full gap-2 px-6 text-base sm:w-auto")}
+          >
+            <WhatsappIcon className="h-5 w-5" />
+            {t("contact.whatsapp")}
+          </a>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 xl:gap-24">
-
-        {/* Left Side */}
-        <div className="space-y-14">
-
-          <div>
-            <SectionHeader>{t("contact.channels.header")}</SectionHeader>
-
-            <div className="grid grid-cols-2 gap-6">
-              {contactInfo.map((item, index) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={index}
-                    className="group space-y-4"
-                  >
-                    {(() => {
-                      const iconBox = "flex items-center justify-center w-12 h-12 rounded-full bg-primary/5 border border-primary/10 transition-all duration-300 group-hover:bg-primary/10";
-                      return item.href ? (
-                        <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" aria-label={item.title} className={iconBox}>
-                          <Icon className="w-5 h-5 text-primary" />
-                        </a>
-                      ) : (
-                        <div className={iconBox}>
-                          <Icon className="w-5 h-5 text-primary" />
-                        </div>
-                      );
-                    })()}
-
-                    <div className="space-y-1">
-                      <h3 className="text-lg font-heading">
-                        {item.title}
-                      </h3>
-
-                      {item.content}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <SectionHeader>{t("contact.social.header")}</SectionHeader>
-
-            <div className="flex flex-wrap items-center gap-4">
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-
-                return (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex items-center justify-center w-11 h-11 rounded-full border border-border text-muted-foreground transition-all duration-300 hover:bg-primary/10 hover:border-primary hover:text-primary hover:-translate-y-1"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                );
-              })}
-            </div>
+          <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            {channels.map(({ icon: Icon, title, content }) => (
+              <div key={title} className="flex gap-4">
+                <Icon className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
+                <div className="min-w-0 text-base leading-relaxed text-muted-foreground">
+                  <h2 className="font-heading text-xl text-foreground">{title}</h2>
+                  {content}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Side - Form */}
-        <div className="rounded-xl border border-primary/10 bg-secondary/10 p-6 sm:p-10 md:p-14 shadow-sm">
+        <div className="rounded-2xl border border-primary/10 bg-card p-6 shadow-sm sm:p-10">
+          <h2 className="text-3xl font-heading">{t("contact.form.title")}</h2>
+          <p className="mt-2 text-base text-muted-foreground">{t("contact.form.subtitle")}</p>
 
-          <div className="mb-8">
-            <h2 className="text-3xl md:text-4xl font-heading">
-              {t("contact.form.title")}
-            </h2>
-
-            <p className="mt-3 text-sm italic text-muted-foreground">
-              {t("contact.form.subtitle")}
-            </p>
-          </div>
-
-          <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-
-            <div className="grid-split">
-
-              <div className="space-y-2">
-                <label htmlFor="contact-name" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                  {t("common.fullName")}
-                </label>
-
+          <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="contact-name" label={t("common.fullName")} error={errors.name}>
                 <Input
-                  id="contact-name"
-                  value={form.name}
+                  {...fieldProps("name")}
+                  autoComplete="name"
                   maxLength={CONTACT_NAME_MAX_LENGTH}
-                  onChange={handleChange("name")}
-                  placeholder={t("account.addresses.form.placeholders.fullName")}
-                  aria-invalid={!!errors.name}
-                  aria-describedby={errors.name ? "contact-name-error" : undefined}
-                  className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
+                  placeholder={t("contact.form.placeholders.name")}
+                  className={INPUT_CLASS}
                 />
-                {errors.name && (
-                  <p id="contact-name-error" className="text-xs text-destructive">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="contact-email" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                  {t("common.emailAddress")}
-                </label>
-
+              </Field>
+              <Field id="contact-email" label={t("common.emailAddress")} error={errors.email}>
                 <Input
-                  id="contact-email"
+                  {...fieldProps("email")}
                   type="email"
+                  autoComplete="email"
                   maxLength={254}
-                  value={form.email}
-                  onChange={handleChange("email")}
                   placeholder={t("contact.form.placeholders.email")}
-                  aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? "contact-email-error" : undefined}
-                  className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
+                  className={INPUT_CLASS}
                 />
-                {errors.email && (
-                  <p id="contact-email-error" className="text-xs text-destructive">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
+              </Field>
             </div>
-
-            <div className="space-y-2">
-              <label htmlFor="contact-subject" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                {t("contact.form.subject")}
-              </label>
-
+            <Field id="contact-subject" label={t("contact.form.subject")}>
               <Input
-                id="contact-subject"
-                value={form.subject}
+                {...fieldProps("subject")}
                 maxLength={CONTACT_SUBJECT_MAX_LENGTH}
-                onChange={handleChange("subject")}
                 placeholder={t("contact.form.placeholders.subject")}
-                className="h-12 bg-background border-primary/10 focus-visible:ring-primary/20"
+                className={INPUT_CLASS}
               />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="contact-message" className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-                {t("contact.form.message")}
-              </label>
-
-              <Textarea
-                id="contact-message"
-                value={form.message}
-                maxLength={CONTACT_MESSAGE_MAX_LENGTH}
-                onChange={handleChange("message")}
-                placeholder={t("contact.form.placeholders.message")}
-                aria-invalid={!!errors.message}
-                aria-describedby={errors.message ? "contact-message-error" : undefined}
-                className="min-h-[160px] resize-none bg-background border-primary/10 focus-visible:ring-primary/20"
-              />
-              <div className="flex items-start justify-between gap-4">
-                {errors.message ? (
-                  <p id="contact-message-error" className="text-xs text-destructive">
-                    {errors.message}
-                  </p>
-                ) : (
-                  <span />
-                )}
-                <p className="shrink-0 text-xs text-muted-foreground">
-                  {t("contact.form.charCount", { count: form.message.length, max: CONTACT_MESSAGE_MAX_LENGTH })}
-                </p>
-              </div>
-            </div>
-
-            <Button
-              type="submit"
-              disabled={submitting}
-              className="w-full h-14 uppercase tracking-[0.2em] text-xs font-medium"
+            </Field>
+            <Field
+              id="contact-message"
+              label={t("contact.form.message")}
+              error={errors.message}
+              hint={t("contact.form.charCount", { count: form.message.length, max: CONTACT_MESSAGE_MAX_LENGTH })}
             >
+              <Textarea
+                {...fieldProps("message")}
+                maxLength={CONTACT_MESSAGE_MAX_LENGTH}
+                placeholder={t("contact.form.placeholders.message")}
+                className="min-h-[150px] resize-none bg-background border-primary/15 focus-visible:ring-primary/20"
+              />
+            </Field>
+            <Button type="submit" disabled={submitting} className="h-12 w-full text-base">
               {submitting ? t("contact.form.sending") : t("contact.form.submit")}
             </Button>
           </form>
         </div>
       </div>
     </HomePageContainer>
+  );
+}
+
+function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="text-sm font-medium">{label}</label>
+      {children}
+      {(error || hint) && (
+        <div className="flex items-start justify-between gap-4 text-xs">
+          <p id={`${id}-error`} className="text-destructive">{error}</p>
+          {hint && <p className="shrink-0 text-muted-foreground">{hint}</p>}
+        </div>
+      )}
+    </div>
   );
 }

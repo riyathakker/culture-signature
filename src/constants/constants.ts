@@ -16,6 +16,8 @@ export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
 export const WHATSAPP_BUSINESS_NUMBER = "917878904555";
 
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=Hi%20Culture%20Signature%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.`;
+
 export const INSTAGRAM_URL = "https://www.instagram.com/culture_signature_jalpathakkar/";
 
 export const socialLinks = [
@@ -26,7 +28,7 @@ export const socialLinks = [
   },
   {
     icon: WhatsappIcon,
-    href: `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=Hi%20Culture%20Signature%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.`,
+    href: WHATSAPP_URL,
     label: translate("social.whatsapp"),
   },
   {
@@ -129,6 +131,9 @@ export const DEFAULT_PRICE_MAX = 100000;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const PRODUCT_DETAIL_FIELDS = ["material", "size", "weight", "care"] as const;
+export const PRODUCT_DETAIL_MAX_LENGTH = 255;
+
 export const CONTACT_NAME_MAX_LENGTH = 100;
 export const CONTACT_SUBJECT_MAX_LENGTH = 150;
 export const CONTACT_MESSAGE_MAX_LENGTH = 1000;
@@ -224,6 +229,7 @@ export const AMOUNT_TOLERANCE = 1;
 export const OFFLINE_TOAST_ID = "offline";
 
 export const WAITLIST_LAUNCH_ENDPOINT = "/api/admin/notify/launch";
+
 
 export const LOCATION_SELECT_CLASS =
   "h-10 w-full rounded-md border border-muted-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 appearance-none";

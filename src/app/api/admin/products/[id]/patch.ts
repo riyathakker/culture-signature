@@ -2,6 +2,7 @@ import { NextResponse, after, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { invalidateCatalog } from "@/lib/catalog";
+import { parseProductDetails } from "@/lib/productDetails";
 import { notifyBackInStock } from "@/lib/stockNotify";
 
 import { translate } from "@/lib/translate";
@@ -24,6 +25,11 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       return NextResponse.json({ error: translate("api.descriptionMustBe255CharactersOr") }, { status: 400 });
     }
 
+    const details = parseProductDetails(body);
+    if (!details) {
+      return NextResponse.json({ error: translate("api.productDetailsTooLong") }, { status: 400 });
+    }
+
     // Needed to detect an out-of-stock → in-stock transition (for "notify me" emails).
     const previous = stock !== undefined
       ? await prisma.product.findUnique({ where: { id }, select: { stock: true } })
@@ -42,6 +48,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
         isFeatured,
         ...(isLimitedDrop !== undefined && { isLimitedDrop }),
         ...(colors !== undefined && { colors }),
+        ...details,
       },
       include: {
         category: true,

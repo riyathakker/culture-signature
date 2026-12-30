@@ -72,6 +72,10 @@ model Product {
   name               String
   isLimitedDrop      Boolean             @default(false)
   colors             Json?
+  material           String?
+  size               String?
+  weight             String?
+  care               String?
   cart               CartItem[]
   orderItems         OrderItem[]
   category           Category            @relation(fields: [categoryId], references: [id])

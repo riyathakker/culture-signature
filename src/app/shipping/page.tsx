@@ -21,7 +21,7 @@ export default function ShippingPage() {
         <p className="text-base leading-relaxed text-muted-foreground">{t("legal.shipping.sections.international.content")}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "h-10 px-5")}>
-            {t("legal.shipping.sections.international.whatsapp")}
+            {t("contact.whatsapp")}
           </a>
           <Link href={ROUTES.CONTACT_US} className={cn(buttonVariants({ variant: "outline" }), "h-10 px-5")}>
             {t("contact.breadcrumb")}

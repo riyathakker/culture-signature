@@ -29,7 +29,7 @@ export function SectionTitle({
       {...props}
     >
       {subtitle && (
-        <span className="text-luxury text-xs!">{subtitle}</span>
+        <span className="text-luxury">{subtitle}</span>
       )}
       <h2
         className="font-heading tracking-tight text-foreground whitespace-nowrap text-lg md:text-xl lg:text-2xl"
