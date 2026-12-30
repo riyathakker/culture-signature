@@ -1,160 +1,3 @@
-export type PrivacyBlock = { text: string } | { items: string[] };
-
-export type PrivacySubsection = { title: string; blocks: PrivacyBlock[] };
-
-export type PrivacySection = {
-  title: string;
-  blocks: PrivacyBlock[];
-  subsections?: PrivacySubsection[];
-  contact?: { company: string; website: string; email: string; phone: string; address: string };
-};
-
-const PRIVACY_SECTIONS: PrivacySection[] = [
-  {
-    title: "1. Information We Collect",
-    blocks: [
-      { text: "Depending on how you interact with our website, we may collect the following information:" }
-    ],
-    subsections: [
-      {
-        title: "Personal Information",
-        blocks: [
-          { text: "When you create an account, place an order, contact us, we may collect:" },
-          { items: ["Full name", "Email address", "Mobile/phone number", "Billing address", "Shipping address", "Account login information", "Order and purchase history", "Information provided when contacting our customer support"] }
-        ]
-      },
-      {
-        title: "Payment Information",
-        blocks: [
-          { text: "Payments made through our website may be processed by third-party payment service providers." },
-          { text: "Culture Signature does not directly store your complete debit card, credit card, UPI, CVV, PIN, or banking credentials on its servers. Payment information is handled by the razorpay payment gateway in accordance with its own privacy and security practices." }
-        ]
-      },
-      {
-        title: "Automatically Collected Information",
-        blocks: [
-          { text: "When you browse our website, certain technical information may be automatically collected, such as:" },
-          { items: ["IP address", "Browser type and version", "Device type", "Operating system", "Pages visited", "Time spent on our website", "Referring website or source", "Basic website usage and interaction information"] },
-          { text: "This information may be used to improve website performance, security, and user experience." }
-        ]
-      }
-    ]
-  },
-  {
-    title: "2. How We Use Your Information",
-    blocks: [
-      { text: "We may use the information we collect to:" },
-      { items: ["Process and fulfil your orders", "Deliver products to your provided address", "Process payments and refunds", "Create and manage customer accounts", "Send order confirmations and shipping updates", "Provide customer support", "Respond to enquiries and requests", "Improve our website, products, and services", "Understand customer preferences and website usage", "Prevent fraud, misuse, and unauthorized activities", "Maintain website security", "Comply with applicable legal and regulatory requirements", "Send promotional communications where permitted and where you have provided the necessary consent"] },
-      { text: "We do not use your personal information for purposes unrelated to the services provided by Culture Signature unless permitted or required by applicable law." }
-    ]
-  },
-  {
-    title: "3. Marketing Communications",
-    blocks: [
-      { text: "If you choose to subscribe to our promotional communications, we may send you information about:" },
-      { items: ["New collections", "New arrivals", "Special offers", "Discounts", "Limited-edition launches", "Exhibitions and events", "Brand updates"] },
-      { text: "You may unsubscribe from promotional emails at any time by using the unsubscribe option provided in the communication or by contacting us." },
-      { text: "Transactional communications, such as order confirmations, payment confirmations, shipping updates, and important account-related notifications, may still be sent when necessary to complete or manage your order." }
-    ]
-  },
-  {
-    title: "4. Cookies and Similar Technologies",
-    blocks: [
-      { text: "Our website may use cookies and similar technologies to provide essential website functionality and improve your browsing experience." },
-      { text: "Cookies may help us:" },
-      { items: ["Keep products in your shopping cart", "Maintain login sessions", "Remember preferences", "Understand website usage", "Improve website performance", "Measure the effectiveness of marketing campaigns"] },
-      { text: "You may be able to control or disable cookies through your browser settings. However, disabling certain cookies may affect some website functionality." }
-    ]
-  },
-  {
-    title: "5. Sharing of Information",
-    blocks: [
-      { text: "We may share necessary information with trusted third-party service providers who help us operate our business, including:" },
-      { items: ["Payment gateway providers", "Shipping and logistics partners", "Website hosting and infrastructure providers", "Email and communication service providers", "Analytics and website performance providers", "Customer support or technology service providers"] },
-      { text: "These parties receive only the information reasonably necessary to provide their respective services." },
-      { text: "We may also disclose information where required by applicable law, legal process, governmental authority, or where necessary to protect our legal rights, customers, website, or business." },
-      { text: "We do not sell or rent your personal information to third parties." }
-    ]
-  },
-  {
-    title: "6. Payment Processing",
-    blocks: [
-      { text: "Payments on Culture Signature may be processed through third-party payment gateways." },
-      { text: "When you make a payment, you may be redirected to or interact with the payment gateway's systems. Your payment information may therefore be subject to the payment provider's privacy policy and security practices." },
-      { text: "Culture Signature does not request or store your UPI PIN, ATM PIN, CVV, or online banking password." }
-    ]
-  },
-  {
-    title: "7. Shipping and Delivery",
-    blocks: [
-      { text: "To fulfil your order, we may share necessary delivery information, including your name, phone number, and delivery address, with our logistics and shipping partners." },
-      { text: "This information is used solely for purposes such as shipment processing, delivery, tracking, and resolving delivery-related issues." }
-    ]
-  },
-  {
-    title: "8. Third-Party Services and Links",
-    blocks: [
-      { text: "Our website may use or integrate with third-party services such as payment gateways, shipping providers, analytics services, social media platforms, authentication providers, or other technology services." },
-      { text: "Our website may also contain links to third-party websites or social media pages." },
-      { text: "Culture Signature is not responsible for the privacy practices, content, or security of third-party websites. We recommend reviewing their respective privacy policies before providing personal information." }
-    ]
-  },
-  {
-    title: "9. Google, Apple, or Social Login",
-    blocks: [
-      { text: "If you choose to create or access your Culture Signature account using a third-party authentication provider such as Google or Apple, we may receive information made available to us by that provider, such as your name, email address, and profile information permitted through the authentication process." },
-      { text: "We use this information to create and manage your account and provide the requested services." }
-    ]
-  },
-  {
-    title: "10. Data Security",
-    blocks: [
-      { text: "We take reasonable technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, misuse, or destruction." },
-      { text: "However, no method of transmission over the internet or method of electronic storage is completely secure. Therefore, while we take reasonable steps to protect your information, we cannot guarantee absolute security." }
-    ]
-  },
-  {
-    title: "11. Data Retention",
-    blocks: [
-      { text: "We retain personal information only for as long as reasonably necessary to:" },
-      { items: ["Provide our services", "Complete and maintain transaction records", "Provide customer support", "Comply with legal, tax, accounting, and regulatory requirements", "Resolve disputes", "Prevent fraud or misuse", "Enforce our agreements and policies"] },
-      { text: "When information is no longer reasonably required, it may be deleted, anonymized, or securely disposed of, subject to applicable legal requirements." }
-    ]
-  },
-  {
-    title: "12. Your Rights and Choices",
-    blocks: [
-      { text: "Depending on applicable law, you may have rights regarding your personal information, including the ability to:" },
-      { items: ["Request information about the personal data we process", "Request correction of inaccurate or incomplete information", "Request deletion of personal information where legally applicable", "Withdraw consent where processing is based on consent", "Opt out of promotional communications", "Raise concerns regarding the processing of your personal information"] },
-      { text: "Requests relating to your personal information may be submitted using the contact details provided below." },
-      { text: "We may need to verify your identity before processing certain requests in order to protect your account and personal information." }
-    ]
-  },
-  {
-    title: "13. Children's Privacy",
-    blocks: [
-      { text: "Our website is intended for general consumers and is not specifically directed toward children." },
-      { text: "We do not knowingly collect personal information from children where such collection is prohibited by applicable law." },
-      { text: "If you believe that a child has provided personal information to us improperly, please contact us so that we can take appropriate action." }
-    ]
-  },
-  {
-    title: "14. International Customers",
-    blocks: [
-      { text: "Culture Signature may receive orders from customers located outside India." },
-      { text: "Where personal information is transferred, stored, or processed outside your country, we will take reasonable steps to handle such information in accordance with applicable laws and our contractual or operational requirements." }
-    ]
-  },
-  {
-    title: "15. Changes to This Privacy Policy",
-    blocks: [
-      { text: "We may update this Privacy Policy from time to time to reflect changes in our services, technology, business practices, or applicable legal requirements." },
-      { text: "The updated Privacy Policy will be published on this page with a revised “Last Updated” date." },
-      { text: "We encourage you to periodically review this page for the latest information about our privacy practices." }
-    ]
-  }
-];
-
 export const en = {
   footer: {
     sections: {
@@ -904,7 +747,7 @@ export const en = {
         },
         {
           question: "What is your return and exchange policy?",
-          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product at no extra cost. Custom-designed and personalized pieces aren't eligible for exchange."
+          answer: "All sales are final, so we don't offer returns or refunds. If your order arrives damaged, defective or with an item missing, report it within 48 hours of delivery with photos or a video, and we'll exchange it for the same product. Custom-designed and personalized pieces aren't eligible for exchange."
         },
         {
           question: "How can I track my order?",
@@ -1199,54 +1042,126 @@ export const en = {
   legal: {
     shipping: {
       title: "Shipping Policy",
-      subtitle: "Delivering excellence to your doorstep with the utmost care and security.",
+      summary: "We currently deliver within India only. Every order is carefully packed and sent by premium express courier.",
       sections: {
-        processing: { title: "1. Delivery Times", content: "Please allow 4-8 business days for delivery. As our pieces are often finished to order, this includes processing and transit. Custom masterpieces may require extended timeframes, which will be communicated through email." },
-        methods: { title: "2. Shipping Methods & Rates", table: { region: "Region", courier: "Courier", rate: "Rate", domestic: "India (Domestic)", domesticCourier: "Premium Express", domesticRate: "₹100 · Free on orders ₹2,000+", international: "International", internationalCourier: "DHL/FedEx Priority" } },
-        signature: { title: "3. Signature Requirement", content: "To ensure the security of your high-value purchase, all Culture Signature shipments require an adult signature upon delivery. We do not ship to P.O. boxes." },
-        customs: { title: "4. International Customs", content: "For international orders, the recipient is responsible for any local customs duties or import taxes. These are not included in the shipping rate and will be collected by the courier at the time of delivery." }
-      }
+        domestic: {
+          title: "Delivery in India",
+          items: [
+            "Orders arrive in 4-8 business days, including time to finish and pack your piece.",
+            "Custom pieces may take longer. We will email you the expected date.",
+            "Shipping is ₹100, and free on orders of ₹2,000 or more.",
+            "An adult must sign for the delivery. We do not ship to P.O. boxes.",
+          ],
+        },
+        international: {
+          title: "International Delivery",
+          content: "Online orders outside India are not available yet. If you live abroad, contact us or message us on WhatsApp, and we will help you with your order.",
+          whatsapp: "WhatsApp Us",
+          whatsappMessage: "Hi Culture Signature, I would like to ask about international delivery.",
+        },
+      },
     },
     refund: {
       breadcrumb: "Return & Refund Policy",
       title: "Return & Refund",
-      subtitle: "Every piece is inspected before it leaves us - here's what happens if something isn't right.",
-      sections: {
-        commitment: { title: "1. Our Policy", content: "At Culture Signature, all sales are final. We do not offer returns, refunds, or exchanges for change of mind, sizing preferences, or general dissatisfaction. Each piece is quality-checked before dispatch. The only exception is outlined below." },
-        eligibility: { title: "2. Eligibility for Exchange", intro: "An exchange is offered only if your order arrives damaged, defective, or with an item missing - due to an error on our part. To qualify:", items: ["You must report the issue within 48 hours of delivery, along with photos or a video of the item received.", "The item must be unused, unworn, and in its original packaging with all tags intact.", "The issue must be a manufacturing or dispatch error on our part, not damage occurring after delivery."] },
-        nonReturnable: { title: "3. What We Offer", content: "If your claim is approved, we will exchange the item for the same product in the same design. We do not offer refunds, store credit, or exchanges for a different product. Custom-designed pieces and personalized engravings are not eligible for exchange under any circumstance." },
-        process: { title: "4. Exchange Process", intro: "Once you report an issue with supporting evidence:", items: ["Our team will review the claim within 2-3 business days.", "If approved, we will arrange pickup of the item and dispatch its replacement at no extra cost.", "If the claim is not approved - for example, damage after delivery, normal wear, or a change of mind - the order will not be eligible for exchange."] },
-      }
+      summary: "Each piece is quality-checked before dispatch, and all sales are final. We don't offer returns, refunds or exchanges for a change of mind or sizing. If your order arrives damaged, defective or with an item missing, we will exchange it.",
+      sections: [
+        {
+          title: "When You Can Exchange",
+          items: [
+            "Report the issue within 48 hours of delivery, with clear photos or a video of the item you received.",
+            "The item must be unused and unworn, in its original packaging with all tags intact.",
+            "The issue must be a manufacturing or dispatch error, not damage or wear after delivery.",
+            "Custom-designed and personalized pieces are not eligible for exchange.",
+          ],
+        },
+        {
+          title: "How the Exchange Works",
+          items: [
+            "Go to My Account, open your order and tap Report Damage next to the item.",
+            "Our team reviews your report within 2-3 business days.",
+            "If it is approved, we arrange pickup and dispatch the replacement within 2-3 days.",
+            "The replacement is the same product in the same design. We don't offer store credit or a different product.",
+          ],
+        },
+      ],
     },
     privacy: {
       title: "Privacy Policy",
-      subtitle: "Your trust is our most precious masterpiece. Learn how we protect your information.",
-      lastUpdated: "Last Updated: 14 September 2026",
-      intro: [
-        "Welcome to Culture Signature. We value your trust and are committed to protecting your personal information and providing you with a safe and secure shopping experience.",
-        "This Privacy Policy explains how Culture Signature (“we”, “us”, “our”) collects, uses, stores, and protects your information when you visit or use our website, purchase our products, create an account, contact us, or otherwise interact with our services.",
-        "By using our website, you acknowledge that you have read and understood this Privacy Policy."
+      summary: "This policy explains what information Culture Signature collects when you use our website, and how we use and protect it.",
+      lastUpdated: "Last Updated: 30 December 2026",
+      sections: [
+        {
+          title: "What We Collect",
+          items: [
+            "Your name, email, phone number, delivery address and order history.",
+            "Messages, reviews and damage photos you send us. Damage photos are deleted once your report is resolved.",
+            "Your name, email and basic profile details, if you sign in with Google.",
+            "Your device details and how you use our website, through cookies, Google Analytics and Microsoft Clarity.",
+          ],
+        },
+        {
+          title: "How We Use It",
+          items: [
+            "To deliver your orders, manage your account, help you, and send order updates or alerts you asked for.",
+            "To improve our website and prevent fraud.",
+            "We share only what is needed with our payment, delivery, hosting, email and analytics partners, or when the law requires it.",
+            "We never sell or rent your information.",
+          ],
+        },
+        {
+          title: "Payments and Security",
+          items: [
+            "Payments are handled securely by Razorpay. We do not store your card, UPI or bank details.",
+            "We take reasonable steps to protect your information, but no online system is completely secure.",
+            "We keep your information only as long as needed for orders, support and legal records.",
+          ],
+        },
+        {
+          title: "Your Choices",
+          items: [
+            "You can ask to see, correct or delete your information through our Contact Us page.",
+            "You can turn off cookies in your browser, but you may not be able to sign in.",
+            "If we update this policy, the new version and date will appear on this page.",
+          ],
+        },
       ],
-      sections: PRIVACY_SECTIONS,
-      contactLabels: {
-        website: "Website:",
-        email: "Email:",
-        phone: "Phone:",
-        address: "Address:",
-      },
     },
     terms: {
       breadcrumb: "Terms of Service",
       title: "Terms & Conditions",
-      subtitle: "Defining the standards of our relationship and your journey with Culture Signature.",
-      sections: {
-        agreement: { title: "1. Agreement to Terms", content: "By accessing or using the Culture Signature website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our boutique services." },
-        intellectualProperty: { title: "2. Our Products & Intellectual Property", content: "All designs, masterpieces, images, and content displayed on this platform are the exclusive intellectual property of Culture Signature.", note: "Any unauthorized reproduction, modification, or distribution of our designs or content is strictly prohibited and protected by international copyright laws." },
-        accounts: { title: "3. User Accounts", content: "Members of the \"Inner Circle\" are responsible for maintaining the confidentiality of their account credentials. You agree to notify us immediately of any unauthorized use of your account." },
-        pricing: { title: "4. Pricing & Availability", content: "While we strive for absolute accuracy, pricing or availability errors may occur. We reserve the right to correct any errors and cancel orders if necessary.", note: "Prices are subject to change based on the fluctuating market value of precious metals and gemstones." },
-        liability: { title: "5. Limitation of Liability", content: "Culture Signature shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website. Our liability is limited to the purchase price of the item in question." },
-      }
-    }
+      summary: "By accessing or using the Culture Signature website, you agree to these Terms and Conditions. If you do not agree with any part of them, please do not use our website or services.",
+      sections: [
+        {
+          title: "Designs and Content",
+          items: [
+            "All designs, images and content on this website belong exclusively to Culture Signature.",
+            "Copying, changing or distributing them without permission is strictly prohibited and protected by international copyright laws.",
+          ],
+        },
+        {
+          title: "Your Account",
+          items: [
+            "You are responsible for keeping your login details confidential.",
+            "Tell us immediately if you notice any unauthorized use of your account.",
+          ],
+        },
+        {
+          title: "Pricing and Availability",
+          items: [
+            "Prices may change with the market value of precious metals and gemstones.",
+            "Pricing or availability errors may occur. We may correct them and cancel affected orders if necessary.",
+          ],
+        },
+        {
+          title: "Limitation of Liability",
+          items: [
+            "We are not liable for indirect, incidental or consequential damages arising from the use of our products or website.",
+            "Our liability is limited to the purchase price of the item in question.",
+          ],
+        },
+      ],
+    },
   },
   errors: {
     network: "Can't reach the server. Check your internet connection and try again.",

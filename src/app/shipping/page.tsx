@@ -1,74 +1,33 @@
 "use client";
 
-import { Container } from "@/components/layout/Container";
-import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import Link from "next/link";
+import { PolicyPage, PolicySection } from "@/components/common/PolicyPage";
+import { buttonVariants } from "@/components/ui/button";
+import { WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
+import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
-import { TitleAndDescription } from "@/components/common/HomePageContainer";
+import { cn } from "@/lib/utils";
 
 export default function ShippingPage() {
   const { t } = useTranslation();
+  const items = t("legal.shipping.sections.domestic.items") as unknown as string[];
+  const whatsappHref = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(t("legal.shipping.sections.international.whatsappMessage"))}`;
 
   return (
-    <div className="bg-background min-h-screen pb-6 md:pb-8">
-      <Container className="pt-4 pb-4 mb-4">
-        <Breadcrumbs items={[{ label: t("footer.sections.legal.title") }, { label: t("legal.shipping.title") }]} />
-        <TitleAndDescription heading={t("legal.shipping.title")} description={t("legal.shipping.subtitle")} />
-      </Container>
-
-      <Container>
-        <div className="max-w-4xl mx-6">
-
-          <div className="space-y-12 prose prose-luxury max-w-none">
-            <section>
-              <h2 className="text-2xl font-heading mb-4 text-primary">{t("legal.shipping.sections.processing.title")}</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {t("legal.shipping.sections.processing.content")}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-heading mb-4 text-primary">{t("legal.shipping.sections.methods.title")}</h2>
-              <div className="border border-border overflow-hidden rounded-sm">
-                <table className="w-full text-sm">
-                  <thead className="bg-secondary/30">
-                    <tr>
-                      <th className="px-6 py-4 text-left font-heading">{t("legal.shipping.sections.methods.table.region")}</th>
-                      <th className="px-6 py-4 text-left font-heading">{t("legal.shipping.sections.methods.table.courier")}</th>
-                      <th className="px-6 py-4 text-right font-heading">{t("legal.shipping.sections.methods.table.rate")}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    <tr>
-                      <td className="px-6 py-4">{t("legal.shipping.sections.methods.table.domestic")}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{t("legal.shipping.sections.methods.table.domesticCourier")}</td>
-                      <td className="px-6 py-4 text-right">{t("legal.shipping.sections.methods.table.domesticRate")}</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4">{t("legal.shipping.sections.methods.table.international")}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{t("legal.shipping.sections.methods.table.internationalCourier")}</td>
-                      <td className="px-6 py-4 text-right">₹3,500 / $45</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-heading mb-4 text-primary">{t("legal.shipping.sections.signature.title")}</h2>
-              <p className="text-muted-foreground leading-relaxed font-serif italic">
-                {t("legal.shipping.sections.signature.content")}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-heading mb-4 text-primary">{t("legal.shipping.sections.customs.title")}</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {t("legal.shipping.sections.customs.content")}
-              </p>
-            </section>
-          </div>
+    <PolicyPage title={t("legal.shipping.title")} summary={t("legal.shipping.summary")}>
+      <PolicySection title={t("legal.shipping.sections.domestic.title")} items={items} />
+      <section>
+        <h2 className="text-2xl font-heading mb-4 text-primary">{t("legal.shipping.sections.international.title")}</h2>
+        <p className="text-base leading-relaxed text-muted-foreground">{t("legal.shipping.sections.international.content")}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "h-10 px-5")}>
+            {t("legal.shipping.sections.international.whatsapp")}
+          </a>
+          <Link href={ROUTES.CONTACT_US} className={cn(buttonVariants({ variant: "outline" }), "h-10 px-5")}>
+            {t("contact.breadcrumb")}
+          </Link>
         </div>
-      </Container>
-    </div>
+      </section>
+    </PolicyPage>
   );
 }

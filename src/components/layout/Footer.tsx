@@ -84,7 +84,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-12 lg:gap-16">
             {footerLinks.map((section) => (
               <div key={section.title} className="min-w-0">
-                <h4 className="text-[11px] uppercase tracking-[0.2em] font-bold text-primary-foreground/60 mb-6">
+                <h4 className="text-xl font-heading text-primary-foreground mb-4">
                   {section.title}
                 </h4>
 
