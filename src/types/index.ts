@@ -2,7 +2,7 @@ type Role = "ADMIN" | "USER";
 
 export type FilterIndexItem = { categoryId: string; price: number; discount: number; stock: number };
 
-type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+export type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 
 type CategoryStatus = "ACTIVE" | "ARCHIVED";
 
@@ -114,12 +114,15 @@ export interface Order {
   status: OrderStatus;
   shippedAt?: string | Date | null;
   deliveredAt?: string | Date | null;
+  notReceivedAt?: string | Date | null;
   createdAt: string | Date;
   updatedAt: string | Date;
   isDeleted: boolean;
   user?: User | null;
   items?: OrderItem[];
 }
+
+export type DeliveryAnswer = Pick<Order, "status" | "deliveredAt" | "notReceivedAt">;
 
 export type DamageReportStatus = "OPEN" | "APPROVED" | "REJECTED";
 

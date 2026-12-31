@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { sendOrderStatusUpdate } from "@/lib/email";
+import { sendDeliveredEmail } from "@/lib/invoice";
 import { invalidateCatalog } from "@/lib/catalog";
 import { reduceStock } from "@/lib/paidOrder";
 
@@ -63,6 +64,8 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       const updateData: any = { status };
       if (status === "SHIPPED") {
         updateData.shippedAt = new Date();
+        updateData.deliveryCheckSentAt = null;
+        updateData.notReceivedAt = null;
       } else if (status === "DELIVERED" && existing.status !== "DELIVERED") {
         updateData.deliveredAt = new Date();
       }
@@ -74,7 +77,9 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       });
     }
 
-    await sendOrderStatusUpdate(order, order.user?.email);
+    // The review email also says the parcel was delivered, so only one email goes out.
+    const notify = status === "DELIVERED" ? sendDeliveredEmail : sendOrderStatusUpdate;
+    await notify(order, order.user?.email);
 
     return NextResponse.json(order);
   } catch (error) {

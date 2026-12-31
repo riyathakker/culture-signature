@@ -22,6 +22,7 @@ interface OrderState {
   myOrdersLoading: boolean;
   lastFetchedMyOrders: number | null;
   fetchMyOrders: (force?: boolean) => Promise<void>;
+  answerParcel: (orderId: string, received: boolean, token?: string) => Promise<boolean>;
 }
 
 let myOrdersPromise: Promise<void> | null = null;
@@ -115,5 +116,16 @@ export const useOrderStore = create<OrderState>((set, get) => ({
     })();
 
     return myOrdersPromise;
+  },
+
+  answerParcel: async (orderId, received, token) => {
+    try {
+      const answer = await OrderService.answerParcel(orderId, received, token);
+      set((state) => ({ myOrders: state.myOrders.map((o) => (o.id === orderId ? { ...o, ...answer } : o)) }));
+      return true;
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : translate("parcel.saveFailed"));
+      return false;
+    }
   },
 }));

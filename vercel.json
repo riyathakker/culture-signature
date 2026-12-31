@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/update-discounts",
       "schedule": "30 20 * * *"
+    },
+    {
+      "path": "/api/cron/delivery-checks",
+      "schedule": "30 4 * * *"
     }
   ]
 }

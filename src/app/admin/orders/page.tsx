@@ -144,6 +144,7 @@ export default function AdminOrders() {
             {order.status}
           </Badge>
           {needsRefundCheck(order) && <p className="mt-1 text-xs text-destructive">{t("admin.orders.paidCheckRefund")}</p>}
+          {order.status === "SHIPPED" && order.notReceivedAt && <p className="mt-1 text-xs text-destructive">{t("admin.orders.notReceived")}</p>}
         </>
       ),
     },
@@ -278,6 +279,7 @@ export default function AdminOrders() {
                     {order.status}
                   </Badge>
                   {needsRefundCheck(order) && <span className="text-xs text-destructive">{t("admin.orders.paidCheckRefund")}</span>}
+                  {order.status === "SHIPPED" && order.notReceivedAt && <span className="text-xs text-destructive">{t("admin.orders.notReceived")}</span>}
                   <DropdownMenu>
                     <DropdownMenuTrigger>
                       <Button variant="ghost" size="icon" className="h-8 w-8">

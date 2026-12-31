@@ -6,7 +6,9 @@ import { useSession } from "next-auth/react";
 import { OrderDetailSkeleton } from "@/components/account/AccountSkeletons";
 import { useSettled } from "@/hooks/useSettled";
 import { useOrderStore } from "@/store/orderStore";
-import { ArrowLeft, MapPin, Calendar, Hash, Star } from "lucide-react";
+import { ArrowLeft, Download, MapPin, Calendar, Hash, Star } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
@@ -16,6 +18,7 @@ import { DamageStatusBadge } from "@/components/common/DamageStatusBadge";
 import { getDamageDeadline, isDamageWindowOpen } from "@/lib/damageWindow";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { ReviewModal } from "@/components/account/ReviewModal";
+import { ParcelAnswer } from "@/components/account/ParcelAnswer";
 import { OrderTracker } from "@/components/account/OrderTracker";
 import { useTranslation } from "@/context/TranslationContext";
 
@@ -102,6 +105,19 @@ export default function OrderDetailPage() {
       <div className="border border-border/40 rounded-sm px-4 py-2 bg-secondary/10">
         <OrderTracker status={order.status} createdAt={order.createdAt} deliveredAt={order.deliveredAt} />
       </div>
+
+      {order.status === "SHIPPED" && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3">
+          <p className="text-sm">{order.notReceivedAt ? t("parcel.waiting.short") : t("parcel.title")}</p>
+          <ParcelAnswer orderId={order.id} notReceived={!!order.notReceivedAt} />
+        </div>
+      )}
+
+      {isDelivered && (
+        <a href={`/api/orders/${order.id}/invoice`} download className={cn(buttonVariants({ variant: "outline" }), "my-3 h-11 gap-2 px-5 max-sm:w-full")}>
+          <Download className="w-4 h-4" /> {t("invoice.download")}
+        </a>
+      )}
 
       {/* Meta info */}
       <div className="grid grid-cols-2 gap-4">

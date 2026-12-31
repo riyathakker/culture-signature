@@ -1,5 +1,5 @@
 import { formatInr, escapeHtml } from "@/utils/helper";
-import { ADMIN_EMAIL, EMAIL_FROM, INSTAGRAM_URL, SERVICE_TIMEOUT_MS, SITE_URL, SUPPORT_EMAIL } from "@/constants/constants";
+import { ADMIN_EMAIL, DAMAGE_REPORT_WINDOW_HOURS, EMAIL_FROM, EMAIL_FROM_CONTACT, INSTAGRAM_URL, SERVICE_TIMEOUT_MS, SITE_URL, SUPPORT_EMAIL } from "@/constants/constants";
 import { withTimeout } from "@/lib/circuitBreaker";
 import { Resend } from "resend";
 
@@ -7,21 +7,27 @@ const apiKey = process.env.RESEND_API_KEY;
 
 const resend = apiKey ? new Resend(apiKey) : null;
 
+type Attachment = { filename: string; content: Buffer };
+
 type SendArgs = {
   to: string | string[];
   subject: string;
   html: string;
+  from?: string;
+  attachments?: Attachment[];
 };
 
 // Returns true only if the email was actually accepted by the provider.
-async function send({ to, subject, html }: SendArgs): Promise<boolean> {
+async function send({ to, subject, html, from = EMAIL_FROM, attachments }: SendArgs): Promise<boolean> {
   if (!resend) {
     console.warn(`[email] RESEND_API_KEY not set - skipping email "${subject}"`);
     return false;
   }
+  // Customer replies go to the shop inbox, not to no-reply.
+  const replyTo = to === ADMIN_EMAIL ? undefined : SUPPORT_EMAIL;
   try {
     const { error } = await withTimeout(
-      resend.emails.send({ from: EMAIL_FROM, to, subject, html }), SERVICE_TIMEOUT_MS, "Email"
+      resend.emails.send({ from, to, subject, html, replyTo, attachments }), SERVICE_TIMEOUT_MS, "Email"
     );
     if (error) {
       console.error(`[email] send failed "${subject}":`, JSON.stringify(error));
@@ -175,6 +181,8 @@ function itemRows(items: OrderItemLike[] = []) {
     .join("");
 }
 
+const itemsPanel = (o: OrderLike) => panel(`<table role="presentation" style="width:100%;border-collapse:collapse;">${itemRows(o.items)}</table>`);
+
 function orderCard(o: OrderLike) {
   const subtotal = (o.items ?? []).reduce((sum, i) => sum + i.price * i.quantity, 0);
   const discount = o.discountAmount || 0;
@@ -245,7 +253,6 @@ const STATUS_NOTE: Record<string, string> = {
   PENDING: "We've received your order and will confirm payment shortly.",
   PAID: "Payment received - we're preparing your order.",
   SHIPPED: "Your parcel is on its way to you.",
-  DELIVERED: "Your order has been delivered. We hope you love it!",
   CANCELLED: "If you didn't ask for this, or have already paid, please get in touch and we'll sort it out.",
 };
 
@@ -276,7 +283,6 @@ export async function sendOrderStatusUpdate(order: OrderLike, customerEmail?: st
   const rows = [
     kvRow("Status", statusLabel.toLowerCase(), { accent: true }),
     order.shippedAt ? kvRow("Shipped on", longDate(order.shippedAt)) : "",
-    order.deliveredAt ? kvRow("Delivered on", longDate(order.deliveredAt)) : "",
   ].join("");
   const orderLink = order.paidAt ? `${ordersUrl}/${order.id}` : ordersUrl; // My Orders only lists paid orders
   const body = `
@@ -289,6 +295,45 @@ export async function sendOrderStatusUpdate(order: OrderLike, customerEmail?: st
     to: customerEmail,
     subject: `Your Culture Signature order is ${statusLabel}`,
     html: layout(`Your order is ${statusLabel.toLowerCase()}`, body),
+  });
+}
+
+/** Asks the customer if the parcel arrived. Returns true if sent. */
+export async function sendDeliveryCheck(order: OrderLike, customerEmail: string, token: string): Promise<boolean> {
+  const url = `${SITE_URL}/parcel/${token}`;
+  const body = `
+    ${greet(order.customerName)}
+    ${p(`We sent your order <strong>${shortId(order.id)}</strong>${order.shippedAt ? ` on ${longDate(order.shippedAt)}` : ""}. Has it reached you?`)}
+    ${itemsPanel(order)}
+    ${button(url, "Yes, I got it")}
+    ${p(`<span style="display:block;text-align:center;"><a href="${escapeHtml(url)}" style="color:${C.brand};">Not yet</a></span>`)}
+    ${note("If it hasn't arrived, tell us and we'll check with the courier.")}`;
+  return send({ to: customerEmail, from: EMAIL_FROM_CONTACT, subject: "Did you get your parcel?", html: layout("Did you get your parcel?", body) });
+}
+
+/** Parcel delivered → asks for a review and attaches the invoice. */
+export async function sendReviewReminder(order: OrderLike, customerEmail?: string | null, invoice?: Attachment) {
+  if (!customerEmail) return;
+  const body = `
+    ${greet(order.customerName)}
+    ${p(`Your order <strong>${shortId(order.id)}</strong> has been delivered. We hope you love it!${invoice ? " Your invoice is attached." : ""}`)}
+    ${p("Don't forget to drop your review. It takes a minute and helps other customers choose.")}
+    ${itemsPanel(order)}
+    ${button(`${ordersUrl}/${order.id}`, "Leave a review")}
+    ${note(`Did something arrive damaged? Please report it from your order page within ${DAMAGE_REPORT_WINDOW_HOURS} hours of delivery.`)}`;
+  await send({ to: customerEmail, from: EMAIL_FROM_CONTACT, subject: "How do you like your new jewellery?", html: layout("Don't forget your review", body), attachments: invoice && [invoice] });
+}
+
+/** Customer says the parcel hasn't arrived → alert to admin. */
+export async function sendNotReceivedAlert(order: OrderLike, customerEmail?: string | null) {
+  await send({
+    to: ADMIN_EMAIL,
+    subject: `Parcel not received: order ${shortId(order.id)}`,
+    html: layout("Parcel not received", `
+      ${p(`This customer says their parcel hasn't arrived.${order.shippedAt ? ` It was shipped on <strong>${longDate(order.shippedAt)}</strong>.` : ""} Please check with the courier.`)}
+      ${customerEmail ? p(`Email: ${escapeHtml(customerEmail)}`) : ""}
+      ${orderCard(order)}
+      ${shippingBlock(order)}`),
   });
 }
 
