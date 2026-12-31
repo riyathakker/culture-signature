@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/constants/constants";
 import type { Metadata } from "next";
 import { getProductById, getRelatedProducts } from "@/lib/catalog";
+import { resolveVariant } from "@/lib/colorVariant";
 import { ProductPageClient } from "./ProductPageClient";
 
 import { translate } from "@/lib/translate";
@@ -63,7 +64,7 @@ export default async function ProductPage({
           "@type": "Offer",
           url: `${SITE_URL}/product/${product.id}`,
           priceCurrency: "INR",
-          price: product.price,
+          price: resolveVariant(product).price,
           availability:
             product.stock > 0
               ? "https://schema.org/InStock"

@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 const keyId = process.env.RAZOR_PAY_API_KEY;
 const keySecret = process.env.RAZOR_PAY_SECRET;
+const webhookSecret = process.env.RAZOR_PAY_WEBHOOK_SECRET;
 
 if (!keyId || !keySecret) {
   console.warn("[razorpay] RAZOR_PAY_API_KEY / RAZOR_PAY_SECRET are not set");
@@ -51,11 +52,15 @@ export function verifyRazorpaySignature(params: {
   signature: string;
 }): boolean {
   if (!keySecret) return false;
-  const expected = createHmac("sha256", keySecret)
-    .update(`${params.orderId}|${params.paymentId}`)
-    .digest("hex");
+  return matchesHmac(`${params.orderId}|${params.paymentId}`, keySecret, params.signature);
+}
 
-  const a = Buffer.from(expected);
-  const b = Buffer.from(params.signature || "");
+export function verifyRazorpayWebhook(body: string, signature: string | null): boolean {
+  return !!webhookSecret && matchesHmac(body, webhookSecret, signature);
+}
+
+function matchesHmac(payload: string, secret: string, signature: string | null): boolean {
+  const a = Buffer.from(createHmac("sha256", secret).update(payload).digest("hex"));
+  const b = Buffer.from(signature || "");
   return a.length === b.length && timingSafeEqual(a, b);
 }

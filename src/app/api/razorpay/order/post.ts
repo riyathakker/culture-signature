@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { PaymentService } from "@/services/payment.service";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { PAYMENT_ORDER_RATE_LIMIT, PAYMENT_ORDER_RATE_WINDOW_MS } from "@/constants/constants";
-import prisma from "@/lib/prisma";
 import { razorpayKeyId } from "@/lib/razorpay";
-import { resolveOrderLines, isDiscountUsable, computeOrderTotals, type RequestedItem } from "@/lib/orderPricing";
+import type { RequestedItem } from "@/lib/orderPricing";
+import { priceCheckout, saveCheckoutDraft } from "@/lib/paidOrder";
 
 import { translate } from "@/lib/translate";
 import { isIndianPincode } from "@/utils/helper";
@@ -16,13 +16,13 @@ export default async function handler(req: NextRequest & { userId?: string; user
   }
 
   try {
-    const { items, promoCode, customerName, customerEmail, customerPhone, zipCode } = await req.json();
+    const { items, promoCode, customerName, customerEmail, customerPhone, shippingAddress } = await req.json();
 
     if (!customerPhone || !customerName || !customerEmail) {
       return NextResponse.json({ error: translate("api.customerDetailsAreRequired") }, { status: 400 });
     }
 
-    if (!isIndianPincode(zipCode)) {
+    if (!isIndianPincode(shippingAddress?.zipCode)) {
       return NextResponse.json({ error: translate("shop.product.details.pincode.invalid") }, { status: 400 });
     }
 
@@ -31,32 +31,29 @@ export default async function handler(req: NextRequest & { userId?: string; user
       return NextResponse.json({ error: translate("cart.page.emptyTitle") }, { status: 400 });
     }
 
-    const products = await prisma.product.findMany({
-      where: { id: { in: requestedItems.map((i) => i.id) }, isDeleted: false },
-    });
-    const productMap = new Map(products.map((p) => [p.id, p]));
-
-    const resolved = resolveOrderLines(requestedItems, productMap);
-    if (!resolved.lines) {
-      return NextResponse.json({ error: resolved.error }, { status: 400 });
+    const priced = await priceCheckout(requestedItems, promoCode);
+    if (!priced.lines) {
+      return NextResponse.json({ error: priced.error }, { status: 400 });
     }
-
-    let discount = null;
-    if (promoCode) {
-      const found = await prisma.discount.findFirst({ where: { code: promoCode, isDeleted: false } });
-      if (found && isDiscountUsable(found)) discount = found;
-    }
-
-    const { total } = computeOrderTotals(resolved.lines, discount);
-    if (total <= 0) {
+    if (priced.totalPrice <= 0) {
       return NextResponse.json({ error: translate("api.invalidOrderAmount") }, { status: 400 });
     }
 
-    const order = await PaymentService.createOrder(total, {
+    const order = await PaymentService.createOrder(priced.totalPrice, {
       id: req.userId,
       name: customerName,
       email: customerEmail || req.userEmail,
       phone: customerPhone,
+    });
+
+    await saveCheckoutDraft({
+      paymentOrderId: order.id,
+      userId: req.userId ?? null,
+      lines: priced.lines,
+      shippingAddress,
+      promoCode: priced.promoCode,
+      discountAmount: priced.discountAmount,
+      totalPrice: priced.totalPrice,
     });
 
     return NextResponse.json({
