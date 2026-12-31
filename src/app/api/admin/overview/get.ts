@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
+import { EXCLUDE_UNPAID_CHECKOUTS } from "@/lib/paidOrder";
 
 function trendPercent(current: number, previous: number): number {
   if (previous === 0) return current > 0 ? 100 : 0;
@@ -34,25 +35,25 @@ export default async function handler() {
     ] = await Promise.all([
       prisma.order.aggregate({
         _sum: { totalPrice: true },
-        where: { status: { not: "CANCELLED" } },
+        where: { ...EXCLUDE_UNPAID_CHECKOUTS, status: { not: "CANCELLED" } },
       }),
       prisma.order.aggregate({
         _sum: { totalPrice: true },
-        where: { status: { not: "CANCELLED" }, createdAt: { gte: startOfThisMonth } },
+        where: { ...EXCLUDE_UNPAID_CHECKOUTS, status: { not: "CANCELLED" }, createdAt: { gte: startOfThisMonth } },
       }),
       prisma.order.aggregate({
         _sum: { totalPrice: true },
         where: {
-          status: { not: "CANCELLED" },
+          ...EXCLUDE_UNPAID_CHECKOUTS, status: { not: "CANCELLED" },
           createdAt: { gte: startOfLastMonth, lt: startOfThisMonth },
         },
       }),
       prisma.order.count({
-        where: { status: { in: ["PENDING", "SHIPPED"] } },
+        where: { ...EXCLUDE_UNPAID_CHECKOUTS, status: { in: ["PENDING", "SHIPPED"] } },
       }),
-      prisma.order.count({ where: { createdAt: { gte: startOfThisMonth } } }),
+      prisma.order.count({ where: { ...EXCLUDE_UNPAID_CHECKOUTS, createdAt: { gte: startOfThisMonth } } }),
       prisma.order.count({
-        where: { createdAt: { gte: startOfLastMonth, lt: startOfThisMonth } },
+        where: { ...EXCLUDE_UNPAID_CHECKOUTS, createdAt: { gte: startOfLastMonth, lt: startOfThisMonth } },
       }),
       prisma.user.count({ where: { role: "USER", isDeleted: false } }),
       prisma.user.count({
@@ -66,6 +67,7 @@ export default async function handler() {
         },
       }),
       prisma.order.findMany({
+        where: EXCLUDE_UNPAID_CHECKOUTS,
         take: 5,
         orderBy: { createdAt: "desc" },
         include: { user: true },

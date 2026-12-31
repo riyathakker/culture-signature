@@ -19,7 +19,7 @@ interface ProductForPricing {
   colors?: unknown;
 }
 
-interface ResolvedLine {
+export interface ResolvedLine {
   productId: string;
   name: string;
   quantity: number;

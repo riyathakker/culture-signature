@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
+import { EXCLUDE_UNPAID_CHECKOUTS } from "@/lib/paidOrder";
 
 import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userId?: string }) {
@@ -11,7 +12,7 @@ export default async function handler(req: NextRequest & { userId?: string }) {
     const user = await prisma.user.findUnique({
       where: { id: req.userId },
       include: {
-        orders: { orderBy: { createdAt: "desc" }, take: 1 },
+        orders: { where: EXCLUDE_UNPAID_CHECKOUTS, orderBy: { createdAt: "desc" }, take: 1 },
         wishlist: { select: { id: true } },
       },
     });
@@ -23,7 +24,7 @@ export default async function handler(req: NextRequest & { userId?: string }) {
       name: user.name,
       email: user.email,
       createdAt: user.createdAt,
-      orderCount: await prisma.order.count({ where: { userId: user.id } }),
+      orderCount: await prisma.order.count({ where: { ...EXCLUDE_UNPAID_CHECKOUTS, userId: user.id } }),
       wishlistCount: user.wishlist.length,
       latestOrder: user.orders[0] ?? null,
     });

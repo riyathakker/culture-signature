@@ -1276,7 +1276,6 @@ export const en = {
     missingOrderInformation: "Missing order information",
     paymentVerificationRequired: "Payment verification required",
     paymentCouldNotBeVerified: "Payment could not be verified",
-    thisPaymentHasAlreadyBeenRecorded: "This payment has already been recorded",
     paymentAmountDoesNotMatchOrder: "Payment amount does not match order total",
     invalidPromotionalCode: "Invalid promotional code",
     thisPromotionalCodeHasExpired: "This promotional code has expired",

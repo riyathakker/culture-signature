@@ -226,6 +226,8 @@ export const SHIPPING_COST = 100;
 export const BAG_SUGGESTIONS_COUNT = 4;
 
 export const AMOUNT_TOLERANCE = 1;
+export const UNPAID_CHECKOUT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+export const PAYMENT_CAPTURED_EVENTS = ["payment.captured", "order.paid"];
 
 export const OFFLINE_TOAST_ID = "offline";
 
