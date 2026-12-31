@@ -37,7 +37,7 @@ export function BulkGlobalDefaults({
   return (
     <div className="border border-border/50 rounded-lg bg-secondary/20 p-5 space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">
+        <p className="text-sm font-bold text-muted-foreground">
           {t("admin.products.bulk.applyAll")}
         </p>
         <Button
@@ -45,7 +45,7 @@ export function BulkGlobalDefaults({
           variant="outline"
           onClick={() => applyToAll(globals)}
           disabled={isApplyDisabled}
-          className="h-8 text-[10px] uppercase tracking-widest font-bold gap-1.5"
+          className="h-8 text-sm font-bold gap-1.5"
         >
           <CopyCheck className="w-3.5 h-3.5" /> {t("admin.products.bulk.applyBtn")}
         </Button>
@@ -68,7 +68,7 @@ export function BulkGlobalDefaults({
             onValueChange={(val) => val && setGlobals((g) => ({ ...g, categoryId: val }))}
             disabled={disabled}
           >
-            <SelectTrigger className="h-11 w-full border-border/50 text-[10px] uppercase tracking-widest font-bold">
+            <SelectTrigger className="h-11 w-full border-border/50 text-sm font-bold">
               <SelectValue placeholder={t("admin.products.bulk.placeholders.sameForAll")}>
                 {categories.find((c) => c.id === globals.categoryId)?.name ??
                   t("admin.products.bulk.placeholders.sameForAll")}

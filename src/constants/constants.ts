@@ -131,6 +131,9 @@ export const DEFAULT_PRICE_MAX = 100000;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const PRODUCT_NAME_MAX_LENGTH = 50;
+export const PRODUCT_DESCRIPTION_MAX_LENGTH = 255;
+export const MAX_PRODUCT_IMAGES = 4;
 export const MAX_DISCOUNT_PERCENT = 70;
 export const PRODUCT_DETAIL_FIELDS = ["material", "size", "weight", "care"] as const;
 export const PRODUCT_DETAIL_MAX_LENGTH = 255;

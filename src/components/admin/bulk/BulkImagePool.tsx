@@ -4,6 +4,8 @@ import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { Images, ChevronUp, ChevronDown, UploadCloud, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { uploadImage } from "@/lib/uploadImage";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
 import { BulkRow, PoolImage } from "@/types/bulk";
@@ -13,6 +15,7 @@ interface BulkImagePoolProps {
   rows: BulkRow[];
   onAdd: (urls: string[]) => void;
   onRemove: (url: string) => void;
+  onCreateProducts: (urls: string[]) => void;
   disabled: boolean;
 }
 
@@ -21,6 +24,7 @@ export function BulkImagePool({
   rows,
   onAdd,
   onRemove,
+  onCreateProducts,
   disabled,
 }: BulkImagePoolProps) {
   const { t } = useTranslation();
@@ -32,13 +36,7 @@ export function BulkImagePool({
       setIsUploading(true);
       try {
         const urls = await Promise.all(
-          acceptedFiles.map(async (file) => {
-            const fd = new FormData();
-            fd.append("file", file);
-            const res = await fetch("/api/upload", { method: "POST", body: fd });
-            if (!res.ok) throw new Error("Upload failed");
-            return (await res.json()).url as string;
-          })
+          acceptedFiles.map(uploadImage)
         );
         onAdd(urls);
         toast.success(
@@ -67,19 +65,21 @@ export function BulkImagePool({
     return idx === -1 ? null : idx + 1;
   };
 
+  const unusedUrls = imagePool.map((img) => img.url).filter((url) => getAssignment(url) === null);
+
   return (
     <div className="border border-border/50 rounded-lg overflow-hidden">
       {/* Header */}
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-5 py-3 bg-secondary/20 text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground hover:text-foreground transition-colors"
+        className="w-full flex items-center justify-between px-5 py-3 bg-secondary/20 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors"
       >
         <span className="flex items-center gap-2">
           <Images className="w-4 h-4" />
           {t("admin.products.bulk.imagePool.title")}
           {imagePool.length > 0 && (
-            <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[9px]">
+            <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs">
               {imagePool.length}{" "}
               {imagePool.length === 1
                 ? t("admin.products.bulk.imagePool.imageCount")
@@ -113,15 +113,18 @@ export function BulkImagePool({
               ) : (
                 <UploadCloud className="w-6 h-6 text-muted-foreground" />
               )}
-              <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground text-center">
+              <p className="text-base text-muted-foreground text-center">
                 {isDragActive
                   ? t("admin.products.bulk.imagePool.dropzoneActive")
                   : t("admin.products.bulk.imagePool.dropzoneInactive")}
               </p>
-              <p className="text-[9px] text-muted-foreground/60 italic">
-                {t("admin.products.bulk.imagePool.dropzoneNote")}
-              </p>
             </div>
+
+            {unusedUrls.length > 0 && (
+              <Button type="button" disabled={disabled || isUploading} onClick={() => onCreateProducts(unusedUrls)} className="h-11 w-full text-base sm:w-auto sm:px-6">
+                {t("admin.products.bulk.imagePool.createProducts", { count: unusedUrls.length })}
+              </Button>
+            )}
 
             {/* Pool grid */}
             {imagePool.length > 0 && (
@@ -136,7 +139,7 @@ export function BulkImagePool({
                       <img src={img.url} alt="" className="w-full h-full object-cover" />
                       {/* Assignment badge */}
                       {assignedTo !== null && (
-                        <div className="absolute bottom-0 left-0 right-0 bg-primary/80 text-primary-foreground text-[8px] font-bold text-center py-0.5">
+                        <div className="absolute bottom-0 left-0 right-0 bg-primary/80 text-primary-foreground text-xs font-bold text-center py-0.5">
                           #{assignedTo}
                         </div>
                       )}
@@ -144,7 +147,7 @@ export function BulkImagePool({
                       <button
                         type="button"
                         onClick={() => onRemove(img.url)}
-                        className="absolute top-0.5 right-0.5 w-4 h-4 bg-black/60 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-0.5 right-0.5 w-4 h-4 bg-black/60 rounded-full flex items-center justify-center"
                       >
                         <X className="w-2.5 h-2.5 text-white" />
                       </button>
