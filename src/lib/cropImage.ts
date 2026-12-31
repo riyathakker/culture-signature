@@ -15,8 +15,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-// Renders the cropped region of `imageSrc` (an object URL or remote URL) onto
-// a canvas at its native resolution and returns it as a JPEG blob.
+// Returns the cropped area as a JPEG.
 export async function getCroppedImageBlob(
   imageSrc: string,
   crop: PixelCrop,

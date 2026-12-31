@@ -8,8 +8,7 @@ import { authConfig } from "@/auth.config";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { LOGIN_RATE_LIMIT_PER_ACCOUNT, LOGIN_RATE_LIMIT_PER_IP, LOGIN_RATE_WINDOW_MS } from "@/constants/constants";
 
-// Exact match first; fall back to a case-insensitive one so "Name@x.com" still
-// finds the account stored as "name@x.com" (signup lowercases emails).
+// Try the exact email first, then ignore capital letters.
 const findUserByEmail = async (email: string) =>
   (await prisma.user.findUnique({ where: { email } })) ??
   (await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } } }));

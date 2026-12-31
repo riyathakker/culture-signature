@@ -35,8 +35,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
   const priceLow = priceRange[0];
   const priceHigh = Math.min(priceRange[1], priceMax);
 
-  // Filters sent to the API. New arrivals = newest first (the API's default),
-  // which the sort control can still override.
+  // Newest first by default.
   const filters = {
     categoryIds: activeCategoryIds,
     minPrice: priceLow > 0 ? priceLow : undefined,

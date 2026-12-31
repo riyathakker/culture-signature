@@ -81,8 +81,7 @@ export default function OrderDetailPage() {
   const subtotal = order.items?.reduce((acc: number, item: any) => acc + item.price * item.quantity, 0) || 0;
   const discount = (order as any).discountAmount || 0;
   const net = subtotal - discount;
-  // Derive shipping from the stored total so the breakdown always reflects what
-  // was actually charged, independent of any later change to the shipping rule.
+  // Uses the stored total, so later shipping changes don't affect old orders.
   const shipping = Math.max(0, Math.round((order.totalPrice - net) * 100) / 100);
 
   const damageDeadline = getDamageDeadline(order.deliveredAt);

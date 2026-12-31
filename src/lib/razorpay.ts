@@ -42,10 +42,7 @@ export async function fetchRazorpayPayment(paymentId: string): Promise<any> {
   return razorpay.payments.fetch(paymentId);
 }
 
-/**
- * Verifies the checkout signature Razorpay returns to the client.
- * signature === HMAC_SHA256(order_id + "|" + payment_id, key_secret)
- */
+/** Checks that the payment reply really came from Razorpay. */
 export function verifyRazorpaySignature(params: {
   orderId: string;
   paymentId: string;

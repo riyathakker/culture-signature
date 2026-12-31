@@ -29,12 +29,7 @@ export class PaymentService {
     return order;
   }
 
-  /**
-   * Verifies a completed Razorpay checkout. First checks the HMAC signature
-   * the client received (proves authenticity), then fetches the payment
-   * server-side to confirm it was actually captured and to read the
-   * authoritative amount - never trust client-sent amount/status.
-   */
+  /** Checks with Razorpay that the payment is real and how much was paid. */
   static async verifyPayment(params: {
     orderId: string;
     paymentId: string;
@@ -47,8 +42,7 @@ export class PaymentService {
 
     const payment = await fetchRazorpayPayment(params.paymentId);
 
-    // Razorpay marks a successful payment as "captured" (or "authorized" when
-    // capture is deferred). Reject anything else.
+    // Accept only successful payments.
     if (payment.status !== "captured" && payment.status !== "authorized") {
       return { success: false };
     }

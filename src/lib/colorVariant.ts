@@ -29,10 +29,7 @@ type ResolvedVariant = {
   colorHex: string;
 };
 
-/**
- * Resolves the display image/hex for a product given a selected color.
- * Price, discount and stock are product-level and the same across all colors.
- */
+/** Picks the photo and hex for a color. Price and stock are the same for all colors. */
 export function resolveVariant(
   product: PricingProduct,
   color?: string | null

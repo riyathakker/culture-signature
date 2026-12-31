@@ -36,8 +36,7 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Consume the token atomically: if two requests race, only one deletes the row
-    // and gets to change the password. Any other outstanding links die with it.
+    // If two requests race, only one can use the reset link.
     const consumed = await prisma.$transaction(async (tx) => {
       const { count } = await tx.passwordResetToken.deleteMany({ where: { tokenHash } });
       if (count !== 1) return false;

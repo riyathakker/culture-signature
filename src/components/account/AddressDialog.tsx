@@ -23,8 +23,7 @@ import dynamic from "next/dynamic";
 import { useTranslation } from "@/context/TranslationContext";
 import { isIndianPincode, joinName, splitFullName } from "@/utils/helper";
 
-// Lazy-load the location picker (large country-state-city dataset) so opening
-// the address dialog doesn't block on it.
+// Loaded only when needed because the city list is large.
 const LocationSelector = dynamic(
   () => import("@/components/common/LocationSelector").then((m) => m.LocationSelector),
   {

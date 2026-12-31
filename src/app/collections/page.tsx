@@ -13,8 +13,7 @@ export default async function CollectionsPage({
   const search = sp.search;
   const q = queryFromSearchParams(sp);
 
-  // Fetched on the server so the product grid is in the HTML crawlers receive.
-  // On failure the client falls back to its own fetch.
+  // Loaded on the server so Google can see the products.
   let initial: ShopSeed | null = null;
   try {
     const result = await getShopPage({

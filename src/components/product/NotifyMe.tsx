@@ -22,7 +22,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** "Notify me when available" for an out-of-stock product. Guests enter an email; signed-in shoppers need one tap. */
+/** "Notify me" for a sold out product. */
 export function NotifyMe({ productId }: { productId: string }) {
   const { t } = useTranslation();
   const { data: session } = useSession();
@@ -35,8 +35,7 @@ export function NotifyMe({ productId }: { productId: string }) {
   const [emailError, setEmailError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // A successful request is remembered on this device. The server snapshot is
-  // always null, so SSR and hydration render identically.
+  // Remembers on this device that they already asked.
   const savedEmail = useSyncExternalStore(
     subscribe,
     () => localStorage.getItem(storageKey(productId)),

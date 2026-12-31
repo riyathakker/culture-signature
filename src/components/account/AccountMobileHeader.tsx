@@ -10,9 +10,7 @@ import { useTranslation } from "@/context/TranslationContext";
 import { cn } from "@/lib/utils";
 
 interface AccountMobileHeaderProps {
-  // Shopper /account pages show the standard site header on mobile web and
-  // reserve this bar for standalone/PWA. The admin panel has no standard
-  // header at all on mobile, so it keeps this bar on mobile web too.
+  // On mobile web only the admin uses this bar; shoppers see the normal header.
   alwaysShowOnMobile?: boolean;
 }
 

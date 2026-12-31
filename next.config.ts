@@ -12,10 +12,7 @@ const withPWA = withPWAInit({
   },
 });
 
-// Razorpay's checkout.js loads from checkout.razorpay.com and opens the payment
-// flow in an in-page frame from api.razorpay.com; the CSP below allow-lists
-// just what payment + image hosting need. Only applied in production to keep
-// Turbopack HMR unrestricted.
+// Allows only what Razorpay, images and analytics need. Production only, so hot reload keeps working.
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com",
@@ -53,8 +50,7 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/avif", "image/webp"],
-    // Cloudinary upload URLs are content-addressed (a new upload gets a new
-    // public_id), so cached responses never go stale - cache for a year.
+    // A new upload gets a new URL, so caching for a year is safe.
     minimumCacheTTL: 31536000,
   },
   async headers() {

@@ -171,10 +171,7 @@ async function queryShopPage(q: ShopPageQuery & { search: string }) {
 
 const getShopPageCached = unstable_cache(queryShopPage, ["catalog-shop-page-v3"], cacheOpts);
 
-/**
- * One page of the shop/collections/new-arrivals grid. Free-text searches skip
- * the cache (unbounded key space); everything else is cached per filter set.
- */
+/** One page of products. Text searches are not cached. */
 export async function getShopPage(q: ShopPageQuery & { search?: string }) {
   const search = (q.search ?? "").trim();
   const query = { ...q, search, categoryIds: [...q.categoryIds].sort() };

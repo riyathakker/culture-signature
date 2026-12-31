@@ -52,10 +52,7 @@ export default function apiHandler(
 
       const sessionUserId = (session?.user as any)?.id as string | undefined;
       if (sessionUserId) {
-        // The JWT bakes in role/identity at sign-in time and can outlive a
-        // revoked, demoted, or soft-deleted account. Re-validate against the DB
-        // (cached for 60s) so revocation takes effect promptly without a query
-        // on every request.
+        // Check the account still exists and has the same role.
         const fresh = await isSessionFresh(sessionUserId, (session?.user as any)?.role);
         if (!fresh) {
           freshnessCache.delete(sessionUserId);

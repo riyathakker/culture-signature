@@ -15,16 +15,13 @@ export default auth((req) => {
   const isAccountRoute = isAccountPath(path);
   const isAdminRoute = isAdminPath(path);
 
-  // Signed-in people have no use for the sign-in pages, except to open a password-reset link.
-  // After an "expired" redirect go home, not back to the page that sent them here (would loop).
+  // Signed-in people skip these pages, except for password reset links.
   if (isLoggedIn && isAuthPath(path) && !nextUrl.searchParams.has("token")) {
     const next = nextUrl.searchParams.has("expired") ? null : nextUrl.searchParams.get("callbackUrl");
     return NextResponse.redirect(new URL(getSignedInPath(next), nextUrl));
   }
 
-  // Auth guard: must be logged in to access /account or /admin. Send them to the
-  // login page (which returns them here afterwards). If they still carry a session
-  // cookie, it is an expired/invalid one, so the login page explains that.
+  // Send signed-out people to login first.
   if ((isAccountRoute || isAdminRoute) && !isLoggedIn) {
     const hadSession = req.cookies.getAll().some((c) => c.name.endsWith("session-token"));
     const loginUrl = new URL("/login", nextUrl);

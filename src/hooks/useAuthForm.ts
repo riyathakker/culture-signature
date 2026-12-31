@@ -38,12 +38,7 @@ interface UseAuthFormOptions {
   onPasswordReset?: () => void;
 }
 
-/**
- * Shared logic for the login/signup/OTP form, used by both the modal and the full page.
- * Problems with a specific field (wrong password, bad code, email already taken…) are
- * returned in `errors` to be shown under that field; connectivity/server failures
- * that aren't about any field are shown as a toast.
- */
+/** Login, signup and code form logic, shared by the popup and the full page. */
 export function useAuthForm({ view, onSignedIn, onAutoLoginFailed, resetToken, source = "dialog", onPasswordReset }: UseAuthFormOptions) {
   const { t } = useTranslation();
 
@@ -58,8 +53,7 @@ export function useAuthForm({ view, onSignedIn, onAutoLoginFailed, resetToken, s
   const [errors, setErrors] = useState<AuthErrors>({});
   const { seconds: resendIn, start: startResend } = useCountdown();
 
-  // Switching between login/signup/forgot-password starts clean. (Adjusting state
-  // during render, React's recommended alternative to an effect for this.)
+  // Start clean when switching forms.
   const [lastView, setLastView] = useState(view);
   if (lastView !== view) {
     // Never carry a half-typed new password into (or out of) the reset form.

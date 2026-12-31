@@ -1,6 +1,6 @@
 import { en } from "@/locales/en";
 
-/** Resolves a dot-separated key against the English dictionary, filling `{param}` placeholders. Usable outside React (stores, libs). */
+/** Finds a text by its key and fills in the {param} values. */
 export function translate(key: string, params?: Record<string, string | number>): any {
   let value: any = en;
   for (const k of key.split(".")) {

@@ -37,8 +37,7 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
   const priceLow = priceRange[0];
   const priceHigh = Math.min(priceRange[1], priceMax);
 
-  // The filters sent to the API. An untouched upper thumb (>= priceMax) means
-  // "no upper bound", so we leave maxPrice out in that case.
+  // At the top of the slider there is no price limit.
   const filters = {
     categoryIds: activeCategoryIds,
     search: searchQuery,
@@ -49,8 +48,7 @@ export function CollectionsPageClient({ initial }: { initial: ShopSeed | null })
     sort: sortBy,
   };
 
-  // Reload page 1 whenever the filters change (and on first mount). The JSON
-  // key keeps this from firing on every render.
+  // Reload from page 1 when the filters change.
   const { shopProducts, shopTotal, shopHasMore, shopLoading, shopLoadingMore, loadMoreShopProducts } =
     useShopListing(initial, filters, COLLECTIONS_PAGE_SIZE);
   useShopScrollRestore(!shopLoading && shopProducts.length > 0);

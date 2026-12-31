@@ -40,8 +40,7 @@ export function AuthModal() {
     }
   }, [open]);
 
-  // Opened from a link (e.g. the reset email) → land on that view; closing leaves no reset form behind.
-  // (State adjusted during render rather than in an effect, like useAuthForm does.)
+  // Opened from a link, so show that form first.
   const syncKey = open ? `open:${initialView ?? ""}` : "closed";
   const [lastSyncKey, setLastSyncKey] = useState(syncKey);
   if (lastSyncKey !== syncKey) {

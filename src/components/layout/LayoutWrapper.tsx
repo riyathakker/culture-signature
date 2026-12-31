@@ -44,8 +44,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     if (status === "authenticated") {
       const pendingMerge = sessionStorage.getItem(PENDING_GUEST_MERGE_KEY);
       sessionStorage.removeItem(PENDING_GUEST_MERGE_KEY);
-      // Merge any guest wishlist/cart on the actual guest→auth transition;
-      // otherwise (e.g. refresh while already logged in) just load the server state.
+      // Merge the guest bag and wishlist only right after sign in.
       if (prevStatus.current === "unauthenticated" || pendingMerge) {
         mergeGuestWishlistOnLogin();
         mergeGuestCartOnLogin();
@@ -92,8 +91,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       {isAdminPanel ? (
         children
       ) : (
-        // Subtle fade-up on each route change. Keyed on pathname (not search
-        // params) so applying filters on a listing page doesn't re-flash.
+        // Fade in on page change, but not when filters change.
         <motion.div
           key={pathname}
           initial={{ opacity: 0, y: 8 }}

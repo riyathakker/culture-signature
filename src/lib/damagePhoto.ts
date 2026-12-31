@@ -13,9 +13,7 @@ export interface PhotoAnalysis {
   flags: string[];
 }
 
-// No check here can prove a photo is real. We flag what a genuine, just-taken
-// camera photo normally has (camera make/model, a fresh timestamp, no editor tag)
-// and leave the final call to an admin.
+// These only hint that a photo is real; the admin decides.
 export async function analyzeDamagePhoto(buffer: Buffer): Promise<PhotoAnalysis | null> {
   const hash = crypto.createHash("sha256").update(buffer).digest("hex");
   const flags: string[] = [];

@@ -19,7 +19,7 @@ function isNetworkError(error: unknown): boolean {
   return error instanceof Error && /failed to fetch|networkerror|load failed|network request failed/i.test(error.message);
 }
 
-/** A message that is safe to show: network failures get the connectivity message, everything else its own text. */
+/** Returns a message that is safe to show. */
 export function getErrorMessage(error: unknown, fallback: string): string {
   if (isNetworkError(error)) return NETWORK_ERROR;
   return error instanceof Error && error.message ? error.message : fallback;

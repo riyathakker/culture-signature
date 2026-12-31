@@ -28,8 +28,7 @@ interface LocationSelectorProps {
   onChange: (field: keyof LocationValues, value: string) => void;
   errors?: LocationErrors;
   labelClassName?: string;
-  /** Restrict the country dropdown to these country names. A single entry
-   *  locks the country (disabled select). */
+  /** Only allow these countries. A single one locks the dropdown. */
   allowedCountries?: string[];
   /** Hides the country field (the value is still kept by the parent). */
   hideCountry?: boolean;

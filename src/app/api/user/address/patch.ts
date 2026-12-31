@@ -26,8 +26,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       });
     }
 
-    // Scope by userId so a user can't update someone else's address; a
-    // non-match (wrong owner or missing id) throws P2025 → 404, not 500.
+    // userId makes sure people only edit their own address.
     const address = await prisma.address.update({
       where: { id, userId },
       data: { firstName, lastName, street, city, state, zipCode, country, phone, isDefault },

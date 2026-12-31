@@ -15,8 +15,7 @@ interface ProductGalleryProps {
 
 export function ProductGallery({ images }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  // Tracks which images have finished loading so we can show a skeleton in
-  // their place instead of letting the box collapse/flash while they fetch.
+  // Photos that have loaded, so the rest can show a placeholder.
   const [loadedIndices, setLoadedIndices] = useState<Set<number>>(new Set());
 
   // Mobile: the main image is a horizontal scroll-snap strip; scrolling it drives `activeIndex`.
@@ -44,8 +43,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   const markLoaded = (index: number) =>
     setLoadedIndices((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
 
-  // Fixed footprint regardless of content, so the gallery never collapses
-  // while an image is still loading.
+  // Fixed size, so the page doesn't jump while photos load.
   if (images.length === 0) {
     return (
       <div className="w-full relative aspect-square self-start rounded-lg overflow-hidden">
@@ -76,9 +74,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                 src={optimizeImage(img, 160)}
                 alt=""
                 loading="lazy"
-                // A cached image can finish loading before this handler is
-                // attached, in which case `onLoad` never fires - catch that
-                // on mount via `complete` so the skeleton doesn't get stuck.
+                // Cached photos can finish before onLoad is attached.
                 ref={(el) => { if (el?.complete) markLoaded(i); }}
                 onLoad={() => markLoaded(i)}
                 onError={() => markLoaded(i)}

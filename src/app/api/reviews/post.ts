@@ -23,10 +23,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
 
   if (!user) return NextResponse.json({ error: translate("api.userNotFound") }, { status: 404 });
 
-  // Only verified buyers may review: the reviewer must own a non-cancelled
-  // order that contains this product. If an orderId is supplied, it must be
-  // that user's order and contain the product; otherwise fall back to any
-  // qualifying order. This prevents spoofed reviews via forged orderIds.
+  // Only customers who bought this product can review it.
   const purchase = await prisma.order.findFirst({
     where: {
       userId: user.id,

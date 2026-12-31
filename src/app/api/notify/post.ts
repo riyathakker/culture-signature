@@ -19,8 +19,7 @@ export default async function handler(req: NextRequest) {
       return NextResponse.json({ ok: true, alreadySubscribed: true }, { status: 200 });
     }
 
-    // Store the email. The 10% coupon is issued at launch, not now -
-    // so the coupon's validity window starts when the store actually opens.
+    // The coupon is sent at launch, not now.
     await prisma.notifySubscriber.upsert({
       where: { email: value },
       update: { isDeleted: false },
