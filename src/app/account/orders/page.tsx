@@ -12,6 +12,7 @@ import { useOrderStore } from "@/store/orderStore";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
+import { ErrorScreen } from "@/components/common/ErrorScreen";
 import { EmptyState } from "@/components/common/EmptyState";
 import { OrdersSkeleton } from "@/components/account/AccountSkeletons";
 import { useTranslation } from "@/context/TranslationContext";
@@ -19,7 +20,7 @@ import { useTranslation } from "@/context/TranslationContext";
 export default function OrdersPage() {
   const { status } = useSession();
   const router = useRouter();
-  const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
+  const { myOrders, myOrdersLoading, lastFetchedMyOrders, fetchMyOrders } = useOrderStore();
   const settled = useSettled(myOrdersLoading || status !== "authenticated");
   const { t } = useTranslation();
 
@@ -43,6 +44,7 @@ export default function OrdersPage() {
   if (!settled && myOrders.length === 0) {
     return <OrdersSkeleton />;
   }
+  if (!lastFetchedMyOrders) return <ErrorScreen reset={() => fetchMyOrders(true)} />;
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">

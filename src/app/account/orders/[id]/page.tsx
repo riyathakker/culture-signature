@@ -14,6 +14,7 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { useDamageReportStore } from "@/store/damageReportStore";
 import { DamageReportModal } from "@/components/account/DamageReportModal";
+import { ErrorScreen } from "@/components/common/ErrorScreen";
 import { DamageStatusBadge } from "@/components/common/DamageStatusBadge";
 import { getDamageDeadline, isDamageWindowOpen } from "@/lib/damageWindow";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
@@ -48,7 +49,7 @@ export default function OrderDetailPage() {
   const { id } = useParams();
   const { status } = useSession();
   const router = useRouter();
-  const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
+  const { myOrders, myOrdersLoading, lastFetchedMyOrders, fetchMyOrders } = useOrderStore();
   const { myReports, fetchMyReports } = useDamageReportStore();
   const settled = useSettled(myOrdersLoading || status !== "authenticated");
   const { t } = useTranslation();
@@ -66,6 +67,7 @@ export default function OrderDetailPage() {
   }, [isDelivered, fetchMyReports]);
 
   if (!settled && !order) return <OrderDetailSkeleton />;
+  if (!order && !lastFetchedMyOrders) return <ErrorScreen reset={() => fetchMyOrders(true)} />;
 
   if (!order) {
     return (

@@ -165,7 +165,7 @@ export function InvoiceDocument({ order }: { order: InvoiceData }) {
             </View>
             <View style={s.half}>
               <TotalRow label={translate("invoice.gross")}>{money(gross)}</TotalRow>
-              <TotalRow label={translate("common.discount")}>{money(order.discountAmount)}</TotalRow>
+              {order.discountAmount > 0 && <TotalRow label={translate("common.discount")}>{money(order.discountAmount)}</TotalRow>}
               <TotalRow label={translate("common.shipping")}>{shipping ? money(shipping) : translate("common.free")}</TotalRow>
               <View style={[s.between, s.net]}>
                 <Text style={[s.bold, { fontSize: 11.5 }]}>{translate("invoice.net")}</Text>
