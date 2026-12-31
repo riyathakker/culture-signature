@@ -131,7 +131,7 @@ export default function ContactPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), "mt-6 h-12 w-full gap-2 px-6 text-base sm:w-auto")}
+            className={cn(buttonVariants(), "mt-4 h-11 gap-2 px-5 text-sm sm:mt-6 sm:h-12 sm:px-6 sm:text-base")}
           >
             <WhatsappIcon className="h-5 w-5" />
             {t("contact.whatsapp")}

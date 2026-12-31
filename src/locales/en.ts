@@ -1002,8 +1002,8 @@ export const en = {
   },
   contact: {
     breadcrumb: "Contact Us",
-    title: "We Would Love to Hear From You",
-    intro: "Have a question about a piece, your order or a custom design? Message us on WhatsApp or send us a note, and our team will be glad to help.",
+    title: "Get in Touch",
+    intro: "Message us on WhatsApp or send us a note.",
     whatsapp: "WhatsApp Us",
     channels: {
       call: "Call Us",
