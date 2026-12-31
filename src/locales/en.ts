@@ -379,16 +379,16 @@ export const en = {
       createAccount: "Create an Account",
       error: "Invalid email or password",
       eyebrow: "Welcome back",
-      editorial: "Welcome back to\nthe world of fine luxury.",
+      editorial: "Welcome back to\nCulture Signature.",
     },
     signup: {
-      title: "Join Our Community",
-      description: "Create your account for exclusive collection updates.",
+      title: "Create Your Account",
+      description: "Save your favourites and track your orders.",
       submit: "Create account",
       autoLoginError: "Account created, but there was an error signing you in. Please login manually.",
       fullNamePlaceholder: "Enter your name",
       eyebrow: "New member",
-      editorial: "Begin your journey\ninto timeless elegance.",
+      editorial: "Welcome to\nCulture Signature.",
       sendCode: "Send verification code",
       codeSent: "Verification code sent to your email.",
       codeLabel: "Verification code",
@@ -488,7 +488,7 @@ export const en = {
       defaultShipping: "Default Shipping",
       setDefault: "Set as Default",
       removeTitle: "Remove Address",
-      removeDescription: "Are you sure you want to remove \"{street}\" from your shipping collection?",
+      removeDescription: "Are you sure you want to remove \"{street}\" from your saved addresses?",
       removeConfirm: "Yes, Remove",
       form: {
         phone: "Phone Number",
@@ -497,7 +497,7 @@ export const en = {
         update: "Update Address",
         placeholders: {
           fullName: "John Doe",
-          street: "123 Luxury Lane",
+          street: "House no., building, street",
           phone: "9876543210",
         },
         validation: {
@@ -516,11 +516,11 @@ export const en = {
       personalInfo: "Personal Information",
       mobileNumber: "Mobile Number",
       mobilePlaceholder: "+91 99999 99999",
-      dangerZone: "Danger Zone",
+      dangerZone: "Delete Account",
       deactivateAccount: "Deactivate Account",
       permanentlyDelete: "Permanently Delete Account",
-      deleteDialogTitle: "Farewell, Member?",
-      deleteDialogDescription: "Are you absolutely sure? This action is permanent and will delete your entire account",
+      deleteDialogTitle: "Delete your account?",
+      deleteDialogDescription: "This will permanently delete your account. You cannot undo this.",
       deleteConfirm: "Delete Account",
       messages: {
         updateSuccess: "Profile updated successfully",
@@ -528,13 +528,13 @@ export const en = {
       },
     },
     common: {
-      discoverCollection: "Discover Collection",
+      discoverCollection: "Shop Now",
     },
     review: {
       title: "Write a Review",
-      subtitle: "Sharing your experience with the {name}.",
+      subtitle: "Tell us what you think of {name}.",
       rating: "Your Rating",
-      thoughts: "Your Thoughts",
+      thoughts: "Your Review",
       placeholder: "What did you love about this piece?",
       submit: "Submit Review",
       submitting: "Submitting...",
@@ -566,7 +566,7 @@ export const en = {
     account: {
       adminPanel: "Admin Panel",
       signOut: "Sign Out",
-      signOutConfirm: "Are you sure you want to end your current session?",
+      signOutConfirm: "Do you want to sign out?",
       label: "Account",
       menuLabel: "Account menu",
       myOrders: "My Orders",
@@ -598,7 +598,7 @@ export const en = {
     page: {
       title: "Shopping Bag",
       emptyTitle: "Your bag is empty",
-      emptyDescription: "Discover our latest collections and find the piece that speaks to your legacy.",
+      emptyDescription: "Take a look at our latest jewellery and find something you love.",
       browseCollection: "Browse Collection",
       continueShopping: "Continue Shopping",
       moveToWishlist: "Move all",
@@ -610,9 +610,9 @@ export const en = {
       signInToCheckout: "Sign In to Checkout",
       processing: {
         preparingTitle: "Preparing Payment",
-        recordingTitle: "Securing Your Order",
-        preparingDesc: "Opening our secure payment gateway. Please do not close this window.",
-        recordingDesc: "Recording your order and preparing confirmation. Almost there.",
+        recordingTitle: "Saving Your Order",
+        preparingDesc: "Opening the payment page. Please do not close this window.",
+        recordingDesc: "Almost done. Please do not close this window.",
         whatsappTitle: "Opening WhatsApp",
         whatsappDesc: "Saving your order and taking you to WhatsApp. Please do not close this window.",
       },
@@ -639,7 +639,7 @@ export const en = {
       messages: {
         invalidCode: "Please enter a valid promotional code.",
         invalidOrExpiredCode: "Invalid or expired promotional code.",
-        orderError: "Something went wrong while finalizing your order.",
+        orderError: "Something went wrong while placing your order.",
         paymentOrderError: "Failed to create payment order",
         paymentFailed: "Payment failed or was cancelled.",
         recordOrderError: "Failed to record your order. Please contact support.",
@@ -657,11 +657,11 @@ export const en = {
       },
       success: {
         title: "Order Confirmed",
-        description: "Your order has been received and is being processed.",
-        orderReference: "Order Reference",
-        emailNote: "A confirmation email with your order details has been sent to your registered email address.",
+        description: "Thank you! We have received your order.",
+        orderReference: "Order Number",
+        emailNote: "We have emailed you your order details.",
         trackOrder: "Track Order",
-        continueExploring: "Continue Exploring",
+        continueExploring: "Continue Shopping",
         breadcrumb: "Success",
       },
       title: "Checkout",
@@ -685,8 +685,8 @@ export const en = {
       shopAll: "Shop All",
     },
     featured: {
-      title: "Iconic Items",
-      subtitle: "Handcrafted Legacy",
+      title: "Our Favourites",
+      subtitle: "Handcrafted in India",
     },
     newArrivals: {
       subtitle: "Just In",
@@ -698,16 +698,16 @@ export const en = {
         desc: "Free shipping over ₹2,000 · 4–8 business days"
       },
       quality: {
-        title: "Quality Assured",
-        desc: "Handcrafted, authentic pieces"
+        title: "Good Quality",
+        desc: "Every piece is checked by us"
       },
       secure: {
         title: "Secure Payments",
-        desc: "Encrypted, protected checkout"
+        desc: "Your payment is safe with us"
       },
       support: {
         title: "Here to Help",
-        desc: "Dedicated customer care"
+        desc: "Message us any time"
       }
     },
     celebSpotting: {
@@ -716,7 +716,7 @@ export const en = {
       viewOnInstagram: "View on Instagram"
     },
     faq: {
-      title: "Common Inquiries",
+      title: "Common Questions",
       subtitle: "Your Questions Answered",
       breadcrumb: "FAQ",
       pageTitle: "Common Questions",
@@ -726,11 +726,11 @@ export const en = {
       questions: [
         {
           question: "What is the quality of your jewellery?",
-          answer: "We provide only the best quality. Every piece is handcrafted in India with great attention to detail and carefully inspected before it reaches you, so what you receive is as beautiful as it looks on our website."
+          answer: "Every piece is made by hand in India. We check each one before we send it, so it looks just like it does on our website."
         },
         {
           question: "What are the shipping charges?",
-          answer: "Shipping is complimentary on orders of ₹2,000 or more. For orders below that, a flat shipping fee of ₹100 applies. You'll see the exact amount at checkout before you pay."
+          answer: "Shipping is free on orders of ₹2,000 or more. For smaller orders, it is ₹100. You'll see the exact amount at checkout before you pay."
         },
         {
           question: "What is your return and exchange policy?",
@@ -742,7 +742,7 @@ export const en = {
         },
         {
           question: "Is it safe to pay on your website?",
-          answer: "Yes. Payments are handled by a secure payment gateway, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
+          answer: "Yes. Payments are handled by Razorpay, and we never store or ask for your card details, UPI PIN, CVV or banking passwords."
         }
       ],
       moreQuestions: [
@@ -768,7 +768,7 @@ export const en = {
   shop: {
     showing: "Showing {count} items",
     showingOne: "Showing 1 item",
-    noMatches: "No matches found in the current collection.",
+    noMatches: "No products found.",
     clearFilters: "Clear all filters",
     seenCount: "You've seen {shown} of {total} products",
     seenAll: "You've seen all {total} products",
@@ -800,7 +800,7 @@ export const en = {
       viewCategory: "View {name}",
       details: {
         notFound: "Product not found.",
-        relatedTitle: "Similar Ornaments",
+        relatedTitle: "Similar Jewellery",
         relatedSubtitle: "You May Also Like",
         info: {
           title: "Product Details",
@@ -855,7 +855,7 @@ export const en = {
     },
     footer: {
       brand: {
-        description: "Welcome to Culture Signature, where elegance and functionality intertwine seamlessly.",
+        description: "Handmade Indian jewellery and bags by Jalpa Thakkar.",
         rights: "All Rights Reserved.",
       },
       sections: {
@@ -976,16 +976,16 @@ export const en = {
     emptyDescription: "Try a different search term or browse our collections.",
   },
   collections: {
-    empty: "Our curations are being prepared for your view.",
+    empty: "New jewellery is coming soon.",
   },
   about: {
     breadcrumb: "About Us",
     visionary: {
-      header: "The Visionary",
+      header: "Our Founder",
       name: "Jalpa Thakkar",
       story: [
         "Founded in 2013 by Jalpa Thakkar, Culture Signature brings together the beauty of Indian tradition and the art of fine handcraft. Each piece of jewellery and every bag is made by hand in India, with great care given to every detail.",
-        "Our collections are inspired by antique and traditional Indian designs, from grand necklaces to statement earrings. They are created for women who value their heritage and wish to wear it with confidence, whether at a wedding, a festival or a special evening.",
+        "Our collections are inspired by antique and traditional Indian designs, from grand necklaces to statement earrings. They are made for women who love traditional jewellery, whether for a wedding, a festival or a special evening.",
         "Over the years, our jewellery has been worn by well-known singers, actors and performers. We are equally honoured to be part of our customers' own celebrations, and we warmly welcome you to visit our boutique in Surat."
       ]
     },
@@ -1012,7 +1012,7 @@ export const en = {
     },
     form: {
       title: "Send a Message",
-      subtitle: "We typically respond within 24 business hours.",
+      subtitle: "We usually reply within one working day.",
       subject: "Subject",
       message: "Message",
       placeholders: {
@@ -1021,9 +1021,9 @@ export const en = {
         subject: "What is your message about?",
         message: "Write your message here"
       },
-      submit: "Send Inquiry",
+      submit: "Send Message",
       sending: "Sending...",
-      success: "Thank you - your inquiry has been received.",
+      success: "Thank you. We have received your message.",
       error: "Something went wrong. Please try again.",
       charCount: "{count} / {max}",
       errors: {
@@ -1036,7 +1036,7 @@ export const en = {
   legal: {
     shipping: {
       title: "Shipping Policy",
-      summary: "We currently deliver within India only. Every order is carefully packed and sent by premium express courier.",
+      summary: "We currently deliver within India only. Every order is carefully packed and sent by courier.",
       sections: {
         domestic: {
           title: "Delivery in India",
@@ -1188,25 +1188,25 @@ export const en = {
   },
   seo: {
     home: {
-      title: "Culture Signature by Jalpa Thakkar | Celebrating Heritage & Rarity",
-      description: "Culture Signature by Jalpa Thakkar - handcrafted antique jewellery and timeless elegance.",
+      title: "Culture Signature by Jalpa Thakkar | Handcrafted Indian Jewellery",
+      description: "Culture Signature by Jalpa Thakkar - handcrafted Indian jewellery and bags. Shop necklaces, earrings, bangles and rings online.",
     },
-    openGraphDescription: "Culture Signature by Jalpa Thakkar - handcrafted antique jewellery, timeless elegance.",
+    openGraphDescription: "Culture Signature by Jalpa Thakkar - handcrafted Indian jewellery and bags.",
     descriptions: {
       collections: "Browse the full Culture Signature collection - antique-inspired jewellery by Jalpa Thakkar. Filter by category, price and availability.",
       categories: "Explore Culture Signature jewellery by category - necklaces, earrings, bangles and more, each piece designed by Jalpa Thakkar.",
       newArrivals: "See the newest jewellery from Culture Signature by Jalpa Thakkar - fresh arrivals added to the collection.",
-      aboutUs: "The story behind Culture Signature - Jalpa Thakkar's vision of celebrating heritage and rarity through antique-inspired jewellery.",
+      aboutUs: "The story of Culture Signature, started by Jalpa Thakkar in 2013. Handcrafted jewellery and bags made in India.",
       contactUs: "Get in touch with Culture Signature for questions about orders, jewellery or custom requests. We're happy to help.",
       faq: "Answers to common questions about Culture Signature jewellery - orders, shipping, returns, care and payments.",
       privacy: "How Culture Signature collects, uses and protects your personal information when you shop with us.",
-      refund: "Culture Signature's return and refund policy: eligibility, how to request a return and how refunds are processed.",
+      refund: "Culture Signature's return and refund policy: when you can exchange an item and how to report damage.",
       shipping: "Shipping information for Culture Signature orders - delivery timelines, charges and order tracking.",
       terms: "The terms and conditions for shopping at Culture Signature by Jalpa Thakkar, including orders, pricing and use of the site.",
       search: "Search the Culture Signature catalogue for jewellery by name, category or description.",
       login: "Sign in to your Culture Signature account to view orders, manage your wishlist and check out faster.",
       signup: "Create a Culture Signature account to save your wishlist, track orders and check out faster.",
-      category: "Shop {name} from Culture Signature by Jalpa Thakkar - antique-inspired jewellery, designed with heritage in mind.",
+      category: "Shop {name} from Culture Signature by Jalpa Thakkar - handcrafted Indian jewellery.",
     },
     productNotFound: "Product Not Found",
     notFound: {
