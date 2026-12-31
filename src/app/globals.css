@@ -124,6 +124,9 @@
   a, button, [role="button"] {
     touch-action: manipulation;
   }
+  button:not(:disabled), [role="button"] {
+    cursor: pointer;
+  }
 }
 @layer base {
   h1, h2, h3, h4, h5, h6 {
