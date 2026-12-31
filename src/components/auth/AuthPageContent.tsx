@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "nextjs-toploader/app";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ import { GoogleSignIn } from "./GoogleSignIn";
 import { ResetLinkSent } from "./ResetLinkSent";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import { ROUTES } from "@/constants/routes";
+import { getSignedInPath } from "@/lib/authRedirect";
 
 interface AuthPageContentProps {
   initialView?: AuthView;
@@ -31,8 +33,14 @@ interface AuthPageContentProps {
 export function AuthPageContent({ initialView = "login", callbackUrl = "/", sessionExpired = false, signInFailed = false, resetToken = null }: AuthPageContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
-  const isLocalPath = callbackUrl.startsWith("/") && !callbackUrl.startsWith("//");
-  const backHref = callbackUrl === ROUTES.CHECKOUT ? ROUTES.SHOPPING_BAG : isLocalPath ? callbackUrl : "/";
+  const { status } = useSession();
+  const signedInPath = getSignedInPath(callbackUrl);
+  const backHref = signedInPath === ROUTES.CHECKOUT ? ROUTES.SHOPPING_BAG : signedInPath;
+
+  // Covers the Back button and signing in from another tab, which skip the server check.
+  useEffect(() => {
+    if (status === "authenticated" && !resetToken && !sessionExpired) router.replace(signedInPath);
+  }, [status, resetToken, sessionExpired, signedInPath, router]);
 
   const [view, setView] = useState<AuthView>(initialView);
   const [showPassword, setShowPassword] = useState(false);
@@ -45,7 +53,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
       setView("login");
       router.replace(ROUTES.AUTH.LOGIN); // drop the used token from the URL
     },
-    onSignedIn: () => router.push(callbackUrl),
+    onSignedIn: () => router.replace(signedInPath),
     onAutoLoginFailed: () => setView("login"),
   });
   const { name, email, password, code, otpSent, isLoading, errors, resendIn } = form;
@@ -316,7 +324,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
             </form>
             )}
 
-            {(view === "login" || view === "signup") && <GoogleSignIn callbackUrl={callbackUrl} />}
+            {(view === "login" || view === "signup") && <GoogleSignIn callbackUrl={signedInPath} />}
 
             {/* Toggle login / signup */}
             <div className="text-center">
