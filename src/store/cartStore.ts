@@ -30,6 +30,14 @@ const cancelSync = (key: string) => {
   pendingSyncs.delete(key);
 };
 
+// Bag requests run one after another, so quick taps can't reach the server in the wrong order.
+let lastRequest: Promise<unknown> = Promise.resolve();
+const inOrder = <T>(run: () => Promise<T>): Promise<T> => {
+  const next = lastRequest.then(run);
+  lastRequest = next.catch(() => {});
+  return next;
+};
+
 type CartStore = {
   items: CartItem[];
   isLoading: boolean;
@@ -76,7 +84,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     if (!get().isAuthenticated && !force) return;
     set({ isLoading: true });
     try {
-      const items = await CartService.getCart();
+      const items = await inOrder(() => CartService.getCart());
       set({ items });
     } catch (error) {
       console.error("Failed to fetch cart:", error);
@@ -114,7 +122,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     }
 
     try {
-      await CartService.addItem(item.id, item.quantity, item.color);
+      await inOrder(() => CartService.addItem(item.id, item.quantity, item.color));
     } catch (error: any) {
       console.error("Failed to add to cart:", error);
       toast.error(error.message || translate("cart.addError"));
@@ -131,9 +139,11 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     if (!get().isAuthenticated) return;
 
     try {
-      await CartService.removeItem(id, color);
+      await inOrder(() => CartService.removeItem(id, color));
     } catch (error) {
       console.error("Failed to remove from cart:", error);
+      toast.error(translate("cart.updateError"));
+      get().fetchCart();
     }
   },
 
@@ -166,7 +176,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
       const line = get().items.find((i) => sameLine(i, id, color));
       if (!line || !get().isAuthenticated) return;
       try {
-        await CartService.updateQuantity(id, line.quantity, color);
+        await inOrder(() => CartService.updateQuantity(id, line.quantity, color));
       } catch (error: any) {
         console.error("Failed to update quantity:", error);
         toast.error(error.message || translate("cart.updateError"));
@@ -181,7 +191,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
     if (!get().isAuthenticated) return;
 
     try {
-      await CartService.clearCart();
+      await inOrder(() => CartService.clearCart());
     } catch (error) {
       console.error("Failed to clear cart:", error);
     }

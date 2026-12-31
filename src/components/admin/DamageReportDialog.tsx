@@ -22,18 +22,15 @@ interface DamageReportDialogProps {
 export function DamageReportDialog({ report, onClose }: DamageReportDialogProps) {
   const { t } = useTranslation();
   const updateReport = useDamageReportStore((s) => s.updateReport);
-  const [isSaving, setIsSaving] = useState(false);
   const [confirming, setConfirming] = useState<DamageReportStatus | null>(null);
 
   const save = async (status: DamageReportStatus) => {
-    setIsSaving(true);
+    onClose();
     try {
       await updateReport(report.id, status);
       toast.success(t("admin.damageReports.updated"));
-      onClose();
     } catch (error) {
       toast.error(getErrorMessage(error, t("admin.damageReports.updateError")));
-      setIsSaving(false);
     }
   };
 
@@ -51,7 +48,7 @@ export function DamageReportDialog({ report, onClose }: DamageReportDialogProps)
   ];
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !isSaving && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto bg-background">
         <DialogHeader>
           <DialogTitle className="text-xl pr-8">{report.product.name}</DialogTitle>
@@ -101,21 +98,21 @@ export function DamageReportDialog({ report, onClose }: DamageReportDialogProps)
         <div className="flex flex-wrap justify-end gap-2">
           {report.status === "OPEN" ? (
             <>
-              <Button variant="destructive" disabled={isSaving} onClick={() => resolve("REJECTED")}>
+              <Button variant="destructive" onClick={() => resolve("REJECTED")}>
                 {t("admin.damageReports.reject")}
               </Button>
-              <Button disabled={isSaving} onClick={() => resolve("APPROVED")}>
+              <Button onClick={() => resolve("APPROVED")}>
                 {t("admin.damageReports.approve")}
               </Button>
             </>
           ) : (
             <>
               {report.images.length > 0 && (
-                <Button variant="destructive" disabled={isSaving} onClick={() => save(report.status)}>
+                <Button variant="destructive" onClick={() => save(report.status)}>
                   {t("admin.damageReports.deletePhotos")}
                 </Button>
               )}
-              <Button variant="outline" disabled={isSaving} onClick={() => save("OPEN")}>
+              <Button variant="outline" onClick={() => save("OPEN")}>
                 {t("admin.damageReports.reopen")}
               </Button>
             </>

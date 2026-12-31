@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import cloudinary from "@/lib/cloudinary";
-import { UPLOAD_MAX_FILE_BYTES } from "@/constants/constants";
+import { SERVICE_TIMEOUT_MS, UPLOAD_MAX_FILE_BYTES } from "@/constants/constants";
 import type { DamageUploadTicket } from "@/types";
 
 const ROOT_FOLDER = "culture-signature/damage-reports/";
@@ -29,7 +29,7 @@ export function isOwnUpload(userId: string, publicId: unknown): publicId is stri
 /** Reads the untouched original back from Cloudinary, or null if it is missing or too large. */
 export async function downloadUpload(publicId: string): Promise<{ url: string; buffer: Buffer } | null> {
   const url = cloudinary.url(publicId, { secure: true, analytics: false });
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(SERVICE_TIMEOUT_MS) });
   if (!res.ok || Number(res.headers.get("content-length") ?? 0) > UPLOAD_MAX_FILE_BYTES) return null;
   const buffer = Buffer.from(await res.arrayBuffer());
   return buffer.length > UPLOAD_MAX_FILE_BYTES ? null : { url, buffer };

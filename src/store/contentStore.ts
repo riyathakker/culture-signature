@@ -1,6 +1,9 @@
 import { create } from "zustand";
 import { Exhibition } from "@/types";
 import { API_ROUTES } from "@/constants/routes";
+import { showLoadError } from "@/lib/loadError";
+import { optimisticRemove } from "@/lib/optimistic";
+import { request } from "@/lib/request";
 
 interface ContentState {
   exhibitions: Exhibition[];
@@ -13,19 +16,25 @@ interface ContentState {
   deleteExhibition: (id: string) => Promise<void>;
 }
 
-export const useContentStore = create<ContentState>((set) => ({
+export const useContentStore = create<ContentState>((set, get) => ({
   exhibitions: [],
   isLoading: false,
 
   fetchExhibitions: async () => {
     set({ isLoading: true });
-    const res = await fetch(API_ROUTES.ADMIN.EXHIBITIONS);
-    const data = await res.json();
-    set({ exhibitions: data, isLoading: false });
+    try {
+      const res = await request(API_ROUTES.ADMIN.EXHIBITIONS);
+      if (!res.ok) throw new Error("Failed to fetch exhibitions");
+      set({ exhibitions: await res.json() });
+    } catch (error) {
+      showLoadError(error);
+    } finally {
+      set({ isLoading: false });
+    }
   },
 
   createExhibition: async (data) => {
-    const res = await fetch(API_ROUTES.ADMIN.EXHIBITIONS, {
+    const res = await request(API_ROUTES.ADMIN.EXHIBITIONS, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -36,7 +45,7 @@ export const useContentStore = create<ContentState>((set) => ({
   },
 
   updateExhibition: async (id, data) => {
-    const res = await fetch(API_ROUTES.ADMIN.EXHIBITION_BY_ID(id), {
+    const res = await request(API_ROUTES.ADMIN.EXHIBITION_BY_ID(id), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -46,9 +55,14 @@ export const useContentStore = create<ContentState>((set) => ({
     set((s) => ({ exhibitions: s.exhibitions.map((e) => (e.id === id ? exhibition : e)) }));
   },
 
-  deleteExhibition: async (id) => {
-    const res = await fetch(API_ROUTES.ADMIN.EXHIBITION_BY_ID(id), { method: "DELETE" });
-    if (!res.ok) throw new Error("Failed to delete exhibition");
-    set((s) => ({ exhibitions: s.exhibitions.filter((e) => e.id !== id) }));
-  },
+  deleteExhibition: (id) =>
+    optimisticRemove(
+      id,
+      () => get().exhibitions,
+      (exhibitions) => set({ exhibitions }),
+      async () => {
+        const res = await request(API_ROUTES.ADMIN.EXHIBITION_BY_ID(id), { method: "DELETE" });
+        if (!res.ok) throw new Error("Failed to delete exhibition");
+      }
+    ),
 }));

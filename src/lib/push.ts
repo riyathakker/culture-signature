@@ -5,7 +5,7 @@ import { optimizeImage } from "@/lib/imageUrl";
 import { translate } from "@/lib/translate";
 import { formatPrice } from "@/utils/helper";
 import { ROUTES } from "@/constants/routes";
-import { CONTACT_EMAIL, PUSH_BATCH_SIZE, PUSH_BODY_MAX_LENGTH, PUSH_IMAGE_WIDTH, PUSH_TTL_SECONDS } from "@/constants/constants";
+import { CONTACT_EMAIL, PUSH_BATCH_SIZE, PUSH_BODY_MAX_LENGTH, PUSH_IMAGE_WIDTH, PUSH_TTL_SECONDS, SERVICE_TIMEOUT_MS } from "@/constants/constants";
 
 const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
 
@@ -52,6 +52,7 @@ async function sendPush(where: Prisma.PushSubscriptionWhereInput, message: PushM
   const options = {
     TTL: PUSH_TTL_SECONDS,
     urgency: "high" as const,
+    timeout: SERVICE_TIMEOUT_MS,
     vapidDetails: { subject: `mailto:${CONTACT_EMAIL}`, publicKey: pushPublicKey, privateKey: VAPID_PRIVATE_KEY },
   };
 

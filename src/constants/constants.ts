@@ -185,6 +185,18 @@ export const COUPON_VALID_DAYS = 30;
 export const COUPON_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 export const NETWORK_ERROR = translate("errors.network");
+export const TIMEOUT_ERROR = translate("errors.timeout");
+
+export const READ_TIMEOUT_MS = 15000;
+export const WRITE_TIMEOUT_MS = 20000;
+export const UPLOAD_TIMEOUT_MS = 60000;
+export const PAYMENT_TIMEOUT_MS = 30000;
+export const SERVICE_TIMEOUT_MS = 10000;
+export const RETRY_DELAY_MS = 400;
+export const BREAKER_MAX_FAILURES = 5;
+export const BREAKER_COOLDOWN_MS = 10000;
+export const ORDER_CONFIRM_TRIES = 3;
+export const ORDER_CONFIRM_DELAY_MS = 2000;
 
 export const OFFLINE_ERROR = translate("errors.offline");
 
@@ -211,6 +223,15 @@ export const CONTACT_PHONE = "+917878904555";
 export const CONTACT_MAP_URL = "https://maps.app.goo.gl/85jT37mVLypnXgnS7";
 export const CONTACT_PHONE_DISPLAY = "+91 78789 04555";
 export const CONTACT_EMAIL = "contact@culturesignatureindia.com";
+export const EMAIL_FROM_CONTACT = `Culture Signature <${CONTACT_EMAIL}>`;
+
+export const FIRST_INVOICE_NO = 48;
+export const INVOICE_SELLER = {
+  name: "Jalpa Thakkar",
+  address: ["G 9, Ground Floor, Sanskruti App,", "Karimabad Society, Near Dishant Studio,", "Ram Chowk, Ghod Dod Road,", "Surat - 395007"],
+  place: "Surat, Gujarat",
+  gstin: "24AFCPT6406N1Z5",
+};
 
 /** Shown in email footers as "write to …"; the line is left out when unset. */
 export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || CONTACT_EMAIL;
@@ -344,6 +365,11 @@ export const UPLOAD_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/w
 export const UPLOAD_MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
 
 export const DAMAGE_REPORT_WINDOW_HOURS = 48;
+
+/** Days after shipping to ask if the parcel arrived. Very old orders are not asked. */
+export const DELIVERY_CHECK_AFTER_DAYS = 5;
+export const DELIVERY_CHECK_MAX_DAYS = 30;
+export const DELIVERY_CHECK_BATCH_SIZE = 40;
 export const DAMAGE_REPORT_MAX_PHOTOS = 4;
 export const DAMAGE_REPORT_DESCRIPTION_MAX_LENGTH = 500;
 export const DAMAGE_REPORT_RATE_LIMIT = 3;

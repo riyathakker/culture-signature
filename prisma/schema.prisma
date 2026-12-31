@@ -144,6 +144,10 @@ model Order {
   updatedAt      DateTime    @updatedAt
   paymentId      String?     @unique
   paymentOrderId String?     @unique
+  deliveryCheckSentAt DateTime?
+  notReceivedAt  DateTime?
+  invoiceNo      Int?        @unique
+  invoicedAt     DateTime?
   user           User?       @relation(fields: [userId], references: [id])
   items          OrderItem[]
   damageReports  DamageReport[]

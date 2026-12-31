@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { Category } from "@/types";
 import { CategoryService } from "@/services/category";
+import { optimisticRemove, optimisticUpdate } from "@/lib/optimistic";
 
 const pendingCategories = new Map<boolean, Promise<void>>();
 
@@ -13,7 +14,6 @@ interface CategoryState {
   fetchCategories: (includeArchived?: boolean, params?: { page?: number; limit?: number; query?: string }) => Promise<void>;
   addCategory: (category: Category) => void;
   updateCategory: (category: Category) => void;
-  deleteCategory: (id: string) => void;
   createCategory: (name: string, image?: string | null) => Promise<Category>;
   updateCategoryById: (id: string, name: string, status: "ACTIVE" | "ARCHIVED", image?: string | null) => Promise<Category>;
   deleteCategoryById: (id: string) => Promise<void>;
@@ -38,11 +38,6 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
       ),
     })),
 
-  deleteCategory: (id) =>
-    set((state) => ({
-      categories: state.categories.filter((c) => c.id !== id),
-    })),
-
   createCategory: async (name: string, image?: string | null): Promise<Category> => {
     const category = await CategoryService.create(name, image);
     get().addCategory(category);
@@ -50,15 +45,21 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   },
 
   updateCategoryById: async (id: string, name: string, status: "ACTIVE" | "ARCHIVED", image?: string | null): Promise<Category> => {
-    const category = await CategoryService.update(id, name, status, image);
-    get().updateCategory(category);
-    return category;
+    return optimisticUpdate<Category>(`category:${id}`, {
+      read: () => get().categories.find((c) => c.id === id),
+      write: get().updateCategory,
+      change: (category) => ({ ...category, name, status, ...(image !== undefined && { image }) }),
+      send: () => CategoryService.update(id, name, status, image),
+    });
   },
 
-  deleteCategoryById: async (id: string): Promise<void> => {
-    await CategoryService.delete(id);
-    get().deleteCategory(id);
-  },
+  deleteCategoryById: (id) =>
+    optimisticRemove(
+      id,
+      () => get().categories,
+      (categories) => set({ categories }),
+      () => CategoryService.delete(id)
+    ),
 
   fetchCategories: async (includeArchived = false, params) => {
     const state = get();

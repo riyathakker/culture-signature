@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   devIndicators: false,
   allowedDevOrigins: ["6e37-2409-40c1-2146-14db-3fbf-b2e0-7d15-3777.ngrok-free.app"],
+  // The invoice PDF reads its fonts and logo from disk.
+  outputFileTracingIncludes: { "/api/**": ["./src/assets/invoice/*"] },
   images: {
     remotePatterns: [
       {

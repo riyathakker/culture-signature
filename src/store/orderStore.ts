@@ -4,6 +4,9 @@ import { Order } from '@/types';
 import { OrderService } from '@/services/order';
 
 import { translate } from "@/lib/translate";
+import { showLoadError } from "@/lib/loadError";
+import { optimisticUpdate } from "@/lib/optimistic";
+import { request } from "@/lib/request";
 interface OrderState {
   // Admin orders
   orders: Order[];
@@ -19,6 +22,7 @@ interface OrderState {
   myOrdersLoading: boolean;
   lastFetchedMyOrders: number | null;
   fetchMyOrders: (force?: boolean) => Promise<void>;
+  answerParcel: (orderId: string, received: boolean, token?: string) => Promise<boolean>;
 }
 
 let myOrdersPromise: Promise<void> | null = null;
@@ -57,15 +61,19 @@ export const useOrderStore = create<OrderState>((set, get) => ({
         });
       }
     } catch (error) {
-      console.error("Failed to fetch orders", error);
+      showLoadError(error);
     } finally {
       set({ isLoading: false });
     }
   },
   updateOrderStatus: async (orderId, status) => {
     try {
-      const updatedOrder = await OrderService.updateStatus(orderId, status);
-      get().updateOrder(updatedOrder);
+      await optimisticUpdate<Order>(`order:${orderId}`, {
+        read: () => get().orders.find((o) => o.id === orderId),
+        write: get().updateOrder,
+        change: (order) => ({ ...order, status: status as Order["status"] }),
+        send: () => OrderService.updateStatus(orderId, status),
+      });
       toast.success(translate("admin.orders.statusUpdated", { status: status.toLowerCase() }));
     } catch (error) {
       console.error("Failed to update order status", error);
@@ -94,11 +102,13 @@ export const useOrderStore = create<OrderState>((set, get) => ({
 
     myOrdersPromise = (async () => {
       try {
-        const res = await fetch("/api/orders");
+        const res = await request("/api/orders");
         if (!res.ok) throw new Error("Failed");
         const orders = await res.json();
         set({ myOrders: orders, myOrdersLoading: false, lastFetchedMyOrders: Date.now() });
-      } catch {
+      } catch (error) {
+        // Background refreshes fail quietly; the orders on screen stay.
+        if (!get().lastFetchedMyOrders) showLoadError(error);
         set({ myOrdersLoading: false });
       } finally {
         myOrdersPromise = null;
@@ -106,5 +116,16 @@ export const useOrderStore = create<OrderState>((set, get) => ({
     })();
 
     return myOrdersPromise;
+  },
+
+  answerParcel: async (orderId, received, token) => {
+    try {
+      const answer = await OrderService.answerParcel(orderId, received, token);
+      set((state) => ({ myOrders: state.myOrders.map((o) => (o.id === orderId ? { ...o, ...answer } : o)) }));
+      return true;
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : translate("parcel.saveFailed"));
+      return false;
+    }
   },
 }));

@@ -17,6 +17,8 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import type { Product, Category } from "@/types";
 import { optimizeImage } from "@/lib/imageUrl";
+import { Skeleton } from "@/components/ui/skeleton";
+import { request } from "@/lib/request";
 
 interface SearchDialogProps {
   open: boolean;
@@ -39,9 +41,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
     let cancelled = false;
     const timeout = setTimeout(async () => {
-      setLoading(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+        const res = await request(`/api/search?q=${encodeURIComponent(trimmed)}`);
         if (!res.ok) throw new Error("search failed");
         const data = await res.json();
         if (cancelled) return;
@@ -83,13 +84,25 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         <CommandInput
           placeholder={t("search.placeholder")}
           value={query}
-          onValueChange={setQuery}
+          onValueChange={(value) => {
+            setQuery(value);
+            setLoading(!!value.trim());
+          }}
         />
         <CommandList>
           {!trimmed ? (
             <CommandEmpty>{t("search.typeToSearch")}</CommandEmpty>
           ) : !loading && products.length === 0 && categories.length === 0 ? (
             <CommandEmpty>{t("search.noResults").replace("{query}", trimmed)}</CommandEmpty>
+          ) : products.length === 0 && categories.length === 0 ? (
+            <div className="space-y-2 p-3">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className="flex h-9 items-center gap-3">
+                  <Skeleton className="size-8 shrink-0" />
+                  <Skeleton className="h-4 w-1/2" />
+                </div>
+              ))}
+            </div>
           ) : (
             <>
               {categories.length > 0 && (

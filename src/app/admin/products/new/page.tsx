@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { useSearchParams } from "next/navigation";
-import { CommonLoader } from "@/components/common/Loader";
+import { ProductFormSkeleton } from "@/components/admin/AdminSkeletons";
 
 function NewProductWrapper() {
   const searchParams = useSearchParams();
@@ -15,7 +15,7 @@ function NewProductWrapper() {
 export default function NewProductPage() {
   return (
     <Suspense fallback={
-      <CommonLoader />
+      <ProductFormSkeleton />
     }>
       <NewProductWrapper />
     </Suspense>

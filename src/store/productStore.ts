@@ -2,6 +2,9 @@ import { SHOP_CLIENT_CACHE_MS, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { create } from "zustand";
 import { FilterIndexItem, Product } from "@/types";
 import { ProductService } from "@/services/product";
+import { showLoadError } from "@/lib/loadError";
+import { optimisticRemove, optimisticUpdate } from "@/lib/optimistic";
+import { request } from "@/lib/request";
 
 interface ShopFilters {
   categoryIds?: string[];
@@ -44,7 +47,7 @@ function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
 }
 
 async function requestShopPage(query: string): Promise<ShopSeed> {
-  const res = await fetch(`/api/products?${query}`);
+  const res = await request(`/api/products?${query}`);
   if (!res.ok) throw new Error(`Products request failed (${res.status})`);
   const data = await res.json();
   return {
@@ -104,7 +107,6 @@ interface ProductState {
   shopLoadingMore: boolean;  // next pages (shows a spinner)
 
   updateProduct: (product: Product) => void;
-  deleteProduct: (id: string) => void;
   addProduct: (product: Product) => void;
 
   fetchProducts: (force?: boolean, params?: { page?: number; limit?: number; query?: string; categoryId?: string; status?: string }) => Promise<void>;
@@ -116,6 +118,7 @@ interface ProductState {
 
   createProduct: (data: any) => Promise<Product>;
   updateProductById: (id: string, data: any) => Promise<Product>;
+  quickUpdateProduct: (id: string, data: Partial<Product>) => Promise<Product>;
   deleteProductById: (id: string) => Promise<void>;
   fetchProductById: (id: string) => Promise<Product>;
 }
@@ -149,11 +152,6 @@ export const useProductStore = create<ProductState>((set, get) => ({
       ),
     })),
 
-  deleteProduct: (id) =>
-    set((state) => ({
-      products: state.products.filter((p) => p.id !== id),
-    })),
-
   addProduct: (product) =>
     set((state) => ({
       products: [product, ...state.products],
@@ -171,10 +169,21 @@ export const useProductStore = create<ProductState>((set, get) => ({
     return product;
   },
 
-  deleteProductById: async (id: string): Promise<void> => {
-    await ProductService.delete(id);
-    get().deleteProduct(id);
-  },
+  quickUpdateProduct: (id, data) =>
+    optimisticUpdate<Product>(`product:${id}`, {
+      read: () => get().products.find((p) => p.id === id),
+      write: get().updateProduct,
+      change: (product) => ({ ...product, ...data }),
+      send: () => ProductService.update(id, data),
+    }),
+
+  deleteProductById: (id) =>
+    optimisticRemove(
+      id,
+      () => get().products,
+      (products) => set({ products }),
+      () => ProductService.delete(id)
+    ),
 
   fetchProductById: async (id: string): Promise<Product> => {
     return ProductService.getById(id);
@@ -214,7 +223,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
         });
       }
     } catch (error) {
-      console.error("Failed to fetch products", error);
+      showLoadError(error);
     } finally {
       set({ isLoading: false });
     }

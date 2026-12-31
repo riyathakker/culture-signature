@@ -6,6 +6,7 @@ import { razorpayKeyId } from "@/lib/razorpay";
 import type { RequestedItem } from "@/lib/orderPricing";
 import { priceCheckout, saveCheckoutDraft } from "@/lib/paidOrder";
 
+import { ServiceUnavailableError } from "@/lib/circuitBreaker";
 import { translate } from "@/lib/translate";
 import { isIndianPincode } from "@/utils/helper";
 
@@ -66,6 +67,10 @@ export default async function handler(req: NextRequest & { userId?: string; user
       key_id: razorpayKeyId,
     });
   } catch (error: any) {
+    if (error instanceof ServiceUnavailableError) {
+      console.error("[RAZORPAY_ORDER]", error.message);
+      return NextResponse.json({ error: translate("api.paymentsBusy") }, { status: 503 });
+    }
     // Razorpay errors keep their message in error.error.description.
     const description = error?.error?.description || error?.message;
     console.error("[RAZORPAY_ORDER]", JSON.stringify(error));

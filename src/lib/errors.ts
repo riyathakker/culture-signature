@@ -14,13 +14,12 @@ export class ApiError extends Error {
 
 /** True when a request failed before getting any response (offline, DNS, server unreachable, CORS…). */
 function isNetworkError(error: unknown): boolean {
-  if (error instanceof ApiError) return error.status === 0;
   if (error instanceof TypeError) return true; // what fetch() throws on network failure
   return error instanceof Error && /failed to fetch|networkerror|load failed|network request failed/i.test(error.message);
 }
 
 /** Returns a message that is safe to show. */
 export function getErrorMessage(error: unknown, fallback: string): string {
-  if (isNetworkError(error)) return NETWORK_ERROR;
+  if (!(error instanceof ApiError) && isNetworkError(error)) return NETWORK_ERROR;
   return error instanceof Error && error.message ? error.message : fallback;
 }

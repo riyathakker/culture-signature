@@ -20,6 +20,7 @@ import { Plus, MapPin, Loader2 } from "lucide-react";
 
 import { useAddressStore } from "@/store/addressStore";
 import dynamic from "next/dynamic";
+import { LocationSkeleton } from "@/components/checkout/CheckoutSkeletons";
 import { useTranslation } from "@/context/TranslationContext";
 import { isIndianPincode, joinName, splitFullName } from "@/utils/helper";
 
@@ -28,11 +29,7 @@ const LocationSelector = dynamic(
   () => import("@/components/common/LocationSelector").then((m) => m.LocationSelector),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex items-center gap-2 h-10 text-muted-foreground text-sm">
-        <Loader2 className="w-4 h-4 animate-spin" /> Loading location…
-      </div>
-    ),
+    loading: () => <LocationSkeleton />,
   }
 );
 

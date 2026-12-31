@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { request } from "@/lib/request";
 
 interface AccountUser {
   id: string;
@@ -34,7 +35,7 @@ export const useAccountStore = create<AccountStore>((set, get) => ({
     if (!force && lastFetched && Date.now() - lastFetched < 60000) return;
     set({ isLoading: true });
     try {
-      const res = await fetch("/api/account");
+      const res = await request("/api/account");
       if (!res.ok) throw new Error("Failed");
       const user = await res.json();
       set({ user, isLoading: false, lastFetched: Date.now() });

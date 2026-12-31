@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Edit2, Trash2, MapPin, Loader2 } from "lucide-react";
+import { Edit2, Trash2, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { AddressDialog } from "./AddressDialog";
@@ -17,35 +17,19 @@ interface AddressActionsProps {
 export function AddressActions({ address }: AddressActionsProps) {
   const { deleteAddress, setDefaultAddress } = useAddressStore();
   const { t } = useTranslation();
-  const [isLoading, setIsLoading] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const router = useRouter();
 
-  const onDelete = async () => {
-    setIsLoading(true);
-    try {
-      await deleteAddress(address.id);
-
-      setIsDeleteDialogOpen(false);
-      router.refresh();
-    } catch {
-      toast.error(t("common.error"));
-    } finally {
-      setIsLoading(false);
-    }
+  const onDelete = () => {
+    deleteAddress(address.id)
+      .then(() => router.refresh())
+      .catch(() => toast.error(t("common.error")));
   };
 
-  const onSetDefault = async () => {
-    setIsLoading(true);
-    try {
-      await setDefaultAddress(address);
-
-      router.refresh();
-    } catch {
-      toast.error(t("common.error"));
-    } finally {
-      setIsLoading(false);
-    }
+  const onSetDefault = () => {
+    setDefaultAddress(address)
+      .then(() => router.refresh())
+      .catch(() => toast.error(t("common.error")));
   };
 
   return (
@@ -61,10 +45,9 @@ export function AddressActions({ address }: AddressActionsProps) {
         />
         <button
           onClick={() => setIsDeleteDialogOpen(true)}
-          disabled={isLoading}
           className="p-2 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
         >
-          {isLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+          <Trash2 className="w-3.5 h-3.5" />
         </button>
       </div>
 
@@ -72,14 +55,9 @@ export function AddressActions({ address }: AddressActionsProps) {
         <div className="pt-2">
           <button
             onClick={onSetDefault}
-            disabled={isLoading}
             className="flex items-center gap-2 text-spaced-bold font-bold text-muted-foreground hover:text-primary bg-secondary/30 hover:bg-primary/5 px-3 py-1.5 rounded-full transition-all duration-300 disabled:opacity-50 group/btn"
           >
-            {isLoading ? (
-              <Loader2 className="w-3 h-3 animate-spin" />
-            ) : (
-              <MapPin className="w-3 h-3 group-hover/btn:animate-bounce" />
-            )}
+            <MapPin className="w-3 h-3 group-hover/btn:animate-bounce" />
             {t("account.addresses.setDefault")}
           </button>
         </div>
@@ -92,7 +70,6 @@ export function AddressActions({ address }: AddressActionsProps) {
         title={t("account.addresses.removeTitle")}
         description={t("account.addresses.removeDescription", { street: address.street })}
         confirmText={t("account.addresses.removeConfirm")}
-        isLoading={isLoading}
       />
     </div>
   );

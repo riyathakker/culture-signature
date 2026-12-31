@@ -1,5 +1,5 @@
 import { api, toQueryString } from "./api";
-import { Order } from "@/types";
+import { DeliveryAnswer, Order } from "@/types";
 
 export class OrderService {
   static async getAll(params?: { page?: number; limit?: number; query?: string; status?: string }): Promise<Order[] | { items: Order[]; total: number }> {
@@ -14,6 +14,14 @@ export class OrderService {
       method: "PATCH",
       endpoint: `/admin/orders/${orderId}`,
       body: { status },
+    });
+  }
+
+  static async answerParcel(orderId: string, received: boolean, token?: string): Promise<DeliveryAnswer> {
+    return api<DeliveryAnswer>({
+      method: "POST",
+      endpoint: "/delivery-check",
+      body: { orderId, received, token },
     });
   }
 }

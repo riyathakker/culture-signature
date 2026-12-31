@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
-import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
+import { ProductGridSkeleton } from "@/components/shop/ProductSkeleton";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
 import type { Product, Category } from "@/types";
+import { showLoadError } from "@/lib/loadError";
+import { request } from "@/lib/request";
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
@@ -31,13 +33,15 @@ export default function SearchPage() {
       }
       setLoading(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=48`);
+        const res = await request(`/api/search?q=${encodeURIComponent(q)}&limit=48`);
+        if (!res.ok) throw new Error("Search failed");
         const data = await res.json();
         if (cancelled) return;
         setProducts(data.products || []);
         setCategories(data.categories || []);
-      } catch {
+      } catch (error) {
         if (!cancelled) {
+          showLoadError(error);
           setProducts([]);
           setCategories([]);
         }
@@ -76,11 +80,7 @@ export default function SearchPage() {
         )}
 
         {loading ? (
-          <div className="grid-gallery">
-            {[...Array(8)].map((_, i) => (
-              <ProductSkeleton key={i} />
-            ))}
-          </div>
+          <ProductGridSkeleton count={8} className="gap-x-8 gap-y-12" />
         ) : products.length === 0 ? (
           <div className="py-32 text-center space-y-6">
             <div className="w-16 h-16 bg-secondary/30 rounded-full flex items-center justify-center mx-auto mb-4">

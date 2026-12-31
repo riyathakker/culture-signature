@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { optimisticUpdate } from "@/lib/optimistic";
 import { DamageReportInput, DamageReportService } from "@/services/damageReport";
 import { AdminDamageReport, DamageReportStatus, DamageReportSummary } from "@/types";
 
@@ -48,11 +49,12 @@ export const useDamageReportStore = create<DamageReportState>((set, get) => ({
     }
   },
   updateReport: async (id, status) => {
-    const updated = await DamageReportService.update(id, { status });
-    set((state) => ({
-      reports: state.reports.map((r) =>
-        r.id === id ? { ...r, status: updated.status, images: updated.images } : r
-      ),
-    }));
+    await optimisticUpdate<Pick<AdminDamageReport, "status" | "images">>(`damage-report:${id}`, {
+      read: () => get().reports.find((r) => r.id === id),
+      write: ({ status, images }) =>
+        set((state) => ({ reports: state.reports.map((r) => (r.id === id ? { ...r, status, images } : r)) })),
+      change: (report) => ({ ...report, status }),
+      send: () => DamageReportService.update(id, { status }),
+    });
   },
 }));

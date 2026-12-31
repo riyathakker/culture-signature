@@ -90,7 +90,6 @@ const EditableCell = ({
   const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
-  const [isLoading, setIsLoading] = useState(false);
 
   // Sync value with initialValue if it changes externally
   useEffect(() => {
@@ -102,14 +101,11 @@ const EditableCell = ({
       setIsEditing(false);
       return;
     }
-    setIsLoading(true);
+    setIsEditing(false);
     try {
       await onSave(productId, field, value);
-      setIsEditing(false);
     } catch {
       setValue(initialValue);
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -130,7 +126,6 @@ const EditableCell = ({
           }}
           autoFocus
           className="w-24 h-8 text-right bg-background border-primary/50"
-          disabled={isLoading}
         />
       </div>
     );
@@ -156,7 +151,7 @@ const EditableCell = ({
 export default function AdminProducts() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { products, totalProducts, isLoading, fetchProducts, updateProductById, deleteProductById } = useProductStore();
+  const { products, totalProducts, isLoading, fetchProducts, quickUpdateProduct, deleteProductById } = useProductStore();
   const { categories, fetchCategories } = useCategoryStore();
   const [searchQuery, setSearchQuery] = useState("");
   const debouncedQuery = useDebouncedValue(searchQuery);
@@ -216,7 +211,7 @@ export default function AdminProducts() {
         payload = { [field]: updatedValue };
       }
 
-      await updateProductById(id, payload);
+      await quickUpdateProduct(id, payload);
       toast.success(t("admin.products.messages.updateSuccess"));
     } catch (error) {
       toast.error(t("admin.products.messages.updateError"));
@@ -251,21 +246,18 @@ export default function AdminProducts() {
 
   const deleteProduct = async () => {
     if (!productToDelete) return;
-
+    setIsDeleteDialogOpen(false);
     try {
       await deleteProductById(productToDelete);
       toast.success(t("admin.products.delete.success"));
     } catch (error: any) {
       toast.error(error.message);
-    } finally {
-      setIsDeleteDialogOpen(false);
-      setProductToDelete(null);
     }
   };
 
   const toggleFeatured = async (id: string, currentFeatured: boolean) => {
     try {
-      const updatedProduct = await updateProductById(id, { isFeatured: !currentFeatured });
+      const updatedProduct = await quickUpdateProduct(id, { isFeatured: !currentFeatured });
       toast.success(updatedProduct.isFeatured ? t("admin.products.messages.featuredSuccess") : t("admin.products.messages.unfeaturedSuccess"));
     } catch {
       toast.error(t("admin.products.messages.updateError"));

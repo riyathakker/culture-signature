@@ -20,17 +20,14 @@ import { cn } from "@/lib/utils";
 
 import { useTranslation } from "@/context/TranslationContext";
 import dynamic from "next/dynamic";
+import { LocationSkeleton } from "@/components/checkout/CheckoutSkeletons";
 
 // Loaded only when needed because the city list is large.
 const LocationSelector = dynamic(
   () => import("@/components/common/LocationSelector").then((m) => m.LocationSelector),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex items-center gap-2 h-10 text-muted-foreground text-sm">
-        <Loader2 className="w-4 h-4 animate-spin" /> Loading location…
-      </div>
-    ),
+    loading: () => <LocationSkeleton inlineRow />,
   }
 );
 

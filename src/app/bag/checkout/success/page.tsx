@@ -5,6 +5,7 @@ import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { buttonVariants } from "@/components/ui/button";
 import { CheckCircle2, ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 
@@ -61,35 +62,9 @@ export default function SuccessPage() {
     <HomePageContainer
       label={[{ label: t("cart.summary.proceedToCheckout"), href: "/bag/checkout" }, { label: t("cart.checkout.success.breadcrumb") }]}
     >
-      <Suspense fallback={<div className="h-96 flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>}>
+      <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-2xl" />}>
         <SuccessContent />
       </Suspense>
     </HomePageContainer>
-  );
-}
-
-function Loader2(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2v4" />
-      <path d="m16.2 7.8 2.9-2.9" />
-      <path d="M18 12h4" />
-      <path d="m16.2 16.2 2.9 2.9" />
-      <path d="M12 18v4" />
-      <path d="m4.9 19.1 2.9-2.9" />
-      <path d="M2 12h4" />
-      <path d="m4.9 4.9 2.9 2.9" />
-    </svg>
   );
 }

@@ -15,12 +15,14 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { AddressDialog } from "@/components/account/AddressDialog";
 import { AddressActions } from "@/components/account/AddressActions";
-import { AccountOverviewSkeleton } from "@/components/account/AccountSkeletons";
+import { AccountOverviewSkeleton, AddressesSkeleton } from "@/components/account/AccountSkeletons";
 import { ROUTES } from "@/constants/routes";
 import { useAccountStore } from "@/store/accountStore";
+import { useSettled } from "@/hooks/useSettled";
 import { useAddressStore } from "@/store/addressStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { cn } from "@/lib/utils";
+import { request } from "@/lib/request";
 
 export default function AccountPage() {
   const { data: session, status, update } = useSession();
@@ -30,6 +32,7 @@ export default function AccountPage() {
 
   const { user, isLoading, fetchAccount } = useAccountStore();
   const { addresses, isLoading: addressesLoading, fetchAddresses } = useAddressStore();
+  const addressesSettled = useSettled(addressesLoading || status === "loading");
 
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState({ name: "", mobileNo: "" });
@@ -58,8 +61,9 @@ export default function AccountPage() {
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSavingProfile(true);
+    setIsEditingProfile(false);
     try {
-      const res = await fetch("/api/user/update", {
+      const res = await request("/api/user/update", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: profileForm.name, mobileNo: profileForm.mobileNo }),
@@ -67,8 +71,8 @@ export default function AccountPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || t("common.error"));
       await update({ name: profileForm.name, mobileNo: profileForm.mobileNo });
-      setIsEditingProfile(false);
     } catch (error: any) {
+      setIsEditingProfile(true);
       toast.error(error.message);
     } finally {
       setIsSavingProfile(false);
@@ -78,7 +82,7 @@ export default function AccountPage() {
   const handleDeleteAccount = async () => {
     setIsDeleting(true);
     try {
-      const res = await fetch("/api/auth/delete-account", { method: "POST" });
+      const res = await request("/api/auth/delete-account", { method: "POST" });
       if (!res.ok) throw new Error(t("account.settings.messages.deleteError"));
       window.location.href = "/api/auth/signout";
     } catch (error: any) {
@@ -89,8 +93,10 @@ export default function AccountPage() {
     }
   };
 
+  const shownProfile = isSavingProfile ? profileForm : (session?.user as { name?: string | null; mobileNo?: string | null } | undefined);
+
   if (isLoading || !user) {
-    return <AccountOverviewSkeleton />;
+    return <AccountOverviewSkeleton showAddresses={!isAdmin} />;
   }
 
   return (
@@ -98,7 +104,7 @@ export default function AccountPage() {
       <section className="space-y-6">
         <div className="flex items-center justify-between">
           <SectionHeader className="mb-0 md:mb-0">{t("account.settings.personalInfo")}</SectionHeader>
-          {!isEditingProfile && (
+          {!isEditingProfile && !isSavingProfile && (
             <button
               onClick={openEditProfile}
               className="text-spaced-bold text-primary hover:opacity-70 flex items-center gap-1.5"
@@ -134,8 +140,7 @@ export default function AccountPage() {
               </div>
             </div>
             <div className="flex flex-row lg:flex-col gap-3">
-              <Button type="submit" disabled={isSavingProfile} className="text-spaced h-10 px-8">
-                {isSavingProfile && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
+              <Button type="submit" className="text-spaced h-10 px-8">
                 {t("common.saveChanges")}
               </Button>
               <Button type="button" variant="ghost" className="h-10 px-8" onClick={() => setIsEditingProfile(false)}>
@@ -147,7 +152,7 @@ export default function AccountPage() {
           <div className="grid-split text-sm">
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("common.fullName")}</p>
-              <p>{session?.user?.name || "-"}</p>
+              <p>{shownProfile?.name || "-"}</p>
             </div>
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("common.emailAddress")}</p>
@@ -155,7 +160,7 @@ export default function AccountPage() {
             </div>
             <div className="space-y-1">
               <p className="text-spaced-bold text-muted-foreground">{t("account.settings.mobileNumber")}</p>
-              <p>{(session?.user as any)?.mobileNo || "-"}</p>
+              <p>{shownProfile?.mobileNo || "-"}</p>
             </div>
           </div>
         )}
@@ -171,10 +176,8 @@ export default function AccountPage() {
               <AddressDialog />
             </div>
 
-            {addressesLoading ? (
-              <div className="flex justify-center py-16">
-                <Loader2 className="w-6 h-6 animate-spin text-primary/40" />
-              </div>
+            {!addressesSettled && addresses.length === 0 ? (
+              <AddressesSkeleton />
             ) : addresses.length === 0 ? (
               <EmptyState
                 icon={MapPin}
