@@ -50,18 +50,33 @@ export default function BulkProductUpload() {
   const toggleOpen = (uid: string) =>
     setOpenUid((prev) => (prev === uid ? null : uid));
 
-  const addRow = () => {
-    const nr = makeRow();
-    const prefilled: BulkRow = {
-      ...nr,
-      title: globals.name || nr.title,
-      categoryId: globals.categoryId || nr.categoryId,
-      price: globals.price || nr.price,
-      discount: globals.discount !== "" ? globals.discount : nr.discount,
-      stock: globals.stock || nr.stock,
+  const makePrefilledRow = (images: string[] = []): BulkRow => {
+    const row = makeRow();
+    return {
+      ...row,
+      images,
+      title: globals.name || row.title,
+      categoryId: globals.categoryId || row.categoryId,
+      price: globals.price || row.price,
+      discount: globals.discount !== "" ? globals.discount : row.discount,
+      stock: globals.stock || row.stock,
     };
-    setRows((prev) => [...prev, prefilled]);
-    setOpenUid(prefilled.uid);
+  };
+
+  const addRow = () => {
+    const row = makePrefilledRow();
+    setRows((prev) => [...prev, row]);
+    setOpenUid(row.uid);
+  };
+
+  const createProductsFromPhotos = (urls: string[]) => {
+    const created = urls.map((url) => makePrefilledRow([url]));
+    // Untouched starter rows would only block publishing.
+    setRows((prev) => [
+      ...prev.filter((r) => r.title || r.description || r.images.length > 0 || r.colors.length > 0),
+      ...created,
+    ]);
+    setOpenUid(created[0].uid);
   };
 
   const removeRow = (uid: string) => {
@@ -203,21 +218,22 @@ export default function BulkProductUpload() {
         </div>
       </div>
 
-      {/* Global defaults */}
-      <BulkGlobalDefaults
-        globals={globals}
-        setGlobals={setGlobals}
-        categories={categories}
-        applyToAll={applyToAll}
-        disabled={isSubmitting}
-      />
-
       {/* Image pool */}
       <BulkImagePool
         imagePool={imagePool}
         rows={rows}
         onAdd={addToPool}
         onRemove={removeFromPool}
+        onCreateProducts={createProductsFromPhotos}
+        disabled={isSubmitting}
+      />
+
+      {/* Global defaults */}
+      <BulkGlobalDefaults
+        globals={globals}
+        setGlobals={setGlobals}
+        categories={categories}
+        applyToAll={applyToAll}
         disabled={isSubmitting}
       />
 
@@ -260,7 +276,7 @@ export default function BulkProductUpload() {
         variant="outline"
         onClick={addRow}
         disabled={isSubmitting}
-        className="w-full h-12 border-dashed border-border/60 uppercase tracking-[0.2em] text-[10px] font-bold text-muted-foreground hover:text-foreground hover:border-primary/40"
+        className="w-full h-12 border-dashed border-border/60 text-base text-muted-foreground hover:text-foreground hover:border-primary/40"
       >
         <Plus className="w-4 h-4 mr-2" /> {t("admin.products.bulk.buttons.addAnother")}
       </Button>
@@ -268,11 +284,11 @@ export default function BulkProductUpload() {
       <Button
         onClick={handlePublishAll}
         disabled={isSubmitting || !allRowsReady}
-        className="uppercase tracking-[0.2em] text-[10px] font-bold h-12 px-8 shadow-xl shadow-primary/20 flex-shrink-0"
+        className="h-12 w-full px-8 text-base sm:w-auto"
       >
         {isSubmitting
           ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {t("admin.products.bulk.buttons.uploading")}</>
-          : <><UploadCloud className="w-4 h-4 mr-2" />{t("common.upload")} ({validRows.length})</>}
+          : <><UploadCloud className="w-4 h-4 mr-2" />{t("admin.products.bulk.buttons.publish", { count: validRows.length })}</>}
       </Button>
     </div>
   );

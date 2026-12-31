@@ -26,6 +26,7 @@ model User {
   wishlist  WishlistItem[]
   passwordResetTokens PasswordResetToken[]
   damageReports       DamageReport[]
+  pushSubscriptions   PushSubscription[]
 }
 
 model Address {
@@ -258,6 +259,23 @@ model StockNotification {
 
   @@unique([productId, email])
   @@index([productId, notifiedAt])
+}
+
+/// A phone or computer that allowed notifications, and what it asked to hear about.
+model PushSubscription {
+  id          String   @id @default(cuid())
+  endpoint    String   @unique
+  p256dh      String
+  auth        String
+  userId      String?
+  orderAlerts Boolean  @default(false)
+  newArrivals Boolean  @default(false)
+  productIds  String[] @default([])
+  createdAt   DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([orderAlerts])
+  @@index([newArrivals])
 }
 
 model Exhibition {

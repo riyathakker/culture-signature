@@ -1,9 +1,10 @@
 import { SITE_URL, STOCK_NOTIFY_BATCH_SIZE } from "@/constants/constants";
 import prisma from "@/lib/prisma";
 import { sendBackInStock } from "@/lib/email";
+import { pushBackInStock } from "@/lib/push";
 
 /**
- * Email everyone waiting on a product that has just come back in stock.
+ * Email and notify everyone waiting on a product that has just come back in stock.
  *
  * Each request is claimed (notifiedAt set) before its email is sent, so two
  * overlapping restocks can't email the same person twice; if a send fails the
@@ -16,6 +17,8 @@ export async function notifyBackInStock(productId: string) {
       select: { id: true, name: true, price: true, discount: true, stock: true, images: true, isDeleted: true },
     });
     if (!product || product.isDeleted || product.stock <= 0) return;
+
+    await pushBackInStock(product);
 
     const waiting = await prisma.stockNotification.findMany({
       where: { productId, notifiedAt: null },

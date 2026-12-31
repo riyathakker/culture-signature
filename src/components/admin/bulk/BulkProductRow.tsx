@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { useTranslation } from "@/context/TranslationContext";
 import { BulkColorEntry, BulkRow, PoolImage, RowStatus } from "@/types/bulk";
+import { optimizeImage } from "@/lib/imageUrl";
 import { hexToColorName } from "@/lib/colorName";
 import { swatchStyle } from "@/lib/colorVariant";
 import { NoImage } from "@/components/common/NoImage";
@@ -75,9 +76,12 @@ export function BulkProductRow({
     <div className={cn("border rounded-lg overflow-hidden transition-colors", statusColor[row.status])}>
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 bg-secondary/30 min-w-0">
-        <span className="text-[10px] font-bold text-muted-foreground flex-shrink-0 w-5">
+        <span className="text-sm font-bold text-muted-foreground flex-shrink-0 w-5">
           #{index + 1}
         </span>
+        {row.images[0] && (
+          <img src={optimizeImage(row.images[0], 120)} alt="" className="h-12 w-9 shrink-0 rounded object-cover" />
+        )}
         <Input
           placeholder={t("admin.products.bulk.placeholders.productName")}
           value={row.title}
@@ -88,12 +92,12 @@ export function BulkProductRow({
         />
 
         {!isOpen && row.categoryId && (
-          <span className="hidden sm:inline text-[9px] uppercase tracking-widest text-muted-foreground bg-secondary px-2 py-1 rounded flex-shrink-0">
+          <span className="hidden sm:inline text-xs text-muted-foreground bg-secondary px-2 py-1 rounded flex-shrink-0">
             {categories.find((c) => c.id === row.categoryId)?.name}
           </span>
         )}
         {!isOpen && row.price && (
-          <span className="hidden sm:inline text-[9px] font-bold text-muted-foreground flex-shrink-0">
+          <span className="hidden sm:inline text-xs font-bold text-muted-foreground flex-shrink-0">
             ₹{row.price}
           </span>
         )}
@@ -101,7 +105,7 @@ export function BulkProductRow({
         {row.status === "loading" && <Loader2 className="w-4 h-4 text-primary animate-spin flex-shrink-0" />}
         {row.status === "success" && <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0" />}
         {row.status === "error" && (
-          <Badge variant="outline" className="text-[9px] border-destructive text-destructive flex-shrink-0">
+          <Badge variant="outline" className="text-xs border-destructive text-destructive flex-shrink-0">
             {row.errorMsg || t("admin.products.bulk.toast.failed")}
           </Badge>
         )}
@@ -127,7 +131,7 @@ export function BulkProductRow({
                 <Select value={row.categoryId}
                   onValueChange={(val) => val && onUpdate({ categoryId: val })}
                   disabled={disabled || row.status === "success"}>
-                  <SelectTrigger className="h-11 w-full border-border/50 text-[10px] uppercase tracking-widest font-bold">
+                  <SelectTrigger className="h-11 w-full border-border/50 text-sm font-bold">
                     <SelectValue placeholder={t("admin.products.bulk.placeholders.select")}>
                       {categories.find((c) => c.id === row.categoryId)?.name ?? t("admin.products.bulk.placeholders.select")}
                     </SelectValue>
@@ -172,7 +176,7 @@ export function BulkProductRow({
                 disabled={disabled || row.status === "success"}
                 maxLength={255}
                 className="min-h-[72px] resize-none border-border/50 text-sm" />
-              <p className="text-[9px] text-muted-foreground uppercase tracking-widest text-right mt-1">
+              <p className="text-xs text-muted-foreground text-right mt-1">
                 {row.description.length}/255
               </p>
             </div>
@@ -185,7 +189,7 @@ export function BulkProductRow({
                   onCheckedChange={(v) => onUpdate({ enableColors: v })}
                   disabled={disabled || row.status === "success"}
                 />
-                <span className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">{t("admin.products.colors.enable")}</span>
+                <span className="text-xs text-muted-foreground font-bold">{t("admin.products.colors.enable")}</span>
               </label>
 
               {row.enableColors && (
@@ -199,7 +203,7 @@ export function BulkProductRow({
                       type="button"
                       onClick={() => setActiveColorIdx(ci)}
                       className={cn(
-                        "flex items-center gap-1.5 h-8 px-2.5 rounded-full border text-[10px] font-medium transition-all",
+                        "flex items-center gap-1.5 h-8 px-2.5 rounded-full border text-sm font-medium transition-all",
                         isActive
                           ? "border-primary bg-primary/5 text-foreground"
                           : "border-border/50 text-muted-foreground hover:border-foreground/40"
@@ -217,7 +221,7 @@ export function BulkProductRow({
                     setActiveColorIdx(row.colors.length);
                     onUpdate({ colors: [...row.colors, { name: hexToColorName("#000000"), hex: "#000000", images: [] }] });
                   }}
-                  className="flex items-center gap-1 h-8 px-2.5 rounded-full border border-dashed border-primary/50 text-[10px] uppercase tracking-widest font-bold text-primary hover:bg-primary/5 transition-colors disabled:opacity-40"
+                  className="flex items-center gap-1 h-8 px-2.5 rounded-full border border-dashed border-primary/50 text-sm font-bold text-primary hover:bg-primary/5 transition-colors disabled:opacity-40"
                 >
                   <Plus className="w-3 h-3" /> {t("common.add")}
                 </button>
@@ -301,14 +305,14 @@ export function BulkProductRow({
                       </button>
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[9px] uppercase tracking-widest text-muted-foreground">{t("admin.products.colors.images")}</Label>
+                      <Label className="text-xs text-muted-foreground">{t("admin.products.colors.images")}</Label>
 
                       {/* Pool / Upload toggle for this color's images */}
                       <div className="flex items-center gap-0 border-b border-border/30">
                         <button type="button"
                           onClick={() => setColorImageTab("pool")}
                           className={cn(
-                            "flex-1 py-2 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors",
+                            "flex-1 py-2 text-sm font-bold transition-colors",
                             colorImageTab === "pool" ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
                           )}>
                           {t("admin.products.bulk.imagePool.tabPool")}
@@ -317,7 +321,7 @@ export function BulkProductRow({
                         <button type="button"
                           onClick={() => setColorImageTab("direct")}
                           className={cn(
-                            "flex-1 py-2 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors",
+                            "flex-1 py-2 text-sm font-bold transition-colors",
                             colorImageTab === "direct" ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
                           )}>
                           {t("admin.products.bulk.imagePool.tabDirect")}
@@ -398,7 +402,7 @@ export function BulkProductRow({
                 <button type="button"
                   onClick={() => setImageTab("pool")}
                   className={cn(
-                    "flex-1 py-2.5 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors",
+                    "flex-1 py-2.5 text-sm font-bold transition-colors",
                     imageTab === "pool"
                       ? "text-primary border-b-2 border-primary"
                       : "text-muted-foreground hover:text-foreground"
@@ -408,7 +412,7 @@ export function BulkProductRow({
                 <button type="button"
                   onClick={() => setImageTab("direct")}
                   className={cn(
-                    "flex-1 py-2.5 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors",
+                    "flex-1 py-2.5 text-sm font-bold transition-colors",
                     imageTab === "direct"
                       ? "text-primary border-b-2 border-primary"
                       : "text-muted-foreground hover:text-foreground"
@@ -425,7 +429,7 @@ export function BulkProductRow({
                     </p>
                   ) : (
                     <>
-                      <p className="text-[9px] uppercase tracking-widest text-muted-foreground mb-3">
+                      <p className="text-xs text-muted-foreground mb-3">
                         {t("admin.products.bulk.labels.poolImageAssign")}
                       </p>
                       <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">

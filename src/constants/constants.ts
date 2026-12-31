@@ -131,6 +131,9 @@ export const DEFAULT_PRICE_MAX = 100000;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const PRODUCT_NAME_MAX_LENGTH = 50;
+export const PRODUCT_DESCRIPTION_MAX_LENGTH = 255;
+export const MAX_PRODUCT_IMAGES = 4;
 export const MAX_DISCOUNT_PERCENT = 70;
 export const PRODUCT_DETAIL_FIELDS = ["material", "size", "weight", "care"] as const;
 export const PRODUCT_DETAIL_MAX_LENGTH = 255;
@@ -205,6 +208,15 @@ export const SERVER_ERROR = translate("errors.server");
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.culturesignatureindia.com";
 
 export const STOCK_NOTIFY_BATCH_SIZE = 5;
+
+export const PUSH_BATCH_SIZE = 50;
+export const PUSH_TTL_SECONDS = 24 * 60 * 60;
+export const PUSH_MAX_PRODUCTS = 50;
+export const PUSH_BODY_MAX_LENGTH = 500;
+export const PUSH_IMAGE_WIDTH = 720;
+export const PUSH_TOPICS_KEY = "cs_push_topics";
+// Only real browser push services, so the server can't be pointed at other addresses.
+export const PUSH_HOSTS = ["fcm.googleapis.com", "push.services.mozilla.com", "push.apple.com", "notify.windows.com"];
 
 export const EMAIL_FROM = process.env.RESEND_FROM || "Culture Signature <onboarding@resend.dev>";
 

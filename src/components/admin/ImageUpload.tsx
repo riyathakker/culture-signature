@@ -1,185 +1,155 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { Upload, X, Loader2, Crop } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Crop, Loader2, Star, Upload, X } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
 import { ImageCropModal } from "@/components/admin/ImageCropModal";
-import { optimizeImage } from "@/lib/imageUrl";
-
 import { useTranslation } from "@/context/TranslationContext";
+import { optimizeImage } from "@/lib/imageUrl";
+import { deleteUploadedImage, uploadImage } from "@/lib/uploadImage";
+import { cn } from "@/lib/utils";
+
 interface ImageUploadProps {
   value: string[];
   onChange: (value: string[]) => void;
+  onUploadingChange?: (uploading: boolean) => void;
   maxFiles?: number;
   compact?: boolean;
   aspect?: number;
 }
 
-async function uploadBlob(blob: Blob, filename: string): Promise<string> {
-  const formData = new FormData();
-  formData.append("file", blob, filename);
+const ACTION_CLASS =
+  "flex h-7 w-7 items-center justify-center rounded-full bg-background/90 shadow-sm transition-colors disabled:opacity-50";
 
-  const response = await fetch("/api/upload", {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!response.ok) throw new Error("Upload failed");
-  const data = await response.json();
-  return data.url;
-}
-
-export function ImageUpload({ value, onChange, maxFiles = 4, compact = false, aspect = 1 }: ImageUploadProps) {
+export function ImageUpload({ value, onChange, onUploadingChange, maxFiles = 4, compact = false, aspect = 1 }: ImageUploadProps) {
   const { t } = useTranslation();
   const [isUploading, setIsUploading] = useState(false);
-  // Files waiting to be cropped, one at a time, after a drop.
-  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
-  const [cropSrc, setCropSrc] = useState<string | null>(null);
-  // Set only when re-cropping an already-uploaded image (its index in `value`).
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  // Uploads finish later, so they must call the parent's newest handler.
+  const onChangeRef = useRef(onChange);
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  });
 
-  const onDrop = useCallback(
-    (acceptedFiles: File[]) => {
-      if (value.length + acceptedFiles.length > maxFiles) {
-        toast.error(t("common.maxImages", { count: maxFiles }));
-        return;
-      }
-      setPendingFiles(acceptedFiles);
-      setCropSrc(URL.createObjectURL(acceptedFiles[0]));
-    },
-    [value, maxFiles]
-  );
+  const runUpload = async (upload: () => Promise<void>) => {
+    setIsUploading(true);
+    onUploadingChange?.(true);
+    try {
+      await upload();
+    } finally {
+      setIsUploading(false);
+      onUploadingChange?.(false);
+    }
+  };
+
+  const onDrop = (files: File[]) => {
+    if (files.length === 0) return;
+    if (value.length + files.length > maxFiles) {
+      toast.error(t("common.maxImages", { count: maxFiles }));
+      return;
+    }
+    runUpload(async () => {
+      const results = await Promise.allSettled(files.map(uploadImage));
+      const urls = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+      if (urls.length > 0) onChangeRef.current([...new Set([...value, ...urls])]);
+      if (urls.length < files.length) toast.error(t("common.imageUploadFailed"));
+    });
+  };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: {
-      "image/*": [".jpeg", ".jpg", ".png", ".webp"],
-    },
+    accept: { "image/*": [".jpeg", ".jpg", ".png", ".webp"] },
     disabled: isUploading || value.length >= maxFiles,
   });
 
-  const advanceQueue = () => {
-    if (cropSrc?.startsWith("blob:")) URL.revokeObjectURL(cropSrc);
-    const [, ...rest] = pendingFiles;
-    setPendingFiles(rest);
-    setCropSrc(rest.length > 0 ? URL.createObjectURL(rest[0]) : null);
-  };
-
-  const handleCropCancel = () => {
-    if (editingIndex !== null) {
-      setEditingIndex(null);
-      setCropSrc(null);
-      return;
-    }
-    advanceQueue();
-  };
-
-  const handleCropConfirm = async (blob: Blob) => {
-    setIsUploading(true);
-    try {
-      const url = await uploadBlob(blob, "image.jpg");
-      if (editingIndex !== null) {
-        const next = [...value];
-        next[editingIndex] = url;
-        onChange(next);
-        setEditingIndex(null);
-      } else {
-        onChange([...value, url]);
-      }
-      toast.success(t("common.imageSaved"));
-    } catch {
-      toast.error(t("common.imageUploadFailed"));
-    } finally {
-      setIsUploading(false);
-      if (editingIndex !== null) {
-        setCropSrc(null);
-      } else {
-        advanceQueue();
-      }
-    }
-  };
-
   const removeImage = (url: string) => {
     onChange(value.filter((img) => img !== url));
-    if (url.includes("res.cloudinary.com")) {
-      fetch("/api/upload", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
-      }).catch(() => {
-        // best-effort cleanup; the image is already removed from the product
-      });
-    }
+    // Best-effort cleanup; the photo is already off the product.
+    deleteUploadedImage(url).catch(() => {});
   };
 
-  const editImage = (url: string, idx: number) => {
-    setEditingIndex(idx);
-    setCropSrc(url);
+  const handleCropConfirm = (blob: Blob) => {
+    const index = editingIndex;
+    setEditingIndex(null);
+    runUpload(async () => {
+      try {
+        const url = await uploadImage(blob);
+        onChangeRef.current(value.map((img, i) => (i === index ? url : img)));
+      } catch {
+        toast.error(t("common.imageUploadFailed"));
+      }
+    });
   };
 
   const isSingle = maxFiles === 1;
-  const tileSize = compact
-    ? "h-20"
-    : isSingle
-      ? "w-28 h-36"
-      : "aspect-square";
-  const gridClass = isSingle
-    ? "flex gap-3"
-    : compact
-      ? "grid grid-cols-4 gap-2"
-      : "grid grid-cols-3 sm:grid-cols-4 gap-3";
+  const tileSize = isSingle ? "w-28 h-36" : compact ? "h-24" : "aspect-[3/4]";
+  const gridClass = isSingle ? "flex gap-3" : compact ? "grid grid-cols-4 gap-2" : "grid grid-cols-2 sm:grid-cols-4 gap-3";
 
   return (
     <div className={gridClass}>
       {value.map((url, idx) => (
-        <div
-          key={idx}
-          className={`relative border border-border/30 rounded-lg overflow-hidden group ${tileSize}`}
-        >
-          <img src={optimizeImage(url, 300)} alt={`Image ${idx}`} loading="lazy" className="w-full h-full object-cover" />
-          <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div key={url} className={cn("relative overflow-hidden rounded-lg border border-border/30", tileSize)}>
+          <img src={optimizeImage(url, 400)} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <div className="absolute right-1 top-1 flex flex-col gap-1">
             <button
               type="button"
-              onClick={() => editImage(url, idx)}
-              className="p-1 bg-background/80 rounded-full hover:bg-primary hover:text-primary-foreground"
-              aria-label={t("common.cropImage")}
+              disabled={isUploading}
+              onClick={() => removeImage(url)}
+              className={cn(ACTION_CLASS, "hover:bg-destructive hover:text-white")}
+              aria-label={t("common.removeImage")}
+              title={t("common.removeImage")}
             >
-              <Crop className="w-3 h-3" />
+              <X className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
-              onClick={() => removeImage(url)}
-              className="p-1 bg-background/80 rounded-full hover:bg-destructive hover:text-white"
-              aria-label={t("common.removeImage")}
+              disabled={isUploading}
+              onClick={() => setEditingIndex(idx)}
+              className={cn(ACTION_CLASS, "hover:bg-primary hover:text-primary-foreground")}
+              aria-label={t("common.cropImage")}
+              title={t("common.cropImage")}
             >
-              <X className="w-3 h-3" />
+              <Crop className="h-3.5 w-3.5" />
             </button>
           </div>
+          {!isSingle && (idx === 0 ? (
+            <span className="absolute inset-x-0 bottom-0 bg-primary/90 py-1 text-center text-xs font-medium text-primary-foreground">
+              {t("common.mainImage")}
+            </span>
+          ) : (
+            <button
+              type="button"
+              disabled={isUploading}
+              onClick={() => onChange([url, ...value.filter((img) => img !== url)])}
+              className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-background/90 py-1 text-xs font-medium transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+            >
+              <Star className="h-3 w-3" /> {t("common.makeMainImage")}
+            </button>
+          ))}
         </div>
       ))}
 
       {value.length < maxFiles && (
         <div
           {...getRootProps()}
-          className={`border-2 border-dashed rounded-lg flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer group ${tileSize} ${isDragActive ? "border-primary bg-primary/5" : "border-border/50 hover:bg-secondary/20"}`}
+          className={cn(
+            "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-2 text-center text-sm text-muted-foreground transition-colors",
+            tileSize,
+            isDragActive ? "border-primary bg-primary/5" : "border-border hover:border-primary/50 hover:bg-secondary/20",
+            !isSingle && !compact && value.length === 0 && "col-span-full aspect-auto h-44"
+          )}
         >
           <input {...getInputProps()} />
-          {isUploading ? (
-            <Loader2 className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-primary animate-spin`} />
-          ) : (
-            <Upload className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-muted-foreground group-hover:text-primary transition-colors`} />
-          )}
-          <span className="text-[8px] uppercase tracking-widest font-bold text-muted-foreground">
-            {isDragActive ? t("common.drop") : t("common.upload")}
-          </span>
+          {isUploading ? <Loader2 className="h-5 w-5 animate-spin text-primary" /> : <Upload className="h-5 w-5" />}
+          <span>{isUploading ? t("common.uploadingImages") : isDragActive ? t("common.drop") : t("common.addImages")}</span>
         </div>
       )}
 
       <ImageCropModal
-        imageSrc={cropSrc}
+        imageSrc={editingIndex === null ? null : value[editingIndex]}
         aspect={aspect}
-        onCancel={handleCropCancel}
+        onCancel={() => setEditingIndex(null)}
         onConfirm={handleCropConfirm}
       />
     </div>
