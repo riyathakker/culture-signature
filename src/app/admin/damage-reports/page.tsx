@@ -95,15 +95,6 @@ export default function AdminDamageReports() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <div className="grid grid-cols-3 gap-4">
-        {STATUSES.map((status) => (
-          <div key={status} className="bg-background border border-border/50 rounded-sm p-4 space-y-1">
-            <p className="text-spaced-bold text-muted-foreground">{t(`damageReport.status.${status}`)}</p>
-            <p className="text-2xl font-heading">{reports.filter((r) => r.status === status).length}</p>
-          </div>
-        ))}
-      </div>
-
       <AdminFilterBar
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
