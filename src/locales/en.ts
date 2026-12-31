@@ -719,8 +719,8 @@ export const en = {
       title: "Common Inquiries",
       subtitle: "Your Questions Answered",
       breadcrumb: "FAQ",
-      pageTitle: "Frequently Asked Questions",
-      pageIntro: "Find quick answers about our jewellery, orders, delivery and exchanges.",
+      pageTitle: "Common Questions",
+      pageIntro: "Quick answers before you order.",
       moreHelp: "Still have a question?",
       viewAll: "View More Questions",
       questions: [
@@ -1057,7 +1057,7 @@ export const en = {
     refund: {
       breadcrumb: "Return & Refund Policy",
       title: "Return & Refund",
-      summary: "Each piece is quality-checked before dispatch, and all sales are final. We don't offer returns, refunds or exchanges for a change of mind or sizing. If your order arrives damaged, defective or with an item missing, we will exchange it.",
+      summary: "All sales are final. We only exchange orders that arrive damaged, defective or with an item missing.",
       sections: [
         {
           title: "When You Can Exchange",
@@ -1123,7 +1123,7 @@ export const en = {
     terms: {
       breadcrumb: "Terms of Service",
       title: "Terms & Conditions",
-      summary: "By accessing or using the Culture Signature website, you agree to these Terms and Conditions. If you do not agree with any part of them, please do not use our website or services.",
+      summary: "Thank you for visiting. By using our website, you agree to the terms below.",
       sections: [
         {
           title: "Designs and Content",
