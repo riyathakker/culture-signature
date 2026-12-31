@@ -275,3 +275,17 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Photo crop box: round handles on every corner and side, on phones too. */
+.photo-crop.ReactCrop {
+  --rc-drag-handle-size: 18px;
+  --rc-drag-handle-mobile-size: 26px;
+  --rc-drag-handle-bg-colour: #fff;
+  --rc-focus-color: #fff;
+  --rc-drag-bar-size: 16px;
+}
+.photo-crop.ReactCrop .ReactCrop__drag-handle {
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
