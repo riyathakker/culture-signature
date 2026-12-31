@@ -44,8 +44,7 @@ export function HeroSection() {
                 "absolute z-10 overflow-hidden rounded-2xl bg-gradient-to-b from-white/0 to-white shadow-xl ring-1 ring-white/60",
                 slot.position,
                 slot.size,
-                slot.rotate,
-                slot.translate
+                slot.rotate
               )}
             >
               <Image

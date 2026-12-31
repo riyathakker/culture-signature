@@ -122,7 +122,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           customerName: joinName(shippingAddress.firstName, shippingAddress.lastName),
           customerEmail: session?.user?.email || "guest@culturesignature.com",
           customerPhone: shippingAddress.phone,
-          zipCode: shippingAddress.zipCode,
+          shippingAddress,
         }),
       });
 

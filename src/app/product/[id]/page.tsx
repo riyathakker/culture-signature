@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/constants/constants";
 import type { Metadata } from "next";
 import { getProductById, getRelatedProducts } from "@/lib/catalog";
+import { resolveVariant } from "@/lib/colorVariant";
 import { ProductPageClient } from "./ProductPageClient";
 
 import { translate } from "@/lib/translate";
@@ -20,7 +21,7 @@ export async function generateMetadata({
   const title = product.name; // root layout adds " | Culture Signature"
   const description =
     product.description?.slice(0, 160) ||
-    `Shop ${product.name} from Culture Signature - luxury jewellery.`;
+    `Shop ${product.name} from Culture Signature - handcrafted Indian jewellery.`;
   const url = `${SITE_URL}/product/${product.id}`;
   const images = product.images?.length ? product.images : undefined;
 
@@ -63,7 +64,7 @@ export default async function ProductPage({
           "@type": "Offer",
           url: `${SITE_URL}/product/${product.id}`,
           priceCurrency: "INR",
-          price: product.price,
+          price: resolveVariant(product).price,
           availability:
             product.stock > 0
               ? "https://schema.org/InStock"

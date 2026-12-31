@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
+import { EXCLUDE_UNPAID_CHECKOUTS } from "@/lib/paidOrder";
 import { auth } from "@/auth";
 
 import { translate } from "@/lib/translate";
@@ -27,6 +28,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
           ],
         } : {},
         status ? { status: status as any } : {},
+        EXCLUDE_UNPAID_CHECKOUTS,
       ],
     };
 

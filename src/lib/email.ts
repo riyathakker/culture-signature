@@ -223,7 +223,7 @@ const STATUS_NOTE: Record<string, string> = {
   PAID: "Payment received - we're preparing your order.",
   SHIPPED: "Your parcel is on its way to you.",
   DELIVERED: "Your order has been delivered. We hope you love it!",
-  CANCELLED: "Your order has been cancelled. If you didn't ask for this, or paid already, please get in touch and we'll sort it out.",
+  CANCELLED: "If you didn't ask for this, or have already paid, please get in touch and we'll sort it out.",
 };
 
 /** Progress dots joined by a line; the line is filled up to the current step. Table-based so email clients render it. */
@@ -249,17 +249,19 @@ export async function sendOrderStatusUpdate(order: OrderLike, customerEmail?: st
   if (!customerEmail) return;
   const statusLabel = order.status.charAt(0) + order.status.slice(1).toLowerCase();
   const step = STATUS_STEP[order.status];
+  const isCancelled = order.status === "CANCELLED";
   const rows = [
     kvRow("Status", statusLabel.toLowerCase(), { accent: true }),
     order.shippedAt ? kvRow("Shipped on", longDate(order.shippedAt)) : "",
     order.deliveredAt ? kvRow("Delivered on", longDate(order.deliveredAt)) : "",
   ].join("");
+  const orderLink = order.paidAt ? `${ordersUrl}/${order.id}` : ordersUrl; // My Orders only lists paid orders
   const body = `
     ${greet(order.customerName)}
-    ${p(`Good news! Your order <strong>${shortId(order.id)}</strong> has been updated.`)}
+    ${p(isCancelled ? `Your order <strong>${shortId(order.id)}</strong> has been cancelled.` : `Good news! Your order <strong>${shortId(order.id)}</strong> has been updated.`)}
     ${panel(`${step === undefined ? "" : timeline(step)}<table role="presentation" style="width:100%;border-collapse:collapse;">${rows}</table>`)}
     ${p(STATUS_NOTE[order.status] ?? "")}
-    ${button(ordersUrl, order.status === "SHIPPED" ? "Track your order" : "View your order")}`;
+    ${button(orderLink, order.status === "SHIPPED" ? "Track your order" : "View your order")}`;
   await send({
     to: customerEmail,
     subject: `Your Culture Signature order is ${statusLabel}`,

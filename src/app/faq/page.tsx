@@ -64,7 +64,7 @@ export default function FAQPage() {
       )}
 
       <p className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-base text-muted-foreground">
-        <span>{t("home.faq.moreHelp")}</span>
+        <span className="max-sm:w-full">{t("home.faq.moreHelp")}</span>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>{t("contact.whatsapp")}</a>
         <Link href={ROUTES.CONTACT_US} className={LINK_CLASS}>{t("contact.breadcrumb")}</Link>
       </p>
