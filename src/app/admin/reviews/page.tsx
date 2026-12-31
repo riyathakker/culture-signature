@@ -170,25 +170,8 @@ export default function AdminReviews() {
     },
   ];
 
-  const avgRating = reviews.length
-    ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
-    : "-";
-
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-
-      <div className="grid grid-cols-3 gap-4">
-        {[
-          { label: t("admin.reviews.total"), value: reviews.length },
-          { label: t("admin.reviews.avgRating"), value: avgRating },
-          { label: t("admin.reviews.fiveStar"), value: reviews.filter((r) => r.rating === 5).length },
-        ].map((s) => (
-          <div key={s.label} className="bg-background border border-border/50 rounded-sm p-4 space-y-1">
-            <p className="text-spaced-bold text-muted-foreground">{s.label}</p>
-            <p className="text-2xl font-heading">{s.value}</p>
-          </div>
-        ))}</div>
-
       <AdminFilterBar
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}

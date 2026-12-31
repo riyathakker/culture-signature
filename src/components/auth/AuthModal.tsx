@@ -124,16 +124,9 @@ export function AuthModal() {
             )}
 
             <div className="space-y-2">
-              <div className="flex justify-between items-center px-1">
-                <Label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  {t("auth.common.email")} <span className="text-primary">*</span>
-                </Label>
-                {view === "login" && (
-                  <div className="flex items-center space-x-2">
-                    <Label htmlFor="remember" className="text-xs font-medium text-muted-foreground cursor-pointer">{t("auth.login.remember")}</Label>
-                  </div>
-                )}
-              </div>
+              <Label htmlFor="email" className="px-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                {t("auth.common.email")} <span className="text-primary">*</span>
+              </Label>
               <div className="relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
