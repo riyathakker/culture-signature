@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import { ReactCrop, centerCrop, convertToPixelCrop, makeAspectCrop, type PercentCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 import { toast } from "sonner";
@@ -8,12 +8,6 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/context/TranslationContext";
 import { getCroppedImageBlob } from "@/lib/cropImage";
-
-const HANDLE_STYLE = {
-  "--rc-drag-handle-size": "18px",
-  "--rc-drag-handle-mobile-size": "28px",
-  "--rc-drag-handle-bg-colour": "#ffffff",
-} as CSSProperties;
 
 interface ImageCropModalProps {
   imageSrc: string | null;
@@ -28,7 +22,7 @@ export function ImageCropModal({ imageSrc, aspect = 1, onCancel, onConfirm }: Im
   const [crop, setCrop] = useState<PercentCrop>();
   const [isSaving, setIsSaving] = useState(false);
 
-  // Starts with the largest area that fits the photo.
+  // Starts with the largest area in the shop's photo shape.
   const selectAll = ({ naturalWidth: width, naturalHeight: height }: HTMLImageElement) => {
     const size = width / height > aspect ? { height: 100 } : { width: 100 };
     setCrop(centerCrop(makeAspectCrop({ unit: "%", ...size }, aspect, width, height), width, height));
@@ -69,14 +63,13 @@ export function ImageCropModal({ imageSrc, aspect = 1, onCancel, onConfirm }: Im
           {imageSrc && (
             <ReactCrop
               crop={crop}
-              aspect={aspect}
               minWidth={40}
+              minHeight={40}
               keepSelection
               ruleOfThirds
               disabled={isSaving}
               onChange={(_pixels, percent) => setCrop(percent)}
-              className="max-h-[55vh]"
-              style={HANDLE_STYLE}
+              className="photo-crop max-h-[55vh]"
             >
               <img ref={imageRef} src={imageSrc} alt="" crossOrigin="anonymous" onLoad={(e) => selectAll(e.currentTarget)} />
             </ReactCrop>
