@@ -3,6 +3,7 @@
 import { DEFAULT_PRICE_MAX, NEW_ARRIVALS_LIMIT, SHOP_PAGE_SIZE } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/common/ProductCard";
+import { PushToggle } from "@/components/common/PushToggle";
 import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
 import { ActiveFilterChips } from "@/components/shop/ActiveFilterChips";
@@ -91,6 +92,8 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
           </div>
           <ShopControls sortBy={sortBy} onSortChange={setSortBy} />
         </div>
+
+        <PushToggle topic="new-arrivals" label={t("push.newArrivals.label")} onLabel={t("push.newArrivals.onLabel")} className="h-10 px-4" />
 
         <ActiveFilterChips
           categoryIds={activeCategoryIds}

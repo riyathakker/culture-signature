@@ -26,6 +26,7 @@ import { ROUTES } from "@/constants/routes";
 import {cn} from "@/lib/utils"
 import { useAdminStore } from "@/store/adminStore";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PushToggle } from "@/components/common/PushToggle";
 import { CommonLoader } from "@/components/common/Loader";
 
 import { useTranslation } from "@/context/TranslationContext";
@@ -57,9 +58,12 @@ export default function AdminOverview() {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
-      <Link href={ROUTES.ADMIN.PRODUCTS_NEW} className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}>
-        <Plus className="h-5 w-5" /> {t("admin.products.newProduct")}
-      </Link>
+      <div className="flex flex-wrap gap-3">
+        <Link href={ROUTES.ADMIN.PRODUCTS_NEW} className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}>
+          <Plus className="h-5 w-5" /> {t("admin.products.newProduct")}
+        </Link>
+        <PushToggle topic="orders" label={t("push.orders.label")} onLabel={t("push.orders.onLabel")} className="h-12 px-6 text-base" />
+      </div>
 
       <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
         <StatCard label={t("admin.overview.totalRevenue")} value={formatPrice(data.revenue)} icon={IndianRupee} />

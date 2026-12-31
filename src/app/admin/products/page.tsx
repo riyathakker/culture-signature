@@ -7,7 +7,8 @@ import {
   Trash2,
   Filter,
   Package,
-  Activity
+  Activity,
+  Bell
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +31,7 @@ import { Switch } from "@/components/ui/switch";
 
 import { useCategoryStore } from "@/store/categoryStore";
 import { useProductStore } from "@/store/productStore";
+import { usePushStore } from "@/store/pushStore";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { MAX_DISCOUNT_PERCENT } from "@/constants/constants";
 import { ROUTES } from "@/constants/routes";
@@ -230,6 +232,23 @@ export default function AdminProducts() {
     setIsDeleteDialogOpen(true);
   };
 
+  const { publicKey: pushKey, load: loadPush, announceProduct } = usePushStore();
+  useEffect(() => { loadPush(); }, [loadPush]);
+  const [toAnnounce, setToAnnounce] = useState<{ id: string; name: string } | null>(null);
+
+  const announce = async () => {
+    if (!toAnnounce) return;
+    try {
+      const count = await announceProduct(toAnnounce.id);
+      if (count) toast.success(t("admin.products.announce.success", { count }));
+      else toast.info(t("admin.products.announce.none"));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t("push.error"));
+    } finally {
+      setToAnnounce(null);
+    }
+  };
+
   const deleteProduct = async () => {
     if (!productToDelete) return;
 
@@ -374,15 +393,28 @@ export default function AdminProducts() {
       header: "",
       className: "text-right",
       render: (product) => (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-          title={t("common.remove")}
-          onClick={() => handleDeleteClick(product.id)}
-        >
-          <Trash2 className="w-4 h-4" />
-        </Button>
+        <div className="flex justify-end gap-1">
+          {pushKey && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-muted-foreground hover:text-primary"
+              title={t("admin.products.announce.action")}
+              onClick={() => setToAnnounce(product)}
+            >
+              <Bell className="w-4 h-4" />
+            </Button>
+          )}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+            title={t("common.remove")}
+            onClick={() => handleDeleteClick(product.id)}
+          >
+            <Trash2 className="w-4 h-4" />
+          </Button>
+        </div>
       ),
     },
   ];
@@ -466,6 +498,11 @@ export default function AdminProducts() {
                           <Edit2 className="w-4 h-4" /> {t("common.edit")}
                         </DropdownMenuItem>
                       </Link>
+                      {pushKey && (
+                        <DropdownMenuItem className="gap-2 cursor-pointer" onClick={() => setToAnnounce(product)}>
+                          <Bell className="w-4 h-4" /> {t("admin.products.announce.action")}
+                        </DropdownMenuItem>
+                      )}
                       <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive cursor-pointer" onClick={() => handleDeleteClick(product.id)}>
                         <Trash2 className="w-4 h-4" /> {t("common.remove")}
                       </DropdownMenuItem>
@@ -507,6 +544,15 @@ export default function AdminProducts() {
         variant="destructive"
       />
 
+      <ConfirmationDialog
+        open={!!toAnnounce}
+        onOpenChange={(open) => { if (!open) setToAnnounce(null); }}
+        onConfirm={announce}
+        title={t("admin.products.announce.title")}
+        description={t("admin.products.announce.description", { name: toAnnounce?.name ?? "" })}
+        confirmText={t("admin.products.announce.confirm")}
+        variant="primary"
+      />
     </div>
   );
 }

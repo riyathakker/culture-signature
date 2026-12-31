@@ -1,7 +1,7 @@
 "use client";
 
 import { EMAIL_RE, STOCK_NOTIFY_CHANGE_EVENT } from "@/constants/constants";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Bell, BellRing } from "lucide-react";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/context/TranslationContext";
 import { NotifyService } from "@/services/notify";
+import { usePushStore } from "@/store/pushStore";
 
 const storageKey = (productId: string) => `stock_notify_${productId}`;
 
@@ -26,6 +27,9 @@ export function NotifyMe({ productId }: { productId: string }) {
   const { t } = useTranslation();
   const { data: session } = useSession();
   const accountEmail = session?.user?.email ?? "";
+
+  const { load: loadPush, turnOn: turnOnPush } = usePushStore();
+  useEffect(() => { loadPush(); }, [loadPush]);
 
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -50,6 +54,8 @@ export function NotifyMe({ productId }: { productId: string }) {
     }
 
     setSubmitting(true);
+    // Also notify this device if they allow it; the email goes out either way.
+    void turnOnPush("product", productId);
     try {
       const res = await NotifyService.whenBackInStock(productId, accountEmail ? undefined : target);
       if (res.inStock) {

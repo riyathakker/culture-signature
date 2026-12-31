@@ -1,9 +1,10 @@
 import { isIndianPincode, joinName } from "@/utils/helper";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, after, type NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { PaymentService } from "@/services/payment.service";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import type { RequestedItem } from "@/lib/orderPricing";
+import { pushNewOrder } from "@/lib/push";
 import { priceCheckout, recordPaidOrder, saveFirstAddressAsDefault } from "@/lib/paidOrder";
 
 import { translate } from "@/lib/translate";
@@ -81,6 +82,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       });
 
       await saveFirstAddressAsDefault(userId, shippingAddress);
+      if (order) after(() => pushNewOrder(order));
 
       return NextResponse.json(order);
     }

@@ -259,6 +259,14 @@ export const en = {
       categories: {
         all: "All Categories",
       },
+      announce: {
+        action: "Notify customers",
+        title: "Notify customers",
+        description: "Send a notification about \"{name}\" to everyone who asked for new pieces?",
+        confirm: "Send",
+        success: "Notification sent to {count}",
+        none: "No one has turned on notifications yet",
+      },
       delete: {
         title: "Delete Product",
         description: "Delete this product from your store? This cannot be undone.",
@@ -1159,6 +1167,19 @@ export const en = {
         },
       ],
     },
+  },
+  push: {
+    paidOrder: "New order {amount}",
+    whatsappOrder: "New WhatsApp order {amount}",
+    backInStock: "Back in stock",
+    newArrival: "New at Culture Signature",
+    on: "Notifications are on",
+    off: "Notifications are off",
+    blocked: "Notifications are blocked. Allow them in your browser settings.",
+    needsInstall: "On iPhone, tap Share, then Add to Home Screen. Open the site from there and try again.",
+    error: "Could not change notifications. Please try again.",
+    orders: { label: "Get order alerts", onLabel: "Order alerts on" },
+    newArrivals: { label: "Notify me", onLabel: "Notifications on" },
   },
   errors: {
     network: "Can't reach the server. Check your internet connection and try again.",

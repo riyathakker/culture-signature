@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { invalidateCatalog } from "@/lib/catalog";
 import { sendOrderConfirmation } from "@/lib/email";
+import { pushNewOrder } from "@/lib/push";
 import {
   computeOrderTotals,
   isDiscountUsable,
@@ -183,6 +184,7 @@ export async function recordPaidOrder(params: { paymentId: string; paymentOrderI
   const order = await findOrder(paymentOrderId);
   if (confirmed && order) {
     invalidateCatalog();
+    after(() => pushNewOrder(order));
     after(async () => {
       const [firstName, ...rest] = (order.customerName ?? "").split(" ");
       await saveFirstAddressAsDefault(userId, {
