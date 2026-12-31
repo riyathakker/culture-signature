@@ -16,8 +16,7 @@ export function usePagination<T>({
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
-  // Reset to page 1 when filters change. Done during render, not in an effect, so
-  // server-side tables don't first fetch the old page with the new filters.
+  // Back to page 1 when filters change.
   const filtersKey = JSON.stringify(dependencies);
   const [prevFiltersKey, setPrevFiltersKey] = useState(filtersKey);
   if (filtersKey !== prevFiltersKey) {

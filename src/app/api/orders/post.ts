@@ -67,8 +67,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
           })),
         });
 
-        // The customer has committed to this order, so clear their cart. Promo
-        // usage and stock are only applied when the admin confirms payment.
+        // Stock and promo are only used when the admin confirms payment.
         if (userId) {
           await tx.cartItem.deleteMany({ where: { userId } });
         }
@@ -91,10 +90,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       return NextResponse.json({ error: translate("api.paymentVerificationRequired") }, { status: 400 });
     }
 
-    // Server-side truth: verify the Razorpay signature and confirm the payment
-    // was captured - never trust a client-asserted paymentId/status. Any
-    // failure here (bad signature, uncaptured payment, forged ids, API error)
-    // is treated the same: reject.
+    // Check the payment with Razorpay, never trust the browser.
     let verification: Awaited<ReturnType<typeof PaymentService.verifyPayment>>;
     try {
       verification = await PaymentService.verifyPayment({
@@ -117,6 +113,9 @@ export default async function handler(req: NextRequest & { userId?: string; user
     });
     if (!order) {
       return NextResponse.json({ error: translate("api.paymentAmountDoesNotMatchOrder") }, { status: 409 });
+    }
+    if (order.status === "CANCELLED") {
+      return NextResponse.json({ error: translate("api.soldOutAfterPayment") }, { status: 410 });
     }
 
     return NextResponse.json(order);

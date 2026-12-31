@@ -1,12 +1,4 @@
-/**
- * Rewrites a Cloudinary delivery URL to serve an optimized variant:
- *   f_auto  → best format the browser supports (AVIF / WebP)
- *   q_auto  → automatic quality (big byte savings, visually lossless)
- *   w_<n>,c_limit → cap the delivered width (never upscales) when given
- *
- * Non-Cloudinary URLs (local `/images/...`, `data:`, `blob:`) and URLs that
- * already carry a transformation are returned unchanged.
- */
+/** Returns a smaller, modern version of a Cloudinary photo. Other URLs stay the same. */
 export function optimizeImage(url?: string | null, width?: number): string {
   if (!url) return "";
 

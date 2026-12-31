@@ -1,7 +1,6 @@
 import type { SVGProps } from "react";
 
-// Inline brand icons (lucide-react ships none). Paths match the Material icons
-// we used before, without pulling MUI + Emotion into every page's bundle.
+// Drawn here because lucide-react has no brand icons.
 type IconProps = SVGProps<SVGSVGElement>;
 
 function Icon({ d, ...props }: IconProps & { d: string }) {

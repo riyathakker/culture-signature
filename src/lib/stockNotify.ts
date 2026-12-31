@@ -3,13 +3,7 @@ import prisma from "@/lib/prisma";
 import { sendBackInStock } from "@/lib/email";
 import { pushBackInStock } from "@/lib/push";
 
-/**
- * Email and notify everyone waiting on a product that has just come back in stock.
- *
- * Each request is claimed (notifiedAt set) before its email is sent, so two
- * overlapping restocks can't email the same person twice; if a send fails the
- * claim is released so the person is still notified on the next restock.
- */
+/** Tells everyone waiting for this product. Each person is told only once. */
 export async function notifyBackInStock(productId: string) {
   try {
     const product = await prisma.product.findUnique({

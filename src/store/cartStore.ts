@@ -55,9 +55,7 @@ export const useCartStore = create<CartStore>()(persist((set, get) => ({
 
   setIsAuthenticated: (status: boolean) => set({ isAuthenticated: status }),
 
-  // Called on the guest→authenticated transition: push the locally persisted
-  // guest lines to the server (which sums quantities, capped at current stock),
-  // then pull the authoritative merged cart back.
+  // After sign in, move the guest bag to the account.
   mergeGuestCartOnLogin: async () => {
     const guestItems = get().items;
     for (const it of guestItems) {

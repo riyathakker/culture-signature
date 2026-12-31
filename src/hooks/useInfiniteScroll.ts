@@ -1,11 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Infinite scroll via an IntersectionObserver on a sentinel element.
- * Attach the returned ref to a bottom sentinel; `onLoadMore` fires when it
- * nears the viewport (and re-fires after `itemCount` grows, so a short first
- * page keeps filling until it stops or `hasMore` is false).
- */
+/** Loads more items when the bottom of the list comes near. */
 export function useInfiniteScroll(
   hasMore: boolean,
   itemCount: number,

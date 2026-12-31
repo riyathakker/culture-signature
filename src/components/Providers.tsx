@@ -13,8 +13,7 @@ export function Providers({ children, session }: { children: React.ReactNode; se
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
     <SessionProvider session={session} refetchOnWindowFocus={false}>
       <TranslationProvider>
-        {/* reducedMotion="user" makes every framer-motion animation respect the
-            viewer's OS "reduce motion" setting automatically. */}
+        {/* Respects the device's "reduce motion" setting. */}
         <MotionConfig reducedMotion="user">
           {children}
           <Toaster position="top-right" richColors closeButton />

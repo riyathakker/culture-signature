@@ -46,7 +46,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       phone: customerPhone,
     });
 
-    await saveCheckoutDraft({
+    const holdError = await saveCheckoutDraft({
       paymentOrderId: order.id,
       userId: req.userId ?? null,
       lines: priced.lines,
@@ -55,6 +55,9 @@ export default async function handler(req: NextRequest & { userId?: string; user
       discountAmount: priced.discountAmount,
       totalPrice: priced.totalPrice,
     });
+    if (holdError) {
+      return NextResponse.json({ error: holdError }, { status: 409 });
+    }
 
     return NextResponse.json({
       razorpay_order_id: order.id,
@@ -63,8 +66,7 @@ export default async function handler(req: NextRequest & { userId?: string; user
       key_id: razorpayKeyId,
     });
   } catch (error: any) {
-    // The Razorpay SDK throws a plain { statusCode, error: { description } }
-    // object (not an Error), so error.message is always undefined here.
+    // Razorpay errors keep their message in error.error.description.
     const description = error?.error?.description || error?.message;
     console.error("[RAZORPAY_ORDER]", JSON.stringify(error));
     return NextResponse.json(

@@ -4,11 +4,7 @@ import { toast } from "sonner";
 
 let handling = false;
 
-/**
- * The server said we're no longer signed in (401). Tell the user, clear the stale
- * session, and send them to the login page, which brings them back to where they were.
- * Runs at most once per page load so a burst of failing requests doesn't spam or loop.
- */
+/** Shows a message and sends signed out users to login, once per page load. */
 export function handleSessionExpired() {
   if (typeof window === "undefined" || handling) return;
 

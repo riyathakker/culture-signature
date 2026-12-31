@@ -31,9 +31,7 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
 
   setIsAuthenticated: (status: boolean) => set({ isAuthenticated: status }),
 
-  // Called on the guest→authenticated transition: push the locally persisted
-  // guest items to the server (upsert, so duplicates are safe), then pull the
-  // authoritative merged wishlist back.
+  // After sign in, move the guest wishlist to the account.
   mergeGuestWishlistOnLogin: async () => {
     const guestItems = get().items;
     for (const it of guestItems) {

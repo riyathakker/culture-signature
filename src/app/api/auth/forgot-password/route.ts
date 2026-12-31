@@ -19,8 +19,7 @@ export async function POST(req: Request) {
     }
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Cap per email so a victim's inbox can't be flooded. Over the cap we still
-    // answer generically - the response never depends on the account.
+    // Limit emails per address, without revealing whether the account exists.
     const withinEmailLimit = rateLimit(`pwreset-email:${normalizedEmail}`, 3, 15 * 60 * 1000).allowed;
 
     const user = withinEmailLimit

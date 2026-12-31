@@ -15,8 +15,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
 
     if (!id) return NextResponse.json({ error: translate("api.idIsRequired") }, { status: 400 });
 
-    // Scoped by userId; a non-match (wrong owner or missing id) throws
-    // P2025 → 404 rather than a generic 500.
+    // userId makes sure people only delete their own address.
     await prisma.address.update({
       where: { id, userId },
       data: { isDeleted: true }

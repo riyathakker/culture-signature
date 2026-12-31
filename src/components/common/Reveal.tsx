@@ -11,10 +11,7 @@ interface RevealItemProps extends HTMLMotionProps<"div"> {
   index?: number;
 }
 
-/**
- * Grid/list item reveal. Pass the map index and items fade-up in sequence.
- * The stagger wraps at STAGGER_CAP so the last card never lags noticeably.
- */
+/** Fades items in one after another. */
 export function RevealItem({
   index = 0,
   className,

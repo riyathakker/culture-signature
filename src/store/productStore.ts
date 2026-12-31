@@ -19,8 +19,7 @@ let filterIndexPromise: Promise<void> | null = null;
 
 const shopPageCache = new Map<string, { at: number; result: Promise<ShopSeed> }>();
 
-// One page of shop products. Briefly cached, so going back to earlier filters
-// needs no new request.
+// Cached briefly, so going back to old filters is instant.
 function fetchShopPage(filters: ShopFilters, page: number, pageSize: number) {
   const params = new URLSearchParams();
   params.set("page", String(page));
@@ -56,10 +55,7 @@ async function requestShopPage(query: string): Promise<ShopSeed> {
   };
 }
 
-/**
- * Number of products matching `filters`, counted in the browser. Must mirror queryShopPage
- * in lib/catalog. Undefined when it can't be known: index not loaded, or a text search.
- */
+/** Counts matching products in the browser. Keep the same rules as queryShopPage. */
 export function countShopProducts(index: FilterIndexItem[], filters: ShopFilters): number | undefined {
   if (index.length === 0 || filters.search?.trim()) return undefined;
   const { categoryIds, inStock, hasDiscount, maxTotal, minPrice = 0, maxPrice = Infinity } = filters;

@@ -19,11 +19,7 @@ async function makeUniqueCode() {
   return `WELCOME-${randomBytes(5).toString("hex").toUpperCase()}`;
 }
 
-/**
- * Ensure a subscriber has a valid single-use 10% coupon. Reuses an existing
- * one if it's still active/unexpired/unused, otherwise mints a fresh one.
- * Returns the code + expiry to put in the launch email.
- */
+/** Reuses the subscriber's 10% coupon or makes a new one. */
 export async function ensureWaitlistCoupon(existingCode?: string | null) {
   if (existingCode) {
     const current = await prisma.discount.findFirst({

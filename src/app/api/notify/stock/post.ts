@@ -4,11 +4,7 @@ import prisma from "@/lib/prisma";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 import { translate } from "@/lib/translate";
-/**
- * "Notify me when it's back in stock". Signed-in shoppers use their account
- * email; guests supply one. Idempotent: asking twice never creates a second
- * request, and the response doesn't reveal whether an address was already on file.
- */
+/** Saves a back in stock request. Asking twice is safe. */
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }) {
   try {
     const ip = getClientIp(req);

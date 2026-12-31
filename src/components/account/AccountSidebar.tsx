@@ -18,8 +18,7 @@ export function AccountSidebar() {
   const pathname = usePathname();
   const [isSignOutDialogOpen, setIsSignOutDialogOpen] = useState(false);
 
-  // Admins only get the merged Account page (profile + danger zone) - orders
-  // are a shopper-only concept.
+  // Admins have no orders of their own.
   const filteredNavItems = isAdmin
     ? [...ACCOUNT_NAV_ITEMS.filter((item) => item.id === "overview"), ACCOUNT_HOME_NAV_ITEM]
     : ACCOUNT_NAV_ITEMS;

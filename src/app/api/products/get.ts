@@ -14,8 +14,7 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   const search = searchParams.get("search")?.trim() || "";
   const limit = searchParams.get("limit") ? parseInt(searchParams.get("limit")!) : undefined;
 
-  // Pagination is opt-in: only when `page` is present. Callers that don't pass
-  // it keep getting a plain array.
+  // Without `page`, returns a plain list.
   const pageParam = searchParams.get("page");
   const isPaginated = pageParam !== null;
 

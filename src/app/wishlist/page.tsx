@@ -21,8 +21,7 @@ export default function WishlistPage() {
     if (session?.user) fetchWishlist();
   }, [session?.user]);
 
-  // Cards you un-heart stay on the page (heart goes empty) so the click can be undone;
-  // they drop off the next time you open the wishlist.
+  // Removed cards stay until the next visit, so it can be undone.
   const [shown, setShown] = useState<Product[]>(items);
   useEffect(() => {
     setShown((prev) => {

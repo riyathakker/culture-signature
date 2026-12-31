@@ -3,11 +3,7 @@ import { useProductStore, type ShopSeed } from "@/store/productStore";
 
 type Filters = Parameters<ReturnType<typeof useProductStore.getState>["loadShopProducts"]>[0];
 
-/**
- * Shop-style listing seeded by the server. The first render shows `initial` (so the
- * HTML Google receives already contains products); on mount the store adopts it
- * without a fetch, and later filter changes go through the normal client load.
- */
+/** Product list that starts with the products sent by the server. */
 export function useShopListing(initial: ShopSeed | null, filters: Filters, pageSize: number) {
   const store = useProductStore();
   const filtersKey = JSON.stringify(filters);

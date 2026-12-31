@@ -33,6 +33,8 @@ import { TablePagination } from "@/components/admin/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 
 import { useTranslation } from "@/context/TranslationContext";
+const needsRefundCheck = (order: { status: string; paidAt?: string | Date | null }) => order.status === "CANCELLED" && !!order.paidAt;
+
 export default function AdminOrders() {
   const { t } = useTranslation();
   const { orders, totalOrders, isLoading, fetchOrders, updateOrderStatus } = useOrderStore();
@@ -127,19 +129,22 @@ export default function AdminOrders() {
     {
       header: t("common.status"),
       render: (order) => (
-        <Badge
-          variant="outline"
-          className={cn(
-            "text-xs font-bold h-5 rounded-none px-2",
-            order.status === "PENDING" ? "border-amber-500 text-amber-500 bg-amber-500/5" :
-              order.status === "PAID" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
-                order.status === "SHIPPED" ? "border-purple-500 text-purple-500 bg-purple-500/5" :
-                  order.status === "DELIVERED" ? "border-green-500 text-green-500 bg-green-500/5" :
-                    "border-red-500 text-red-500 bg-red-500/5"
-          )}
-        >
-          {order.status}
-        </Badge>
+        <>
+          <Badge
+            variant="outline"
+            className={cn(
+              "text-xs font-bold h-5 rounded-none px-2",
+              order.status === "PENDING" ? "border-amber-500 text-amber-500 bg-amber-500/5" :
+                order.status === "PAID" ? "border-blue-500 text-blue-500 bg-blue-500/5" :
+                  order.status === "SHIPPED" ? "border-purple-500 text-purple-500 bg-purple-500/5" :
+                    order.status === "DELIVERED" ? "border-green-500 text-green-500 bg-green-500/5" :
+                      "border-red-500 text-red-500 bg-red-500/5"
+            )}
+          >
+            {order.status}
+          </Badge>
+          {needsRefundCheck(order) && <p className="mt-1 text-xs text-destructive">{t("admin.orders.paidCheckRefund")}</p>}
+        </>
       ),
     },
     {
@@ -272,6 +277,7 @@ export default function AdminOrders() {
                   >
                     {order.status}
                   </Badge>
+                  {needsRefundCheck(order) && <span className="text-xs text-destructive">{t("admin.orders.paidCheckRefund")}</span>}
                   <DropdownMenu>
                     <DropdownMenuTrigger>
                       <Button variant="ghost" size="icon" className="h-8 w-8">

@@ -25,7 +25,7 @@ export default async function handler(req: NextRequest, context: { params: Promi
     });
     if (status === "OPEN" || report.images.length === 0) return NextResponse.json(report);
 
-    // Photos are only needed for the review. Any that fail to delete stay listed and are can be retried by the admin.
+    // Photos that fail to delete stay listed so the admin can retry.
     const images = await deleteUploads(report.images);
     return NextResponse.json(await prisma.damageReport.update({ where: { id }, data: { images } }));
   } catch {

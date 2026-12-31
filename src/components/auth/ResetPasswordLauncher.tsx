@@ -6,10 +6,7 @@ import { useAuthStore } from "@/store/authStore";
 
 const MOBILE_MAX_WIDTH = 768; // same breakpoint AuthModal uses to fall back to the /login page
 
-/**
- * The password-reset email links to `/?reset=<token>`. Strip the token from the URL
- * and show the reset form: in the sign-in dialog on desktop, on /login on mobile.
- */
+/** Opens the reset password form from the email link and removes the token from the URL. */
 function Launcher() {
   const params = useSearchParams();
   const pathname = usePathname();

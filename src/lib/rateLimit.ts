@@ -1,7 +1,6 @@
 import { TRUSTED_PROXY_COUNT } from "@/constants/constants";
 
-// In-memory fixed-window limiter. Each server instance counts separately, so on
-// Vercel these limits are best-effort: they reset on cold starts and aren't shared.
+// Counted per server, so the limits are approximate.
 
 interface Bucket {
   count: number;
@@ -43,10 +42,7 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
   return { allowed: true, remaining: limit - bucket.count, resetAt: bucket.resetAt };
 }
 
-/**
- * Proxies append the address they saw to x-forwarded-for, so only the last
- * TRUSTED_PROXY_COUNT entries are reliable; anything before them is client-supplied.
- */
+/** Only the last addresses are added by our proxy; earlier ones can be faked. */
 export function getClientIp(req: Request): string {
   const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((ip) => ip.trim()).filter(Boolean);
   if (chain.length) return chain[Math.max(0, chain.length - TRUSTED_PROXY_COUNT)];

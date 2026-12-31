@@ -100,13 +100,10 @@ export function PWABottomNav() {
               ? pathname === href
               : pathname === href || pathname.startsWith(href + "/");
 
-          // Account tab on main nav: admins → admin products, logged-in
-          // shoppers → the merged account hub (profile, orders).
+          // Admins go to products, shoppers to their account.
           const resolvedHref = authRequired && isAdmin ? ROUTES.ADMIN.PRODUCTS : href;
 
-          // Only divert to /login once we KNOW the user is signed out.
-          // While the session is still "loading" (e.g. PWA cold-start) let the
-          // Link navigate normally so a logged-in user isn't wrongly sent to login.
+          // Go to login only when we are sure they are signed out.
           const handleClick = authRequired && status === "unauthenticated" && !isAdmin
             ? (e: React.MouseEvent) => { e.preventDefault(); router.push("/login"); }
             : undefined;

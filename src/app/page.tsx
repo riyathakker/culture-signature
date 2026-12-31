@@ -29,9 +29,7 @@ const jsonLd = {
   ],
 };
 
-// Fetched on the server (and cached) so the sections arrive with the page instead
-// of loading after hydration. If the database is unreachable the sections fall
-// back to their own client-side fetch rather than breaking the page.
+// Loaded on the server so the sections appear with the page.
 async function getHomeData() {
   try {
     const [sections, categories] = await Promise.all([getHomeSections(), getActiveCategories()]);

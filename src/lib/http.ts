@@ -1,7 +1,7 @@
 import { NETWORK_ERROR } from "@/constants/constants";
 import { ApiError } from "@/lib/errors";
 
-/** POST JSON and return the parsed body without throwing on HTTP errors. A dropped connection throws ApiError(status 0). */
+/** Sends JSON without throwing on HTTP errors. */
 export async function postJson<T = any>(url: string, body: unknown) {
   let res: Response;
   try {

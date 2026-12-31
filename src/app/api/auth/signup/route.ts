@@ -36,9 +36,7 @@ export async function POST(req: Request) {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Verify the emailed OTP. A valid code proves the requester controls the
-    // inbox, so signup can give clear code errors without leaking whether an
-    // account exists (codes are never issued for registered emails).
+    // The code proves they own this email.
     const otp = await prisma.emailOtp.findUnique({ where: { email: normalizedEmail } });
     if (!otp || otp.expiresAt < new Date()) {
       return NextResponse.json({ message: translate("api.verificationCodeIsInvalidOrHas") }, { status: 400 });

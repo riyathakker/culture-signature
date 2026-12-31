@@ -34,18 +34,22 @@ export function resolveOrderLines(
   if (!items?.length) return { lines: null, error: translate("api.noItemsProvided") };
 
   const lines: ResolvedLine[] = [];
+  const requested = new Map<string, number>();
   for (const item of items) {
     const product = products.get(item.id);
     if (!product) return { lines: null, error: translate("api.oneOrMoreItemsAreNo") };
 
     const quantity = Number(item.quantity);
-    if (!Number.isFinite(quantity) || quantity <= 0) {
+    if (!Number.isInteger(quantity) || quantity <= 0) {
       return { lines: null, error: `Invalid quantity for "${product.name}".` };
     }
 
     const color = item.color || "";
     const variant = resolveVariant(product, color);
-    if (quantity > variant.stock) {
+    // Added up across lines, since every color of a product shares one stock.
+    const totalQuantity = (requested.get(product.id) ?? 0) + quantity;
+    requested.set(product.id, totalQuantity);
+    if (totalQuantity > variant.stock) {
       return { lines: null, error: `Only ${variant.stock} of "${product.name}" left in stock.` };
     }
 

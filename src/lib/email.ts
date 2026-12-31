@@ -31,9 +31,7 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
   }
 }
 
-// ── Look & feel ─────────────────────────────────────────────────────────────
-// Colours come from the site theme. The hero background is `accent` (#95473D at 20%);
-// email clients ignore alpha, so that is flattened onto the page colour (#FAF9F6) here.
+// Site colours, flattened because email clients ignore transparency.
 const C = {
   page: "#E6D5D1", // hero background
   card: "#FAF9F6",
@@ -44,8 +42,7 @@ const C = {
   text: "#2A2323",
   muted: "#8A7471",
 };
-// Same families as the site (Playfair Display headings, Geist body). Web fonts load in Apple Mail, iOS Mail
-// and most desktop clients; Gmail/Outlook ignore them and fall back to the next font in each stack.
+// Same fonts as the site; Gmail and Outlook use the fallback.
 const SERIF = "'Playfair Display',Georgia,'Times New Roman',serif";
 const SANS = "Geist,'Helvetica Neue',Helvetica,Arial,sans-serif";
 const MONO = "'Geist Mono','Courier New',monospace";
@@ -216,6 +213,29 @@ export async function sendOrderConfirmation(order: OrderLike, customerEmail?: st
   });
 }
 
+/** Asks the shop to refund and tells the customer. */
+export async function sendSoldOutRefund(order: OrderLike & { paymentId?: string | null }, customerEmail?: string | null) {
+  const amount = formatInr(order.totalPrice);
+  await send({
+    to: ADMIN_EMAIL,
+    subject: `Refund needed: ${amount} for order ${shortId(order.id)}`,
+    html: layout("Please refund this order", `
+      ${p(`This piece sold out just before the payment arrived, so the order was cancelled. Please refund <strong>${amount}</strong> in Razorpay.`)}
+      ${panel(`<table role="presentation" style="width:100%;border-collapse:collapse;">${kvRow("Payment ID", escapeHtml(order.paymentId ?? ""), { accent: true })}</table>`)}
+      ${orderCard(order)}
+      ${shippingBlock(order)}`),
+  });
+  if (!customerEmail) return;
+  await send({
+    to: customerEmail,
+    subject: "Your piece sold out, and we'll refund you",
+    html: layout("We're so sorry", `
+      ${greet(order.customerName)}
+      ${p(`Someone else bought this piece just before your payment reached us, so we can't send your order. We'll refund your full payment of <strong>${amount}</strong>.`)}
+      ${orderCard(order)}`),
+  });
+}
+
 const TIMELINE = ["Ordered", "Paid", "Shipped", "Delivered"];
 const STATUS_STEP: Record<string, number> = { PENDING: 0, PAID: 1, SHIPPED: 2, DELIVERED: 3 };
 const STATUS_NOTE: Record<string, string> = {
@@ -226,7 +246,7 @@ const STATUS_NOTE: Record<string, string> = {
   CANCELLED: "If you didn't ask for this, or have already paid, please get in touch and we'll sort it out.",
 };
 
-/** Progress dots joined by a line; the line is filled up to the current step. Table-based so email clients render it. */
+/** Progress line up to the current step. */
 function timeline(step: number) {
   const seg = (filled: boolean | null) =>
     filled === null
