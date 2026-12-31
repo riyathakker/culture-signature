@@ -17,7 +17,7 @@ import { GoogleSignIn } from "./GoogleSignIn";
 import { ResetLinkSent } from "./ResetLinkSent";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import { ROUTES } from "@/constants/routes";
-import { getSignedInPath } from "@/lib/authRedirect";
+import { getAuthBackPath, getSignedInPath } from "@/lib/authRedirect";
 
 interface AuthPageContentProps {
   initialView?: AuthView;
@@ -35,7 +35,7 @@ export function AuthPageContent({ initialView = "login", callbackUrl = "/", sess
   const router = useRouter();
   const { status } = useSession();
   const signedInPath = getSignedInPath(callbackUrl);
-  const backHref = signedInPath === ROUTES.CHECKOUT ? ROUTES.SHOPPING_BAG : signedInPath;
+  const backHref = getAuthBackPath(signedInPath);
 
   // Covers the Back button and signing in from another tab, which skip the server check.
   useEffect(() => {

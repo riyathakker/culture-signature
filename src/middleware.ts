@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
 import { authConfig } from "@/auth.config";
-import { getSignedInPath, isAuthPath } from "@/lib/authRedirect";
+import { getSignedInPath, isAccountPath, isAdminPath, isAuthPath } from "@/lib/authRedirect";
 
 const { auth } = NextAuth(authConfig);
 
@@ -12,8 +12,8 @@ export default auth((req) => {
   const isLoggedIn = !!req.auth;
   const role = (req.auth?.user as any)?.role;
 
-  const isAccountRoute = path.startsWith("/account");
-  const isAdminRoute = path.startsWith("/admin");
+  const isAccountRoute = isAccountPath(path);
+  const isAdminRoute = isAdminPath(path);
 
   // Signed-in people have no use for the sign-in pages, except to open a password-reset link.
   // After an "expired" redirect go home, not back to the page that sent them here (would loop).
