@@ -13,11 +13,15 @@ import { HomePageContainer } from "@/components/common/HomePageContainer";
 import { EmptyState } from "@/components/common/EmptyState";
 import { CartSkeleton } from "@/components/account/AccountSkeletons";
 import { useTranslation } from "@/context/TranslationContext";
+import { useSession } from "next-auth/react";
+import { useSettled } from "@/hooks/useSettled";
 import { ROUTES } from "@/constants/routes";
 
 export default function BagPage() {
   const { items, clearCart, removeItem, isLoading } = useCartStore();
   const { addItem: addToWishlist, isInWishlist } = useWishlistStore();
+  const { status } = useSession();
+  const settled = useSettled(isLoading || status === "loading");
   const { t } = useTranslation();
 
   const toWishlist = async (item: (typeof items)[number]) => {
@@ -52,7 +56,7 @@ export default function BagPage() {
     <HomePageContainer
       label={[{ label: t("cart.page.title") }]}
     >
-      {isLoading && items.length === 0 ? (
+      {!settled && items.length === 0 ? (
         <CartSkeleton />
       ) : items.length === 0 ? (
         <EmptyState

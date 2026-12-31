@@ -1,1 +1,1 @@
-export { CommonLoader as default } from "@/components/common/Loader";
+export { CheckoutPageSkeleton as default } from "@/components/checkout/CheckoutSkeletons";

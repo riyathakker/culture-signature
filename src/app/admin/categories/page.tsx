@@ -74,10 +74,9 @@ export default function CategoriesPage() {
 
   const confirmDelete = async () => {
     if (selectedCategory) {
+      setIsDeleteDialogOpen(false);
       try {
         await deleteCategoryById(selectedCategory.id);
-        setIsDeleteDialogOpen(false);
-        setSelectedCategory(null);
         toast.success(t("admin.categories.messages.deleteSuccess"));
         router.refresh();
       } catch {

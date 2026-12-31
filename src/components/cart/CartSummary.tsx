@@ -2,7 +2,8 @@
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { getShippingErrorKeys, joinName, loadRazorpayScript } from "@/utils/helper";
 
-import { FREE_SHIPPING_THRESHOLD, PAYMENT_WINDOW_SECONDS, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
+import { translate } from "@/lib/translate";
+import { FREE_SHIPPING_THRESHOLD, ORDER_CONFIRM_DELAY_MS, ORDER_CONFIRM_TRIES, PAYMENT_TIMEOUT_MS, PAYMENT_WINDOW_SECONDS, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -24,9 +25,26 @@ import { useTranslation } from "@/context/TranslationContext";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { tagSession, trackEvent } from "@/lib/analytics";
+import { request } from "@/lib/request";
 
 class PaymentIncompleteError extends Error {}
 class UnavailableError extends Error {}
+class PaidUnconfirmedError extends Error {}
+
+/** The customer has already paid here, so a slow or failed reply is tried again. Repeats are safe on the server. */
+async function confirmPaidOrder(body: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const response = await request("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      timeoutMs: PAYMENT_TIMEOUT_MS,
+    }).catch(() => null);
+    if (response && response.status < 500) return response;
+    if (attempt === ORDER_CONFIRM_TRIES) throw new PaidUnconfirmedError(translate("api.paymentBeingConfirmed"));
+    await new Promise((resolve) => setTimeout(resolve, ORDER_CONFIRM_DELAY_MS));
+  }
+}
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -60,7 +78,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
     setPromoError("");
     setIsApplying(true);
     try {
-      const response = await fetch(`/api/promos/${promoCode.toUpperCase()}`);
+      const response = await request(`/api/promos/${promoCode.toUpperCase()}`);
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || t("cart.summary.messages.invalidOrExpiredCode"));
@@ -114,7 +132,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
     setProcessingStage("preparing");
     trackEvent("payment_started");
     try {
-      const orderResponse = await fetch("/api/razorpay/order", {
+      const orderResponse = await request("/api/razorpay/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -125,6 +143,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           customerPhone: shippingAddress.phone,
           shippingAddress,
         }),
+        timeoutMs: PAYMENT_TIMEOUT_MS,
       });
 
       if (!orderResponse.ok) {
@@ -156,7 +175,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           handler: (response) => resolve(response),
           modal: {
             ondismiss: () => {
-              void fetch("/api/razorpay/release", {
+              void request("/api/razorpay/release", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ razorpay_order_id }),
@@ -174,18 +193,14 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       setProcessingStage("recording");
 
-      const finalizeResponse = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items,
-          promoCode: appliedPromo?.code,
-          shippingAddress,
-          razorpay_order_id: payment.razorpay_order_id,
-          razorpay_payment_id: payment.razorpay_payment_id,
-          razorpay_signature: payment.razorpay_signature,
-        }),
-      });
+      const finalizeResponse = await confirmPaidOrder(JSON.stringify({
+        items,
+        promoCode: appliedPromo?.code,
+        shippingAddress,
+        razorpay_order_id: payment.razorpay_order_id,
+        razorpay_payment_id: payment.razorpay_payment_id,
+        razorpay_signature: payment.razorpay_signature,
+      }));
 
       if (!finalizeResponse.ok) {
         const errData = await finalizeResponse.json().catch(() => ({}));
@@ -195,7 +210,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       const order = await finalizeResponse.json();
 
-      await clearCart();
+      void clearCart();
       resetCheckout();
       markOrderDataStale();
       trackEvent("order_success");
@@ -205,6 +220,13 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       console.error("Finalize error:", error);
       trackEvent("payment_failed");
       tagSession("payment_error", String(error.message).slice(0, 100));
+      if (error instanceof PaidUnconfirmedError) {
+        // Leave checkout so the customer can't pay twice.
+        toast.warning(error.message, { duration: Infinity });
+        markOrderDataStale();
+        router.push(ROUTES.ACCOUNT.ORDERS);
+        return;
+      }
       // The fallback dialog already explains a failed or cancelled payment.
       if (!(error instanceof PaymentIncompleteError)) {
         toast.error(error.message || t("cart.summary.messages.orderError"), { duration: 10000 });
@@ -219,7 +241,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
   const handleContinueViaWhatsApp = async () => {
     setProcessingStage("whatsapp");
     try {
-      const orderResponse = await fetch("/api/orders", {
+      const orderResponse = await request("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -227,6 +249,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
           promoCode: appliedPromo?.code,
           shippingAddress,
         }),
+        timeoutMs: PAYMENT_TIMEOUT_MS,
       });
 
       if (!orderResponse.ok) {
@@ -236,7 +259,7 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       const waLink = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(buildWhatsAppOrderMessage())}`;
 
-      await clearCart();
+      void clearCart();
       resetCheckout();
       markOrderDataStale();
 

@@ -1,4 +1,6 @@
 import { api } from "./api";
+import { UPLOAD_TIMEOUT_MS } from "@/constants/constants";
+import { request } from "@/lib/request";
 import { translate } from "@/lib/translate";
 import { AdminDamageReport, DamageReportStatus, DamageReportSummary, DamageUploadTicket } from "@/types";
 
@@ -32,7 +34,7 @@ export class DamageReportService {
     const body = new FormData();
     Object.entries(fields).forEach(([key, value]) => body.append(key, value));
     body.append("file", photo);
-    const res = await fetch(url, { method: "POST", body }).catch(() => null);
+    const res = await request(url, { method: "POST", body, timeoutMs: UPLOAD_TIMEOUT_MS }).catch(() => null);
     if (!res?.ok) throw new Error(translate("api.damageUploadFailed"));
   }
 

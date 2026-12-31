@@ -19,6 +19,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
+import { ExhibitionsSkeleton } from "@/components/admin/AdminSkeletons";
+import { useSettled } from "@/hooks/useSettled";
 import { useContentStore } from "@/store/contentStore";
 import { Exhibition } from "@/types";
 import { getExhibitionStatus, exhibitionMapsUrl, parsePlace } from "@/lib/exhibition";
@@ -156,6 +158,7 @@ function ExhibitionDialog({ exhibition, open, onOpenChange }: {
 
 export default function ContentPage() {
   const { exhibitions, fetchExhibitions, deleteExhibition, isLoading } = useContentStore();
+  const settled = useSettled(isLoading);
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -166,10 +169,10 @@ export default function ContentPage() {
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
+    setDeleteTarget(null);
     try {
       await deleteExhibition(deleteTarget.id);
       toast.success(t("admin.content.messages.deleted"));
-      setDeleteTarget(null);
       router.refresh();
     } catch {
       toast.error(t("admin.content.messages.deleteError"));
@@ -185,10 +188,8 @@ export default function ContentPage() {
       >
         <Plus className="w-4 h-4 mr-2" /> {t("admin.content.addButton")}
       </Button>
-      {isLoading ? (
-        <div className="flex justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-        </div>
+      {!settled && exhibitions.length === 0 ? (
+        <ExhibitionsSkeleton />
       ) : exhibitions.length === 0 ? (
         <div className="py-16 text-center border border-dashed border-border/40 rounded-sm">
           <Camera className="w-8 h-8 text-muted-foreground/20 mx-auto mb-3" />

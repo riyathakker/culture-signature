@@ -1,5 +1,6 @@
 import { formatInr, escapeHtml } from "@/utils/helper";
-import { ADMIN_EMAIL, EMAIL_FROM, INSTAGRAM_URL, SITE_URL, SUPPORT_EMAIL } from "@/constants/constants";
+import { ADMIN_EMAIL, EMAIL_FROM, INSTAGRAM_URL, SERVICE_TIMEOUT_MS, SITE_URL, SUPPORT_EMAIL } from "@/constants/constants";
+import { withTimeout } from "@/lib/circuitBreaker";
 import { Resend } from "resend";
 
 const apiKey = process.env.RESEND_API_KEY;
@@ -19,7 +20,9 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
     return false;
   }
   try {
-    const { error } = await resend.emails.send({ from: EMAIL_FROM, to, subject, html });
+    const { error } = await withTimeout(
+      resend.emails.send({ from: EMAIL_FROM, to, subject, html }), SERVICE_TIMEOUT_MS, "Email"
+    );
     if (error) {
       console.error(`[email] send failed "${subject}":`, JSON.stringify(error));
       return false;

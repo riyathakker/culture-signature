@@ -1185,6 +1185,8 @@ export const en = {
   },
   errors: {
     network: "Can't reach the server. Check your internet connection and try again.",
+    timeout: "This is taking too long. Please try again.",
+    loadFailed: "Could not load this. Please try again.",
     offline: "You're offline. Some things won't work until your connection is back.",
     sessionExpired: "Your session has expired. Please sign in again.",
     server: "Something went wrong on our side. Please try again in a moment.",
@@ -1321,6 +1323,8 @@ export const en = {
     productIsRequired: "Product is required",
     invalidQuantity: "Please choose a valid quantity.",
     pieceIsBeingBought: "Someone else is buying this piece right now. Please try again in a few minutes.",
+    paymentsBusy: "Payments are not working right now. Please try again in a minute.",
+    paymentBeingConfirmed: "We got your payment, but could not confirm your order yet. Please don't pay again. Check My Orders in a few minutes or contact us.",
     soldOutAfterPayment: "This piece sold out just before your payment went through. We will refund you in full.",
     ratingMustBeBetween1And: "Rating must be between 1 and 5.",
     userNotFound: "User not found",

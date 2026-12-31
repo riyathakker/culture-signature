@@ -99,8 +99,9 @@ export default async function handler(req: NextRequest & { userId?: string; user
         signature: razorpay_signature,
       });
     } catch (verifyError) {
+      // The signature was valid, so the customer has paid; only the check with Razorpay failed.
       console.error("[ORDERS_POST] verifyPayment failed", verifyError);
-      return NextResponse.json({ error: translate("api.paymentCouldNotBeVerified") }, { status: 402 });
+      return NextResponse.json({ error: translate("api.paymentBeingConfirmed") }, { status: 503 });
     }
     if (!verification.success) {
       return NextResponse.json({ error: translate("api.paymentCouldNotBeVerified") }, { status: 402 });

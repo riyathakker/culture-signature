@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { User } from '@/types';
 import { CustomerService } from '@/services/customer';
+import { showLoadError } from '@/lib/loadError';
 
 interface CustomerState {
   customers: User[];
@@ -40,7 +41,7 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
         });
       }
     } catch (error) {
-      console.error("Failed to fetch customers", error);
+      showLoadError(error);
     } finally {
       set({ isLoading: false });
     }

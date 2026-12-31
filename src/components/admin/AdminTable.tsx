@@ -10,6 +10,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { Skeleton } from "@/components/ui/skeleton";
+import { useSettled } from "@/hooks/useSettled";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/TranslationContext";
 export interface Column<T> {
   header: string;
@@ -33,16 +36,6 @@ interface AdminTableProps<T> {
   onRowClick?: (item: T) => void;
 }
 
-function LoadingOverlay() {
-  return (
-    <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-10 flex items-center justify-center">
-      <svg className="w-8 h-8 animate-spin text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-      </svg>
-    </div>
-  );
-}
-
 export function AdminTable<T>({
   columns,
   data,
@@ -54,6 +47,9 @@ export function AdminTable<T>({
   onRowClick,
 }: AdminTableProps<T>) {
   const { t } = useTranslation();
+  const settled = useSettled(isLoading);
+  const showSkeleton = !settled && data.length === 0;
+  const refreshingClass = cn("transition-opacity", isLoading && data.length > 0 && "opacity-60");
   const handleRowClick = (item: T) => (e: React.MouseEvent) => {
     if (!onRowClick) return;
     if ((e.target as HTMLElement).closest("button, a, input, label, [role='button'], [role='switch'], [data-no-row-click]")) {
@@ -64,9 +60,14 @@ export function AdminTable<T>({
   return (
     <>
       {mobileCard && (
-        <div className="sm:hidden relative min-h-[200px]">
-          {isLoading && <LoadingOverlay />}
-          {data.length === 0 && !isLoading ? (
+        <div className={cn("sm:hidden min-h-[200px]", refreshingClass)} aria-busy={isLoading}>
+          {showSkeleton ? (
+            <div className="space-y-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} className="h-28 w-full rounded-sm" />
+              ))}
+            </div>
+          ) : data.length === 0 ? (
             <div className="h-40 flex items-center justify-center text-sm text-muted-foreground italic">
               {emptyMessage ?? t("common.noRecords")}
             </div>
@@ -83,8 +84,7 @@ export function AdminTable<T>({
       )}
 
       <div className={mobileCard ? "hidden sm:block" : undefined}>
-        <div className="bg-background border border-border/50 rounded-sm overflow-hidden relative min-h-[400px]">
-          {isLoading && <LoadingOverlay />}
+        <div className="bg-background border border-border/50 rounded-sm overflow-hidden min-h-[400px]" aria-busy={isLoading}>
           <Table>
             <TableHeader className="bg-secondary/20">
               <TableRow>
@@ -98,8 +98,18 @@ export function AdminTable<T>({
                 ))}
               </TableRow>
             </TableHeader>
-            <TableBody>
-              {data.length === 0 && !isLoading ? (
+            <TableBody className={refreshingClass}>
+              {showSkeleton ? (
+                Array.from({ length: 8 }).map((_, row) => (
+                  <TableRow key={row} className="hover:bg-transparent">
+                    {columns.map((_, idx) => (
+                      <TableCell key={idx} className="h-16">
+                        <Skeleton className="h-4 w-full max-w-28" />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : data.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={columns.length} className="h-40 text-center muted-italic">
                     {emptyMessage ?? t("common.noRecords")}

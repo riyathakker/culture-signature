@@ -3,8 +3,10 @@
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { OrderDetailSkeleton } from "@/components/account/AccountSkeletons";
+import { useSettled } from "@/hooks/useSettled";
 import { useOrderStore } from "@/store/orderStore";
-import { Loader2, ArrowLeft, MapPin, Calendar, Hash, Star } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Hash, Star } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
@@ -45,6 +47,7 @@ export default function OrderDetailPage() {
   const router = useRouter();
   const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
   const { myReports, fetchMyReports } = useDamageReportStore();
+  const settled = useSettled(myOrdersLoading || status !== "authenticated");
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -59,13 +62,7 @@ export default function OrderDetailPage() {
     if (isDelivered) fetchMyReports();
   }, [isDelivered, fetchMyReports]);
 
-  if (myOrdersLoading || status === "loading") {
-    return (
-      <div className="flex justify-center py-32">
-        <Loader2 className="w-8 h-8 animate-spin text-primary/40" />
-      </div>
-    );
-  }
+  if (!settled && !order) return <OrderDetailSkeleton />;
 
   if (!order) {
     return (

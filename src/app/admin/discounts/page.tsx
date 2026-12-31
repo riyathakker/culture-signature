@@ -74,9 +74,8 @@ export default function DiscountsPage() {
 
   const confirmDelete = async () => {
     if (selectedDiscount) {
-      await deleteDiscount(selectedDiscount.id);
       setIsDeleteDialogOpen(false);
-      setSelectedDiscount(null);
+      await deleteDiscount(selectedDiscount.id);
     }
   };
 

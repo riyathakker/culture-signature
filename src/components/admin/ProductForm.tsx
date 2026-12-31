@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { CommonLoader } from "@/components/common/Loader";
+import { ProductFormSkeleton } from "@/components/admin/AdminSkeletons";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { ProductColors } from "@/components/admin/ProductColors";
 import { Button } from "@/components/ui/button";
@@ -175,7 +175,7 @@ export function ProductForm({ productId }: { productId?: string }) {
     }
   };
 
-  if (isFetching) return <CommonLoader />;
+  if (isFetching) return <ProductFormSkeleton />;
 
   const isBusy = isSaving || isUploading;
   const highlights = [

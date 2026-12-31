@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Product } from "@/types";
 import { ProductCard } from "@/components/common/ProductCard";
+import { useSettled } from "@/hooks/useSettled";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useSession } from "next-auth/react";
 import { Heart } from "lucide-react";
@@ -15,6 +16,7 @@ import { useTranslation } from "@/context/TranslationContext";
 export default function WishlistPage() {
   const { data: session, status } = useSession();
   const { items, fetchWishlist, isLoading } = useWishlistStore();
+  const settled = useSettled(isLoading || status === "loading");
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function WishlistPage() {
 
   return (
     <HomePageContainer label={[{ label: t("wishlist.breadcrumb") }]}>
-      {shown.length === 0 && (isLoading || status === "loading") ? (
+      {shown.length === 0 && !settled ? (
         <ProductGridSkeleton count={4} />
       ) : shown.length === 0 ? (
         <EmptyState

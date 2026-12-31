@@ -1,18 +1,12 @@
-import { NETWORK_ERROR } from "@/constants/constants";
-import { ApiError } from "@/lib/errors";
+import { request } from "@/lib/request";
 
 /** Sends JSON without throwing on HTTP errors. */
 export async function postJson<T = any>(url: string, body: unknown) {
-  let res: Response;
-  try {
-    res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    throw new ApiError(NETWORK_ERROR, 0);
-  }
+  const res = await request(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   const data = (await res.json().catch(() => ({}))) as T;
   return { ok: res.ok, status: res.status, data };
 }

@@ -1,5 +1,7 @@
 import Razorpay from "razorpay";
 import { createHmac, timingSafeEqual } from "crypto";
+import { SERVICE_TIMEOUT_MS } from "@/constants/constants";
+import { withBreaker, withTimeout } from "@/lib/circuitBreaker";
 
 const keyId = process.env.RAZOR_PAY_API_KEY;
 const keySecret = process.env.RAZOR_PAY_SECRET;
@@ -16,6 +18,12 @@ const razorpay = new Razorpay({
   key_secret: keySecret ?? "",
 });
 
+// Requests Razorpay rejects (4xx) don't mean it is down.
+const isOutage = (error: unknown) => ((error as { statusCode?: number } | null)?.statusCode ?? 500) >= 500;
+
+const callRazorpay = <T>(run: () => Promise<T>) =>
+  withBreaker("Razorpay", () => withTimeout(run(), SERVICE_TIMEOUT_MS, "Razorpay"), isOutage);
+
 interface RazorpayOrder {
   id: string;
   amount: number; // in paise
@@ -29,17 +37,17 @@ export async function createRazorpayOrder(params: {
   receipt?: string;
   notes?: Record<string, string>;
 }): Promise<RazorpayOrder> {
-  const order = await razorpay.orders.create({
+  const order = await callRazorpay(() => razorpay.orders.create({
     amount: Math.round(params.amount * 100), // Razorpay expects the smallest unit (paise)
     currency: params.currency ?? "INR",
     receipt: params.receipt,
     notes: params.notes,
-  });
+  }));
   return order as unknown as RazorpayOrder;
 }
 
 export async function fetchRazorpayPayment(paymentId: string): Promise<any> {
-  return razorpay.payments.fetch(paymentId);
+  return withTimeout(razorpay.payments.fetch(paymentId), SERVICE_TIMEOUT_MS, "Razorpay");
 }
 
 /** Checks that the payment reply really came from Razorpay. */

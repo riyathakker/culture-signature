@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { ReviewService } from "@/services/review";
+import { request } from "@/lib/request";
 
 interface Review {
   id: string;
@@ -27,7 +28,7 @@ export const useReviewStore = create<ReviewStore>((set, get) => ({
     if (get().currentProductId === productId) return;
     set({ isLoading: true, currentProductId: productId, reviews: [] });
     try {
-      const res = await fetch(`/api/reviews?productId=${productId}`);
+      const res = await request(`/api/reviews?productId=${productId}`);
       if (!res.ok) throw new Error("Failed to fetch reviews");
       const reviews = await res.json();
       if (get().currentProductId === productId) set({ reviews, isLoading: false });

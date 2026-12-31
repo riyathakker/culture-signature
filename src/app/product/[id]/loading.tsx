@@ -3,11 +3,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProductLoading() {
   return (
-    <Container className="pb-10">
-      <Skeleton className="my-4 h-4 w-48" />
-      <div className="flex flex-col gap-6 lg:flex-row lg:gap-12">
-        <Skeleton className="aspect-square w-full lg:flex-1" />
-        <div className="flex-1 space-y-4">
+    <Container className="pt-4 pb-8">
+      <Skeleton className="h-4 w-48" />
+      <div className="mt-4 grid gap-6 lg:grid-cols-[min(45%,580px)_1fr] lg:gap-12">
+        <Skeleton className="aspect-square w-full rounded-lg" />
+        <div className="space-y-4">
           <Skeleton className="h-8 w-3/4" />
           <Skeleton className="h-7 w-28" />
           <Skeleton className="h-20 w-full" />

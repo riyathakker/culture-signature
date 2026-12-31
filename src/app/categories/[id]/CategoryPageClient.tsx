@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/common/ProductCard";
 import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
 import { ShopControls } from "@/components/shop/ShopControls";
-import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
+import { ProductGridSkeleton } from "@/components/shop/ProductSkeleton";
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { HomePageContainer } from "@/components/common/HomePageContainer";
@@ -91,11 +91,7 @@ export function CategoryPageClient({ initial, categoryName }: { initial: ShopSee
         <ActiveFilterChips {...sharedFilterProps} categoryIds={[]} onCategoryChange={() => {}} />
 
         {shopLoading ? (
-          <div className="grid-gallery">
-            {[...Array(6)].map((_, i) => (
-              <ProductSkeleton key={i} />
-            ))}
-          </div>
+          <ProductGridSkeleton count={6} className="gap-x-8 gap-y-12" />
         ) : shopProducts.length === 0 ? (
           <div className="py-32 text-center space-y-6">
             <div className="w-16 h-16 bg-secondary/30 rounded-full flex items-center justify-center mx-auto mb-4">

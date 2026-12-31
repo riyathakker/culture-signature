@@ -16,6 +16,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 import { useTranslation } from "@/context/TranslationContext";
+import { request } from "@/lib/request";
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-0.5">
@@ -43,7 +44,7 @@ export default function AdminReviews() {
   const fetchReviews = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/admin/reviews");
+      const res = await request("/api/admin/reviews");
       const data = await res.json();
       setReviews(Array.isArray(data) ? data : []);
     } catch {
@@ -57,19 +58,21 @@ export default function AdminReviews() {
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
+    setDeleteTarget(null);
+    const removed = reviews.find((r) => r.id === deleteTarget);
+    const index = reviews.indexOf(removed);
+    setReviews((prev) => prev.filter((r) => r.id !== deleteTarget));
     try {
-      const res = await fetch("/api/admin/reviews", {
+      const res = await request("/api/admin/reviews", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: deleteTarget }),
       });
       if (!res.ok) throw new Error();
-      setReviews((prev) => prev.filter((r) => r.id !== deleteTarget));
       toast.success(t("admin.reviews.removed"));
     } catch {
+      setReviews((prev) => [...prev.slice(0, index), removed, ...prev.slice(index)]);
       toast.error(t("admin.reviews.removeError"));
-    } finally {
-      setDeleteTarget(null);
     }
   };
 

@@ -27,6 +27,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 import { useTranslation } from "@/context/TranslationContext";
+import { request } from "@/lib/request";
 export default function NewDiscountPage() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -45,7 +46,7 @@ export default function NewDiscountPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/admin/discounts", {
+      const response = await request("/api/admin/discounts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

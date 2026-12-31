@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/table";
 import { OrderRow } from "@/components/account/OrderRow";
 import { ROUTES } from "@/constants/routes";
+import { useSettled } from "@/hooks/useSettled";
 import { useOrderStore } from "@/store/orderStore";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -19,6 +20,7 @@ export default function OrdersPage() {
   const { status } = useSession();
   const router = useRouter();
   const { myOrders, myOrdersLoading, fetchMyOrders } = useOrderStore();
+  const settled = useSettled(myOrdersLoading || status !== "authenticated");
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function OrdersPage() {
     };
   }, [status]);
 
-  if (myOrdersLoading) {
+  if (!settled && myOrders.length === 0) {
     return <OrdersSkeleton />;
   }
 

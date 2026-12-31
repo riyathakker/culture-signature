@@ -1,5 +1,6 @@
-import { NETWORK_ERROR, SERVER_ERROR, SESSION_EXPIRED } from "@/constants/constants";
+import { SERVER_ERROR, SESSION_EXPIRED } from "@/constants/constants";
 import { ApiError } from "@/lib/errors";
+import { request } from "@/lib/request";
 import { handleSessionExpired } from "@/lib/sessionExpiry";
 
 import { translate } from "@/lib/translate";
@@ -32,13 +33,7 @@ export async function api<T>({
     config.body = JSON.stringify(body);
   }
 
-  let response: Response;
-  try {
-    response = await fetch(url, config);
-  } catch {
-    // The request never got an answer: offline, DNS failure, server unreachable.
-    throw new ApiError(NETWORK_ERROR, 0);
-  }
+  const response = await request(url, config);
 
   if (!response.ok) {
     if (response.status === 401) {

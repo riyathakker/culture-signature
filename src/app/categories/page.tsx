@@ -1,7 +1,8 @@
 "use client";
 
 import { HomePageContainer } from "@/components/common/HomePageContainer";
-import { CommonLoader } from "@/components/common/Loader";
+import { CategoryGridSkeleton } from "@/components/shop/ProductSkeleton";
+import { useSettled } from "@/hooks/useSettled";
 import { useCategoryStore } from "@/store/categoryStore";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -11,6 +12,7 @@ import { optimizeImage } from "@/lib/imageUrl";
 
 export default function CollectionsPage() {
   const { categories, isLoading, fetchCategories } = useCategoryStore();
+  const settled = useSettled(isLoading);
   const { t } = useTranslation();
   useEffect(() => {
     fetchCategories();
@@ -20,8 +22,8 @@ export default function CollectionsPage() {
     <HomePageContainer
       label={[{ label: t("common.categories") }]}
     >
-      {isLoading ? (
-        <CommonLoader />
+      {!settled && categories.length === 0 ? (
+        <CategoryGridSkeleton />
       ) : categories.length === 0 ? (
         <div className="py-20 text-center">
           <p className="muted-italic text-lg">{t("collections.empty")}</p>

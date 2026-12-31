@@ -1,3 +1,4 @@
+import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /** Centered eyebrow + heading, mirrors <SectionTitle align="center" />. */
@@ -15,13 +16,8 @@ export function ProductRowSkeleton({ width = 220, count = 5 }: { width?: number;
   return (
     <div className="flex gap-6 overflow-hidden pb-4">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} style={{ minWidth: width, maxWidth: width }} className="flex-shrink-0 space-y-4">
-          <Skeleton className="aspect-[3/4] w-full rounded-sm" />
-          <div className="space-y-2">
-            <Skeleton className="h-3 w-1/4" />
-            <Skeleton className="h-5 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
+        <div key={i} style={{ minWidth: width, maxWidth: width }} className="flex-shrink-0">
+          <ProductSkeleton />
         </div>
       ))}
     </div>

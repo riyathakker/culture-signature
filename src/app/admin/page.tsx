@@ -24,10 +24,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 import {cn} from "@/lib/utils"
+import { useSettled } from "@/hooks/useSettled";
 import { useAdminStore } from "@/store/adminStore";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PushToggle } from "@/components/common/PushToggle";
-import { CommonLoader } from "@/components/common/Loader";
+import { AdminOverviewSkeleton } from "@/components/admin/AdminSkeletons";
 
 import { useTranslation } from "@/context/TranslationContext";
 export default function AdminOverview() {
@@ -35,13 +36,15 @@ export default function AdminOverview() {
   const router = useRouter();
   const { overview: data, isLoading, fetchOverview } = useAdminStore();
 
+  const settled = useSettled(isLoading);
+
   useEffect(() => {
     fetchOverview();
   }, []);
 
-  if (isLoading && !data) {
+  if (!settled && !data) {
     return (
-      <CommonLoader />
+      <AdminOverviewSkeleton />
     );
   }
 

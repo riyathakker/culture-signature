@@ -185,6 +185,18 @@ export const COUPON_VALID_DAYS = 30;
 export const COUPON_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 export const NETWORK_ERROR = translate("errors.network");
+export const TIMEOUT_ERROR = translate("errors.timeout");
+
+export const READ_TIMEOUT_MS = 15000;
+export const WRITE_TIMEOUT_MS = 20000;
+export const UPLOAD_TIMEOUT_MS = 60000;
+export const PAYMENT_TIMEOUT_MS = 30000;
+export const SERVICE_TIMEOUT_MS = 10000;
+export const RETRY_DELAY_MS = 400;
+export const BREAKER_MAX_FAILURES = 5;
+export const BREAKER_COOLDOWN_MS = 10000;
+export const ORDER_CONFIRM_TRIES = 3;
+export const ORDER_CONFIRM_DELAY_MS = 2000;
 
 export const OFFLINE_ERROR = translate("errors.offline");
 

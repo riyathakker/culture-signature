@@ -3,6 +3,8 @@ import { toast } from 'sonner';
 import { Discount } from '@/types';
 import { DiscountService } from '@/services/discount';
 
+import { showLoadError } from "@/lib/loadError";
+import { optimisticRemove } from "@/lib/optimistic";
 import { translate } from "@/lib/translate";
 interface DiscountState {
   discounts: Discount[];
@@ -46,18 +48,19 @@ export const useDiscountStore = create<DiscountState>((set, get) => ({
         });
       }
     } catch (error) {
-      console.error("Failed to fetch discounts", error);
+      showLoadError(error);
     } finally {
       set({ isLoading: false });
     }
   },
   deleteDiscount: async (id: string) => {
     try {
-      await DiscountService.delete(id);
-
-      set((state) => ({
-        discounts: state.discounts.filter((d) => d.id !== id),
-      }));
+      await optimisticRemove(
+        id,
+        () => get().discounts,
+        (discounts) => set({ discounts }),
+        () => DiscountService.delete(id)
+      );
       toast.success(translate("admin.discounts.messages.deleteSuccess"));
     } catch {
       toast.error(translate("admin.discounts.messages.deleteError"));

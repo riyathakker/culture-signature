@@ -1,3 +1,6 @@
+import { UPLOAD_TIMEOUT_MS } from "@/constants/constants";
+import { request } from "@/lib/request";
+
 // Vercel rejects request bodies over 4.5 MB, so larger photos are resized first.
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_DIMENSION = 2400;
@@ -22,14 +25,14 @@ async function shrink(blob: Blob): Promise<Blob> {
 export async function uploadImage(blob: Blob): Promise<string> {
   const body = new FormData();
   body.append("file", blob.size > MAX_UPLOAD_BYTES ? await shrink(blob) : blob, "image.jpg");
-  const response = await fetch("/api/upload", { method: "POST", body });
+  const response = await request("/api/upload", { method: "POST", body, timeoutMs: UPLOAD_TIMEOUT_MS });
   if (!response.ok) throw new Error("Upload failed");
   return (await response.json()).url;
 }
 
 export async function deleteUploadedImage(url: string): Promise<void> {
   if (!url.includes("res.cloudinary.com")) return;
-  await fetch("/api/upload", {
+  await request("/api/upload", {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),

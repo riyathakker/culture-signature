@@ -8,7 +8,7 @@ import { RevealItem } from "@/components/common/Reveal";
 import { FilterDrawer } from "@/components/shop/FilterDrawer";
 import { ActiveFilterChips } from "@/components/shop/ActiveFilterChips";
 import { ShopControls } from "@/components/shop/ShopControls";
-import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
+import { ProductGridSkeleton } from "@/components/shop/ProductSkeleton";
 import { useShopUrlState, useShopScrollRestore } from "@/hooks/useShopUrlState";
 import { useProductStore, countShopProducts, type ShopSeed } from "@/store/productStore";
 import type { DraftFilters } from "@/components/shop/FilterSidebar";
@@ -107,11 +107,7 @@ export function NewArrivalsPageClient({ initial }: { initial: ShopSeed | null })
         />
 
         {shopLoading ? (
-          <div className="grid-gallery">
-            {[...Array(4)].map((_, i) => (
-              <ProductSkeleton key={i} />
-            ))}
-          </div>
+          <ProductGridSkeleton count={4} />
         ) : shopProducts.length === 0 ? (
           <div className="py-32 text-center space-y-6">
             <p className="muted-italic text-lg">{t("home.newArrivals.empty")}</p>

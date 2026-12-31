@@ -1,10 +1,11 @@
 import { WISHLIST_CACHE_MS } from "@/constants/constants";
-import { create } from "zustand";
+import { create, type StoreApi } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
 import { Product } from "@/types";
 import { WishlistService } from "@/services/wishlist";
 
+import { optimisticUpdate } from "@/lib/optimistic";
 import { translate } from "@/lib/translate";
 type WishlistItem = Product;
 
@@ -61,41 +62,11 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
     }
   },
 
-  addItem: async (item) => {
-    const exists = get().items.some((i) => i.id === item.id);
-    if (exists) return;
-
-    // Optimistic add; roll back if the server rejects it.
-    set((state) => ({ items: [...state.items, item] }));
-
-    if (!get().isAuthenticated) return;
-
-    try {
-      await WishlistService.addItem(item.id);
-    } catch (error) {
-      console.error("Failed to add to wishlist:", error);
-      set((state) => ({ items: state.items.filter((i) => i.id !== item.id) }));
-      toast.error(translate("wishlist.addError"));
-    }
-  },
+  addItem: (item) => saveWishlisted(item, true),
 
   removeItem: async (id) => {
-    const removed = get().items.find((i) => i.id === id);
-    if (!removed) return;
-
-    // Optimistic remove; restore its original position on failure.
-    const prevItems = get().items;
-    set((state) => ({ items: state.items.filter((item) => item.id !== id) }));
-
-    if (!get().isAuthenticated) return;
-
-    try {
-      await WishlistService.removeItem(id);
-    } catch (error) {
-      console.error("Failed to remove from wishlist:", error);
-      set({ items: prevItems });
-      toast.error(translate("wishlist.updateError"));
-    }
+    const item = get().items.find((i) => i.id === id);
+    if (item) await saveWishlisted(item, false);
   },
 
   isInWishlist: (id) => get().items.some((item) => item.id === id),
@@ -108,3 +79,32 @@ export const useWishlistStore = create<WishlistStore>()(persist((set, get) => ({
   // Persist only the wishlist contents; auth/loading are runtime-only.
   partialize: (state) => ({ items: state.items }),
 }));
+
+async function saveWishlisted(item: WishlistItem, wanted: boolean): Promise<void> {
+  const { getState, setState }: StoreApi<WishlistStore> = useWishlistStore;
+  if (getState().isInWishlist(item.id) === wanted) return;
+
+  const show = (inList: boolean) =>
+    setState((state) => {
+      const others = state.items.filter((i) => i.id !== item.id);
+      if (!inList) return { items: others };
+      return others.length < state.items.length ? state : { items: [...others, item] };
+    });
+
+  if (!getState().isAuthenticated) return show(wanted);
+
+  try {
+    await optimisticUpdate<boolean>(`wishlist:${item.id}`, {
+      read: () => getState().isInWishlist(item.id),
+      write: show,
+      change: () => wanted,
+      send: async () => {
+        await (wanted ? WishlistService.addItem(item.id) : WishlistService.removeItem(item.id));
+        return wanted;
+      },
+    });
+  } catch (error) {
+    console.error("Failed to update wishlist:", error);
+    toast.error(translate(wanted ? "wishlist.addError" : "wishlist.updateError"));
+  }
+}
