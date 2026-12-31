@@ -9,6 +9,9 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   }
 
   const { productId } = await req.json();
+  if (!productId || typeof productId !== "string") {
+    return NextResponse.json({ error: translate("api.productIsRequired") }, { status: 400 });
+  }
 
   const user = await prisma.user.findUnique({
     where: { email: userEmail }

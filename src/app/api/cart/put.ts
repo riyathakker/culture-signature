@@ -10,6 +10,9 @@ export default async function handler(req: NextRequest & { userEmail?: string })
   }
 
   const { productId, quantity, color } = await req.json();
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    return NextResponse.json({ error: translate("api.invalidQuantity") }, { status: 400 });
+  }
   const selectedColor = color || "";
 
   const user = await prisma.user.findUnique({

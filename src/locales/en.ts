@@ -64,6 +64,7 @@ export const en = {
     orders: {
       grandTotal: "Grand Total",
       confirmPayment: "Confirm Payment",
+      paidCheckRefund: "Paid: check refund",
       markShipped: "Mark as Shipped",
       markDelivered: "Mark as Delivered",
       cancelOrder: "Cancel Order",
@@ -1171,6 +1172,7 @@ export const en = {
   push: {
     paidOrder: "New order {amount}",
     whatsappOrder: "New WhatsApp order {amount}",
+    refundOrder: "Refund needed {amount}: sold out",
     backInStock: "Back in stock",
     newArrival: "New at Culture Signature",
     on: "Notifications are on",
@@ -1317,6 +1319,9 @@ export const en = {
     requiredFieldsAreMissing: "Required fields are missing",
     addressNotFound: "Address not found",
     productIsRequired: "Product is required",
+    invalidQuantity: "Please choose a valid quantity.",
+    pieceIsBeingBought: "Someone else is buying this piece right now. Please try again in a few minutes.",
+    soldOutAfterPayment: "This piece sold out just before your payment went through. We will refund you in full.",
     ratingMustBeBetween1And: "Rating must be between 1 and 5.",
     userNotFound: "User not found",
     youCanOnlyReviewProductsYou: "You can only review products you have purchased.",

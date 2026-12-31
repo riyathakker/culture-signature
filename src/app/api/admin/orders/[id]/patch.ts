@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { sendOrderStatusUpdate } from "@/lib/email";
 import { invalidateCatalog } from "@/lib/catalog";
+import { reduceStock } from "@/lib/paidOrder";
 
 import { translate } from "@/lib/translate";
 export default async function handler(req: NextRequest & { userEmail?: string; userId?: string }, context: { params: Promise<{ id: string }> }) {
@@ -27,47 +28,19 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
       return NextResponse.json({ error: translate("account.orders.notFound") }, { status: 404 });
     }
 
-    const include = { user: true, items: { include: { product: true } } } as const;
+    const include = { user: { omit: { password: true } }, items: { include: { product: true } } } as const;
 
-    // Confirming payment is the moment an order becomes "real": record paidAt,
-    // reduce stock, and count any promo usage. Guarded by `!existing.paidAt` so
-    // re-confirming (or a later status change) never decrements stock twice.
+    // Reduce stock and count the promo only the first time an order is paid.
     const isConfirmingPayment = status === "PAID" && !existing.paidAt;
 
     let order;
     if (isConfirmingPayment) {
-      const productIds = existing.items.map((it) => it.productId);
-      const products = await prisma.product.findMany({ where: { id: { in: productIds } } });
-      const productMap = new Map(products.map((p) => [p.id, p]));
-
-      // Build stock writes up front. Every decrement is clamped at 0 so a stale
-      // or oversold line can never push stock negative. Per-color stock (when a
-      // colour variant carries its own `stock`) is rewritten inside the colors
-      // JSON; otherwise the base product stock is reduced.
-      const stockOps = existing.items
-        .map((line) => {
-          const p = productMap.get(line.productId);
-          if (!p) return null;
-          if (line.color) {
-            const colors = Array.isArray(p.colors) ? [...(p.colors as any[])] : [];
-            const ci = colors.findIndex((c: any) => c?.name === line.color);
-            if (ci >= 0 && colors[ci]?.stock != null) {
-              colors[ci] = { ...colors[ci], stock: Math.max(0, Number(colors[ci].stock) - line.quantity) };
-              return { productId: line.productId, data: { colors } as any };
-            }
-          }
-          return { productId: line.productId, data: { stock: Math.max(0, Number(p.stock) - line.quantity) } as any };
-        })
-        .filter(Boolean) as { productId: string; data: any }[];
-
       const discount = existing.promoCode
         ? await prisma.discount.findFirst({ where: { code: existing.promoCode, isDeleted: false } })
         : null;
 
       order = await prisma.$transaction(async (tx) => {
-        for (const op of stockOps) {
-          await tx.product.update({ where: { id: op.productId }, data: op.data });
-        }
+        await reduceStock(tx, existing.items);
 
         if (discount) {
           const newUsedCount = discount.usedCount + 1;

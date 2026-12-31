@@ -55,9 +55,7 @@ export const navigationLinks = [
   { name: translate("common.categories"), href: ROUTES.CATEGORIES },
 ];
 
-// Short-lived cache of the per-user freshness check so we don't hit the DB on
-// every authenticated API request (a logged-in page load fires several). A
-// revoked/demoted account is still cut off within FRESHNESS_TTL_MS.
+// How long a user check is remembered before asking the database again.
 export const FRESHNESS_TTL_MS = 60 * 1000;
 
 // Global per-IP API limits, enforced in apiHandler (fixed window).
@@ -82,15 +80,7 @@ export const CART_SYNC_DELAY_MS = 400; // rapid +/- clicks become one request
 export const SEARCH_DEBOUNCE_MS = 300;
 export const ORDER_REFRESH_MS = 60 * 1000; // orders page, only while the tab is visible
 
-/**
- * Cached, read-only access to the public catalogue.
- *
- * Every public page (home, product, listings) reads through here, so a page
- * view costs one cache lookup instead of several database round-trips to a
- * remote Postgres. Entries live for CATALOG_REVALIDATE_SECONDS and are also
- * purged immediately by `invalidateCatalog()`, which every write path
- * (admin product/category edits, order placement and payment) calls.
- */
+/** How long the public product lists stay cached. */
 export const CATALOG_TAG = "catalog";
 
 export const CATALOG_REVALIDATE_SECONDS = 60;
@@ -98,8 +88,7 @@ export const CATALOG_REVALIDATE_SECONDS = 60;
 // Home-page "New Arrivals": the 12 newest in-stock, non-featured products.
 export const NEW_ARRIVALS_LIMIT = 12;
 
-// Shared easing used across the home sections (Categories, Hero, Testimonials)
-// so every reveal in the app feels like it belongs to the same system.
+// Same easing for all home page animations.
 export const LUXURY_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export const MIN_PASSWORD_LENGTH = 8;
@@ -119,8 +108,7 @@ export const FEATURED_DISPLAY_LIMIT = 25;
 
 export const DOUBLE_CLICK_WINDOW_MS = 280;
 
-// Cards slide in from the direction of travel and the previous page's cards
-// slide out the opposite way - same stagger on enter and exit so nothing pops.
+// Cards slide in and out in the direction of travel.
 export const FEATURED_CARD_VARIANTS = {
   enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 24 : -24 }),
   center: { opacity: 1, x: 0 },
@@ -168,8 +156,7 @@ export const HERO_IMAGE_POOL = [
 
 export const HERO_FLOAT_COUNT = 6;
 
-// lg+: two mirrored columns of 3 (outer, larger inset middle, outer) that overlap slightly.
-// Sized and placed by the hero's own height, so the photos never reach the section below.
+// Two mirrored columns of photos, sized by the hero's height.
 const HERO_TOP_SIZE = "h-[clamp(6.5rem,24%,13rem)] sm:h-[clamp(8rem,34%,14rem)] aspect-[5/7] lg:aspect-auto";
 const HERO_BOTTOM_SIZE = "h-[clamp(6.5rem,24%,13rem)] sm:h-[clamp(7.5rem,30%,13rem)] aspect-[11/16] lg:aspect-auto";
 const HERO_SIZE = "lg:h-[32%] lg:w-28 xl:w-36";
@@ -241,6 +228,9 @@ export const SHIPPING_COST = 100;
 export const BAG_SUGGESTIONS_COUNT = 4;
 
 export const AMOUNT_TOLERANCE = 1;
+export const PAYMENT_WINDOW_SECONDS = 10 * 60;
+// Two minutes longer than the payment window, for payments that finish right at the end.
+export const STOCK_HOLD_MS = (PAYMENT_WINDOW_SECONDS + 120) * 1000;
 export const UNPAID_CHECKOUT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const PAYMENT_CAPTURED_EVENTS = ["payment.captured", "order.paid"];
 
@@ -372,16 +362,14 @@ export const DAMAGE_FLAGS = {
   LOW_RESOLUTION: "LOW_RESOLUTION",
 } as const;
 
-// Same generic response whether or not the email is already registered, so the
-// endpoint can't be used to enumerate accounts.
+// Same reply for every email, so nobody can find out who has an account.
 export const OTP_SEND_GENERIC_MESSAGE = "If the email is valid, a verification code has been sent.";
 
 export const OTP_RESEND_COOLDOWN_SECONDS = 30;
 
 export const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
-// Same response whether or not the email has an account, so the endpoint can't be
-// used to enumerate registered emails.
+// Same reply for every email, so nobody can find out who has an account.
 export const PASSWORD_RESET_GENERIC_MESSAGE = "If an account exists for this email, a password reset link has been sent.";
 
 export const ADMIN_INPUT_CLASS = "h-12 border-border/50";

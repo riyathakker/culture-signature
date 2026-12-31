@@ -9,7 +9,10 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     return NextResponse.json({ error: translate("api.unauthorized") }, { status: 401 });
   }
 
-  const { productId, quantity, color } = await req.json();
+  const { productId, quantity = 1, color } = await req.json();
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    return NextResponse.json({ error: translate("api.invalidQuantity") }, { status: 400 });
+  }
   const selectedColor = color || "";
 
   const user = await prisma.user.findUnique({
@@ -37,10 +40,8 @@ export default async function handler(req: NextRequest & { userEmail?: string })
     where: { userId_productId_color: { userId: user.id, productId, color: selectedColor } }
   });
 
-  // Cap the resulting quantity to available stock instead of rejecting, so the
-  // cart can never exceed stock - e.g. a stale guest cart (saved with an older,
-  // higher stock figure) replayed on login is clamped rather than dropped.
-  const desiredQuantity = (existingCartItem?.quantity || 0) + (quantity || 1);
+  // Never let the bag hold more than the stock.
+  const desiredQuantity = (existingCartItem?.quantity || 0) + quantity;
   const newQuantity = Math.min(desiredQuantity, stock);
 
   const cartItem = await prisma.cartItem.upsert({

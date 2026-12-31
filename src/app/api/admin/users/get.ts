@@ -48,6 +48,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
         prisma.user.findMany({
           where,
           include,
+          omit: { password: true },
           orderBy,
           skip,
           take: limit,
@@ -63,6 +64,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     const users = await prisma.user.findMany({
       where,
       include,
+      omit: { password: true },
       orderBy,
     });
 

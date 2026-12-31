@@ -16,6 +16,7 @@ interface RazorpayOptions {
   prefill?: { name?: string; email?: string; contact?: string };
   notes?: Record<string, string>;
   theme?: { color?: string };
+  timeout?: number;
   handler?: (response: RazorpayCheckoutResponse) => void;
   modal?: { ondismiss?: () => void };
 }

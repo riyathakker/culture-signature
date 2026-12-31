@@ -2,7 +2,7 @@
 import { ImageLightbox } from "@/components/common/ImageLightbox";
 import { getShippingErrorKeys, joinName, loadRazorpayScript } from "@/utils/helper";
 
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
+import { FREE_SHIPPING_THRESHOLD, PAYMENT_WINDOW_SECONDS, SHIPPING_COST, WHATSAPP_BUSINESS_NUMBER } from "@/constants/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { tagSession, trackEvent } from "@/lib/analytics";
 
 class PaymentIncompleteError extends Error {}
+class UnavailableError extends Error {}
 
 interface OrderSummaryProps {
   variant?: "cart" | "checkout";
@@ -128,7 +129,8 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       if (!orderResponse.ok) {
         const err = await orderResponse.json().catch(() => ({}));
-        throw new Error(err.error || t("cart.summary.messages.paymentOrderError"));
+        const message = err.error || t("cart.summary.messages.paymentOrderError");
+        throw orderResponse.status === 409 ? new UnavailableError(message) : new Error(message);
       }
 
       const { razorpay_order_id, amount, currency, key_id } = await orderResponse.json();
@@ -150,9 +152,18 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
             contact: shippingAddress.phone,
           },
           theme: { color: "#95473D" },
+          timeout: PAYMENT_WINDOW_SECONDS,
           handler: (response) => resolve(response),
           modal: {
-            ondismiss: () => reject(new PaymentIncompleteError(t("cart.summary.messages.paymentFailed"))),
+            ondismiss: () => {
+              void fetch("/api/razorpay/release", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ razorpay_order_id }),
+                keepalive: true,
+              }).catch(() => {});
+              reject(new PaymentIncompleteError(t("cart.summary.messages.paymentFailed")));
+            },
           },
         });
         rzp.on("payment.failed", (resp: any) =>
@@ -178,7 +189,8 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
 
       if (!finalizeResponse.ok) {
         const errData = await finalizeResponse.json().catch(() => ({}));
-        throw new Error(errData.error || t("cart.summary.messages.recordOrderError"));
+        const message = errData.error || t("cart.summary.messages.recordOrderError");
+        throw finalizeResponse.status === 410 ? new UnavailableError(message) : new Error(message);
       }
 
       const order = await finalizeResponse.json();
@@ -195,9 +207,10 @@ export function OrderSummary({ variant = "cart" }: OrderSummaryProps) {
       tagSession("payment_error", String(error.message).slice(0, 100));
       // The fallback dialog already explains a failed or cancelled payment.
       if (!(error instanceof PaymentIncompleteError)) {
-        toast.error(error.message || t("cart.summary.messages.orderError"));
+        toast.error(error.message || t("cart.summary.messages.orderError"), { duration: 10000 });
       }
-      setShowWhatsAppFallback(true);
+      // WhatsApp can't help when the piece is gone or being bought.
+      if (!(error instanceof UnavailableError)) setShowWhatsAppFallback(true);
       setProcessingStage(null);
       setIsFinalizing(false);
     }

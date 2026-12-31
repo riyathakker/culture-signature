@@ -33,7 +33,7 @@ export default async function handler(req: NextRequest & { userEmail?: string; u
     };
 
     const include = {
-      user: true,
+      user: { omit: { password: true } },
       items: {
         include: {
           product: true,

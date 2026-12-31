@@ -82,6 +82,8 @@ const productMessage = (product: PushProduct, title: string): PushMessage => ({
   image: product.images[0] && optimizeImage(product.images[0], PUSH_IMAGE_WIDTH),
 });
 
+const ORDER_TITLES: Record<string, string> = { PAID: "push.paidOrder", CANCELLED: "push.refundOrder" };
+
 export async function pushNewOrder(order: PushOrder) {
   try {
     const items = order.items
@@ -92,7 +94,7 @@ export async function pushNewOrder(order: PushOrder) {
     await sendPush(
       { orderAlerts: true, user: { role: "ADMIN", isDeleted: false } },
       {
-        title: translate(order.status === "PAID" ? "push.paidOrder" : "push.whatsappOrder", { amount: formatPrice(order.totalPrice) }),
+        title: translate(ORDER_TITLES[order.status] ?? "push.whatsappOrder", { amount: formatPrice(order.totalPrice) }),
         body: [items, customer, address].filter(Boolean).join("\n"),
         url: ROUTES.ADMIN.ORDERS,
         tag: `order-${order.id}`,

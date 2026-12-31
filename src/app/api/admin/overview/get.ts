@@ -70,7 +70,7 @@ export default async function handler() {
         where: EXCLUDE_UNPAID_CHECKOUTS,
         take: 5,
         orderBy: { createdAt: "desc" },
-        include: { user: true },
+        include: { user: { omit: { password: true } } },
       }),
       prisma.product.findMany({
         where: { stock: { lte: 5 } },

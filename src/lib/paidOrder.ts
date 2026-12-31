@@ -2,7 +2,7 @@ import { after } from "next/server";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { invalidateCatalog } from "@/lib/catalog";
-import { sendOrderConfirmation } from "@/lib/email";
+import { sendOrderConfirmation, sendSoldOutRefund } from "@/lib/email";
 import { pushNewOrder } from "@/lib/push";
 import {
   computeOrderTotals,
@@ -11,9 +11,10 @@ import {
   type RequestedItem,
   type ResolvedLine,
 } from "@/lib/orderPricing";
-import { AMOUNT_TOLERANCE, UNPAID_CHECKOUT_TTL_MS } from "@/constants/constants";
+import { AMOUNT_TOLERANCE, STOCK_HOLD_MS, UNPAID_CHECKOUT_TTL_MS } from "@/constants/constants";
+import { translate } from "@/lib/translate";
 import { joinName } from "@/utils/helper";
-import type { ColorVariant, ShippingAddress } from "@/types";
+import type { ShippingAddress } from "@/types";
 
 /** Leaves out checkouts that were started but never paid; they are stored as hidden orders. */
 export const EXCLUDE_UNPAID_CHECKOUTS = {
@@ -30,15 +31,15 @@ interface CheckoutDraft {
   totalPrice: number;
 }
 
-/** Saves the order before payment, hidden, so it can be confirmed even if the browser never comes back. */
-export async function saveCheckoutDraft(draft: CheckoutDraft) {
+/** Saves the unpaid order and holds the pieces. Returns an error if someone else has them. */
+export async function saveCheckoutDraft(draft: CheckoutDraft): Promise<string | null> {
   const { shippingAddress: address, lines, ...order } = draft;
 
   const abandoned = {
     isDeleted: true,
     paidAt: null,
     paymentOrderId: { not: null },
-    status: "PENDING",
+    status: { in: ["PENDING", "CANCELLED"] },
     createdAt: { lt: new Date(Date.now() - UNPAID_CHECKOUT_TTL_MS) },
   } satisfies Prisma.OrderWhereInput;
   await prisma.$transaction([
@@ -46,38 +47,59 @@ export async function saveCheckoutDraft(draft: CheckoutDraft) {
     prisma.order.deleteMany({ where: abandoned }),
   ]);
 
-  await prisma.order.create({
-    data: {
-      ...order,
-      isDeleted: true,
-      status: "PENDING",
-      customerName: joinName(address.firstName, address.lastName),
-      street: address.street,
-      city: address.city,
-      state: address.state,
-      zipCode: address.zipCode,
-      country: address.country || "India",
-      phone: address.phone,
-      items: {
-        create: lines.map((line) => ({
-          productId: line.productId,
-          quantity: line.quantity,
-          price: line.unitPrice,
-          color: line.color || null,
-        })),
+  return prisma.$transaction(async (tx) => {
+    const buyer = { userId: order.userId, phone: address.phone };
+    await lockProducts(tx, lines);
+    const stock = await checkStock(tx, lines, buyer);
+    if (stock !== "ok") return translate(stock === "held" ? "api.pieceIsBeingBought" : "api.oneOrMoreItemsAreNo");
+
+    // A new try replaces the same buyer's earlier hold.
+    if (buyer.userId || buyer.phone) {
+      await tx.order.updateMany({
+        where: { ...(buyer.userId ? { userId: buyer.userId } : { userId: null, phone: buyer.phone }), isDeleted: true, status: "PENDING", paidAt: null, paymentOrderId: { not: null } },
+        data: { status: "CANCELLED" },
+      });
+    }
+
+    await tx.order.create({
+      data: {
+        ...order,
+        isDeleted: true,
+        status: "PENDING",
+        customerName: joinName(address.firstName, address.lastName),
+        street: address.street,
+        city: address.city,
+        state: address.state,
+        zipCode: address.zipCode,
+        country: address.country || "India",
+        phone: address.phone,
+        items: {
+          create: lines.map((line) => ({
+            productId: line.productId,
+            quantity: line.quantity,
+            price: line.unitPrice,
+            color: line.color || null,
+          })),
+        },
       },
-    },
-  });
+    });
+    return null;
+  }, { timeout: 20000 });
 }
 
 export async function priceCheckout(items: RequestedItem[], promoCode?: string | null) {
+  // An object here would be read as a database filter and could match any code or product.
+  if (!Array.isArray(items) || !items.every((i) => typeof i?.id === "string")) {
+    return { error: translate("api.oneOrMoreItemsAreNo"), lines: null };
+  }
+
   const products = await prisma.product.findMany({
     where: { id: { in: items.map((i) => i.id) }, isDeleted: false },
   });
   const resolved = resolveOrderLines(items, new Map(products.map((p) => [p.id, p])));
   if (!resolved.lines) return { error: resolved.error, lines: null };
 
-  const found = promoCode
+  const found = promoCode && typeof promoCode === "string"
     ? await prisma.discount.findFirst({ where: { code: promoCode, isDeleted: false } })
     : null;
   const discount = found && isDiscountUsable(found) ? found : null;
@@ -111,25 +133,68 @@ export async function saveFirstAddressAsDefault(userId: string | null, address: 
   }
 }
 
-async function reduceStock(
-  tx: Prisma.TransactionClient,
-  lines: { productId: string; quantity: number; color: string | null }[]
-) {
-  const productIds = [...new Set(lines.map((l) => l.productId))];
-  const products = await tx.product.findMany({ where: { id: { in: productIds } }, select: { id: true, colors: true } });
-  const colorsById = new Map(products.map((p) => [p.id, Array.isArray(p.colors) ? [...(p.colors as unknown as ColorVariant[])] : []]));
+interface StockLine {
+  productId: string;
+  quantity: number;
+}
 
-  for (const line of lines) {
-    const colors = colorsById.get(line.productId) ?? [];
-    const variant = line.color ? colors.findIndex((c) => c?.name === line.color) : -1;
-    if (variant >= 0 && colors[variant].stock != null) {
-      colors[variant] = { ...colors[variant], stock: Math.max(0, Number(colors[variant].stock) - line.quantity) };
-      await tx.product.update({ where: { id: line.productId }, data: { colors: colors as unknown as Prisma.InputJsonValue } });
-    } else {
-      await tx.product.update({ where: { id: line.productId }, data: { stock: { decrement: line.quantity } } });
-    }
+interface Buyer {
+  userId: string | null;
+  phone?: string | null;
+}
+
+/** Locks the products so only one buyer at a time can be checked against their stock. */
+async function lockProducts(tx: Prisma.TransactionClient, lines: StockLine[]) {
+  const ids = [...new Set(lines.map((l) => l.productId))].sort();
+  await tx.$queryRaw`SELECT "id" FROM "Product" WHERE "id" = ANY(${ids}) ORDER BY "id" FOR UPDATE`;
+}
+
+const isSameBuyer = (a: Buyer, b: Buyer) => (a.userId || b.userId ? a.userId === b.userId : !!a.phone && a.phone === b.phone);
+
+/** Compares the lines with the stock left after other buyers' holds. Call lockProducts first. */
+async function checkStock(tx: Prisma.TransactionClient, lines: StockLine[], buyer: Buyer): Promise<"ok" | "held" | "sold-out"> {
+  const productIds = lines.map((l) => l.productId);
+  const [products, held] = await Promise.all([
+    tx.product.findMany({ where: { id: { in: productIds } }, select: { id: true, stock: true } }),
+    tx.orderItem.findMany({
+      where: {
+        productId: { in: productIds },
+        order: {
+          isDeleted: true,
+          status: "PENDING",
+          paidAt: null,
+          paymentOrderId: { not: null },
+          createdAt: { gte: new Date(Date.now() - STOCK_HOLD_MS) },
+        },
+      },
+      select: { productId: true, quantity: true, order: { select: { userId: true, phone: true } } },
+    }),
+  ]);
+
+  let result: "ok" | "held" = "ok";
+  for (const { id, stock } of products) {
+    const sum = (rows: StockLine[]) => rows.reduce((n, r) => (r.productId === id ? n + r.quantity : n), 0);
+    const wanted = sum(lines);
+    if (wanted > stock) return "sold-out";
+    if (wanted > stock - sum(held.filter((h) => !isSameBuyer(h.order, buyer)))) result = "held";
   }
-  await tx.product.updateMany({ where: { id: { in: productIds }, stock: { lt: 0 } }, data: { stock: 0 } });
+  return result;
+}
+
+/** Frees the pieces when the payment window is closed. */
+export async function releaseStockHold(paymentOrderId: string) {
+  await prisma.order.updateMany({
+    where: { paymentOrderId, isDeleted: true, status: "PENDING", paidAt: null },
+    data: { status: "CANCELLED" },
+  });
+}
+
+/** Stock belongs to the product and is shared by all its colors. */
+export async function reduceStock(tx: Prisma.TransactionClient, lines: StockLine[]) {
+  for (const { productId, quantity } of lines) {
+    await tx.product.update({ where: { id: productId }, data: { stock: { decrement: quantity } } });
+  }
+  await tx.product.updateMany({ where: { id: { in: lines.map((l) => l.productId) }, stock: { lt: 0 } }, data: { stock: 0 } });
 }
 
 const findOrder = (paymentOrderId: string) =>
@@ -138,10 +203,7 @@ const findOrder = (paymentOrderId: string) =>
     include: { user: { select: { email: true } }, items: { include: { product: true } } },
   });
 
-/**
- * Confirms the saved order for a verified payment. The browser and Razorpay's webhook both call
- * this, in any order or at once; only the first call changes anything.
- */
+/** Confirms a paid order once. If the pieces are gone, it is cancelled for a refund. */
 export async function recordPaidOrder(params: { paymentId: string; paymentOrderId: string; amountPaid: number }) {
   const { paymentId, paymentOrderId, amountPaid } = params;
 
@@ -155,12 +217,18 @@ export async function recordPaidOrder(params: { paymentId: string; paymentOrderI
 
   const { userId, promoCode, items } = draft;
   const confirmed = await prisma.$transaction(async (tx) => {
+    await lockProducts(tx, items);
     const now = new Date();
     const { count } = await tx.order.updateMany({
       where: { id: draft.id, paidAt: null },
       data: { status: "PAID", isDeleted: false, paymentId, paidAt: now, createdAt: now },
     });
     if (count === 0) return false;
+
+    if ((await checkStock(tx, items, draft)) !== "ok") {
+      await tx.order.update({ where: { id: draft.id }, data: { status: "CANCELLED" } });
+      return true;
+    }
 
     if (promoCode) {
       const discount = await tx.discount.findFirst({ where: { code: promoCode, isDeleted: false } });
@@ -183,8 +251,12 @@ export async function recordPaidOrder(params: { paymentId: string; paymentOrderI
 
   const order = await findOrder(paymentOrderId);
   if (confirmed && order) {
-    invalidateCatalog();
     after(() => pushNewOrder(order));
+    if (order.status === "CANCELLED") {
+      after(() => sendSoldOutRefund(order, order.user?.email));
+      return order;
+    }
+    invalidateCatalog();
     after(async () => {
       const [firstName, ...rest] = (order.customerName ?? "").split(" ");
       await saveFirstAddressAsDefault(userId, {
