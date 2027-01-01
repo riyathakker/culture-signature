@@ -4,10 +4,8 @@ import { ACCOUNT_HOME_NAV_ITEM, ACCOUNT_NAV_ITEMS } from "@/constants/constants"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { LogOut, ChevronRight } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
-import { useState } from "react";
-import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import { ChevronRight } from "lucide-react";
+import { useSession } from "next-auth/react";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "@/context/TranslationContext";
 
@@ -16,7 +14,6 @@ export function AccountSidebar() {
   const { t } = useTranslation();
   const isAdmin = session?.user && (session.user as any).role === "ADMIN";
   const pathname = usePathname();
-  const [isSignOutDialogOpen, setIsSignOutDialogOpen] = useState(false);
 
   // Admins have no orders of their own.
   const filteredNavItems = isAdmin
@@ -24,8 +21,8 @@ export function AccountSidebar() {
     : ACCOUNT_NAV_ITEMS;
 
   return (
-    <aside className="w-full lg:w-64 space-y-8 [@media(display-mode:standalone)]:hidden">
-      <div className="hidden lg:block space-y-1">
+    <aside className="w-full lg:w-56 shrink-0 space-y-8 [@media(display-mode:standalone)]:hidden">
+      <div className="hidden lg:block space-y-1 lg:sticky lg:top-28">
         {filteredNavItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== ROUTES.ACCOUNT.DASHBOARD && pathname.startsWith(`${item.href}/`));
           return (
@@ -47,29 +44,7 @@ export function AccountSidebar() {
             </Link>
           );
         })}
-
-        <div className="pt-8 mt-8 border-t">
-          <button
-            onClick={() => setIsSignOutDialogOpen(true)}
-            className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-destructive transition-colors w-full group"
-          >
-            <LogOut className="w-4 h-4 opacity-60 group-hover:opacity-100" />
-            <span className="text-spaced-bold">{t("nav.account.signOut")}</span>
-          </button>
-        </div>
       </div>
-
-      <ConfirmationDialog
-        open={isSignOutDialogOpen}
-        onOpenChange={setIsSignOutDialogOpen}
-        onConfirm={() => {
-          return signOut({ callbackUrl: ROUTES.HOME });
-        }}
-        title={t("nav.account.signOut")}
-        description={t("nav.account.signOutConfirm")}
-        confirmText={t("nav.account.signOut")}
-        variant="destructive"
-      />
 
       {/* Mobile Tab Nav - hidden in PWA mode (bottom tabs handle navigation) */}
       <div className="lg:hidden pwa-hide">

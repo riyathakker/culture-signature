@@ -314,8 +314,17 @@ export const PWA_ADMIN_TABS = [
 
 export const ACCOUNT_NAV_ITEMS = [
   { id: "overview", labelKey: "common.myAccount", href: "/account", icon: User },
-  { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: ShoppingBag },
+  { id: "orders", labelKey: "account.orders.heading", href: "/account/orders", icon: Package },
 ];
+
+export const ACCOUNT_HELP_LINKS = [
+  { labelKey: "seo.pages.shipping", href: ROUTES.SHIPPING },
+  { labelKey: "seo.pages.refund", href: ROUTES.REFUND },
+  { labelKey: "seo.pages.faq", href: ROUTES.FAQ },
+  { labelKey: "seo.pages.contactUs", href: ROUTES.CONTACT_US },
+];
+
+export const ACCOUNT_WISHLIST_COUNT = 6;
 
 export const ACCOUNT_HOME_NAV_ITEM = { id: "home", labelKey: "nav.links.home", href: ROUTES.HOME, icon: Home };
 

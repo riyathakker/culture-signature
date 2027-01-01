@@ -499,6 +499,20 @@ export const en = {
     closed: { title: "Nothing to confirm", text: "This order isn't on its way right now. For any question, write to {email}." },
   },
   account: {
+    overview: {
+      greeting: "Hello, {name}",
+      greetingNoName: "Hello",
+      memberSince: "With us since {date}",
+      orders: "Orders",
+      addresses: "Addresses",
+      latestOrder: "Latest Order",
+      viewAllOrders: "View all orders",
+      viewOrder: "View order",
+      noOrders: "Your orders and their tracking will show here.",
+      wishlistTitle: "From your wishlist",
+      helpTitle: "Need Help?",
+      whatsapp: "Chat on WhatsApp",
+    },
     orders: {
       heading: "Order History",
       emptyDescription: "No orders yet. Start shopping!",

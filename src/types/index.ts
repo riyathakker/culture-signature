@@ -87,7 +87,7 @@ export interface CartItem {
   product?: Product;
 }
 
-interface OrderItem {
+export interface OrderItem {
   id: string;
   orderId: string;
   productId: string;

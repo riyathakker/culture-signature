@@ -7,10 +7,11 @@ import { QuickAddButton } from "@/components/common/QuickAddButton";
 import { BAG_SUGGESTIONS_COUNT } from "@/constants/constants";
 import { useTranslation } from "@/context/TranslationContext";
 import { optimizeImage } from "@/lib/imageUrl";
+import { cn } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
 import { useProductStore } from "@/store/productStore";
 
-export function BagSuggestions() {
+export function BagSuggestions({ gridClassName }: { gridClassName?: string }) {
   const { t } = useTranslation();
   const { items } = useCartStore();
   const { fetchHomeSections, newArrivals, featuredProducts } = useProductStore();
@@ -36,7 +37,7 @@ export function BagSuggestions() {
   return (
     <section className="space-y-4 pt-2">
       <h3 className="font-heading text-xl">{t("cart.page.suggestions.title")}</h3>
-      <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x md:grid md:grid-cols-4 md:gap-4 md:overflow-visible">
+      <div className={cn("flex gap-3 overflow-x-auto no-scrollbar snap-x md:grid md:grid-cols-4 md:gap-4 md:overflow-visible", gridClassName)}>
         {suggestions.map((p) => (
           <div key={p.id} className="w-32 shrink-0 snap-start md:w-auto">
             <Link href={`/product/${p.id}`} className="block relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary/40 md:rounded-xl">

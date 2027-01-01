@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function OrdersSkeleton() {
@@ -46,7 +47,7 @@ export function OrderDetailSkeleton() {
 
 export function AddressesSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-4">
       <Skeleton className="h-44 w-full rounded-sm md:h-48" />
       <Skeleton className="h-44 w-full rounded-sm md:h-48" />
     </div>
@@ -55,7 +56,23 @@ export function AddressesSkeleton() {
 
 export function AccountOverviewSkeleton({ showAddresses = true }: { showAddresses?: boolean }) {
   return (
-    <div className="space-y-6 md:space-y-12">
+    <>
+    {showAddresses && (
+      <div className="hidden space-y-6 lg:block">
+        <Skeleton className="h-30 w-full rounded-xl" />
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="space-y-6">
+            <Skeleton className="h-72 w-full rounded-xl" />
+            <Skeleton className="h-60 w-full rounded-xl" />
+          </div>
+          <div className="grid grid-cols-2 gap-6 xl:grid-cols-1">
+            <Skeleton className="h-64 w-full rounded-xl" />
+            <Skeleton className="h-72 w-full rounded-xl" />
+          </div>
+        </div>
+      </div>
+    )}
+    <div className={cn("space-y-6 md:space-y-12", showAddresses && "lg:hidden")}>
       <div className="space-y-6">
         <Skeleton className="h-8 w-56" />
         <div className="grid-split">
@@ -74,6 +91,7 @@ export function AccountOverviewSkeleton({ showAddresses = true }: { showAddresse
         </div>
       )}
     </div>
+    </>
   );
 }
 
