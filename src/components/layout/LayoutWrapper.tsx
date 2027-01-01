@@ -4,6 +4,7 @@ import { PENDING_GUEST_MERGE_KEY } from "@/constants/constants";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useProductScrollTop } from "@/hooks/useProductScrollTop";
 import { motion } from "framer-motion";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useCartStore } from "@/store/cartStore";
@@ -16,6 +17,7 @@ import { ResetPasswordLauncher } from "@/components/auth/ResetPasswordLauncher";
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  useProductScrollTop(pathname);
   const isAdminPanel = pathname.startsWith("/admin");
   const isAuthPage = pathname.startsWith("/login") || pathname.startsWith("/signup");
   const isHome = pathname === "/";
