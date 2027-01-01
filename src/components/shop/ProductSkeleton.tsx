@@ -19,7 +19,7 @@ export function ProductSkeleton() {
   );
 }
 
-export function ProductGridSkeleton({ count = 8, className }: { count?: number; className?: string }) {
+export function ProductGridSkeleton({ count = 12, className }: { count?: number; className?: string }) {
   return (
     <div className={cn("grid-gallery", className)}>
       {Array.from({ length: count }).map((_, i) => (

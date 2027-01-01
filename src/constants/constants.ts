@@ -99,7 +99,8 @@ export const SHOP_PAGE_SIZE = 12;
 
 export const SHOP_CLIENT_CACHE_MS = 60_000;
 
-export const COLLECTIONS_PAGE_SIZE = 16;
+// Divides by 2, 3, 4 and 6, so every grid layout ends on a full row.
+export const COLLECTIONS_PAGE_SIZE = 24;
 
 // 2 satellites per side, per page.
 export const FEATURED_PAGE_SIZE = 4;
