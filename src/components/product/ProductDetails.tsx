@@ -1,8 +1,10 @@
 "use client";
 
+import { ClipboardList } from "lucide-react";
 import { PRODUCT_DETAIL_FIELDS } from "@/constants/constants";
 import { useTranslation } from "@/context/TranslationContext";
 import type { ProductDetailFields } from "@/types";
+import { ProductAccordionItem } from "./ProductAccordionItem";
 
 export function ProductDetails({ product }: { product: ProductDetailFields }) {
   const { t } = useTranslation();
@@ -11,8 +13,7 @@ export function ProductDetails({ product }: { product: ProductDetailFields }) {
   if (specs.length === 0) return null;
 
   return (
-    <section className="space-y-3">
-      <h2 className="font-heading text-lg">{t("shop.product.details.info.title")}</h2>
+    <ProductAccordionItem value="details" title={t("shop.product.details.info.title")} icon={ClipboardList}>
       <dl className="space-y-2 text-base leading-relaxed">
         {specs.map((field) => (
           <div key={field} className="flex gap-4">
@@ -21,6 +22,6 @@ export function ProductDetails({ product }: { product: ProductDetailFields }) {
           </div>
         ))}
       </dl>
-    </section>
+    </ProductAccordionItem>
   );
 }
