@@ -14,18 +14,24 @@ function win(): AnalyticsWindow | undefined {
   return typeof window === "undefined" ? undefined : (window as unknown as AnalyticsWindow);
 }
 
+function callClarity(...args: Parameters<ClarityFn>) {
+  const clarity = win()?.clarity;
+  if (typeof clarity === "function") clarity(...args);
+}
+
 export function trackEvent(name: string, params?: Record<string, string>) {
-  win()?.clarity?.("event", name);
-  win()?.gtag?.("event", GA_EVENT_NAMES[name] ?? name, params);
+  callClarity("event", name);
+  const gtag = win()?.gtag;
+  if (typeof gtag === "function") gtag("event", GA_EVENT_NAMES[name] ?? name, params);
 }
 
 // Tags make recordings filterable, e.g. "payment_error = card declined".
 export function tagSession(key: string, value: string) {
-  win()?.clarity?.("set", key, value);
+  callClarity("set", key, value);
 }
 
 export function stopTracking(gaId?: string) {
-  win()?.clarity?.("stop");
+  callClarity("stop");
   const w = win();
   if (w && gaId) w[`ga-disable-${gaId}`] = true;
 }
