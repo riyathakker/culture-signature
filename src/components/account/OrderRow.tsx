@@ -9,7 +9,9 @@ import { ReviewModal } from "./ReviewModal";
 import { ChevronDown, ChevronUp, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ImageLightbox } from "@/components/common/ImageLightbox";
+import { ProductImage } from "@/components/common/ProductImage";
 import Link from "next/link";
+import type { OrderItem } from "@/types";
 import { useTranslation } from "@/context/TranslationContext";
 
 function OrderItems({ order }: { order: any }) {
@@ -118,7 +120,14 @@ export function OrderRow({ order, variant = "table" }: OrderRowProps) {
     <>
       <TableRow className="hover:bg-secondary/5 transition-colors group">
         <TableCell className="font-medium text-sm py-6">
-          <Link href={href} className="hover:text-primary transition-colors font-mono">
+          <Link href={href} className="flex items-center gap-4 hover:text-primary transition-colors font-mono">
+            <span className="hidden lg:flex gap-1.5">
+              {order.items?.slice(0, 3).map((item: OrderItem) => (
+                <span key={item.id} className="relative h-14 w-11 overflow-hidden rounded-sm bg-secondary">
+                  <ProductImage src={item.product?.images?.[0]} alt={item.product?.name ?? ""} width={120} sizes="44px" className="object-cover" />
+                </span>
+              ))}
+            </span>
             #{order.id.slice(-8).toUpperCase()}
           </Link>
         </TableCell>

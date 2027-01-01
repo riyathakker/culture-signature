@@ -7,6 +7,7 @@ import { Heart, Share2 } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { cn } from "@/lib/utils";
 import { swatchStyle, resolveVariant } from "@/lib/colorVariant";
+import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useCartStore, CartItem } from "@/store/cartStore";
 import { useSession } from "next-auth/react";
@@ -105,7 +106,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <PageTitle className="mb-0">{product.name}</PageTitle>
+          <PageTitle className="mb-0 max-md:text-2xl">{product.name}</PageTitle>
           <div className="flex items-center gap-2">
             {!isAdmin && (
               <Button
@@ -137,7 +138,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
           <span className="text-base text-muted-foreground line-through opacity-50">₹{effBasePrice.toLocaleString()}</span>
         )}
         {discountPercentage && !isOutOfStock && (
-          <span className="text-spaced-bold bg-success/90 text-white px-2 py-1">
+          <span className="text-spaced-bold rounded-lg bg-success/90 px-2 py-1 text-white">
             {discountPercentage}% {t("shop.product.off")}
           </span>
         )}
@@ -193,7 +194,7 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
       )}
 
       {!isAdmin && (
-        <div className="pt-3 mb-2">
+        <div className="pt-3 mb-5">
           {effStock === 0 ? (
             <NotifyMe productId={product.id} />
           ) : (
@@ -219,9 +220,10 @@ export function ProductInfo({ product, onColorChange }: ProductInfoProps) {
         </div>
       )}
 
-      {!isAdmin && <PincodeChecker />}
-
-      <ProductDetails product={product} />
+      <Accordion multiple className="border-y empty:hidden">
+        <ProductDetails product={product} />
+        {!isAdmin && <PincodeChecker />}
+      </Accordion>
 
       <ShareDialog
         open={shareOpen}

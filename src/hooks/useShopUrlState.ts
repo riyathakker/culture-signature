@@ -64,6 +64,7 @@ export function useShopScrollRestore(ready: boolean) {
     if (url !== window.location.pathname + window.location.search) return;
     let tries = 0;
     const apply = () => {
+      if (url !== window.location.pathname + window.location.search) return;
       window.scrollTo(0, y);
       if (Math.abs(window.scrollY - y) > 2 && tries++ < 30) requestAnimationFrame(apply);
     };

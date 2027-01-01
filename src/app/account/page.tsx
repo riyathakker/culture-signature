@@ -13,16 +13,24 @@ import { Separator } from "@/components/ui/separator";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import { AccountHelp } from "@/components/account/AccountHelp";
+import { AccountPicks } from "@/components/account/AccountPicks";
+import { AccountWelcome } from "@/components/account/AccountWelcome";
+import { LatestOrder } from "@/components/account/LatestOrder";
 import { AddressDialog } from "@/components/account/AddressDialog";
 import { AddressActions } from "@/components/account/AddressActions";
 import { AccountOverviewSkeleton, AddressesSkeleton } from "@/components/account/AccountSkeletons";
 import { ROUTES } from "@/constants/routes";
 import { useAccountStore } from "@/store/accountStore";
 import { useSettled } from "@/hooks/useSettled";
+import { useWishlistStore } from "@/store/wishlistStore";
 import { useAddressStore } from "@/store/addressStore";
 import { useTranslation } from "@/context/TranslationContext";
 import { cn } from "@/lib/utils";
 import { request } from "@/lib/request";
+
+/** Turns a section into a card on laptops. */
+const PANEL_CLASS = "lg:rounded-xl lg:border lg:border-border/60 lg:p-6";
 
 export default function AccountPage() {
   const { data: session, status, update } = useSession();
@@ -32,6 +40,7 @@ export default function AccountPage() {
 
   const { user, isLoading, fetchAccount } = useAccountStore();
   const { addresses, isLoading: addressesLoading, fetchAddresses } = useAddressStore();
+  const wishlistCount = useWishlistStore((s) => s.items.length);
   const addressesSettled = useSettled(addressesLoading || status === "loading");
 
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -99,118 +108,140 @@ export default function AccountPage() {
     return <AccountOverviewSkeleton showAddresses={!isAdmin} />;
   }
 
-  return (
-    <div className="space-y-6 md:space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <section className="space-y-6">
-        <div className="flex items-center justify-between">
-          <SectionHeader className="mb-0 md:mb-0">{t("account.settings.personalInfo")}</SectionHeader>
-          {!isEditingProfile && !isSavingProfile && (
-            <button
-              onClick={openEditProfile}
-              className="text-spaced-bold text-primary hover:opacity-70 flex items-center gap-1.5"
-            >
-              <Pencil className="w-3 h-3" /> {t("common.edit")}
-            </button>
-          )}
-        </div>
+  const profileSection = (
+    <section className={cn("space-y-6", !isAdmin && PANEL_CLASS)}>
+      <div className="flex items-center justify-between">
+        <SectionHeader className="mb-0 md:mb-0">{t("account.settings.personalInfo")}</SectionHeader>
+        {!isEditingProfile && !isSavingProfile && (
+          <button
+            onClick={openEditProfile}
+            className="text-spaced-bold text-primary hover:opacity-70 flex items-center gap-1.5"
+          >
+            <Pencil className="w-3 h-3" /> {t("common.edit")}
+          </button>
+        )}
+      </div>
 
-        {isEditingProfile ? (
-          <form onSubmit={handleSaveProfile} className="space-y-6">
-            <div className="grid-split">
-              <div className="space-y-2">
-                <Label className="text-spaced-bold">{t("common.fullName")}</Label>
-                <Input
-                  value={profileForm.name}
-                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                  className="border-border/50 h-10"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-spaced-bold">{t("common.emailAddress")}</Label>
-                <Input value={session?.user?.email ?? ""} disabled className="border-border/50 h-10" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-spaced-bold">{t("account.settings.mobileNumber")}</Label>
-                <Input
-                  value={profileForm.mobileNo}
-                  onChange={(e) => setProfileForm({ ...profileForm, mobileNo: e.target.value })}
-                  placeholder={t("account.settings.mobilePlaceholder")}
-                  className="border-border/50 h-10"
-                />
-              </div>
+      {isEditingProfile ? (
+        <form onSubmit={handleSaveProfile} className="space-y-6">
+          <div className={cn("grid-split", !isAdmin && "lg:grid-cols-1")}>
+            <div className="space-y-2">
+              <Label className="text-spaced-bold">{t("common.fullName")}</Label>
+              <Input
+                value={profileForm.name}
+                onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                className="border-border/50 h-10"
+              />
             </div>
-            <div className="flex flex-row lg:flex-col gap-3">
-              <Button type="submit" className="text-spaced h-10 px-8">
-                {t("common.saveChanges")}
-              </Button>
-              <Button type="button" variant="ghost" className="h-10 px-8" onClick={() => setIsEditingProfile(false)}>
-                {t("common.cancel")}
-              </Button>
+            <div className="space-y-2">
+              <Label className="text-spaced-bold">{t("common.emailAddress")}</Label>
+              <Input value={session?.user?.email ?? ""} disabled className="border-border/50 h-10" />
             </div>
-          </form>
-        ) : (
-          <div className="grid-split text-sm">
-            <div className="space-y-1">
-              <p className="text-spaced-bold text-muted-foreground">{t("common.fullName")}</p>
-              <p>{shownProfile?.name || "-"}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-spaced-bold text-muted-foreground">{t("common.emailAddress")}</p>
-              <p>{session?.user?.email}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-spaced-bold text-muted-foreground">{t("account.settings.mobileNumber")}</p>
-              <p>{shownProfile?.mobileNo || "-"}</p>
+            <div className="space-y-2">
+              <Label className="text-spaced-bold">{t("account.settings.mobileNumber")}</Label>
+              <Input
+                value={profileForm.mobileNo}
+                onChange={(e) => setProfileForm({ ...profileForm, mobileNo: e.target.value })}
+                placeholder={t("account.settings.mobilePlaceholder")}
+                className="border-border/50 h-10"
+              />
             </div>
           </div>
-        )}
-      </section>
+          <div className="flex flex-row lg:flex-col gap-3">
+            <Button type="submit" className="text-spaced h-10 px-8">
+              {t("common.saveChanges")}
+            </Button>
+            <Button type="button" variant="ghost" className="h-10 px-8" onClick={() => setIsEditingProfile(false)}>
+              {t("common.cancel")}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div className={cn("grid-split text-sm", !isAdmin && "lg:grid-cols-1 lg:gap-4")}>
+          <div className="space-y-1">
+            <p className="text-spaced-bold text-muted-foreground">{t("common.fullName")}</p>
+            <p>{shownProfile?.name || "-"}</p>
+          </div>
+          <div className="space-y-1">
+            <p className="text-spaced-bold text-muted-foreground">{t("common.emailAddress")}</p>
+            <p className="break-words">{session?.user?.email}</p>
+          </div>
+          <div className="space-y-1">
+            <p className="text-spaced-bold text-muted-foreground">{t("account.settings.mobileNumber")}</p>
+            <p>{shownProfile?.mobileNo || "-"}</p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 
-      {!isAdmin && (
+  return (
+    <div className="space-y-6 md:space-y-12 lg:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {isAdmin ? profileSection : (
         <>
-          <Separator />
+          <div className="hidden lg:block">
+            <AccountWelcome
+              name={shownProfile?.name}
+              memberSince={user.createdAt}
+              orderCount={user.orderCount}
+              wishlistCount={wishlistCount}
+              addressCount={addresses.length}
+            />
+          </div>
 
-          <section className="space-y-6">
-            <div className="flex justify-between items-center gap-4">
-              <SectionHeader className="mb-0 md:mb-0">{t("account.addresses.heading")}</SectionHeader>
-              <AddressDialog />
+          <div className="space-y-6 md:space-y-12 lg:grid lg:grid-cols-1 lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="lg:order-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 xl:grid-cols-1">
+              {profileSection}
+              <div className="hidden lg:block"><AccountHelp /></div>
             </div>
+            <Separator className="lg:hidden" />
+            <div className="lg:space-y-6">
+              <div className="hidden lg:block"><LatestOrder /></div>
+              <section id="addresses" className={cn("scroll-mt-28 space-y-6", PANEL_CLASS)}>
+                <div className="flex justify-between items-center gap-4">
+                  <SectionHeader className="mb-0 md:mb-0">{t("account.addresses.heading")}</SectionHeader>
+                  <AddressDialog />
+                </div>
 
-            {!addressesSettled && addresses.length === 0 ? (
-              <AddressesSkeleton />
-            ) : addresses.length === 0 ? (
-              <EmptyState
-                icon={MapPin}
-                title={t("account.addresses.emptyTitle")}
-                description={t("account.addresses.emptyDescription")}
-                className="py-16"
-              />
-            ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {addresses.map((addr) => (
-                  <div
-                    key={addr.id}
-                    className="relative border border-border/50 rounded-sm p-6 md:p-8 space-y-6 hover:border-primary/50 transition-all duration-500 group bg-card shadow-sm hover:shadow-md"
-                  >
-                    <div>
-                      <div className="space-y-1 pr-12">
-                        {addr.isDefault && (
-                          <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary">{t("account.addresses.defaultShipping")}</p>
-                        )}
-                        <h3 className="font-heading text-xl">{joinName(addr.firstName, addr.lastName) || session?.user?.name}</h3>
-                        <div className="space-y-0.5 text-sm muted-italic leading-relaxed">
-                          <p>{addr.street}</p>
-                          <p>{addr.city}, {addr.state} {addr.zipCode}</p>
-                          <p className="uppercase tracking-[0.2em] text-[10px] font-sans font-bold opacity-60 mt-1">{addr.country}</p>
+                {!addressesSettled && addresses.length === 0 ? (
+                  <AddressesSkeleton />
+                ) : addresses.length === 0 ? (
+                  <EmptyState
+                    icon={MapPin}
+                    title={t("account.addresses.emptyTitle")}
+                    description={t("account.addresses.emptyDescription")}
+                    className="py-16 lg:py-6"
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-4">
+                    {addresses.map((addr) => (
+                      <div
+                        key={addr.id}
+                        className="relative border border-border/50 rounded-sm p-6 md:p-8 lg:p-5 space-y-6 hover:border-primary/50 transition-all duration-500 group bg-card shadow-sm hover:shadow-md"
+                      >
+                        <div>
+                          <div className="space-y-1 pr-12">
+                            {addr.isDefault && (
+                              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary">{t("account.addresses.defaultShipping")}</p>
+                            )}
+                            <h3 className="font-heading text-xl">{joinName(addr.firstName, addr.lastName) || session?.user?.name}</h3>
+                            <div className="space-y-0.5 text-sm muted-italic leading-relaxed">
+                              <p>{addr.street}</p>
+                              <p>{addr.city}, {addr.state} {addr.zipCode}</p>
+                              <p className="uppercase tracking-[0.2em] text-[10px] font-sans font-bold opacity-60 mt-1">{addr.country}</p>
+                            </div>
+                          </div>
+                          <AddressActions address={addr} />
                         </div>
                       </div>
-                      <AddressActions address={addr} />
-                    </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
-          </section>
+                )}
+              </section>
+            </div>
+          </div>
+
+          <div className="hidden lg:block"><AccountPicks /></div>
         </>
       )}
 

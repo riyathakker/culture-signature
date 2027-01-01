@@ -2,9 +2,12 @@
 import { getDeliveryDays, addBusinessDays, isIndianPincode } from "@/utils/helper";
 
 import { PINCODE_STORAGE_KEY } from "@/constants/constants";
-import { useState, useRef } from "react";
-import { MapPin, ChevronDown, ChevronUp, CheckCircle2, XCircle, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { Truck, CheckCircle2, XCircle, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/context/TranslationContext";
+import { ProductAccordionItem } from "./ProductAccordionItem";
 
 type Status = "idle" | "loading" | "ok" | "error";
 
@@ -16,22 +19,14 @@ interface Result {
 
 export function PincodeChecker() {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
   const [input, setInput] = useState(() =>
     typeof window !== "undefined" ? localStorage.getItem(PINCODE_STORAGE_KEY) ?? "" : ""
   );
   const [status, setStatus] = useState<Status>("idle");
   const [result, setResult] = useState<Result | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  const toggle = () => {
-    setOpen((v) => {
-      if (!v) setTimeout(() => inputRef.current?.focus(), 60);
-      return !v;
-    });
-  };
-
-  const check = () => {
+  const check = (e: React.FormEvent) => {
+    e.preventDefault();
     const pin = input.trim();
     if (!isIndianPincode(pin)) {
       setStatus("error");
@@ -49,87 +44,57 @@ export function PincodeChecker() {
     }, 600);
   };
 
-  const handleKey = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") check();
-  };
-
   return (
-    <div className="border-t border-border/30 pt-3">
-      {/* Toggle row */}
-      <button
-        type="button"
-        onClick={toggle}
-        className="flex w-full items-center justify-between text-left gap-2 group"
-      >
-        <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-primary/60 flex-shrink-0" />
-          <span className="text-xs uppercase tracking-widest font-bold">{t("shop.product.details.pincode.check")}</span>
-          {result && status === "ok" && !open && (
-            <span className="text-[10px] text-muted-foreground font-normal normal-case tracking-normal">
-              - {t("shop.product.details.pincode.summary", { pin: result.pin, date: result.by })}
-            </span>
+    <ProductAccordionItem value="delivery" title={t("shop.product.details.pincode.title")} icon={Truck}>
+      <div className="space-y-2">
+        <label htmlFor="delivery-pincode" className="block text-sm text-muted-foreground">
+          {t("shop.product.details.pincode.hint")}
+        </label>
+        <form onSubmit={check} className="flex gap-2">
+          <Input
+            id="delivery-pincode"
+            type="text"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            maxLength={6}
+            value={input}
+            suppressHydrationWarning
+            aria-invalid={status === "error"}
+            aria-describedby="delivery-pincode-result"
+            onChange={(e) => {
+              setInput(e.target.value.replace(/\D/g, ""));
+              setStatus("idle");
+              setResult(null);
+            }}
+            placeholder={t("shop.product.details.pincode.placeholder")}
+            className="h-12 flex-1 px-4 md:text-base"
+          />
+          <Button type="submit" disabled={status === "loading"} className="h-12 min-w-20 px-5 text-base">
+            {status === "loading"
+              ? <Loader2 className="h-4 w-4 animate-spin" />
+              : t("shop.product.details.pincode.checkBtn")}
+          </Button>
+        </form>
+
+        <div id="delivery-pincode-result" role="status" className="text-sm">
+          {status === "ok" && result && (
+            <p className="flex items-start gap-2">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+              <span>
+                {t("shop.product.details.pincode.estimatedBy")}{" "}
+                <span className="font-medium">{result.by}</span>{" "}
+                <span className="text-muted-foreground">{t("shop.product.details.pincode.businessDays", { count: result.days })}</span>
+              </span>
+            </p>
+          )}
+          {status === "error" && (
+            <p className="flex items-center gap-2 text-destructive">
+              <XCircle className="h-4 w-4 shrink-0" />
+              {t("shop.product.details.pincode.invalid")}
+            </p>
           )}
         </div>
-        {open
-          ? <ChevronUp className="w-3.5 h-3.5 text-muted-foreground" />
-          : <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />}
-      </button>
-
-      {/* Expandable body */}
-      <div className={`grid transition-all duration-200 ease-in-out ${open ? "grid-rows-[1fr] mt-3" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden">
-          <div className="space-y-2">
-            {/* Input row */}
-            <div className="flex gap-2">
-              <input
-                ref={inputRef}
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={input}
-                onChange={(e) => {
-                  setInput(e.target.value.replace(/\D/g, ""));
-                  setStatus("idle");
-                  setResult(null);
-                }}
-                onKeyDown={handleKey}
-                placeholder={t("shop.product.details.pincode.placeholder")}
-                className="flex-1 h-9 px-3 text-sm border border-border/60 rounded-sm bg-transparent outline-none focus:border-primary/50 transition-colors placeholder:text-muted-foreground/40"
-              />
-              <button
-                type="button"
-                onClick={check}
-                disabled={status === "loading" || input.length !== 6}
-                className="h-9 px-4 text-[10px] uppercase tracking-widest font-bold border border-border/60 rounded-sm hover:border-primary/50 hover:text-primary transition-colors disabled:opacity-40"
-              >
-                {status === "loading"
-                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  : t("shop.product.details.pincode.checkBtn")}
-              </button>
-            </div>
-
-            {/* Result */}
-            {status === "ok" && result && (
-              <div className="flex items-start gap-2 text-[11px]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-600 flex-shrink-0 mt-0.5" />
-                <p>
-                  <span className="text-green-700 font-bold">{t("shop.product.details.pincode.available")}</span>
-                  {" - "}{t("shop.product.details.pincode.estimatedBy")}{" "}
-                  <span className="font-bold">{result.by}</span>
-                  <span className="text-muted-foreground"> {t("shop.product.details.pincode.businessDays", { count: result.days })}</span>
-                </p>
-              </div>
-            )}
-
-            {status === "error" && (
-              <div className="flex items-center gap-2 text-[11px] text-destructive">
-                <XCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{t("shop.product.details.pincode.invalid")}</span>
-              </div>
-            )}
-          </div>
-        </div>
       </div>
-    </div>
+    </ProductAccordionItem>
   );
 }

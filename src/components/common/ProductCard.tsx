@@ -109,7 +109,7 @@ export function ProductCard({ product, variant = "default", quickAdd = false }: 
           {/* Discount badge */}
           <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
             {discountPercentage && !isOutOfStock && (
-              <span className="text-spaced-bold bg-success/90 text-white px-2 py-1">
+              <span className="text-spaced-bold rounded-lg bg-success/90 px-2 py-1 text-white">
                 {discountPercentage}% {t("shop.product.off")}
               </span>
             )}
